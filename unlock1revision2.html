@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار شامل جديد (80 سؤالاً) - إعداد الأستاذ حمادة الديب</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Tajawal', 'Segoe UI', sans-serif; 
+            background: #111827;
+            display: flex; justify-content: center; padding: 20px; margin: 0; min-height: 100vh;
+        }
+        
+        .page { 
+            background-color: #ffffff; width: 100%; max-width: 1200px; padding: 35px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; border: 4px solid #facc15; 
+        }
+        
+        .main-title { text-align: center; color: #1e3a8a; font-size: 2.4em; font-weight: 900; margin-bottom: 5px; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .sub-title { text-align: center; color: #475569; font-size: 1.3em; margin-bottom: 25px; font-weight: bold; }
+        .creator-info { text-align: center; color: #facc15; background-color: #1e3a8a; font-size: 1.2em; font-weight: bold; margin-bottom: 30px; padding: 12px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+
+        /* التبويبات */
+        .tab-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background-color: #ffffff; border: 2px solid #cbd5e1; cursor: pointer; padding: 14px 28px; font-size: 1.25em; font-weight: 900; color: #475569; border-radius: 10px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+        .tab-btn:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+        .tab-btn.active { background-color: #1e3a8a; color: #facc15; border-color: #1e3a8a; box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4); transform: scale(1.05);}
+        
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لوحة التحكم الذكية */
+        .group-control-bar { display: flex; justify-content: center; align-items: center; flex-direction: column; margin-bottom: 30px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; gap:15px;}
+        .control-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        
+        .mode-btn { color: white; border: none; padding: 15px 30px; font-size: 1.3em; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .btn-study { background-color: #3b82f6; } 
+        .btn-exam { background-color: #64748b; } 
+        
+        .btn-study.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-exam.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        .action-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        .action-btn { color: white; border: none; padding: 15px 25px; font-size: 1.2em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; max-width: 915px;}
+        .btn-play-all { background-color: #10b981; } .btn-play-all:hover { background-color: #059669; }
+        .btn-result { background-color: #f59e0b; display: none; } .btn-result:hover { background-color: #d97706; }
+
+        .section-result { font-weight: 900; font-size: 1.8em; color: #1e3a8a; background: #eff6ff; padding: 20px 30px; border-radius: 8px; display: none; text-align: center; width: 100%; border: 2px solid #3b82f6; margin-top: 15px; line-height: 1.5;}
+
+        /* الأسئلة والخيارات */
+        .question-row { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 15px; transition: 0.3s; position: relative;}
+        .question-row:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+        
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; width: 100%; flex-wrap: wrap; gap: 10px;}
+        .unit-tag { background-color: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 0.95em; direction: ltr; }
+        .btn-toggle { background-color: #10b981; color: white; padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 15px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-toggle:hover { background-color: #059669; transform: translateY(-2px);}
+        .btn-toggle.playing { background-color: #f59e0b; }
+
+        .q-text-container { display: flex; align-items: flex-start; gap: 15px; width: 100%; direction: ltr;}
+        .q-number-span { font-size: 26px; font-weight: 900; color: #dc2626; flex-shrink: 0; padding-top: 25px; min-width: 45px; text-align: left; font-family: Arial, sans-serif;}
+        
+        .q-text { font-size: 1.4em; font-weight: bold; color: #0f172a; text-align: left; width: 100%; line-height: 2.8; transition: 0.3s; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;}
+        
+        .full-sentence-translation { color: #b91c1c; font-size: 1.25em; font-weight: 900; background-color: #fef2f2; border-right: 4px solid #ef4444; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; direction: rtl; text-align: right; }
+
+        .options-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; direction: ltr; width: 100%; margin-top: 10px;}
+        
+        .opt-item { display: flex; align-items: stretch; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; transition: 0.2s; cursor: pointer; overflow: visible !important; min-height: 80px;}
+        .choice-badge { background: #e2e8f0; color: #1e293b; padding: 15px; font-weight: bold; font-size: 1.2em; border-right: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; min-width: 50px; border-radius: 8px 0 0 8px; transition: 0.2s;}
+        
+        .question-row:not(.answered) .opt-item:hover { border-color: #3b82f6; background: #eff6ff;}
+        .choice-text { padding: 20px 15px 15px 15px; font-weight: bold; font-size: 1.2em; color: #334155; display: flex; align-items: center; width:100%; flex-wrap: wrap; gap: 10px;}
+
+        /* التصحيح الفوري الآلي */
+        .opt-item.selected { border-color: #3b82f6 !important; background-color: #eff6ff !important;}
+        .opt-item.selected .choice-badge { background-color: #3b82f6 !important; color: white !important; }
+        
+        .opt-item.correct { background-color: #22c55e !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-badge { background-color: #15803d !important; color: white !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-text, .opt-item.correct .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.correct .word-group .ar { color: #fef08a !important; } 
+        
+        .opt-item.wrong { background-color: #ef4444 !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-badge { background-color: #b91c1c !important; color: white !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-text, .opt-item.wrong .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.wrong .word-group .ar { color: #fef08a !important; }
+
+        /* الكلمات التفاعلية - توسيط دقيق وتقليل المسافة */
+        .word-group { display: inline-flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; cursor: pointer; margin: 0 4px; position: relative; vertical-align: bottom; }
+        .word-group .ar { color: #b91c1c; font-size: 16px; font-family: 'Tajawal', sans-serif; font-weight: 900; white-space: nowrap; pointer-events: none; margin-bottom: -4px; width: 100%; text-align: center !important; direction: rtl; line-height: 1;}
+        .word-group .en { font-size: 22px; font-weight: bold; padding: 2px 6px 4px 6px; border-radius: 6px; transition: 0.2s; color: #1e293b; direction: ltr; font-family: Arial, sans-serif; width: 100%; text-align: center !important; line-height: 1;}
+        
+        .word-group.highlight .en { background-color: #fde047 !important; color: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+        .blank-space { letter-spacing: 2px; color: #000; }
+
+        /* أزرار الشرح */
+        .answer-action-container { width: 100%; display: flex; justify-content: flex-start; margin-top: 10px;}
+        .btn-answer { background-color: #8b5cf6; color: white; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 16px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-answer:hover { background-color: #7c3aed; transform: translateY(-2px);}
+        
+        .answer-box { margin-top: 15px; padding: 20px; background-color: #fefce8; border-right: 5px solid #eab308; border-radius: 8px; display: none; direction: rtl; text-align: right; animation: fadeIn 0.4s;}
+        .correct-word-text { font-weight: bold; font-size: 20px; color: #1e293b; margin-bottom: 15px; line-height: 2.5;}
+        .en-ans { display: inline-flex; align-items: flex-end; gap: 5px; flex-wrap: wrap; direction: ltr; margin-right: 10px;}
+        .grammar-explanation { padding: 15px; background-color: #eff6ff; border-right: 4px solid #3b82f6; border-radius: 6px; color: #1e293b; font-size: 18px; line-height: 2.2; font-weight:bold; }
+
+        /* ================= وضع الاختبار الصارم ================= */
+        .exam-mode { background-color: #fffcfc; border-color: #fca5a5;}
+        .exam-mode .full-sentence-translation { display: none !important; }
+        .exam-mode .answer-action-container { display: none !important; }
+        .exam-mode .answer-box { display: none !important; }
+        .exam-mode .btn-toggle { display: none !important; } 
+        .exam-mode .word-group .ar { display: none !important; } 
+        .exam-mode .word-group { pointer-events: none !important; } 
+        .exam-mode .q-text { line-height: 1.8 !important; }
+        .exam-mode .choice-text { line-height: 1.5 !important; }
+        .exam-mode .q-number-span { padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">New Comprehensive Test (80 Questions)</div>
+    <div class="sub-title">اختبار شامل جديد كلياً في المواضيع والكلمات والقواعد (40 مفردات + 40 قواعد)</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="tab-buttons" id="tabs-container"></div>
+    <div id="units-container"></div>
+</div>
+
+<script>
+(function initImperialApp() {
+    try {
+        const sectionsData = {
+            vocab: { title: "Part 1: Vocabulary (1-40)", startNum: 1 },
+            grammar: { title: "Part 2: Grammar (1-40)", startNum: 1 }
+        };
+
+        const db = {
+            // ==========================================
+            // 1. NEW VOCABULARY (40 Questions)
+            // ==========================================
+            vocab: [
+                // Topic 1: Weather & Climate (5)
+                {u: "Topic 1: Weather", q: "Take|خذ your|ـك umbrella|مظلة because|لأن it|الجو is|يكون ........|........ outside.|بالخارج", o: ["rainy|ممطراً", "sunny|مشمساً", "windy|عاصفاً", "cloudy|غائماً"], c: 0, t: "خذ مظلتك لأن الجو ممطر بالخارج.", e: "المظلة تستخدم للحماية من المطر، لذا الصفة المناسبة هي rainy."},
+                {u: "Topic 1: Weather", q: "The|الـ ........|........ is|يكون blowing|تهب strongly|بقوة and|و moving|تحرك the|الـ trees.|الأشجار", o: ["desert|صحراء", "wind|رياح", "island|جزيرة", "valley|وادي"], c: 1, t: "الرياح تهب بقوة وتحرك الأشجار.", e: "الفعل blow (تهب) يأتي عادة مع wind (الرياح)."},
+                {u: "Topic 1: Weather", q: "It|الجو was|كان ........|........ last|الماضية night,|ليلة so|لذلك the|الـ roads|طرق were|كانت icy.|جليدية", o: ["hot|حاراً", "dry|جافاً", "freezing|متجمداً", "humid|رطباً"], c: 2, t: "كان الجو متجمداً الليلة الماضية، لذلك كانت الطرق جليدية.", e: "تكون الطرق جليدية عندما يكون الجو متجمداً جداً (freezing)."},
+                {u: "Topic 1: Weather", q: "We|نحن couldn't|لم_نستطع see|نرى the|الـ road|طريق clearly|بوضوح because|لأن of|بسبب the|الـ thick|كثيف ........|........", o: ["breeze|نسيم", "rainbow|قوس_قزح", "thunder|رعد", "fog|ضباب"], c: 3, t: "لم نستطع رؤية الطريق بوضوح بسبب الضباب الكثيف.", e: "الضباب الكثيف (thick fog) يقلل الرؤية على الطرق."},
+                {u: "Topic 1: Weather", q: "A|الـ sudden|مفاجئة ........|........ hit|ضربت the|الـ coast|ساحل and|و damaged|ألحق_ضرراً many|العديد_من boats.|قوارب", o: ["storm|عاصفة", "flower|زهرة", "bridge|جسر", "ticket|تذكرة"], c: 0, t: "ضربت عاصفة مفاجئة الساحل وألحقت أضراراً بالعديد من القوارب.", e: "العاصفة (storm) هي التي تضرب السواحل وتؤثر على القوارب."},
+
+                // Topic 2: Health & Fitness (5)
+                {u: "Topic 2: Health", q: "Drinking|شرب enough|الكافي ........|........ every|كل day|يوم keeps|يبقي your|ـك body|جسم hydrated.|رطباً", o: ["candy|حلوى", "water|ماء", "soda|مشروب_غازي", "butter|زبدة"], c: 1, t: "شرب كمية كافية من الماء كل يوم يحافظ على رطوبة جسمك.", e: "الماء (water) هو الأساس للحفاظ على ترطيب الجسم."},
+                {u: "Topic 2: Health", q: "You|أنت should|ينبغي أن ........|........ before|قبل lifting|رفع heavy|ثقيلة weights.|أوزان", o: ["forget|تنسى", "sleep|تنام", "warm|تقوم_بالإحماء up|ـ", "argue|تتجادل"], c: 2, t: "ينبغي أن تقوم بالإحماء قبل رفع الأوزان الثقيلة.", e: "التعبير warm up يعني يقوم بالإحماء العضلي قبل التمرين لتجنب الإصابات."},
+                {u: "Topic 2: Health", q: "Regular|المنتظمة ........|........ strengthens|تقوي your|ـك heart|قلب and|و muscles.|عضلات", o: ["noise|ضوضاء", "laziness|كسل", "delay|تأخير", "exercise|الرياضة/التمرين"], c: 3, t: "ممارسة التمارين الرياضية بانتظام تقوي القلب والعضلات.", e: "ممارسة الرياضة (exercise) تقوي القلب والعضلات."},
+                {u: "Topic 2: Health", q: "Getting|الحصول_على eight|ثماني hours|ساعات of|من ........|........ helps|يساعد you|أنت focus|تركز at|في school.|المدرسة", o: ["sleep|نوم", "sugar|سكر", "traffic|ازدحام", "rain|مطر"], c: 0, t: "الحصول على ثماني ساعات من النوم يساعدك على التركيز في المدرسة.", e: "النوم الكافي (sleep) ضروري للتركيز والنشاط الذهني."},
+                {u: "Topic 2: Health", q: "Vitamin|فيتامين C|سي boosts|يعزز your|ـك ........|........ system.|مناعي", o: ["nervous|عصبي", "immune|مناعي", "digestive|هضمي", "solar|شمسي"], c: 1, t: "فيتامين سي يعزز جهازك المناعي.", e: "الجهاز المناعي يسمى immune system."},
+
+                // Topic 3: Shopping & Clothes (5)
+                {u: "Topic 3: Shopping", q: "This|هذا jacket|معطف is|يكون too|جداً ........|........ Can|هل I|أنا try|أجرب a|ـ larger|أكبر size?|مقاس", o: ["wide|عريض", "tall|طويل", "tight|ضيق", "deep|عميق"], c: 2, t: "هذا المعطف ضيق جداً. هل يمكنني تجربة مقاس أكبر؟", e: "عندما يكون الملابس ضيقة نطلب مقاساً أكبر، فالكلمة المناسبة هي tight."},
+                {u: "Topic 3: Shopping", q: "I|أنا want|أريد to|أن ........|........ this|هذا shirt|قميص before|قبل buying|شراء it.|ـه", o: ["throw|أرمي", "hide|أخفي", "burn|أحرق", "try|أجرب on|ـ"], c: 3, t: "أريد أن أجرب هذا القميص قبل شرائه.", e: "تجربة الملابس قبل الشراء تسمى try on."},
+                {u: "Topic 3: Shopping", q: "There|يوجد is|ـ a|ـ 50%|٥٠٪ ........|........ on|على winter|الشتوية coats|معاطف this|هذا week.|الأسبوع", o: ["discount|خصم", "receipt|إيصال", "bill|فاتورة", "coin|عملة_معدنية"], c: 0, t: "يوجد خصم 50% على المعاطف الشتوية هذا الأسبوع.", e: "تخفيض السعر بنسبة مئوية يسمى discount (خصم)."},
+                {u: "Topic 3: Shopping", q: "Keep|احتفظ your|ـك ........|........ in|في case|حالة you|أنت want|تريد to|أن exchange|تستبدل the|الـ item.|سلعة", o: ["key|مفتاح", "receipt|إيصال_الشراء", "map|خريطة", "ticket|تذكرة"], c: 1, t: "احتفظ بإيصال الشراء في حال أردت استبدال السلعة.", e: "إيصال الدفع الذي يثبت الشراء يسمى receipt."},
+                {u: "Topic 3: Shopping", q: "Cotton|القطن is|يكون a|ـ ........|........ fabric|قماش that|الذي lets|يدع air|الهواء pass|يمر easily.|بسهولة", o: ["heavy|ثقيل", "hard|صلب", "breathable|جيد_التهوية", "sharp|حاد"], c: 2, t: "القطن قماش جيد التهوية يسمح بمرور الهواء بسهولة.", e: "القماش المريح الذي يسمح بمرور الهواء يوصف بـ breathable."},
+
+                // Topic 4: Nature & Environment (5)
+                {u: "Topic 4: Nature", q: "We|نحن must|يجب أن ........|........ trees|الأشجار to|لـ protect|حماية wildlife.|الحياة_البرية", o: ["cut|نقطع", "waste|نهدر", "pollute|نلوث", "plant|نزرع"], c: 3, t: "يجب أن نزرع الأشجار لحماية الحياة البرية.", e: "زراعة الأشجار (plant trees) تحمي البيئة والحياة البرية."},
+                {u: "Topic 4: Nature", q: "Plastic|البلاستيك bags|أكياس take|تستغرق hundreds|مئات of|من years|سنوات to|لكي ........|........", o: ["decompose|تتحلل", "bloom|تتفتح", "freeze|تتجمد", "boil|تغلي"], c: 0, t: "تستغرق الأكياس البلاستيكية مئات السنين لتتحلل.", e: "تحلل المواد في الطبيعة يسمى decompose."},
+                {u: "Topic 4: Nature", q: "Solar|الشمسية ........|........ is|تكون a|ـ clean|نظيف source|مصدر of|من electricity.|الكهرباء", o: ["smoke|دخان", "energy|طاقة", "trash|قمامة", "dust|غبار"], c: 1, t: "الطاقة الشمسية مصدر نظيف للكهرباء.", e: "الطاقة الشمسية تسمى solar energy."},
+                {u: "Topic 4: Nature", q: "The|الـ river|نهر became|أصبح ........|........ because|بسبب factories|المصانع threw|ألقت waste|نفايات into|في it.|ـه", o: ["clean|نظيفاً", "deep|عميقاً", "polluted|ملوثاً", "wide|واسعاً"], c: 2, t: "أصبح النهر ملوثاً لأن المصانع ألقت النفايات فيه.", e: "إلقاء النفايات يجعل الماء ملوثاً (polluted)."},
+                {u: "Topic 4: Nature", q: "Camels|الجمال can|تستطيع survive|تعيش in|في the|الـ hot|حارة ........|........ without|بدون much|كثير water.|ماء", o: ["forest|غابة", "ocean|محيط", "glacier|نهر_جليدي", "desert|صحراء"], c: 3, t: "تستطيع الجمال العيش في الصحراء الحارة دون الكثير من الماء.", e: "البيئة الحارة الجافة التي تشتهر بالجمال هي desert (الصحراء)."},
+
+                // Topic 5: Education & Learning (5)
+                {u: "Topic 5: Education", q: "Please|من_فضلك read|اقرأ the|الـ ........|........ carefully|بعناية before|قبل answering.|الإجابة", o: ["instructions|التعليمات", "curtains|الستائر", "pillows|الوسائد", " carpets|السجاد"], c: 0, t: "من فضلك اقرأ التعليمات بعناية قبل الإجابة.", e: "في الاختبارات والأنشطة نقرأ instructions (التعليمات)."},
+                {u: "Topic 5: Education", q: "She|هي wrote|كتبت a|ـ short|قصير ........|........ about|عن her|لها trip|رحلة to|إلى Abha.|أبها", o: ["spoon|ملعقة", "summary|ملخص", "ladder|سلم", "bucket|دلو"], c: 1, t: "كتبت ملخصاً قصيراً عن رحلتها إلى أبها.", e: "تلخيص موضوع أو رحلة يسمى summary (ملخص)."},
+                {u: "Topic 5: Education", q: "Students|الطلاب use|يستخدمون a|ـ ........|........ to|لكي look|يبحثون up|ـ new|جديدة words.|كلمات", o: ["mirror|مرآة", "comb|مشط", "dictionary|قاموس", "hammer|مطرقة"], c: 2, t: "يستخدم الطلاب القاموس للبحث عن الكلمات الجديدة.", e: "المرجع اللغوي لمعاني الكلمات هو dictionary (قاموس)."},
+                {u: "Topic 5: Education", q: "Group|الجماعي ........|........ helps|يساعد students|الطلاب share|مشاركة ideas|الأفكار and|و learn|يتعلموا together.|معاً", o: ["silence|صمت", "hunger|جوع", "sleep|نوم", "work|العمل"], c: 3, t: "العمل الجماعي يساعد الطلاب على مشاركة الأفكار والتعلم معاً.", e: "التعبير group work يعني العمل الجماعي."},
+                {u: "Topic 5: Education", q: "We|نحن have|لدينا a|ـ science|علوم ........|........ in|في the|الـ lab|مختبر tomorrow.|غداً", o: ["experiment|تجربة", "recipe|وصفة_طهي", "fashion|أزياء", "concert|حفلة_موسيقية"], c: 0, t: "لدينا تجربة علمية في المختبر غداً.", e: "في مختبر العلوم نقوم بـ experiment (تجربة علمية)."},
+
+                // Topic 6: Work & Skills (5)
+                {u: "Topic 6: Work", q: "Good|الجيد ........|........ skills|مهارات are|تكون important|مهمة for|لـ working|العمل in|في a|ـ team.|فريق", o: ["cooking|طبخ", "communication|التواصل", "painting|رسم", "gardening|بستنة"], c: 1, t: "مهارات التواصل الجيدة مهمة للعمل ضمن فريق.", e: "العمل الجماعي يتطلب مهارات التواصل (communication skills)."},
+                {u: "Topic 6: Work", q: "She|هي arrived|وصلت on|في time|الوقت for|لـ her|لها job|عمل ........|........", o: ["holiday|إجازة", "dinner|عشاء", "interview|مقابلة", "vacation|عطلة"], c: 2, t: "وصلت في الموعد المحدد لمقابلة العمل.", e: "مقابلة التوظيف تسمى job interview."},
+                {u: "Topic 6: Work", q: "He|هو has|لديه ten|عشر years|سنوات of|من ........|........ in|في teaching.|التدريس", o: ["sleep|نوم", "fear|خوف", "thirst|عطش", "experience|خبرة"], c: 3, t: "لديه عشر سنوات من الخبرة في التدريس.", e: "السنوات العملية في مجال معين تعبر عن experience (خبرة)."},
+                {u: "Topic 6: Work", q: "A|الـ ........|........ checks|يدقق financial|المالية records|السجلات and|و accounts.|الحسابات", o: ["accountant|محاسب", "baker|خباز", "tailor|خياط", "gardener|بستاني"], c: 0, t: "المحاسب يدقق السجلات والحسابات المالية.", e: "الشخص المختص بالحسابات المالية هو accountant (محاسب)."},
+                {u: "Topic 6: Work", q: "They|هم held|عقدوا a|ـ ........|........ to|لـ discuss|مناقشة the|الـ new|الجديد plan.|خطة", o: ["party|حفلة", "meeting|اجتماع", "game|مباراة", "picnic|نزهة"], c: 1, t: "عقدوا اجتماعاً لمناقشة الخطة الجديدة.", e: "مناقشة الخطط في العمل تكون في اجتماع (meeting)."},
+
+                // Topic 7: Food & Hospitality (5)
+                {u: "Topic 7: Food", q: "This|هذا soup|حساء is|يكون too|جداً ........|........ Let|دع it|ـه cool|يبرد down|ـ a|قليلاً bit.|ـ", o: ["frozen|متجمداً", "icy|جليدياً", "spicy|حاراً_جداً/لاذعاً", "salty|مالحاً"], c: 2, t: "هذا الحساء حار جداً. دعه يبرد قليلاً.", e: "قد يكون الحساء حاراً أو ساخناً جداً (spicy / hot) فنتركه يبرد."},
+                {u: "Topic 7: Food", q: "We|نحن served|قدمنا fresh|طازجة dates|تمور and|و Arabic|عربية ........|........ to|إلى our|ـنا guests.|ضيوف", o: ["shoes|أحذية", "books|كتب", "pens|أقلام", "coffee|قهوة"], c: 3, t: "قدمنا التمور الطازجة والقهوة العربية لضيوفنا.", e: "من مظاهر الضيافة تقديم التمر والقهوة العربية (Arabic coffee)."},
+                {u: "Topic 7: Food", q: "Please|من_فضلك pass|ناولني me|ـي the|الـ ........|........ to|لـ cut|تقطيع the|الـ meat.|لحم", o: ["knife|سكين", "spoon|ملعقة", "cup|كوب", "plate|صحن"], c: 0, t: "من فضلك ناولني السكين لتقطيع اللحم.", e: "أداة تقطيع الطعام هي knife (سكين)."},
+                {u: "Topic 7: Food", q: "The|الـ cake|كعكة tastes|طعمها ........|........ because|لأن she|هي added|أضافت extra|إضافياً sugar.|سكراً", o: ["sour|حامضاً", "sweet|حلو", "bitter|مراً", "spicy|حاراً"], c: 1, t: "طعم الكعكة حلو لأنها أضافت سكراً إضافياً.", e: "إضافة السكر تجعل الطعم حلواً (sweet)."},
+                {u: "Topic 7: Food", q: "Olive|الزيتون ........|........ is|يكون healthy|صحياً and|و used|يستخدم in|في cooking.|الطبخ", o: ["salt|ملح", "sand|رمل", "oil|زيت", "ice|ثلج"], c: 2, t: "زيت الزيتون صحي ويُستخدم في الطبخ.", e: "زيت الزيتون يسمى olive oil."},
+
+                // Topic 8: Time & Travel Plans (5)
+                {u: "Topic 8: Travel", q: "We|نحن booked|حجزنا two|تذكرتين tickets|ـ في|على the|الـ morning|الصباحية ........|........", o: ["chair|كرسي", "wall|جدار", "lamp|مصباح", "train|قطار"], c: 3, t: "حجزنا تذكرتين على قطار الصباح.", e: "حجز التذاكر يكون للقطارات أو الطائرات أو الرحلات (train)."},
+                {u: "Topic 8: Travel", q: "Don't|لا miss|تفوت the|الـ ........|........ It|إنها leaves|تقلع in|خلال twenty|عشرين minutes.|دقيقة", o: ["flight|رحلة_الطيران", "bed|سرير", "desk|مكتب", "cup|كوب"], c: 0, t: "لا تفوت رحلة الطيران. إنها تقلع خلال عشرين دقيقة.", e: "الطائرات تقلع (leaves/takes off) في مواعيد محددة، والكلمة هي flight."},
+                {u: "Topic 8: Travel", q: "Our|ـنا ........|........ starts|تبدأ next|القادم Saturday|السبت and|و lasts|تستمر for|لمدة a|ـ week.|أسبوع", o: ["homework|واجب", "journey|رحلة", "toothache|ألم_أسنان", "cough|سعال"], c: 1, t: "رحلتنا تبدأ يوم السبت القادم وتستمر لمدة أسبوع.", e: "السفر والانتقال من مكان لآخر يسمى journey (رحلة)."},
+                {u: "Topic 8: Travel", q: "He|هو checked|سجل in|دخوله at|في the|الـ hotel|فندق ........|........", o: ["roof|سطح", "basement|قبو", "reception|استقبال", "garage|مرآب"], c: 2, t: "سجل دخوله في مكتب الاستقبال بالفندق.", e: "إجراءات الدخول في الفنادق تتم عند مكتب الاستقبال (reception)."},
+                {u: "Topic 8: Travel", q: "They|هم bought|اشتروا souvenirs|هدايا_تذكارية from|من the|الـ local|المحلي ........|........", o: ["market|سوق", "hospital|مستشفى", "classroom|فصل", "airport|مطار"], c: 3, t: "اشتروا هدايا تذكارية من السوق المحلي.", e: "شراء الهدايا التذكارية غالباً يكون من الأسواق (market)."}
+            ],
+
+            // ==========================================
+            // 2. NEW GRAMMAR (40 Questions)
+            // ==========================================
+            grammar: [
+                // Tenses: Present Perfect & Continuous (5)
+                {u: "Grammar 1: Tenses", q: "We|نحن ........|........ lived|عشنا in|في this|هذا neighborhood|حي for|لمدة five|خمس years.|سنوات", o: ["have|نملك", "has|يملك", "are|نكون", "were|كنا"], c: 0, t: "لقد عشنا في هذا الحي لمدة خمس سنوات.", e: "الفاعل We مع المضارع التام (lived + for) يأخذ الفعل المساعد have."},
+                {u: "Grammar 1: Tenses", q: "She|هي has|قد ........|........ her|لها report|تقرير just|للتو now.|الآن", o: ["write|يكتب", "written|كتبت", "writes|تكتب", "writing|كتابة"], c: 1, t: "لقد كتبت تقريرها للتو.", e: "المضارع التام يتكون من has/have + التصريف الثالث للفعل (written)."},
+                {u: "Grammar 1: Tenses", q: "They|هم have|قد been|ظلوا ........|........ for|منذ the|الـ exam|اختبار since|منذ morning.|الصباح", o: ["study|يدرسون", "studied|درسوا", "studying|يدرسون", "studies|يدرس"], c: 2, t: "لقد ظلوا يدرسون للاختبار منذ الصباح.", e: "المضارع التام المستمر يتكون من have/has been + الفعل مضافاً له ing (studying)."},
+                {u: "Grammar 1: Tenses", q: "How|كم long|مدة ........|........ you|أنت known|عرفت Omar?|عمر", o: ["does|هل", "is|هل", "did|هل", "have|هل"], c: 3, t: "منذ متى وأنت تعرف عمر؟", e: "السؤال عن مدة استمرار معرفة أو حالة مع التصريف الثالث (known) يستخدم have مع you."},
+                {u: "Grammar 1: Tenses", q: "He|هو hasn't|لم ........|........ his|له lunch|غداء yet.|بعد", o: ["eaten|يأكل", "eat|يأكل", "ate|أكل", "eating|أكل"], c: 0, t: "هو لم يتناول غداءه بعد.", e: "بعد hasn't في المضارع التام نستخدم التصريف الثالث للفعل (eaten)."},
+
+                // Past Continuous & Past Simple (5)
+                {u: "Grammar 2: Past", q: "While|بينما we|نحن were|كنا walking,|نتمشى it|الجو ........|........ to|أن rain.|تمطر", o: ["start|تبدأ", "started|بدأ", "starting|بدء", "starts|تبدأ"], c: 1, t: "بينما كنا نتمشى، بدأ المطر يهطل.", e: "الحدث القصير المفاجئ الذي يقطع حدثاً مستمراً في الماضي يأتي في الماضي البسيط (started)."},
+                {u: "Grammar 2: Past", q: "What|ماذا ........|........ you|أنت doing|تفعل at|في 9|٩ PM|مساء yesterday?|أمس", o: ["was|كنت", "did|فعلت", "were|كنت", "are|تكون"], c: 2, t: "ماذا كنت تفعل في التاسعة مساءً أمس؟", e: "لتحديد وقت محدد في الماضي مع فعل بـ ing والضمير you نستخدم were."},
+                {u: "Grammar 2: Past", q: "She|هي ........|........ cooking|تطبخ when|عندما the|الـ guests|ضيوف arrived.|وصلوا", o: ["were|كانت", "is|تكون", "are|يكونون", "was|كانت"], c: 3, t: "كانت تطبخ عندما وصل الضيوف.", e: "الضمير المفرد She في الماضي المستمر يأخذ was."},
+                {u: "Grammar 2: Past", q: "After|بعد they|هم had|كانوا ........|........ dinner,|العشاء they|هم went|ذهبوا out.|للخارج", o: ["finished|أنهوا", "finish|ينهون", "finishing|إنهاء", "finishes|ينهي"], c: 0, t: "بعد أن أنهوا العشاء، خرجوا.", e: "بعد had في الماضي التام نستخدم التصريف الثالث للفعل (finished)."},
+                {u: "Grammar 2: Past", q: "The|الـ movie|فيلم had|كان already|بالفعل ........|........ when|عندما we|نحن arrived.|وصلنا", o: ["begin|يبدأ", "begun|بدأ", "began|بدأ", "beginning|بدء"], c: 1, t: "كان الفيلم قد بدأ بالفعل عندما وصلنا.", e: "التصريف الثالث للفعل begin هو begun."},
+
+                // Future Forms (5)
+                {u: "Grammar 3: Future", q: "I|أنا promise|أعدك I|أنا ........|........ help|سأساعد you|أنت tomorrow.|غداً", o: ["am|أكون going|ذاهب", "am|أكون helping|مساعد", "will|سوف", "was|كنت"], c: 2, t: "أعدك أنني سأساعدك غداً.", e: "الوعود والقرارات السريعة في المستقبل تستخدم will + المصدر."},
+                {u: "Grammar 3: Future", q: "We|نحن have|لدينا bought|اشترينا tickets;|تذاكر we|نحن ........|........ travel|سنسافر to|إلى Cairo|القاهرة on|في Friday.|الجمعة", o: ["will|سوف", "are|نكون going|ذاهبون", "were|كنا going|ذاهبين", "are|نكون going|ذاهبون to|لكي"], c: 3, t: "لقد اشترينا التذاكر؛ سنسافر إلى القاهرة يوم الجمعة.", e: "وجود ترتيب ونية مسبقة مدعومة بشراء التذاكر يستخدم am/is/are going to."},
+                {u: "Grammar 3: Future", q: "Look|انظر at|إلى the|الـ sky!|سماء It|إنها is|تكون ........|........ to|أن snow.|تثلج", o: ["going|ذاهبة", "go|تذهب", "gone|ذهبت", "goes|تذهب"], c: 0, t: "انظر إلى السماء! إنها ستثلج.", e: "التنبؤ المبني على دليل واضح أمامنا يستخدم going to."},
+                {u: "Grammar 3: Future", q: "The|الـ flight|رحلة ........|........ off|تقلع at|في 10:30|١٠:٣٠ AM.|صباحاً", o: ["take|تقلع", "takes|تقلع", "taking|إقلاع", "took|أقلعت"], c: 1, t: "تقلع الرحلة في الساعة 10:30 صباحاً.", e: "مواعيد الرحلات والجداول الثابتة تستخدم المضارع البسيط (takes)."},
+                {u: "Grammar 3: Future", q: "Don't|لا call|تتصل me|بي at|في 8|٨ tonight;|الليلة I|أنا ........|........ studying.|سأكون_أدرس", o: ["am|أكون", "was|كنت", "will|سوف be|أكون", "have|أملك"], c: 2, t: "لا تتصل بي في الثامنة مساءً؛ سأكون أدرس.", e: "حدث سيكون مستمراً في وقت محدد في المستقبل يستخدم will be + v-ing."},
+
+                // Modals (5)
+                {u: "Grammar 4: Modals", q: "All|جميع students|الطلاب ........|........ bring|إحضار their|ـهم ID|هوية cards|بطاقات to|إلى the|الـ exam.|اختبار", o: ["can|يمكنهم", "might|قد", "could|استطاعوا", "must|يجب_عليهم"], c: 3, t: "يجب على جميع الطلاب إحضار بطاقات الهوية إلى الاختبار.", e: "القواعد والتعليمات الملزمة تستخدم must."},
+                {u: "Grammar 4: Modals", q: "You|أنت ........|........ drink|تشرب more|المزيد_من water|الماء in|في hot|الحار weather.|الطقس", o: ["should|ينبغي_لك", "mustn't|ممنوع_عليك", "can't|لا_يمكنك", "wouldn't|لن"], c: 0, t: "ينبغي لك شرب المزيد من الماء في الطقس الحار.", e: "النصيحة المفيدة تستخدم should + المصدر."},
+                {u: "Grammar 4: Modals", q: "You|أنت ........|........ park|توقف here;|هنا it|إنه is|يكون a|ـ no-parking|ممنوع_الوقوف zone.|منطقة", o: ["don't|لا", "mustn't|يجب_ألا", "needn't|لا_تحتاج", "mightn't|قد_لا"], c: 1, t: "يجب ألا توقف سيارتك هنا؛ إنها منطقة ممنوع فيها الوقوف.", e: "المنع والحظر الواضح يستخدم mustn't."},
+                {u: "Grammar 4: Modals", q: "Where|أين is|تكون Sami?|سامي He|هو ........|........ be|يكون in|في the|الـ library.|مكتبة", o: ["must|بالتأكيد", "should|ينبغي", "might|ربما", "will|سوف"], c: 2, t: "أين سامي؟ ربما يكون في المكتبة.", e: "الاحتمال غير المؤكد يستخدم might أو may."},
+                {u: "Grammar 4: Modals", q: "........|........ you|أنت pass|تناولني me|ـي the|الـ salt,|ملح please?|من_فضلك", o: ["Must|يجب", "Should|ينبغي", "Might|قد", "Could|هل_يمكنك"], c: 3, t: "هل يمكنك أن تناولني الملح من فضلك؟", e: "الطلب المهذب يستخدم Could أو Can في بداية السؤال."},
+
+                // Passive Voice (5)
+                {u: "Grammar 5: Passive", q: "Arabic|اللغة_العربية ........|........ spoken|تُتحدث in|في many|العديد_من countries.|دول", o: ["is|تكون", "are|تكونون", "was|كانت", "were|كانوا"], c: 0, t: "تُتحدث اللغة العربية في دول عديدة.", e: "المبني للمجهول في المضارع البسيط للمفرد (Arabic) يأخذ is + التصريف الثالث."},
+                {u: "Grammar 5: Passive", q: "The|الـ bridge|جسر ........|........ built|بُني ten|عشر years|سنوات ago.|مضت", o: ["is|يكون", "was|كان", "are|يكونون", "has|يملك"], c: 1, t: "بُني الجسر منذ عشر سنوات.", e: "الماضي البسيط المجهول للمفرد (The bridge) يستخدم was + التصريف الثالث."},
+                {u: "Grammar 5: Passive", q: "New|جديدة schools|مدارس ........|........ opened|تُفتتح every|كل year.|عام", o: ["is|تكون", "was|كانت", "are|تكون", "has|تملك"], c: 2, t: "تُفتتح مدارس جديدة كل عام.", e: "الجمع (New schools) في المضارع المجهول يأخذ are + التصريف الثالث."},
+                {u: "Grammar 5: Passive", q: "The|الـ emails|رسائل_البريد were|تم ........|........ this|هذا morning.|الصباح", o: ["send|إرسال", "sending|إرسال", "sends|يرسل", "sent|إرسالها"], c: 3, t: "تم إرسال رسائل البريد الإلكتروني هذا الصباح.", e: "بعد were في المبني للمجهول نضع التصريف الثالث (sent)."},
+                {u: "Grammar 5: Passive", q: "The|الـ winner|فائز will|سوف ........|........ announced|إعلانه tomorrow.|غداً", o: ["be|يتم", "is|يكون", "was|كان", "been|كان"], c: 0, t: "سيتم إعلان الفائز غداً.", e: "المستقبل في المبني للمجهول يتكون من will be + التصريف الثالث."},
+
+                // Conditionals (5)
+                {u: "Grammar 6: If Clause", q: "If|إذا you|أنت mix|مزجت red|الأحمر and|و yellow,|الأصفر you|أنت ........|........ orange.|البرتقالي", o: ["get|تحصل_على", "got|حصلت_على", "will|سوف get|تحصل_على", "would|سوف get|تحصل_على"], c: 0, t: "إذا مزجت الأحمر والأصفر، تحصل على اللون البرتقالي.", e: "الحالة الصفرية للحقائق تستخدم المضارع البسيط في الطرفين (get)."},
+                {u: "Grammar 6: If Clause", q: "If|إذا it|الجو rains,|أمطر we|نحن ........|........ stay|سنبقى indoors.|بالداخل", o: ["stayed|بقينا", "will|سوف", "would|سوف", "had|كنا"], c: 1, t: "إذا أمطرت، سنبقى بالداخل.", e: "الحالة الأولى: If + مضارع بسيط ، will + المصدر."},
+                {u: "Grammar 6: If Clause", q: "If|لو I|أنا won|فزت a|ـ prize,|جائزة I|أنا ........|........ buy|سأشتري a|ـ new|جديدة car.|سيارة", o: ["will|سوف", "can|أستطيع", "would|سوف", "am|أكون"], c: 2, t: "لو فزت بجائزة، لاشتريت سيارة جديدة.", e: "الحالة الثانية للتخيل: If + ماضي بسيط (won) ، would + المصدر."},
+                {u: "Grammar 6: If Clause", q: "If|لو she|هي ........|........ earlier,|أبكر she|هي wouldn't|لما have|كانت missed|فاتها the|الـ bus.|حافلة", o: ["wake|تستيقظ", "wakes|تستيقظ", "woke|استيقظت", "had|كانت woken|استيقظت"], c: 3, t: "لو كانت قد استيقظت أبكر، لما فاتها الباص.", e: "الحالة الثالثة للندم في الماضي تستخدم had + التصريف الثالث (had woken)."},
+                {u: "Grammar 6: If Clause", q: "Unless|ما_لم you|أنت ........|........ hard,|بجد you|أنت won't|لن succeed.|تنجح", o: ["work|تعمل", "works|يعمل", "worked|عمل", "working|عمل"], c: 0, t: "ما لم تعمل بجد، لن تنجح.", e: "Unless تعني (إذا لم) وتتعامل معاملة If في الحالة الأولى فتأخذ مضارعاً بسيطاً (work)."},
+
+                // Relative Clauses & Gerunds/Infinitives (5)
+                {u: "Grammar 7: Clauses", q: "That|ذلك is|يكون the|الـ hotel|فندق ........|........ we|نحن stayed|أقمنا last|الماضية summer.|صيف", o: ["who|الذي", "where|حيث", "whose|الذي_له", "when|عندما"], c: 1, t: "ذلك هو الفندق الذي أقمنا فيه الصيف الماضي.", e: "للمكان الذي وقع فيه الحدث نستخدم where."},
+                {u: "Grammar 7: Clauses", q: "The|الـ scientist|عالم ........|........ discovered|اكتشف the|الـ medicine|دواء won|فاز an|بـ award.|جائزة", o: ["which|الذي", "where|حيث", "who|الذي", "whose|الذي_له"], c: 2, t: "فاز العالم الذي اكتشف الدواء بجائزة.", e: "للعاقل (scientist) نستخدم ضمير الوصل who."},
+                {u: "Grammar 7: Clauses", q: "I|أنا decided|قررت ........|........ abroad|للخارج for|لـ study.|الدراسة", o: ["travel|أسافر", "traveling|سفر", "traveled|سافرت", "to|أن travel|أسافر"], c: 3, t: "قررت أن أسافر للخارج للدراسة.", e: "الفعل decide يتبعه غالباً to + المصدر (to travel)."},
+                {u: "Grammar 7: Clauses", q: "She|هي avoids|تتجنب ........|........ fast|السريعة food|أطعمة at|في night.|الليل", o: ["eating|أكل", "eat|تأكل", "eats|تأكل", "ate|أكلت"], c: 0, t: "هي تتجنب أكل الوجبات السريعة ليلاً.", e: "الفعل avoid يتبعه دائماً فعل مضاف له ing (eating)."},
+                {u: "Grammar 7: Clauses", q: "He|هو apologized|اعتذر for|عن ........|........ late.|متأخراً", o: ["arrive|يصل", "arriving|الوصول", "arrived|وصل", "arrives|يصل"], c: 1, t: "اعتذر عن الوصول متأخراً.", e: "بعد حرف الجر for نستخدم الفعل مضافاً له ing (arriving)."},
+
+                // Comparatives, Superlatives & Quantifiers (5)
+                {u: "Grammar 8: Comparisons", q: "This|هذا exam|اختبار is|يكون ........|........ difficult|صعوبة than|من the|الـ last|السابق one.|واحد", o: ["most|الأكثر", "least|الأقل", "more|أكثر", "as|مثل"], c: 2, t: "هذا الاختبار أكثر صعوبة من الاختبار السابق.", e: "المقارنة بين اثنين بصفة طويلة (difficult) تستخدم more + صفة + than."},
+                {u: "Grammar 8: Comparisons", q: "Mount|جبل Everest|إيفرست is|يكون the|الـ ........|........ mountain|جبل in|في the|الـ world.|العالم", o: ["high|مرتفع", "higher|أعلى", "more|أكثر high|ارتفاعاً", "highest|الأعلى"], c: 3, t: "جبل إيفرست هو أعلى جبل في العالم.", e: "التفضيل المطلق على الجميع مع الصفة القصيرة يأخذ the + صفة + est (highest)."},
+                {u: "Grammar 8: Comparisons", q: "We|نحن don't|لا have|نملك ........|........ time|وقت left|متبقٍ before|قبل the|الـ train|قطار leaves.|يغادر", o: ["much|كثيراً", "many|عديداً", "few|قليلاً", "several|عدة"], c: 0, t: "ليس لدينا الكثير من الوقت المتبقي قبل مغادرة القطار.", e: "كلمة time هنا غير معدودة فتأخذ much في الجملة المنفية."},
+                {u: "Grammar 8: Comparisons", q: "There|يوجد are|ـ ........|........ apples|تفاحات in|في the|الـ basket.|سلة", o: ["a|ـ little|قليل", "a|ـ few|قليل", "much|كثير", "an|ـ"], c: 1, t: "يوجد القليل من التفاحات في السلة.", e: "التفاحات (apples) اسم جمع معدود، فالقليل منه يُعبّر عنه بـ a few."},
+                {u: "Grammar 8: Comparisons", q: "My|ـي new|الجديد phone|هاتف is|يكون as|مثل ........|........ as|مثل yours.|هاتفك", o: ["fastly|خطأ", "faster|أسرع", "fastest|الأسرع", "fast|سريع"], c: 3, t: "هاتفي الجديد سريع مثل هاتفك.", e: "في صيغة التساوي (as ... as) نضع الصفة المجردة كما هي دون إضافة (fast)."}
+            ]
+        };
+
+        let synth = window.speechSynthesis;
+        let activeQuestionId = null; 
+        let isPaused = false; 
+        let currentSequence = []; 
+        let currentSeqIndex = 0;
+        let cancelForPause = false;
+        let isAutoPlayingAll = false;
+        let autoPlayQueue = [];
+        let autoPlayCurrentIndex = 0;
+        let currentContainerId = null;
+
+        function buildApp() {
+            const tabsContainer = document.getElementById('tabs-container');
+            const unitsContainer = document.getElementById('units-container');
+
+            Object.keys(sectionsData).forEach((key, index) => {
+                let sInfo = sectionsData[key];
+                
+                let tabBtn = document.createElement('button');
+                tabBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                tabBtn.innerText = sInfo.title;
+                tabBtn.onclick = (e) => openTab(e, `sec-${key}`);
+                tabsContainer.appendChild(tabBtn);
+
+                let secDiv = document.createElement('div');
+                secDiv.className = `tab-content ${index === 0 ? 'active' : ''}`;
+                secDiv.id = `sec-${key}`;
+
+                let controlBar = document.createElement('div');
+                controlBar.className = 'group-control-bar';
+                controlBar.innerHTML = `
+                    <div class="control-buttons-row">
+                        <button id="btn-study-${key}" class="mode-btn btn-study active-mode" onclick="setMode('${key}', 'train')">🎓 وضع التدريب (ترتيب كالملف + مساعدة)</button>
+                        <button id="btn-exam-${key}" class="mode-btn btn-exam" onclick="setMode('${key}', 'exam')"><span style="color:#ef4444;">🔴</span> وضع الاختبار (ترتيب عشوائي + بدون مساعدة)</button>
+                    </div>
+                    <div class="action-buttons-row">
+                        <button id="play-all-btn-${key}" class="action-btn btn-play-all" onclick="togglePlayAll('${key}')">▶ تشغيل جميع الأسئلة تلقائياً</button>
+                        <button id="btn-result-${key}" class="action-btn btn-result" onclick="showSectionResult('${key}')">📋 إظهار النتيجة</button>
+                    </div>
+                    <div class="section-result" id="res-${key}"></div>
+                `;
+                secDiv.appendChild(controlBar);
+
+                let qContainer = document.createElement('div');
+                qContainer.className = 'questions-container train-mode';
+                qContainer.id = `q-container-${key}`;
+
+                let qWrapper = document.createElement('div');
+                qWrapper.className = 'section-wrapper';
+                db[key].forEach((qObj, idx) => {
+                    qObj.originalIndex = idx;
+                    qObj.globalId = key + '-q-' + Math.random().toString(36).substr(2, 5); 
+                    qWrapper.appendChild(createQuestionBlock(qObj));
+                });
+                qContainer.appendChild(qWrapper);
+
+                secDiv.appendChild(qContainer);
+                unitsContainer.appendChild(secDiv);
+                
+                refreshNumberingAndLetters(qContainer, sInfo.startNum);
+            });
+        }
+
+        function createQuestionBlock(qObj) {
+            let block = document.createElement('div');
+            block.className = 'question-row';
+            block.id = `q-${qObj.globalId}`;
+            block.setAttribute('data-ans', qObj.o[qObj.c].split('|')[0].replace(/_/g, ' ').trim());
+            block.setAttribute('data-base-id', qObj.globalId);
+            block.setAttribute('data-original-index', qObj.originalIndex); 
+
+            let pairs = qObj.q.split(' ').map(p => p.trim()).filter(p => p !== '');
+            
+            let wordsHtml = pairs.map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, ''); 
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;'); 
+                
+                if(enW === '........') {
+                    return `<span class="word-group" data-speak=""><span class="ar">&nbsp;</span><span class="en blank-space">........</span></span>`;
+                }
+                return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW}</span></span>`;
+            }).join(' ');
+
+            let letters = ["A", "B", "C", "D"];
+            let optsHtml = `<div class="options-inline" id="opts-area-${qObj.globalId}">` + qObj.o.map((opt, i) => {
+                let optPairs = opt.trim().split(' ').filter(p => p !== '');
+                let optWordsHtml = optPairs.map(op => {
+                    let pSplit = op.split('|');
+                    let enO = pSplit[0]; let arO = pSplit[1] || '&nbsp;'; 
+                    let cw = enO.replace(/[^a-zA-Z0-9'-]/g, '');
+                    let safeWord = cw.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                    return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arO.replace(/_/g, ' ')}</span><span class="en">${enO.replace(/_/g, ' ')}</span></span>`;
+                }).join(' ');
+                
+                let isCorrect = (i === qObj.c) ? 'true' : 'false';
+                return `<div class="opt-item" data-correct="${isCorrect}" data-original-index="${i}" onclick="selectOption(this, event)"><div class="choice-badge">${letters[i]}</div><div class="choice-text">${optWordsHtml}</div></div>`;
+            }).join('') + `</div>`;
+
+            let correctOpt = qObj.o[qObj.c];
+            let correctAnsHtml = correctOpt.split(' ').filter(p=>p!=='').map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, '');
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                return `<span class="word-group explanation-word" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW.replace(/_/g, ' ')}</span></span>`;
+            }).join(' ');
+
+            let translationHtml = (qObj.t && qObj.t.trim() !== '') ? `<div class="full-sentence-translation">📝 ${qObj.t}</div>` : '';
+            let unitBadgeHtml = (qObj.u) ? `<span class="unit-tag">${qObj.u}</span>` : '';
+            let btnPlayHtml = `<button id="toggle-btn-${qObj.globalId}" class="btn-toggle" onclick="window.togglePlayQuestion('${qObj.globalId}')">▶ تشغيل الصوت (مع الترجمة)</button>`;
+            
+            block.innerHTML = `
+                <div class="q-header">
+                    ${unitBadgeHtml}
+                    ${btnPlayHtml}
+                </div>
+                <div class="q-text-container">
+                    <span class="q-number-span" id="num-${qObj.globalId}"></span>
+                    <div class="q-text" id="sent-area-${qObj.globalId}">${wordsHtml}</div>
+                </div>
+                ${translationHtml}
+                ${optsHtml}
+                <div class="answer-action-container">
+                    <button class="btn-answer" id="btn-ans-${qObj.globalId}" onclick="window.revealAnswer('${qObj.globalId}')">👁️ إظهار الإجابة والشرح</button>
+                </div>
+                <div class="answer-box" id="ans-box-${qObj.globalId}">
+                    <div class="correct-word-text">إجابة صحيحة! أحسنت! <span class="en-ans">${correctAnsHtml}</span></div>
+                    <div class="grammar-explanation">💡 <strong>السبب والشرح:</strong> <span dir="rtl">${qObj.e}</span></div>
+                </div>
+            `;
+            return block;
+        }
+
+        window.openTab = function(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            if(synth) synth.cancel();
+            isAutoPlayingAll = false;
+        };
+
+        window.setMode = function(key, mode) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnStudy = document.getElementById(`btn-study-${key}`);
+            let btnExam = document.getElementById(`btn-exam-${key}`);
+            let btnPlayAll = document.getElementById(`play-all-btn-${key}`);
+            let btnResult = document.getElementById(`btn-result-${key}`);
+            
+            if(synth) synth.cancel();
+            isAutoPlayingAll = false;
+            activeQuestionId = null;
+            btnPlayAll.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+            btnPlayAll.style.backgroundColor = '#10b981';
+            document.getElementById(`res-${key}`).style.display = 'none';
+
+            if (mode === 'exam') {
+                container.classList.add('exam-mode');
+                btnExam.classList.add('active-mode');
+                btnStudy.classList.remove('active-mode');
+                btnPlayAll.style.display = 'none';
+                btnResult.style.display = 'block'; 
+            } else {
+                container.classList.remove('exam-mode');
+                btnStudy.classList.add('active-mode');
+                btnExam.classList.remove('active-mode');
+                btnPlayAll.style.display = 'block';
+                btnResult.style.display = 'none'; 
+            }
+            
+            let startNum = sectionsData[key].startNum;
+            reorderQuestions(container, mode, startNum);
+        };
+
+        function reorderQuestions(container, mode, startNum) {
+            let sections = container.querySelectorAll('.section-wrapper');
+            
+            sections.forEach(section => {
+                let rows = Array.from(section.querySelectorAll('.question-row'));
+                
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    if (ansBox) ansBox.style.display = 'none';
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+
+                if (mode === 'exam') {
+                    rows.forEach(row => {
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort(() => Math.random() - 0.5);
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                    for (let i = rows.length - 1; i > 0; i--) {
+                        let j = Math.floor(Math.random() * (i + 1));
+                        section.appendChild(rows[j]);
+                        let temp = rows[i]; rows[i] = rows[j]; rows[j] = temp;
+                    }
+                } else {
+                    rows.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                    rows.forEach(row => {
+                        section.appendChild(row); 
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                }
+            });
+            
+            refreshNumberingAndLetters(container, startNum);
+        }
+
+        function refreshNumberingAndLetters(container, startNum) {
+            let allRows = container.querySelectorAll('.question-row');
+            let letters = ["A", "B", "C", "D"];
+            
+            allRows.forEach((row, index) => {
+                let qNumSpan = row.querySelector('.q-number-span');
+                if (qNumSpan) qNumSpan.textContent = (startNum + index) + ". ";
+                
+                let opts = row.querySelectorAll('.opt-item');
+                opts.forEach((opt, oIdx) => {
+                    opt.querySelector('.choice-badge').textContent = letters[oIdx];
+                });
+            });
+        }
+
+        window.selectOption = function(optItem, event) {
+            if (event && event.target.closest('.word-group')) {
+                return; 
+            }
+            
+            let row = optItem.closest('.question-row');
+            if(row.classList.contains('answered')) return; 
+
+            row.classList.add('answered'); 
+            optItem.classList.add('selected');
+            
+            let items = row.querySelectorAll('.opt-item');
+            items.forEach(item => {
+                if (item.getAttribute('data-correct') === 'true') {
+                    item.classList.add('correct');
+                }
+            });
+            
+            if (optItem.getAttribute('data-correct') !== 'true') {
+                optItem.classList.add('wrong');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            let container = e.target.closest('.questions-container');
+            if(container && container.classList.contains('exam-mode')) return;
+
+            let wg = e.target.closest('.word-group');
+            if (wg) {
+                let speakTextAttr = wg.getAttribute('data-speak');
+                if (speakTextAttr && synth) {
+                    if(activeQuestionId !== null && !isPaused) return; 
+                    synth.cancel();
+                    document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                    wg.classList.add('highlight');
+                    
+                    let txt = speakTextAttr.replace(/[\._]/g, '').trim();
+                    if(txt) {
+                        let u = new SpeechSynthesisUtterance(txt);
+                        u.lang = 'en-US'; u.rate = 0.85;
+                        u.onend = function() { wg.classList.remove('highlight'); };
+                        u.onerror = function() { wg.classList.remove('highlight'); };
+                        synth.speak(u);
+                        setTimeout(() => wg.classList.remove('highlight'), Math.max(1000, txt.length * 100));
+                    } else {
+                        wg.classList.remove('highlight');
+                    }
+                }
+            }
+        });
+
+        window.togglePlayAll = function(key) {
+            let btn = document.getElementById(`play-all-btn-${key}`);
+            let container = document.getElementById(`q-container-${key}`);
+            
+            if (isAutoPlayingAll && currentContainerId === key) {
+                isAutoPlayingAll = false;
+                synth.cancel();
+                btn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                btn.style.backgroundColor = '#10b981';
+                
+                if (activeQuestionId) {
+                    let activeBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                    if (activeBtn) {
+                        activeBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                        activeBtn.classList.remove('playing', 'paused');
+                    }
+                    activeQuestionId = null;
+                }
+            } else {
+                if (isAutoPlayingAll) {
+                     let prevBtn = document.getElementById(`play-all-btn-${currentContainerId}`);
+                     if(prevBtn) {
+                         prevBtn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                         prevBtn.style.backgroundColor = '#10b981';
+                     }
+                     synth.cancel();
+                }
+                
+                let rows = Array.from(container.querySelectorAll('.question-row'));
+                autoPlayQueue = rows.map(r => r.getAttribute('data-base-id'));
+                autoPlayCurrentIndex = 0;
+                isAutoPlayingAll = true;
+                currentContainerId = key;
+                
+                btn.innerHTML = '⏹ إيقاف التشغيل';
+                btn.style.backgroundColor = '#f59e0b';
+                
+                playQuestionFromQueue();
+            }
+        };
+
+        function playQuestionFromQueue() {
+            if(!isAutoPlayingAll || autoPlayCurrentIndex >= autoPlayQueue.length) {
+                isAutoPlayingAll = false;
+                let btn = document.getElementById(`play-all-btn-${currentContainerId}`);
+                if(btn) {
+                    btn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                    btn.style.backgroundColor = '#10b981';
+                }
+                return;
+            }
+            
+            let nextId = autoPlayQueue[autoPlayCurrentIndex];
+            let row = document.getElementById(`q-${nextId}`);
+            if(row) row.scrollIntoView({behavior: 'smooth', block: 'center'});
+            
+            if (activeQuestionId && activeQuestionId !== nextId) {
+                synth.cancel();
+                let prevBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(prevBtn) {
+                    prevBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    prevBtn.classList.remove('playing', 'paused');
+                }
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+            }
+            
+            activeQuestionId = nextId; 
+            isPaused = false;
+            cancelForPause = false;
+            
+            let btn = document.getElementById(`toggle-btn-${nextId}`);
+            if(btn) {
+                btn.innerHTML = '⏸ إيقاف مؤقت'; 
+                btn.classList.add('playing');
+            }
+            
+            buildSequenceForQuestion(nextId);
+            currentSeqIndex = 0;
+            playNextInSequence();
+        }
+
+        window.togglePlayQuestion = function(id) {
+            if(!synth) return;
+            let btn = document.getElementById(`toggle-btn-${id}`);
+            
+            if (activeQuestionId === id) {
+                if (isPaused) { 
+                    isPaused = false; 
+                    btn.innerHTML = '⏸ إيقاف مؤقت'; 
+                    btn.classList.remove('paused');
+                    btn.classList.add('playing'); 
+                    playNextInSequence(); 
+                } else { 
+                    isPaused = true; 
+                    btn.innerHTML = '▶ استئناف'; 
+                    btn.classList.remove('playing'); 
+                    btn.classList.add('paused');
+                    cancelForPause = true; 
+                    synth.cancel(); 
+                }
+                return;
+            }
+            
+            if (activeQuestionId !== null) { 
+                synth.cancel(); 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight')); 
+                let prevBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(prevBtn) {
+                    prevBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    prevBtn.classList.remove('playing', 'paused');
+                }
+            }
+            
+            activeQuestionId = id; 
+            isPaused = false;
+            btn.innerHTML = '⏸ إيقاف مؤقت'; 
+            btn.classList.add('playing');
+            cancelForPause = false;
+            
+            buildSequenceForQuestion(id);
+            currentSeqIndex = 0;
+            playNextInSequence();
+        }
+
+        window.buildSequenceForQuestion = function(id) {
+            currentSequence = [];
+            let sentArea = document.getElementById(`sent-area-${id}`);
+            let optsArea = document.getElementById(`opts-area-${id}`);
+            
+            let questionRow = document.getElementById(`q-${id}`);
+            let isExamMode = questionRow ? questionRow.closest('.questions-container').classList.contains('exam-mode') : false;
+            
+            let correctOptItem = null;
+            let correctSpeakText = "";
+
+            if(sentArea) {
+                sentArea.querySelectorAll('.word-group').forEach(w => {
+                    let speakText = w.getAttribute('data-speak');
+                    if (speakText) speakText = speakText.replace(/[\._]/g, '').trim();
+                    if(speakText) currentSequence.push({type: 'word', text: speakText, element: w});
+                });
+            }
+
+            if(optsArea) {
+                optsArea.querySelectorAll('.opt-item').forEach((optItem) => {
+                    let isCorrect = (optItem.getAttribute('data-correct') === 'true');
+                    let optWords = [];
+
+                    optItem.querySelectorAll('.word-group').forEach(w => {
+                        let speakText = w.getAttribute('data-speak');
+                        if (speakText) {
+                            speakText = speakText.replace(/[\._]/g, '').trim();
+                            if(speakText) {
+                                currentSequence.push({type: 'word', text: speakText, element: w, container: optItem});
+                                optWords.push(speakText);
+                            }
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correctOptItem = optItem;
+                        correctSpeakText = optWords.join(' ');
+                    }
+                });
+            }
+
+            if (!isExamMode && correctOptItem) {
+                currentSequence.push({ type: 'delay', delayMs: 2500, text: null });
+                currentSequence.push({ type: 'reveal_correct', text: "The correct answer is, " + correctSpeakText, element: correctOptItem });
+            }
+        };
+
+        window.playNextInSequence = function() {
+            if(!synth || isPaused || activeQuestionId === null) return; 
+
+            if (currentSeqIndex >= currentSequence.length) { 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                let btn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(btn) { 
+                    btn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    btn.classList.remove('playing', 'paused'); 
+                }
+                activeQuestionId = null;
+                
+                if (isAutoPlayingAll) {
+                    autoPlayCurrentIndex++;
+                    setTimeout(() => { playQuestionFromQueue(); }, 2000); 
+                }
+                return; 
+            }
+
+            let item = currentSequence[currentSeqIndex];
+
+            if (item.type === 'delay') {
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                setTimeout(() => {
+                    if (cancelForPause) { cancelForPause = false; return; }
+                    currentSeqIndex++;
+                    if(!isPaused) playNextInSequence();
+                }, item.delayMs);
+                return;
+            }
+
+            if (!item.text) {
+                currentSeqIndex++;
+                playNextInSequence();
+                return;
+            }
+
+            document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+
+            if (item.type === 'reveal_correct') {
+                if (item.element) {
+                    item.element.classList.add('selected', 'correct');
+                    let row = item.element.closest('.question-row');
+                    if(row) {
+                        row.classList.add('answered');
+                        let ansBox = row.querySelector('.answer-box');
+                        let btnAns = row.querySelector('.btn-answer');
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (btnAns) btnAns.innerHTML = '🙈 إخفاء الإجابة والشرح';
+                    }
+                }
+            } else if (item.element) {
+                item.element.classList.add('highlight'); 
+            }
+
+            let u = new SpeechSynthesisUtterance(item.text); u.lang = 'en-US'; u.rate = 0.85;
+            
+            u.onend = function() {
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence();
+            };
+            u.onerror = function() { 
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence(); 
+            };
+            synth.speak(u);
+        };
+
+        window.revealAnswer = function(id) {
+            let box = document.getElementById(`ans-box-${id}`); 
+            let btn = document.getElementById(`btn-ans-${id}`);
+            
+            if (box.style.display === 'none' || box.style.display === '') { 
+                box.style.display = 'block'; 
+                btn.innerHTML = '🙈 إخفاء الإجابة والشرح'; 
+            } else { 
+                box.style.display = 'none'; 
+                btn.innerHTML = '👁️ إظهار الإجابة والشرح'; 
+            }
+        };
+
+        window.showSectionResult = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+            let correctCount = 0; let answeredCount = 0; let totalCount = rows.length;
+            
+            rows.forEach(row => {
+                let selectedOpt = row.querySelector('.opt-item.selected');
+                if (selectedOpt) {
+                    answeredCount++;
+                    if(selectedOpt.getAttribute('data-correct') === 'true') correctCount++;
+                }
+            });
+            
+            let resEl = document.getElementById(`res-${key}`);
+            let msg = "";
+            if (answeredCount < totalCount) {
+                msg = `⚠️ يرجى مراجعة جميع الأسئلة، لقد أجبت على ${answeredCount} من ${totalCount}.<br> النتيجة الحالية: ${correctCount} / ${totalCount}`;
+            } else {
+                msg = `النتيجة النهائية: ${correctCount} / ${totalCount}<br>`;
+                if(correctCount === totalCount) msg += "🏆 أداء ممتاز! إجابات مثالية، أحسنت!";
+                else if(correctCount >= totalCount/2) msg += "🌟 عمل رائع! مستوى جميل واستمر في المراجعة!";
+                else msg += "💪 يمكنك تحقيق نتيجة أفضل، راجع الشرح وحاول مرة أخرى!";
+            }
+            resEl.innerHTML = msg;
+            resEl.style.display = "block";
+        };
+
+        buildApp();
+
+    } catch (e) {
+        document.body.innerHTML += '<div style="color:white; background:#e74c3c; padding:20px; font-size:18px; text-align:right; direction:rtl; margin-top:20px; border-radius:10px;"><b>خطأ برمجي:</b><br>' + e.message + '</div>';
+        console.error(e);
+    }
+})();
+</script>
+
+</body>
+</html>
