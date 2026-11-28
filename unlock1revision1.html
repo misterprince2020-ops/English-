@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Unlock 1 & 2 - الاختبار الشامل التفاعلي (80 سؤالاً)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Tajawal', 'Segoe UI', sans-serif; 
+            background: #111827;
+            display: flex; justify-content: center; padding: 20px; margin: 0; min-height: 100vh;
+        }
+        
+        .page { 
+            background-color: #ffffff; width: 100%; max-width: 1200px; padding: 35px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; border: 4px solid #facc15; 
+        }
+        
+        .main-title { text-align: center; color: #1e3a8a; font-size: 2.4em; font-weight: 900; margin-bottom: 5px; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .sub-title { text-align: center; color: #475569; font-size: 1.3em; margin-bottom: 25px; font-weight: bold; }
+        .creator-info { text-align: center; color: #facc15; background-color: #1e3a8a; font-size: 1.2em; font-weight: bold; margin-bottom: 30px; padding: 12px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+
+        /* التبويبات */
+        .tab-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background-color: #ffffff; border: 2px solid #cbd5e1; cursor: pointer; padding: 14px 28px; font-size: 1.25em; font-weight: 900; color: #475569; border-radius: 10px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+        .tab-btn:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+        .tab-btn.active { background-color: #1e3a8a; color: #facc15; border-color: #1e3a8a; box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4); transform: scale(1.05);}
+        
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لوحة التحكم الذكية */
+        .group-control-bar { display: flex; justify-content: center; align-items: center; flex-direction: column; margin-bottom: 30px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; gap:15px;}
+        .control-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        
+        .mode-btn { color: white; border: none; padding: 15px 30px; font-size: 1.3em; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .btn-study { background-color: #3b82f6; } 
+        .btn-exam { background-color: #64748b; } 
+        
+        .btn-study.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-exam.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        .action-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        .action-btn { color: white; border: none; padding: 15px 25px; font-size: 1.2em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; max-width: 915px;}
+        .btn-play-all { background-color: #10b981; } .btn-play-all:hover { background-color: #059669; }
+        .btn-result { background-color: #f59e0b; display: none; } .btn-result:hover { background-color: #d97706; }
+
+        .section-result { font-weight: 900; font-size: 1.8em; color: #1e3a8a; background: #eff6ff; padding: 20px 30px; border-radius: 8px; display: none; text-align: center; width: 100%; border: 2px solid #3b82f6; margin-top: 15px; line-height: 1.5;}
+
+        /* الأسئلة والخيارات */
+        .question-row { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 15px; transition: 0.3s; position: relative;}
+        .question-row:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+        
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; width: 100%; flex-wrap: wrap; gap: 10px;}
+        .unit-tag { background-color: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 0.95em; direction: ltr; }
+        .btn-toggle { background-color: #10b981; color: white; padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 15px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-toggle:hover { background-color: #059669; transform: translateY(-2px);}
+        .btn-toggle.playing { background-color: #f59e0b; }
+
+        .q-text-container { display: flex; align-items: flex-start; gap: 15px; width: 100%; direction: ltr;}
+        .q-number-span { font-size: 26px; font-weight: 900; color: #dc2626; flex-shrink: 0; padding-top: 25px; min-width: 45px; text-align: left; font-family: Arial, sans-serif;}
+        
+        .q-text { font-size: 1.4em; font-weight: bold; color: #0f172a; text-align: left; width: 100%; line-height: 2.8; transition: 0.3s; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;}
+        
+        .full-sentence-translation { color: #b91c1c; font-size: 1.25em; font-weight: 900; background-color: #fef2f2; border-right: 4px solid #ef4444; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; direction: rtl; text-align: right; }
+
+        .options-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; direction: ltr; width: 100%; margin-top: 10px;}
+        
+        .opt-item { display: flex; align-items: stretch; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; transition: 0.2s; cursor: pointer; overflow: visible !important; min-height: 80px;}
+        .choice-badge { background: #e2e8f0; color: #1e293b; padding: 15px; font-weight: bold; font-size: 1.2em; border-right: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; min-width: 50px; border-radius: 8px 0 0 8px; transition: 0.2s;}
+        
+        .question-row:not(.answered) .opt-item:hover { border-color: #3b82f6; background: #eff6ff;}
+        .choice-text { padding: 20px 15px 15px 15px; font-weight: bold; font-size: 1.2em; color: #334155; display: flex; align-items: center; width:100%; flex-wrap: wrap; gap: 10px;}
+
+        /* التصحيح الفوري الآلي */
+        .opt-item.selected { border-color: #3b82f6 !important; background-color: #eff6ff !important;}
+        .opt-item.selected .choice-badge { background-color: #3b82f6 !important; color: white !important; }
+        
+        .opt-item.correct { background-color: #22c55e !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-badge { background-color: #15803d !important; color: white !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-text, .opt-item.correct .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.correct .word-group .ar { color: #fef08a !important; } 
+        
+        .opt-item.wrong { background-color: #ef4444 !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-badge { background-color: #b91c1c !important; color: white !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-text, .opt-item.wrong .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.wrong .word-group .ar { color: #fef08a !important; }
+
+        /* الكلمات التفاعلية - توسيط دقيق وتقليل المسافة */
+        .word-group { display: inline-flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; cursor: pointer; margin: 0 4px; position: relative; vertical-align: bottom; }
+        .word-group .ar { color: #b91c1c; font-size: 16px; font-family: 'Tajawal', sans-serif; font-weight: 900; white-space: nowrap; pointer-events: none; margin-bottom: -4px; width: 100%; text-align: center !important; direction: rtl; line-height: 1;}
+        .word-group .en { font-size: 22px; font-weight: bold; padding: 2px 6px 4px 6px; border-radius: 6px; transition: 0.2s; color: #1e293b; direction: ltr; font-family: Arial, sans-serif; width: 100%; text-align: center !important; line-height: 1;}
+        
+        .word-group.highlight .en { background-color: #fde047 !important; color: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+        .blank-space { letter-spacing: 2px; color: #000; }
+
+        /* أزرار الشرح */
+        .answer-action-container { width: 100%; display: flex; justify-content: flex-start; margin-top: 10px;}
+        .btn-answer { background-color: #8b5cf6; color: white; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 16px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-answer:hover { background-color: #7c3aed; transform: translateY(-2px);}
+        
+        .answer-box { margin-top: 15px; padding: 20px; background-color: #fefce8; border-right: 5px solid #eab308; border-radius: 8px; display: none; direction: rtl; text-align: right; animation: fadeIn 0.4s;}
+        .correct-word-text { font-weight: bold; font-size: 20px; color: #1e293b; margin-bottom: 15px; line-height: 2.5;}
+        .en-ans { display: inline-flex; align-items: flex-end; gap: 5px; flex-wrap: wrap; direction: ltr; margin-right: 10px;}
+        .grammar-explanation { padding: 15px; background-color: #eff6ff; border-right: 4px solid #3b82f6; border-radius: 6px; color: #1e293b; font-size: 18px; line-height: 2.2; font-weight:bold; }
+
+        /* ================= وضع الاختبار الصارم ================= */
+        .exam-mode { background-color: #fffcfc; border-color: #fca5a5;}
+        .exam-mode .full-sentence-translation { display: none !important; }
+        .exam-mode .answer-action-container { display: none !important; }
+        .exam-mode .answer-box { display: none !important; }
+        .exam-mode .btn-toggle { display: none !important; } 
+        .exam-mode .word-group .ar { display: none !important; } 
+        .exam-mode .word-group { pointer-events: none !important; } 
+        .exam-mode .q-text { line-height: 1.8 !important; }
+        .exam-mode .choice-text { line-height: 1.5 !important; }
+        .exam-mode .q-number-span { padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">Unlock 1 &amp; 2 - Comprehensive Combined Test</div>
+    <div class="sub-title">الاختبار التجميعي الشامل (80 سؤالاً: 40 مفردات + 40 قواعد)</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="tab-buttons" id="tabs-container"></div>
+    <div id="units-container"></div>
+</div>
+
+<script>
+(function initImperialApp() {
+    try {
+        const sectionsData = {
+            vocab: { title: "Part 1: Vocabulary (1-40)", startNum: 1 },
+            grammar: { title: "Part 2: Grammar (1-40)", startNum: 1 }
+        };
+
+        const db = {
+            // ==========================================
+            // 1. VOCABULARY (40 Questions)
+            // ==========================================
+            vocab: [
+                // Book 1 - Unit 1: People (5)
+                {u: "B1 U1: People", q: "When|عندما I|أنا am|أكون sick,|مريضاً I|أنا go|أذهب to|إلى the|الـ ........|........", o: ["engineer|المهندس", "doctor|الطبيب", "farmer|المزارع", "chef|الطاهي"], c: 1, t: "عندما أمرض، أذهب إلى الطبيب.", e: "الطبيب (doctor) هو الشخص الذي نذهب إليه عند المرض."},
+                {u: "B1 U1: People", q: "My|ـي mother's|أم brother|أخ is|يكون my|ـي ........|........", o: ["sister|أختي", "daughter|ابنتي", "uncle|خالي", "aunt|عمتي"], c: 2, t: "أخ أمي هو خالي.", e: "أخ الأم أو الأب في اللغة الإنجليزية يسمى uncle."},
+                {u: "B1 U1: People", q: "The|الـ ........|........ makes|يصنع delicious|لذيذاً food|طعاماً in|في a|ـ restaurant.|مطعم", o: ["manager|المدير", "student|الطالب", "writer|الكاتب", "chef|الطاهي"], c: 3, t: "الطاهي يصنع طعاماً لذيذاً في المطعم.", e: "الطاهي (chef) هو من يطبخ الطعام في المطعم."},
+                {u: "B1 U1: People", q: "This|هذا dress|فستان is|يكون made|مصنوع of|من soft|ناعم ........|........", o: ["material|قماش/مادة", "tractor|جرار", "coast|ساحل", "net|شبكة"], c: 0, t: "هذا الفستان مصنوع من قماش ناعم.", e: "كلمة material تعني مادة خام أو قماش تُصنع منه الملابس."},
+                {u: "B1 U1: People", q: "Reading|القراءة is|تكون my|ـي favorite|المفضلة ........|........ in|في my|ـي free|فراغ time.|وقت", o: ["equipment|معدات", "hobby|هواية", "population|سكان", "coast|ساحل"], c: 1, t: "القراءة هي هوايتي المفضلة في وقت فراغي.", e: "النشاط الذي تمارسه في وقت فراغك يسمى hobby (هواية)."},
+
+                // Book 1 - Unit 3: Lifestyle (5)
+                {u: "B1 U3: Lifestyle", q: "I|أنا always|دائماً ........|........ up|ـ early|مبكراً at|في 6:00|٦:٠٠ AM.|صباحاً", o: ["sleep|أنام", "play|ألعب", "wake|أستيقظ", "cook|أطبخ"], c: 2, t: "أنا دائماً أستيقظ مبكراً الساعة 6:00 صباحاً.", e: "الفعل المركب wake up يعني يستيقظ من النوم."},
+                {u: "B1 U3: Lifestyle", q: "Eating|تناول fruits|الفواكه and|و vegetables|الخضروات is|يكون good|مفيداً for|لـ your|ـك ........|........", o: ["car|سيارتك", "shoes|حذائك", "bag|حقيبتك", "health|صحتك"], c: 3, t: "تناول الفواكه والخضروات مفيد لصحتك.", e: "الغذاء الصحي يفيد الصحة (health)."},
+                {u: "B1 U3: Lifestyle", q: "She|هي goes|تذهب to|إلى the|الـ ........|........ every|كل day|يوم to|لكي exercise.|تتمرن", o: ["gym|الصالة_الرياضية", "kitchen|المطبخ", "bedroom|غرفة_النوم", "cinema|السينما"], c: 0, t: "هي تذهب إلى الصالة الرياضية كل يوم لتتمرن.", e: "المكان المخصص لممارسة التمارين الرياضية هو gym."},
+                {u: "B1 U3: Lifestyle", q: "He|هو is|يكون always|دائماً ........|........ He|هو never|أبداً exercises.|يتمرن", o: ["active|نشيط", "lazy|كسول", "energetic|مفعم_بالحيوية", "fit|لائق_بدنياً"], c: 1, t: "هو دائماً كسول. لا يتمرن أبداً.", e: "عدم ممارسة الرياضة والنشاط يدل على الكسل (lazy)."},
+                {u: "B1 U3: Lifestyle", q: "Walking|المشي every|كل morning|صباح is|يكون a|ـ good|جيدة ........|........", o: ["danger|خطر", "mistake|خطأ", "habit|عادة", "problem|مشكلة"], c: 2, t: "المشي كل صباح هو عادة جيدة.", e: "تكرار فعل إيجابي بانتظام يسمى عادة (habit)."},
+
+                // Book 1 - Unit 4: Places (5)
+                {u: "B1 U4: Places", q: "You|أنت can|تستطيع read|قراءة and|و borrow|استعارة books|الكتب from|من the|الـ ........|........", o: ["hospital|المستشفى", "bank|البنك", "supermarket|السوبر_ماركت", "library|المكتبة"], c: 3, t: "يمكنك قراءة واستعارة الكتب من المكتبة.", e: "المكان المخصص لقراءة واستعارة الكتب هو library (المكتبة)."},
+                {u: "B1 U4: Places", q: "We|نحن buy|نشتري fresh|طازجاً food|طعاماً and|و vegetables|خضروات at|في the|الـ ........|........", o: ["supermarket|السوبر_ماركت", "cinema|السينما", "museum|المتحف", "stadium|الملعب"], c: 0, t: "نشتري الطعام الطازج والخضروات من السوبر ماركت.", e: "شراء المواد الغذائية والخضروات يكون من supermarket."},
+                {u: "B1 U4: Places", q: "My|ـي village|قرية is|تكون very|جداً ........|........ You|أنت can|تستطيع only|فقط hear|سماع the|الـ birds.|الطيور", o: ["noisy|صاخبة", "quiet|هادئة", "crowded|مزدحمة", "dangerous|خطيرة"], c: 1, t: "قريتي هادئة جداً. يمكنك سماع الطيور فقط.", e: "سماع صوت الطيور فقط يدل على الهدوء التام (quiet)."},
+                {u: "B1 U4: Places", q: "The|الـ bank|بنك is|يكون ........|........ the|الـ supermarket|سوبر_ماركت and|و the|الـ library.|مكتبة", o: ["next|بجوار", "behind|خلف", "between|بين", "opposite|مقابل"], c: 2, t: "البنك يقع بين السوبر ماركت والمكتبة.", e: "وجود مكانين معطوفين بـ (and) يتطلب حرف الجر between (بين)."},
+                {u: "B1 U4: Places", q: "........|........ straight|بشكل_مستقيم on|ـ until|حتى you|أنت see|ترى the|الـ hospital.|المستشفى", o: ["Turn|استدر", "Look|انظر", "Take|خذ", "Go|اذهب"], c: 3, t: "اذهب بشكل مستقيم حتى ترى المستشفى.", e: "التعبير الإرشادي للسير للأمام مباشرة هو Go straight on."},
+
+                // Book 1 - Unit 5: Work and Jobs (5)
+                {u: "B1 U5: Jobs", q: "A|الـ ........|........ flies|يطير airplanes|بالطائرات around|حول the|الـ world.|العالم", o: ["pilot|طيار", "waiter|نادل", "farmer|مزارع", "builder|بناء"], c: 0, t: "الطيار يطير بالطائرات حول العالم.", e: "قائد الطائرة يسمى pilot."},
+                {u: "B1 U5: Jobs", q: "If|إذا your|ـك car|سيارة is|تكون broken,|معطلة a|الـ ........|........ can|يستطيع fix|إصلاحها it.|ـها", o: ["chef|طاهٍ", "mechanic|ميكانيكي", "teacher|معلم", "doctor|طبيب"], c: 1, t: "إذا كانت سيارتك معطلة، يمكن للميكانيكي إصلاحها.", e: "إصلاح السيارات هو وظيفة الميكانيكي (mechanic)."},
+                {u: "B1 U5: Jobs", q: "She|هي gets|تحصل_على a|ـ good|جيد ........|........ every|كل month|شهر for|مقابل her|ـها work.|عمل", o: ["mistake|خطأ", "danger|خطر", "salary|راتب", "problem|مشكلة"], c: 2, t: "هي تحصل على راتب جيد كل شهر مقابل عملها.", e: "المبلغ الشهري الذي يتقاضاه الموظف يسمى salary (راتب)."},
+                {u: "B1 U5: Jobs", q: "A|الـ nurse|ممرضة has|يجب to|أن wear|ترتدي a|ـ white|أبيض ........|........ at|في the|الـ hospital.|المستشفى", o: ["car|سيارة", "book|كتاباً", "machine|آلة", "uniform|زياً_رسمياً"], c: 3, t: "يجب على الممرضة أن ترتدي زياً رسمياً أبيض في المستشفى.", e: "اللباس الموحد للعمل يسمى uniform."},
+                {u: "B1 U5: Jobs", q: "Firefighters|رجال_الإطفاء ........|........ out|ـ dangerous|الخطيرة fires.|الحرائق", o: ["put|يخمدون", "make|يصنعون", "take|يأخذون", "do|يفعلون"], c: 0, t: "رجال الإطفاء يخمدون الحرائق الخطيرة.", e: "الفعل المركب put out يعني يطفئ أو يخمد النار."},
+
+                // Book 1 - Unit 6: Homes and Buildings (5)
+                {u: "B1 U6: Homes", q: "We|نحن cook|نطبخ our|ـنا meals|وجبات in|في the|الـ ........|........", o: ["bedroom|غرفة_النوم", "kitchen|المطبخ", "bathroom|الحمام", "garage|المرآب"], c: 1, t: "نحن نطبخ وجباتنا في المطبخ.", e: "مكان الطبخ في المنزل هو kitchen (المطبخ)."},
+                {u: "B1 U6: Homes", q: "I|أنا sleep|أنام on|على a|ـ comfortable|مريح ........|........ at|في night.|الليل", o: ["table|طاولة", "desk|مكتب", "bed|سرير", "chair|كرسي"], c: 2, t: "أنام على سرير مريح ليلاً.", e: "ننام ليلاً على السرير (bed)."},
+                {u: "B1 U6: Homes", q: "Windows|النوافذ are|تكون made|مصنوعة of|من ........|........", o: ["wood|خشب", "metal|معدن", "stone|حجر", "glass|زجاج"], c: 3, t: "النوافذ مصنوعة من الزجاج.", e: "تصنع النوافذ الشفافة عادة من الزجاج (glass)."},
+                {u: "B1 U6: Homes", q: "My|ـي new|جديد bed|سرير is|يكون very|جداً ........|........ I|أنا sleep|أنام well.|جيداً", o: ["comfortable|مريح", "noisy|صاخب", "dirty|قذر", "old|قديم"], c: 0, t: "سريري الجديد مريح جداً. أنا أنام جيداً.", e: "النوم الجيد يدل على أن السرير مريح (comfortable)."},
+                {u: "B1 U6: Homes", q: "We|نحن planted|زرعنا trees|أشجاراً in|في our|ـنا ........|........ behind|خلف the|الـ house.|المنزل", o: ["kitchen|المطبخ", "garden|حديقتنا", "bedroom|غرفة_النوم", "bathroom|الحمام"], c: 1, t: "زرعنا أشجاراً في حديقتنا خلف المنزل.", e: "زراعة الأشجار تكون في الحديقة (garden)."},
+
+                // Book 2 - Unit 1: Places (5)
+                {u: "B2 U1: Places", q: "Tokyo|طوكيو has|بها a|ـ very|جداً large|كبير ........|........ Millions|ملايين of|من people|الناس live|يعيشون there.|هناك", o: ["pollution|تلوث", "countryside|ريف", "population|تعداد_سكاني", "tower|برج"], c: 2, t: "طوكيو بها تعداد سكاني كبير جداً. ملايين الناس يعيشون هناك.", e: "عدد السكان في مدينة أو دولة يسمى population."},
+                {u: "B2 U1: Places", q: "There|يوجد is|ـ too|الكثير much|من air|الهواء ........|........ from|من cars|السيارات in|في big|الكبرى cities.|المدن", o: ["tower|برج", "cave|كهف", "harbour|ميناء", "pollution|التلوث"], c: 3, t: "يوجد الكثير من تلوث الهواء من السيارات في المدن الكبرى.", e: "عوادم السيارات تسبب تلوث الهواء (air pollution)."},
+                {u: "B2 U1: Places", q: "London|لندن is|تكون the|الـ ........|........ of|لـ the|الـ United|المتحدة Kingdom.|المملكة", o: ["capital|عاصمة", "countryside|ريف", "cave|كهف", "rock|صخرة"], c: 0, t: "لندن هي عاصمة المملكة المتحدة.", e: "المدينة الرئيسية التي تحكم منها الدولة تسمى capital (عاصمة)."},
+                {u: "B2 U1: Places", q: "The|الـ Colosseum|كولوسيوم in|في Rome|روما is|يكون a|ـ very|جداً ........|........ building.|مبنى", o: ["modern|حديث", "ancient|قديم/أثري", "cheap|رخيص", "noisy|صاخب"], c: 1, t: "الكولوسيوم في روما هو مبنى أثري قديم جداً.", e: "المباني التاريخية الضاربة في القدم توصف بـ ancient."},
+                {u: "B2 U1: Places", q: "There|يوجد are|ـ so|الكثير many|من people|الناس here.|هنا It|إنه is|يكون very|جداً ........|........", o: ["empty|فارغ", "quiet|هادئ", "crowded|مزدحم", "cheap|رخيص"], c: 2, t: "يوجد الكثير من الناس هنا. إنه مزدحم جداً.", e: "تجمع أعداد كبيرة من الناس في مكان واحد يجعله مزدحماً (crowded)."},
+
+                // Book 2 - Unit 2: Festivals & Celebrations (5)
+                {u: "B2 U2: Festivals", q: "We|نحن ........|........ the|بالـ New|الجديد Year|العام with|بـ a|ـ big|كبيرة party.|حفلة", o: ["forget|ننسى", "cook|نطبخ", "study|ندرس", "celebrate|نحتفل"], c: 3, t: "نحن نحتفل بالعام الجديد بحفلة كبيرة.", e: "إقامة الحفلات في المناسبات تسمى احتفال (celebrate)."},
+                {u: "B2 U2: Festivals", q: "At|في midnight,|منتصف_الليل we|نحن watched|شاهدنا the|الـ colorful|الملونة ........|........ in|في the|الـ sky.|السماء", o: ["fireworks|الألعاب_النارية", "birds|الطيور", "planes|الطائرات", "clouds|الغيوم"], c: 0, t: "في منتصف الليل، شاهدنا الألعاب النارية الملونة في السماء.", e: "الأضواء الملونة التي تُطلق في السماء ليلاً هي fireworks."},
+                {u: "B2 U2: Festivals", q: "Kabsa|الكبسة is|تكون a|ـ ........|........ dish|طبق in|في Saudi|السعودية Arabia.|العربية", o: ["scary|مخيف", "traditional|تقليدي", "angry|غاضب", "bad|سيئ"], c: 1, t: "الكبسة هي طبق تقليدي في المملكة العربية السعودية.", e: "الأكلات الشعبية الموروثة توصف بأنها تقليدية (traditional)."},
+                {u: "B2 U2: Festivals", q: "I|أنا will|سوف ........|........ to|لـ run|أركض in|في the|الـ big|الكبير race.|السباق", o: ["take|يحدث place|ـ", "take|يعتني care|ـ", "take|أشارك part|ـ", "take|يأخذ time|وقتاً"], c: 2, t: "سوف أشارك لأركض في السباق الكبير.", e: "الفعل المركب take part يعني يشارك في نشاط أو مسابقة."},
+                {u: "B2 U2: Festivals", q: "They|هم ........|........ the|الـ streets|الشوارع with|بـ colorful|ملونة lights.|أضواء", o: ["break|يكسرون", "dirty|يوسخون", "hide|يخفون", "decorate|يزينون"], c: 3, t: "هم يزينون الشوارع بأضواء ملونة.", e: "وضع الأضواء والزينة في الشوارع يسمى decorate (يزين)."},
+
+                // Book 2 - Unit 3: The Internet and Technology (5)
+                {u: "B2 U3: Technology", q: "You|أنت need|تحتاج a|ـ strong|قوية ........|........ to|لـ protect|حماية your|ـك online|على_الإنترنت accounts.|حسابات", o: ["password|كلمة_مرور", "keyboard|لوحة_مفاتيح", "battery|بطارية", "sensor|مستشعر"], c: 0, t: "تحتاج إلى كلمة مرور قوية لحماية حساباتك على الإنترنت.", e: "لحماية الحسابات الرقمية نستخدم كلمة مرور (password)."},
+                {u: "B2 U3: Technology", q: "My|ـي phone's|هاتف ........|........ is|تكون low.|منخفضة I|أنا need|أحتاج to|أن charge|أشحنها it.|ـها", o: ["file|ملف", "battery|بطارية", "memory|ذاكرة", "app|تطبيق"], c: 1, t: "بطارية هاتفي منخفضة. أحتاج إلى شحنها.", e: "الجزء الذي يُشحن بالكهرباء في الهاتف هو البطارية (battery)."},
+                {u: "B2 U3: Technology", q: "You|أنت can|تستطيع save|حفظ all|جميع your|ـك photos|صور securely|بأمان in|في the|الـ ........|........", o: ["keyboard|لوحة_المفاتيح", "mouse|الفأرة", "cloud|السحابة", "charger|الشاحن"], c: 2, t: "يمكنك حفظ جميع صورك بأمان في السحابة.", e: "التخزين السحابي عبر الإنترنت يسمى the cloud."},
+                {u: "B2 U3: Technology", q: "I|أنا like|أحب to|أن ........|........ the|الـ internet|الإنترنت to|لـ find|أجد interesting|مثيرة news.|أخباراً", o: ["shut|أوقف down|التشغيل", "charge|أشحن", "affect|أؤثر", "surf|أتصفح"], c: 3, t: "أحب أن أتصفح الإنترنت للعثور على أخبار مثيرة للاهتمام.", e: "التنقل بين مواقع الإنترنت يسمى surf the internet."},
+                {u: "B2 U3: Technology", q: "A|الـ hacker|مخترق might|قد steal|يسرق your|ـك personal|الشخصية ........|........", o: ["information|معلوماتك", "battery|بطاريتك", "keyboard|لوحة_مفاتيحك", "mouse|فأرتك"], c: 0, t: "قد يسرق المخترق (الهاكر) معلوماتك الشخصية.", e: "المخترقون يسرقون البيانات والمعلومات (information)."}
+            ],
+
+            // ==========================================
+            // 2. GRAMMAR (40 Questions)
+            // ==========================================
+            grammar: [
+                // Book 1 - Unit 1: People (5)
+                {u: "B1 U1: People", q: "I|أنا ........|........ from|من Saudi|السعودية Arabia.|العربية", o: ["is|يكون", "am|أكون", "are|نكون", "be|يكون_(مصدر)"], c: 1, t: "أنا أكون من المملكة العربية السعودية.", e: "الضمير I يأخذ دائماً الفعل المساعد am في المضارع."},
+                {u: "B1 U1: People", q: "........|........ you|أنت from|من Brazil?|البرازيل", o: ["Is|هل_(مفرد)", "Am|هل_(أنا)", "Are|هل_(أنت)", "Be|كن"], c: 2, t: "هل أنت من البرازيل؟", e: "الضمير you يأخذ الفعل المساعد Are في السؤال."},
+                {u: "B1 U1: People", q: "........|........ father|والده is|يكون a|ـ doctor.|طبيب (He)", o: ["Her|ـها", "My|ـي", "Your|ـك", "His|ـه_(ملكه)"], c: 3, t: "والده طبيب. (هو)", e: "صفة الملكية العائدة على المذكر المفرد (He) هي His."},
+                {u: "B1 U1: People", q: "My|ـي father|أبي ........|........ two|اثنان brothers.|إخوة", o: ["has|لديه_(للمفرد)", "have|لدي", "is|يكون", "are|يكونون"], c: 0, t: "أبي لديه أخوان.", e: "الفاعل مفرد غائب (My father) فيأخذ فعل الملكية has."},
+                {u: "B1 U1: People", q: "There|يوجد are|ـ two|اثنان ........|........ in|في the|الـ room.|الغرفة", o: ["man|رجل", "men|رجال_(جمع_شاذ)", "mans|خطأ", "mens|خطأ"], c: 1, t: "يوجد رجلان في الغرفة.", e: "كلمة man جمعها شاذ وهو men بدون إضافة s."},
+
+                // Book 1 - Unit 3: Lifestyle (5)
+                {u: "B1 U3: Lifestyle", q: "He|هو ........|........ to|إلى the|الـ gym|النادي on|في Mondays.|الاثنين", o: ["go|يذهب", "going|ذهاب", "goes|يذهب_(للمفرد)", "went|ذهب"], c: 2, t: "هو يذهب إلى الصالة الرياضية أيام الاثنين.", e: "في المضارع البسيط مع المفرد الغائب (He) نضيف es للفعل المنتهي بـ o."},
+                {u: "B1 U3: Lifestyle", q: "........|........ you|أنت exercise|تتمرن every|كل day?|يوم", o: ["Does|هل_(للمفرد)", "Are|هل_تكون", "Is|هل_يكون", "Do|هل_(للجمع/المخاطب)"], c: 3, t: "هل تتمرن كل يوم؟", e: "للسؤال في المضارع البسيط مع وجود فعل أساسي (exercise) والفاعل you نستخدم Do."},
+                {u: "B1 U3: Lifestyle", q: "She|هي ........|........ goes|تذهب to|إلى the|الـ cinema.|السينما (0%)", o: ["never|أبداً", "always|دائماً", "usually|عادة", "often|غالباً"], c: 0, t: "هي أبداً لا تذهب إلى السينما. (0%)", e: "ظرف التكرار الذي يعبر عن نسبة 0% (عدم الحدوث مطلقاً) هو never."},
+                {u: "B1 U3: Lifestyle", q: "I|أنا ........|........ tired|متعب after|بعد work.|العمل", o: ["always|خطأ am|ـ", "am|أكون always|دائماً", "always|دائماً", "am|أكون"], c: 1, t: "أنا أكون دائماً متعباً بعد العمل.", e: "ظروف التكرار (always) تأتي دائماً بعد أفعال الكينونة (am, is, are)."},
+                {u: "B1 U3: Lifestyle", q: "I|أنا like|أحب apples,|التفاح ........|........ I|أنا don't|لا like|أحب bananas.|الموز", o: ["and|و", "so|لذلك", "but|لكن", "or|أو"], c: 2, t: "أحب التفاح، لكن لا أحب الموز.", e: "للربط بين جملتين متناقضتين (إثبات ونفي) نستخدم أداة الربط but."},
+
+                // Book 1 - Unit 4: Places (5)
+                {u: "B1 U4: Places", q: "........|........ a|ـ hospital|مستشفى in|في the|الـ city.|المدينة", o: ["There|يوجد_(للجمع) are|ـ", "Is|هل_يوجد there|ـ", "Are|هل_يوجد there|ـ", "There|يوجد_(للمفرد) is|ـ"], c: 3, t: "يوجد مستشفى في المدينة.", e: "للتعبير عن وجود اسم مفرد (a hospital) في جملة مثبتة نستخدم There is."},
+                {u: "B1 U4: Places", q: "........|........ any|أي good|جيدة restaurants|مطاعم in|في this|هذه area?|المنطقة", o: ["Are|هل_يوجد_(للجمع) there|ـ", "Is|هل_يوجد_(مفرد) there|ـ", "There|يوجد_(مفرد) is|ـ", "There|يوجد_(جمع) are|ـ"], c: 0, t: "هل يوجد أي مطاعم جيدة في هذه المنطقة؟", e: "للسؤال عن اسم جمع (restaurants) نبدأ بـ Are there."},
+                {u: "B1 U4: Places", q: "There|لا_يوجد aren't|ـ ........|........ banks|بنوك on|في this|هذا road.|الطريق", o: ["some|بعض", "any|أي_(للنفي)", "a|أداة_نكرة", "an|أداة_نكرة"], c: 1, t: "لا يوجد أي بنوك في هذا الطريق.", e: "تستخدم كلمة any في الجمل المنفية (aren't) والأسئلة مع الجمع وغير المعدود."},
+                {u: "B1 U4: Places", q: "The|الـ bank|بنك is|يكون ........|........ the|الـ supermarket|سوبر_ماركت and|و the|الـ library.|مكتبة", o: ["next|بجوار to|ـ", "opposite|مقابل", "between|بين", "behind|خلف"], c: 2, t: "البنك يقع بين السوبر ماركت والمكتبة.", e: "حرف الجر between يستخدم لتحديد موقع شيء يتوسط شيئين."},
+                {u: "B1 U4: Places", q: "My|ـي house|منزل is|يكون far|بعيد ........|........ the|الـ city|المدينة centre.|وسط", o: ["to|إلى", "in|في", "at|عند", "from|عن"], c: 3, t: "منزلي بعيد عن وسط المدينة.", e: "الصفة far تتبع دائماً بحرف الجر from لتعني (بعيد عن)."},
+
+                // Book 1 - Unit 5: Jobs (5)
+                {u: "B1 U5: Jobs", q: "They|هم ........|........ not|لا like|يحبون their|ـهم new|الجديدة jobs.|وظائف", o: ["do|لا_(للجمع)", "does|لا_(للمفرد)", "are|يكونون", "is|يكون"], c: 0, t: "هم لا يحبون وظائفهم الجديدة.", e: "الضمير They ينفى في المضارع البسيط باستخدام do not."},
+                {u: "B1 U5: Jobs", q: "I|أنا ........|........ working|أعمل on|على a|ـ new|جديد project|مشروع right|الآن now.|الآن", o: ["is|يكون", "am|أكون_(للمستمر)", "are|نكون", "do|أفعل"], c: 1, t: "أنا أعمل على مشروع جديد الآن.", e: "وجود right now والفعل المنتهي بـ ing يتطلب am مع الضمير I."},
+                {u: "B1 U5: Jobs", q: "She|هي ........|........ speak|تتحدث three|ثلاث languages.|لغات", o: ["cans|خطأ", "am|خطأ can|ـ", "can|تستطيع", "to|خطأ can|ـ"], c: 2, t: "هي تستطيع التحدث بثلاث لغات.", e: "الفعل الناقص can لا يضاف له s مع المفرد ويأتي بعده الفعل في المصدر."},
+                {u: "B1 U5: Jobs", q: "........|........ do|تفعل you|أنت do?|ـ I|أنا am|أكون a|ـ teacher.|معلم", o: ["Where|أين", "Who|من", "When|متى", "What|ماذا_(للسؤال_عن_الوظيفة)"], c: 3, t: "ما هي وظيفتك؟ أنا معلم.", e: "السؤال عن المهنة أو الوظيفة يكون بصيغة What do you do?."},
+                {u: "B1 U5: Jobs", q: "He|هو works|يعمل ........|........ a|ـ farm.|مزرعة", o: ["on|على_(للمزارع)", "in|في", "at|عند", "to|إلى"], c: 0, t: "هو يعمل في مزرعة.", e: "الأماكن المفتوحة مثل المزرعة تأخذ حرف الجر on (on a farm)."},
+
+                // Book 1 - Unit 6: Homes (5)
+                {u: "B1 U6: Homes", q: "There|يوجد ........|........ three|ثلاث bedrooms|غرف_نوم upstairs.|بالأعلى", o: ["is|يكون", "are|يكونون_(للجمع)", "am|أكون", "be|يكون"], c: 1, t: "يوجد ثلاث غرف نوم في الطابق العلوي.", e: "الاسم الذي بعد الفراغ جمع (three bedrooms) فيأخذ are."},
+                {u: "B1 U6: Homes", q: "I|أنا live|أعيش ........|........ an|ـ apartment.|شقة", o: ["on|على", "at|عند", "in|في_(للأماكن_المغلقة)", "to|إلى"], c: 2, t: "أنا أعيش في شقة.", e: "السكن داخل مبنى أو شقة يأخذ حرف الجر in."},
+                {u: "B1 U6: Homes", q: "My|ـي room|غرفة is|تكون ........|........ than|من my|ـي brother's|أخي room.|غرفة", o: ["big|كبير", "bigest|خطأ", "most|خطأ big|ـ", "bigger|أكبر_(مقارنة)"], c: 3, t: "غرفتي أكبر من غرفة أخي.", e: "للمقارنة بين اثنين بصفة قصيرة نضاعف الحرف الأخير ونضيف er قبل than."},
+                {u: "B1 U6: Homes", q: "This|هذا is|يكون the|الـ ........|........ building|مبنى in|في the|الـ city.|المدينة", o: ["tallest|الأطول_(تفضيل)", "tall|طويل", "taller|أطول", "more|خطأ tall|ـ"], c: 0, t: "هذا هو المبنى الأطول في المدينة.", e: "وجود أداة التعريف the قبل الفراغ يدل على صيغة التفضيل (tallest)."},
+                {u: "B1 U6: Homes", q: "An|الـ architect|مهندس_معماري is|يكون a|ـ person|شخص ........|........ designs|يصمم buildings.|المباني", o: ["which|لغير_العاقل", "who|الذي_(للعاقل)", "where|للمكان", "what|ماذا"], c: 1, t: "المهندس المعماري هو شخص يصمم المباني.", e: "ضمير الوصل الذي يعود على الإنسان العاقل (a person) هو who."},
+
+                // Book 2 - Unit 1: Places (5)
+                {u: "B2 U1: Places", q: "I|أنا ........|........ to|إلى Dubai|دبي last|الماضي year.|العام", o: ["go|أذهب", "goes|يذهب", "went|ذهبت_(ماضي)", "going|ذهاب"], c: 2, t: "أنا ذهبت إلى دبي العام الماضي.", e: "كلمة last year تدل على الماضي البسيط، وماضي go هو went."},
+                {u: "B2 U1: Places", q: "I|أنا ........|........ visit|أزر the|الـ museum|المتحف yesterday.|بالأمس", o: ["don't|لا", "doesn't|لا", "wasn't|لم_أكن", "didn't|لم_(للماضي)"], c: 3, t: "أنا لم أزر المتحف بالأمس.", e: "نفي الفعل الأساسي (visit) في الماضي البسيط يكون بـ didn't."},
+                {u: "B2 U1: Places", q: "The|الـ houses|المنازل ........|........ very|جداً old.|قديمة", o: ["were|كانت_(للجمع_في_الماضي)", "was|كان", "are|تكون", "is|يكون"], c: 0, t: "المنازل كانت قديمة جداً.", e: "كلمة houses جمع وتدل على الماضي هنا فتأخذ were."},
+                {u: "B2 U1: Places", q: "........|........ you|أنت live|عشت in|في Dubai|دبي last|الماضي year?|العام", o: ["Do|هل", "Did|هل_(للماضي)", "Does|هل", "Were|هل_كنت"], c: 1, t: "هل عشت في دبي العام الماضي؟", e: "للسؤال في الماضي البسيط مع وجود فعل أساسي (live) نبدأ بـ Did."},
+                {u: "B2 U1: Places", q: "There|لا ........|........ much|الكثير_من traffic|الزحام_المروري today.|اليوم", o: ["aren't|لا_يوجد_للجمع", "am|لست not|ـ", "isn't|لا_يوجد_(للمفرد)", "don't|لا_يفعل"], c: 2, t: "لا يوجد الكثير من الزحام المروري اليوم.", e: "كلمة traffic (المرور) اسم غير معدود يعامل معاملة المفرد فيأخذ isn't."},
+
+                // Book 2 - Unit 2: Festivals & Celebrations (5)
+                {u: "B2 U2: Festivals", q: "........|........ he|هو want|يريد to|أن go|يذهب to|إلى the|الـ parade?|الموكب", o: ["Do|هل_(للجمع)", "Are|هل_تكون", "Is|هل_يكون", "Does|هل_(للمفرد)"], c: 3, t: "هل هو يريد الذهاب إلى الموكب؟", e: "للسؤال في المضارع البسيط مع الفاعل المفرد (he) نستخدم Does."},
+                {u: "B2 U2: Festivals", q: "She|هي ........|........ cooking|تطبخ a|ـ special|خاصة meal|وجبة at|في the|الـ moment.|اللحظة", o: ["is|تكون_(للمستمر)", "are|نكون", "am|أكون", "does|تفعل"], c: 0, t: "هي تطبخ وجبة خاصة في هذه اللحظة.", e: "عبارة at the moment تدل على المضارع المستمر، وShe تأخذ is."},
+                {u: "B2 U2: Festivals", q: "We|نحن watch|نشاهد fireworks|الألعاب_النارية ........|........ New|الجديد Year's|العام Eve.|ليلة", o: ["in|في", "on|في/على_(للمناسبات)", "at|عند", "by|بواسطة"], c: 1, t: "نشاهد الألعاب النارية في ليلة رأس السنة.", e: "الأيام والمناسبات المحددة بيوم (New Year's Eve) تأخذ حرف الجر on."},
+                {u: "B2 U2: Festivals", q: "He|هو ........|........ eats|يأكل meat.|اللحم He|هو is|يكون a|ـ vegetarian.|نباتي (0%)", o: ["always|دائماً", "usually|عادة", "never|أبداً", "sometimes|أحياناً"], c: 2, t: "هو أبداً لا يأكل اللحم. هو نباتي.", e: "الشخص النباتي (vegetarian) لا يأكل اللحم مطلقاً (never)."},
+                {u: "B2 U2: Festivals", q: "How|ماذا ........|........ trying|تجربة this|هذا food?|الطعام", o: ["to|إلى", "for|لـ", "do|يفعل", "about|عن"], c: 3, t: "ماذا عن تجربة هذا الطعام؟", e: "أسلوب الاقتراح يتكون من How about متبوعاً بفعل مضاف له ing."},
+
+                // Book 2 - Unit 3: The Internet and Technology (5)
+                {u: "B2 U3: Technology", q: "Robots|الروبوتات ........|........ help|تساعد people|الناس in|في their|ـهم everyday|اليومية lives.|حياة", o: ["can|تستطيع", "cans|خطأ", "are|خطأ can|ـ", "can|خطأ to|ـ"], c: 0, t: "الروبوتات تستطيع أن تساعد الناس في حياتهم اليومية.", e: "الفعل الناقص can يأتي بصيغة واحدة للجمع والمفرد ويتبعه المصدر."},
+                {u: "B2 U3: Technology", q: "In|في the|الـ past,|الماضي we|نحن ........|........ use|نستخدم simple|بسيطة robots|روبوتات for|لـ cleaning.|التنظيف", o: ["can|نستطيع", "could|استطعنا_(في_الماضي)", "can't|لا_نستطيع", "are|قادرون_على able|ـ to|ـ"], c: 1, t: "في الماضي، استطعنا استخدام روبوتات بسيطة للتنظيف.", e: "للتعبير عن الاستطاعة في الزمن الماضي (In the past) نستخدم could."},
+                {u: "B2 U3: Technology", q: "Are|هل you|أنت ........|........ to|أن take|تلتقط good|جيدة photos|صوراً with|بـ your|ـك phone?|هاتفك", o: ["can|تستطيع", "could|استطعت", "able|قادر_على", "ability|قدرة"], c: 2, t: "هل أنت قادر على التقاط صور جيدة بهاتفك؟", e: "التركيبة الصحيحة للتعبير عن القدرة مع verb to be هي (be able to)."},
+                {u: "B2 U3: Technology", q: "Smartphones|الهواتف_الذكية are|تكون popular.|شائعة ........|........ ,|، they|إنها are|تكون very|جداً expensive.|غالية", o: ["But|لكن", "And|و", "Too|أيضاً", "However|مع_ذلك"], c: 3, t: "الهواتف الذكية شائعة. مع ذلك، إنها غالية جداً.", e: "كلمة However تأتي في بداية الجملة الثانية متبوعة بفاصلة للتعبير عن التناقض."},
+                {u: "B2 U3: Technology", q: "I|أنا use|أستخدم my|ـي phone|هاتف to|لـ make|إجراء calls|المكالمات ........|........ to|لـ read|قراءة the|الـ news.|الأخبار", o: ["and|و", "but|لكن", "however|مع_ذلك", "too|أيضاً"], c: 0, t: "أستخدم هاتفي لإجراء المكالمات ولقراءة الأخبار.", e: "للعطف وإضافة فكرة متوافقة نستخدم أداة الربط and."}
+            ]
+        };
+
+        let synth = window.speechSynthesis;
+        let activeQuestionId = null; 
+        let isPaused = false; 
+        let currentSequence = []; 
+        let currentSeqIndex = 0;
+        let cancelForPause = false;
+        let isAutoPlayingAll = false;
+        let autoPlayQueue = [];
+        let autoPlayCurrentIndex = 0;
+        let currentContainerId = null;
+
+        function buildApp() {
+            const tabsContainer = document.getElementById('tabs-container');
+            const unitsContainer = document.getElementById('units-container');
+
+            Object.keys(sectionsData).forEach((key, index) => {
+                let sInfo = sectionsData[key];
+                
+                let tabBtn = document.createElement('button');
+                tabBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                tabBtn.innerText = sInfo.title;
+                tabBtn.onclick = (e) => openTab(e, `sec-${key}`);
+                tabsContainer.appendChild(tabBtn);
+
+                let secDiv = document.createElement('div');
+                secDiv.className = `tab-content ${index === 0 ? 'active' : ''}`;
+                secDiv.id = `sec-${key}`;
+
+                let controlBar = document.createElement('div');
+                controlBar.className = 'group-control-bar';
+                controlBar.innerHTML = `
+                    <div class="control-buttons-row">
+                        <button id="btn-study-${key}" class="mode-btn btn-study active-mode" onclick="setMode('${key}', 'train')">🎓 وضع التدريب (ترتيب كالملف + مساعدة)</button>
+                        <button id="btn-exam-${key}" class="mode-btn btn-exam" onclick="setMode('${key}', 'exam')"><span style="color:#ef4444;">🔴</span> وضع الاختبار (ترتيب عشوائي + بدون مساعدة)</button>
+                    </div>
+                    <div class="action-buttons-row">
+                        <button id="play-all-btn-${key}" class="action-btn btn-play-all" onclick="togglePlayAll('${key}')">▶ تشغيل جميع الأسئلة تلقائياً</button>
+                        <button id="btn-result-${key}" class="action-btn btn-result" onclick="showSectionResult('${key}')">📋 إظهار النتيجة</button>
+                    </div>
+                    <div class="section-result" id="res-${key}"></div>
+                `;
+                secDiv.appendChild(controlBar);
+
+                let qContainer = document.createElement('div');
+                qContainer.className = 'questions-container train-mode';
+                qContainer.id = `q-container-${key}`;
+
+                let qWrapper = document.createElement('div');
+                qWrapper.className = 'section-wrapper';
+                db[key].forEach((qObj, idx) => {
+                    qObj.originalIndex = idx;
+                    qObj.globalId = key + '-q-' + Math.random().toString(36).substr(2, 5); 
+                    qWrapper.appendChild(createQuestionBlock(qObj));
+                });
+                qContainer.appendChild(qWrapper);
+
+                secDiv.appendChild(qContainer);
+                unitsContainer.appendChild(secDiv);
+                
+                refreshNumberingAndLetters(qContainer, sInfo.startNum);
+            });
+        }
+
+        function createQuestionBlock(qObj) {
+            let block = document.createElement('div');
+            block.className = 'question-row';
+            block.id = `q-${qObj.globalId}`;
+            block.setAttribute('data-ans', qObj.o[qObj.c].split('|')[0].replace(/_/g, ' ').trim());
+            block.setAttribute('data-base-id', qObj.globalId);
+            block.setAttribute('data-original-index', qObj.originalIndex); 
+
+            let pairs = qObj.q.split(' ').map(p => p.trim()).filter(p => p !== '');
+            
+            let wordsHtml = pairs.map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, ''); 
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;'); 
+                
+                if(enW === '........') {
+                    return `<span class="word-group" data-speak=""><span class="ar">&nbsp;</span><span class="en blank-space">........</span></span>`;
+                }
+                return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW}</span></span>`;
+            }).join(' ');
+
+            let letters = ["A", "B", "C", "D"];
+            let optsHtml = `<div class="options-inline" id="opts-area-${qObj.globalId}">` + qObj.o.map((opt, i) => {
+                let optPairs = opt.trim().split(' ').filter(p => p !== '');
+                let optWordsHtml = optPairs.map(op => {
+                    let pSplit = op.split('|');
+                    let enO = pSplit[0]; let arO = pSplit[1] || '&nbsp;'; 
+                    let cw = enO.replace(/[^a-zA-Z0-9'-]/g, '');
+                    let safeWord = cw.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                    return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arO.replace(/_/g, ' ')}</span><span class="en">${enO.replace(/_/g, ' ')}</span></span>`;
+                }).join(' ');
+                
+                let isCorrect = (i === qObj.c) ? 'true' : 'false';
+                return `<div class="opt-item" data-correct="${isCorrect}" data-original-index="${i}" onclick="selectOption(this, event)"><div class="choice-badge">${letters[i]}</div><div class="choice-text">${optWordsHtml}</div></div>`;
+            }).join('') + `</div>`;
+
+            let correctOpt = qObj.o[qObj.c];
+            let correctAnsHtml = correctOpt.split(' ').filter(p=>p!=='').map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, '');
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                return `<span class="word-group explanation-word" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW.replace(/_/g, ' ')}</span></span>`;
+            }).join(' ');
+
+            let translationHtml = (qObj.t && qObj.t.trim() !== '') ? `<div class="full-sentence-translation">📝 ${qObj.t}</div>` : '';
+            let unitBadgeHtml = (qObj.u) ? `<span class="unit-tag">${qObj.u}</span>` : '';
+            let btnPlayHtml = `<button id="toggle-btn-${qObj.globalId}" class="btn-toggle" onclick="window.togglePlayQuestion('${qObj.globalId}')">▶ تشغيل الصوت (مع الترجمة)</button>`;
+            
+            block.innerHTML = `
+                <div class="q-header">
+                    ${unitBadgeHtml}
+                    ${btnPlayHtml}
+                </div>
+                <div class="q-text-container">
+                    <span class="q-number-span" id="num-${qObj.globalId}"></span>
+                    <div class="q-text" id="sent-area-${qObj.globalId}">${wordsHtml}</div>
+                </div>
+                ${translationHtml}
+                ${optsHtml}
+                <div class="answer-action-container">
+                    <button class="btn-answer" id="btn-ans-${qObj.globalId}" onclick="window.revealAnswer('${qObj.globalId}')">👁️ إظهار الإجابة والشرح</button>
+                </div>
+                <div class="answer-box" id="ans-box-${qObj.globalId}">
+                    <div class="correct-word-text">إجابة صحيحة! أحسنت! <span class="en-ans">${correctAnsHtml}</span></div>
+                    <div class="grammar-explanation">💡 <strong>السبب والشرح:</strong> <span dir="rtl">${qObj.e}</span></div>
+                </div>
+            `;
+            return block;
+        }
+
+        window.openTab = function(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            if(synth) synth.cancel();
+            isAutoPlayingAll = false;
+        };
+
+        window.setMode = function(key, mode) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnStudy = document.getElementById(`btn-study-${key}`);
+            let btnExam = document.getElementById(`btn-exam-${key}`);
+            let btnPlayAll = document.getElementById(`play-all-btn-${key}`);
+            let btnResult = document.getElementById(`btn-result-${key}`);
+            
+            if(synth) synth.cancel();
+            isAutoPlayingAll = false;
+            activeQuestionId = null;
+            btnPlayAll.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+            btnPlayAll.style.backgroundColor = '#10b981';
+            document.getElementById(`res-${key}`).style.display = 'none';
+
+            if (mode === 'exam') {
+                container.classList.add('exam-mode');
+                btnExam.classList.add('active-mode');
+                btnStudy.classList.remove('active-mode');
+                btnPlayAll.style.display = 'none';
+                btnResult.style.display = 'block'; 
+            } else {
+                container.classList.remove('exam-mode');
+                btnStudy.classList.add('active-mode');
+                btnExam.classList.remove('active-mode');
+                btnPlayAll.style.display = 'block';
+                btnResult.style.display = 'none'; 
+            }
+            
+            let startNum = sectionsData[key].startNum;
+            reorderQuestions(container, mode, startNum);
+        };
+
+        function reorderQuestions(container, mode, startNum) {
+            let sections = container.querySelectorAll('.section-wrapper');
+            
+            sections.forEach(section => {
+                let rows = Array.from(section.querySelectorAll('.question-row'));
+                
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    if (ansBox) ansBox.style.display = 'none';
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+
+                if (mode === 'exam') {
+                    rows.forEach(row => {
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort(() => Math.random() - 0.5);
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                    for (let i = rows.length - 1; i > 0; i--) {
+                        let j = Math.floor(Math.random() * (i + 1));
+                        section.appendChild(rows[j]);
+                        let temp = rows[i]; rows[i] = rows[j]; rows[j] = temp;
+                    }
+                } else {
+                    rows.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                    rows.forEach(row => {
+                        section.appendChild(row); 
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                }
+            });
+            
+            refreshNumberingAndLetters(container, startNum);
+        }
+
+        function refreshNumberingAndLetters(container, startNum) {
+            let allRows = container.querySelectorAll('.question-row');
+            let letters = ["A", "B", "C", "D"];
+            
+            allRows.forEach((row, index) => {
+                let qNumSpan = row.querySelector('.q-number-span');
+                if (qNumSpan) qNumSpan.textContent = (startNum + index) + ". ";
+                
+                let opts = row.querySelectorAll('.opt-item');
+                opts.forEach((opt, oIdx) => {
+                    opt.querySelector('.choice-badge').textContent = letters[oIdx];
+                });
+            });
+        }
+
+        window.selectOption = function(optItem, event) {
+            if (event && event.target.closest('.word-group')) {
+                return; 
+            }
+            
+            let row = optItem.closest('.question-row');
+            if(row.classList.contains('answered')) return; 
+
+            row.classList.add('answered'); 
+            optItem.classList.add('selected');
+            
+            let items = row.querySelectorAll('.opt-item');
+            items.forEach(item => {
+                if (item.getAttribute('data-correct') === 'true') {
+                    item.classList.add('correct');
+                }
+            });
+            
+            if (optItem.getAttribute('data-correct') !== 'true') {
+                optItem.classList.add('wrong');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            let container = e.target.closest('.questions-container');
+            if(container && container.classList.contains('exam-mode')) return;
+
+            let wg = e.target.closest('.word-group');
+            if (wg) {
+                let speakTextAttr = wg.getAttribute('data-speak');
+                if (speakTextAttr && synth) {
+                    if(activeQuestionId !== null && !isPaused) return; 
+                    synth.cancel();
+                    document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                    wg.classList.add('highlight');
+                    
+                    let txt = speakTextAttr.replace(/[\._]/g, '').trim();
+                    if(txt) {
+                        let u = new SpeechSynthesisUtterance(txt);
+                        u.lang = 'en-US'; u.rate = 0.85;
+                        u.onend = function() { wg.classList.remove('highlight'); };
+                        u.onerror = function() { wg.classList.remove('highlight'); };
+                        synth.speak(u);
+                        setTimeout(() => wg.classList.remove('highlight'), Math.max(1000, txt.length * 100));
+                    } else {
+                        wg.classList.remove('highlight');
+                    }
+                }
+            }
+        });
+
+        window.togglePlayAll = function(key) {
+            let btn = document.getElementById(`play-all-btn-${key}`);
+            let container = document.getElementById(`q-container-${key}`);
+            
+            if (isAutoPlayingAll && currentContainerId === key) {
+                isAutoPlayingAll = false;
+                synth.cancel();
+                btn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                btn.style.backgroundColor = '#10b981';
+                
+                if (activeQuestionId) {
+                    let activeBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                    if (activeBtn) {
+                        activeBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                        activeBtn.classList.remove('playing', 'paused');
+                    }
+                    activeQuestionId = null;
+                }
+            } else {
+                if (isAutoPlayingAll) {
+                     let prevBtn = document.getElementById(`play-all-btn-${currentContainerId}`);
+                     if(prevBtn) {
+                         prevBtn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                         prevBtn.style.backgroundColor = '#10b981';
+                     }
+                     synth.cancel();
+                }
+                
+                let rows = Array.from(container.querySelectorAll('.question-row'));
+                autoPlayQueue = rows.map(r => r.getAttribute('data-base-id'));
+                autoPlayCurrentIndex = 0;
+                isAutoPlayingAll = true;
+                currentContainerId = key;
+                
+                btn.innerHTML = '⏹ إيقاف التشغيل';
+                btn.style.backgroundColor = '#f59e0b';
+                
+                playQuestionFromQueue();
+            }
+        };
+
+        function playQuestionFromQueue() {
+            if(!isAutoPlayingAll || autoPlayCurrentIndex >= autoPlayQueue.length) {
+                isAutoPlayingAll = false;
+                let btn = document.getElementById(`play-all-btn-${currentContainerId}`);
+                if(btn) {
+                    btn.innerHTML = '▶ تشغيل جميع الأسئلة تلقائياً';
+                    btn.style.backgroundColor = '#10b981';
+                }
+                return;
+            }
+            
+            let nextId = autoPlayQueue[autoPlayCurrentIndex];
+            let row = document.getElementById(`q-${nextId}`);
+            if(row) row.scrollIntoView({behavior: 'smooth', block: 'center'});
+            
+            if (activeQuestionId && activeQuestionId !== nextId) {
+                synth.cancel();
+                let prevBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(prevBtn) {
+                    prevBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    prevBtn.classList.remove('playing', 'paused');
+                }
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+            }
+            
+            activeQuestionId = nextId; 
+            isPaused = false;
+            cancelForPause = false;
+            
+            let btn = document.getElementById(`toggle-btn-${nextId}`);
+            if(btn) {
+                btn.innerHTML = '⏸ إيقاف مؤقت'; 
+                btn.classList.add('playing');
+            }
+            
+            buildSequenceForQuestion(nextId);
+            currentSeqIndex = 0;
+            playNextInSequence();
+        }
+
+        window.togglePlayQuestion = function(id) {
+            if(!synth) return;
+            let btn = document.getElementById(`toggle-btn-${id}`);
+            
+            if (activeQuestionId === id) {
+                if (isPaused) { 
+                    isPaused = false; 
+                    btn.innerHTML = '⏸ إيقاف مؤقت'; 
+                    btn.classList.remove('paused');
+                    btn.classList.add('playing'); 
+                    playNextInSequence(); 
+                } else { 
+                    isPaused = true; 
+                    btn.innerHTML = '▶ استئناف'; 
+                    btn.classList.remove('playing'); 
+                    btn.classList.add('paused');
+                    cancelForPause = true; 
+                    synth.cancel(); 
+                }
+                return;
+            }
+            
+            if (activeQuestionId !== null) { 
+                synth.cancel(); 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight')); 
+                let prevBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(prevBtn) {
+                    prevBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    prevBtn.classList.remove('playing', 'paused');
+                }
+            }
+            
+            activeQuestionId = id; 
+            isPaused = false;
+            btn.innerHTML = '⏸ إيقاف مؤقت'; 
+            btn.classList.add('playing');
+            cancelForPause = false;
+            
+            buildSequenceForQuestion(id);
+            currentSeqIndex = 0;
+            playNextInSequence();
+        }
+
+        window.buildSequenceForQuestion = function(id) {
+            currentSequence = [];
+            let sentArea = document.getElementById(`sent-area-${id}`);
+            let optsArea = document.getElementById(`opts-area-${id}`);
+            
+            let questionRow = document.getElementById(`q-${id}`);
+            let isExamMode = questionRow ? questionRow.closest('.questions-container').classList.contains('exam-mode') : false;
+            
+            let correctOptItem = null;
+            let correctSpeakText = "";
+
+            if(sentArea) {
+                sentArea.querySelectorAll('.word-group').forEach(w => {
+                    let speakText = w.getAttribute('data-speak');
+                    if (speakText) speakText = speakText.replace(/[\._]/g, '').trim();
+                    if(speakText) currentSequence.push({type: 'word', text: speakText, element: w});
+                });
+            }
+
+            if(optsArea) {
+                optsArea.querySelectorAll('.opt-item').forEach((optItem) => {
+                    let isCorrect = (optItem.getAttribute('data-correct') === 'true');
+                    let optWords = [];
+
+                    optItem.querySelectorAll('.word-group').forEach(w => {
+                        let speakText = w.getAttribute('data-speak');
+                        if (speakText) {
+                            speakText = speakText.replace(/[\._]/g, '').trim();
+                            if(speakText) {
+                                currentSequence.push({type: 'word', text: speakText, element: w, container: optItem});
+                                optWords.push(speakText);
+                            }
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correctOptItem = optItem;
+                        correctSpeakText = optWords.join(' ');
+                    }
+                });
+            }
+
+            if (!isExamMode && correctOptItem) {
+                currentSequence.push({ type: 'delay', delayMs: 2500, text: null });
+                currentSequence.push({ type: 'reveal_correct', text: "The correct answer is, " + correctSpeakText, element: correctOptItem });
+            }
+        };
+
+        window.playNextInSequence = function() {
+            if(!synth || isPaused || activeQuestionId === null) return; 
+
+            if (currentSeqIndex >= currentSequence.length) { 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                let btn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(btn) { 
+                    btn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    btn.classList.remove('playing', 'paused'); 
+                }
+                activeQuestionId = null;
+                
+                if (isAutoPlayingAll) {
+                    autoPlayCurrentIndex++;
+                    setTimeout(() => { playQuestionFromQueue(); }, 2000); 
+                }
+                return; 
+            }
+
+            let item = currentSequence[currentSeqIndex];
+
+            if (item.type === 'delay') {
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                setTimeout(() => {
+                    if (cancelForPause) { cancelForPause = false; return; }
+                    currentSeqIndex++;
+                    if(!isPaused) playNextInSequence();
+                }, item.delayMs);
+                return;
+            }
+
+            if (!item.text) {
+                currentSeqIndex++;
+                playNextInSequence();
+                return;
+            }
+
+            document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+
+            if (item.type === 'reveal_correct') {
+                if (item.element) {
+                    item.element.classList.add('selected', 'correct');
+                    let row = item.element.closest('.question-row');
+                    if(row) {
+                        row.classList.add('answered');
+                        let ansBox = row.querySelector('.answer-box');
+                        let btnAns = row.querySelector('.btn-answer');
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (btnAns) btnAns.innerHTML = '🙈 إخفاء الإجابة والشرح';
+                    }
+                }
+            } else if (item.element) {
+                item.element.classList.add('highlight'); 
+            }
+
+            let u = new SpeechSynthesisUtterance(item.text); u.lang = 'en-US'; u.rate = 0.85;
+            
+            u.onend = function() {
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence();
+            };
+            u.onerror = function() { 
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence(); 
+            };
+            synth.speak(u);
+        };
+
+        window.revealAnswer = function(id) {
+            let box = document.getElementById(`ans-box-${id}`); 
+            let btn = document.getElementById(`btn-ans-${id}`);
+            
+            if (box.style.display === 'none' || box.style.display === '') { 
+                box.style.display = 'block'; 
+                btn.innerHTML = '🙈 إخفاء الإجابة والشرح'; 
+            } else { 
+                box.style.display = 'none'; 
+                btn.innerHTML = '👁️ إظهار الإجابة والشرح'; 
+            }
+        };
+
+        window.showSectionResult = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+            let correctCount = 0; let answeredCount = 0; let totalCount = rows.length;
+            
+            rows.forEach(row => {
+                let selectedOpt = row.querySelector('.opt-item.selected');
+                if (selectedOpt) {
+                    answeredCount++;
+                    if(selectedOpt.getAttribute('data-correct') === 'true') correctCount++;
+                }
+            });
+            
+            let resEl = document.getElementById(`res-${key}`);
+            let msg = "";
+            if (answeredCount < totalCount) {
+                msg = `⚠️ يرجى مراجعة جميع الأسئلة، لقد أجبت على ${answeredCount} من ${totalCount}.<br> النتيجة الحالية: ${correctCount} / ${totalCount}`;
+            } else {
+                msg = `النتيجة النهائية: ${correctCount} / ${totalCount}<br>`;
+                if(correctCount === totalCount) msg += "🏆 أداء ممتاز! إجابات مثالية، أحسنت!";
+                else if(correctCount >= totalCount/2) msg += "🌟 عمل رائع! مستوى جميل واستمر في المراجعة!";
+                else msg += "💪 يمكنك تحقيق نتيجة أفضل، راجع الشرح وحاول مرة أخرى!";
+            }
+            resEl.innerHTML = msg;
+            resEl.style.display = "block";
+        };
+
+        buildApp();
+
+    } catch (e) {
+        document.body.innerHTML += '<div style="color:white; background:#e74c3c; padding:20px; font-size:18px; text-align:right; direction:rtl; margin-top:20px; border-radius:10px;"><b>خطأ برمجي:</b><br>' + e.message + '</div>';
+        console.error(e);
+    }
+})();
+</script>
+
+</body>
+</html>
