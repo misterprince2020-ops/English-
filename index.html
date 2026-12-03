@@ -1,126 +1,3382 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتبة الأستاذ حمادة التعليمية الشاملة</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; text-align: center; padding: 20px; margin: 0; direction: rtl; }
-        h1 { color: #2c3e50; margin-top: 15px; font-size: 28px; }
-        p { color: #555; font-size: 16px; margin-bottom: 30px; }
-        
-        /* الحاوية الكبرى للتصميم الأفقي */
-        .container { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-        
-        /* بطاقة كل مرحلة (أفقي متناسق) */
-        .category-card { background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 300px; padding: 15px; text-align: right; display: flex; flex-direction: column; }
-        
-        /* عناوين المراحل والألوان المميزة */
-        .section-title { font-size: 17px; font-weight: bold; margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; color: white; text-align: center; }
-        
-        .c-primary-early { background-color: #27ae60; }   /* أخضر: ابتدائي صفوف أولية */
-        .c-primary-upper { background-color: #16a085; }   /* أخضر فیروزي: ابتدائي صفوف عليا */
-        .c-middle-school { background-color: #d35400; }   /* برتقالي: متوسط */
-        .c-high-school { background-color: #c0392b; }     /* أحمر: ثانوي */
-        .c-university-school { background-color: #8e44ad; }/* بنفسجي: جامعي Unlock */
-        .c-step-school { background-color: #2980b9; }     /* أزرق: قسم STEP */
-        .c-general-school { background-color: #34495e; }  /* كحلي/رمادي: عام وقواعد */
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Phonics Studio Pro • Auto-Saved Permanent PDF Lists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- مكتبة قراءة ملفات PDF لاستخراج الكلمات تلقائياً -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --brand-green: #7CB518;
+      --brand-green-dark: #5c8a0e;
+      --auto-active: #059669;
+      --auto-active-dark: #047857;
+      --repeat-active: #d97706;
+      --repeat-active-dark: #b45309;
+      --navy-blue: #1e3a8a;
+      --text-black: #111827;
+      --muted-gray: #6b7280;
+      --bg-white: #ffffff;
+    }
 
-        /* حاوية الأزرار داخل كل بطاقة */
-        .button-group { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
-        
-        /* تصميم الأزرار الفردية */
-        .btn { display: block; width: 100%; padding: 10px; color: white; text-decoration: none; font-size: 15px; font-weight: bold; border-radius: 6px; text-align: center; transition: 0.2s; box-sizing: border-box; }
-        
-        .btn-p1 { background-color: #2ecc71; }
-        .btn-p2 { background-color: #1abc9c; }
-        .btn-mid { background-color: #f39c12; }
-        .btn-high { background-color: #e74c3c; }
-        .btn-uni { background-color: #9b59b6; }
-        .btn-step { background-color: #3498db; }
-        .btn-gen { background-color: #7f8c8d; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .btn:hover { opacity: 0.85; transform: translateY(-2px); }
-    </style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-white);
+      font-family: 'Andika', 'Nunito', sans-serif;
+      color: var(--text-black);
+    }
+
+    /* الشريط العلوي الأخضر */
+    .top-bar {
+      width: 100%;
+      height: 56px;
+      background: linear-gradient(90deg, #6da312 0%, #7CB518 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 30;
+      gap: 8px;
+    }
+
+    .top-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-left-actions::-webkit-scrollbar { display: none; }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: 20px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* زر الإيقاف والتشغيل الرئيسي */
+    .master-play-stop-btn {
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      border-width: 2px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .master-play-stop-btn.is-playing {
+      background: #dc2626;
+      border-color: #fecaca;
+      color: #ffffff;
+    }
+
+    .master-play-stop-btn.is-playing:hover {
+      background: #b91c1c;
+    }
+
+    .master-play-stop-btn.is-stopped {
+      background: #0284c7;
+      border-color: #bae6fd;
+      color: #ffffff;
+    }
+
+    .master-play-stop-btn.is-stopped:hover {
+      background: #0369a1;
+    }
+
+    .icon-btn.pdf-add-btn {
+      background: #1e3a8a;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .icon-btn.pdf-add-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .icon-btn.export-btn {
+      background: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .icon-btn.export-btn:hover {
+      background: #115e59;
+    }
+
+    .icon-btn.connected {
+      background: #14532d;
+      border-color: #86efac;
+    }
+
+    .icon-btn.mode-step {
+      background: #1e3a8a;
+      border-color: #93c5fd;
+    }
+
+    .icon-btn.projector-on {
+      background: #7c2d12;
+      border-color: #fdba74;
+    }
+
+    .voice-select {
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-family: 'Cairo', 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 155px;
+      outline: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .voice-select option {
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .header-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* شريط المجموعات والقوائم الدائمة */
+    .groups-bar {
+      width: 100%;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      position: relative;
+      z-index: 25;
+    }
+
+    .groups-bar::-webkit-scrollbar { display: none; }
+
+    .group-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 18px;
+      padding: 4px 12px;
+      font-family: 'Cairo', 'Nunito', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-chip:hover {
+      border-color: var(--brand-green);
+      color: var(--brand-green-dark);
+    }
+
+    .group-chip.add-pdf-chip {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e40af;
+    }
+
+    .group-chip.add-pdf-chip:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .group-chip.custom-pdf-chip {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .group-chip.active {
+      background: var(--brand-green);
+      color: #ffffff;
+      border-color: var(--brand-green-dark);
+    }
+
+    .chip-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.14);
+      font-size: 11px;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+
+    .chip-action.edit:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .chip-action.del:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* شريط كتابة أي كلمة إنجليزية */
+    .input-bar {
+      width: 100%;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 22;
+    }
+
+    .word-input {
+      flex: 1;
+      max-width: 520px;
+      height: 36px;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 0 16px;
+      font-family: 'Andika', 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .word-input:focus { border-color: var(--brand-green); }
+
+    .speak-input-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 20px;
+      border: none;
+      background: var(--brand-green);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(124, 181, 24, 0.28);
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .speak-input-btn:hover { background: var(--brand-green-dark); }
+    .speak-input-btn:active { transform: scale(0.95); }
+
+    /* إشعار عائم للحفظ التلقائي */
+    .toast-banner {
+      position: fixed;
+      top: 106px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #14532d;
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* منطقة العرض الرئيسية */
+    .stage {
+      width: 100%;
+      height: calc(100% - 144px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: none;
+      padding: 6px 16px;
+      user-select: none;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .stage:active { cursor: grabbing; }
+
+    /* شريط التحكم بالتكبير والإعادة */
+    .zoom-hud {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(248, 250, 252, 0.95);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 3px 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      z-index: 25;
+    }
+
+    .zoom-hud-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .zoom-hud-btn:hover { background: #cbd5e1; }
+    .zoom-hud-btn:active { transform: scale(0.9); }
+
+    .zoom-level-badge {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      padding: 0 6px;
+      cursor: pointer;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    /* الحاوية الموحدة التي تضم الصورة + الكلمة + الأزرار السفلية وتتحرك وتكبر معاً */
+    .zoomable-board {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      max-width: 100%;
+    }
+
+    .zoomable-board.interacting {
+      transition: none !important;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
+      max-width: 100%;
+    }
+
+    .card-wrapper.slide-out-left { transform: translateX(-85px); opacity: 0; }
+    .card-wrapper.slide-out-right { transform: translateX(85px); opacity: 0; }
+    .card-wrapper.slide-in-right { transform: translateX(85px); opacity: 0; transition: none; }
+    .card-wrapper.slide-in-left { transform: translateX(-85px); opacity: 0; transition: none; }
+
+    .group-badge {
+      font-family: 'Cairo', 'Nunito', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy-blue);
+      background: #e0e7ff;
+      padding: 3px 14px;
+      border-radius: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* إطار الصورة الحقيقية الجميلة أعلى الكلمة */
+    .media-slot {
+      width: 122px;
+      height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .speaker-btn {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 50%;
+      width: 78px;
+      height: 78px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, border-color 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .speaker-btn:active { transform: scale(0.9); }
+
+    .speaker-btn svg {
+      width: 40px;
+      height: 40px;
+      stroke: #1f2937;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .speaker-btn.playing {
+      border-color: var(--brand-green);
+      background: #f0fdf4;
+    }
+
+    .speaker-btn.playing svg {
+      stroke: var(--brand-green);
+      transform: scale(1.06);
+    }
+
+    /* بطاقة الصورة الحقيقية / الرسم الاحترافي */
+    .real-pic-card {
+      width: 118px;
+      height: 118px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: popPicture 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .real-pic-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .real-pic-card svg.hd-illustration {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes popPicture {
+      0% { transform: scale(0.45); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* حاوية الكلمة */
+    .word-stage-box {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 8px;
+      margin: 0 0 12px;
+      border-radius: 20px;
+    }
+
+    .arch-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .split-arch-path {
+      fill: none;
+      stroke: #111827;
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke 0.16s ease, stroke-width 0.16s ease;
+    }
+
+    .split-arch-path.active {
+      stroke: var(--brand-green);
+      stroke-width: 6.5;
+    }
+
+    .word-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(6px, 1.6vw, 16px);
+      flex-wrap: nowrap;
+      transform-origin: center center;
+    }
+
+    .letter-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+
+    .letter-unit:hover { background: rgba(124, 181, 24, 0.08); }
+
+    .letter-char {
+      font-family: 'Andika', 'Nunito', sans-serif;
+      font-size: var(--word-font-size, clamp(64px, 12vw, 120px));
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-black);
+      letter-spacing: -1px;
+      transition: color 0.14s ease, transform 0.14s ease;
+    }
+
+    .sound-dot {
+      width: clamp(14px, 2vw, 19px);
+      height: clamp(14px, 2vw, 19px);
+      border-radius: 50%;
+      background-color: var(--text-black);
+      margin-top: 8px;
+      transition: background-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .sound-dot.digraph-bar {
+      width: 86%;
+      min-width: 44px;
+      height: clamp(11px, 1.6vw, 15px);
+      border-radius: 999px;
+    }
+
+    .sound-dot.split-placeholder {
+      background-color: transparent;
+    }
+
+    /* تظليل الحرف المفرد باللون الأخضر أثناء نطق صوته */
+    .letter-unit.active .letter-char {
+      color: var(--brand-green);
+      transform: scale(1.08);
+    }
+
+    .letter-unit.active .sound-dot:not(.split-placeholder) {
+      background-color: var(--brand-green);
+      transform: scale(1.24);
+    }
+
+    /* تظليل الكلمة كلها باللون الأخضر مع حركة بوب (Pop) عند نطقها مدمجة */
+    .word-stage-box.whole-word-active .letter-char {
+      color: var(--brand-green) !important;
+    }
+
+    .word-stage-box.whole-word-active .sound-dot:not(.split-placeholder) {
+      background-color: var(--brand-green) !important;
+    }
+
+    .word-stage-box.whole-word-active .split-arch-path {
+      stroke: var(--brand-green) !important;
+      stroke-width: 6.5;
+    }
+
+    .word-row.whole-word-pop {
+      animation: wholeWordPop 0.44s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+    }
+
+    @keyframes wholeWordPop {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.15); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* أزرار التالي والتلقائي والتكرار والسابق تحت الكلمة مباشرة */
+    .bottom-nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill-btn {
+      min-width: 114px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 26px;
+      border: 2px solid transparent;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-pill-btn:active { transform: scale(0.95); }
+
+    .btn-next-main {
+      background-color: var(--brand-green);
+      color: #ffffff;
+      border-color: var(--brand-green-dark);
+    }
+
+    .btn-next-main:hover { background-color: var(--brand-green-dark); }
+
+    .btn-prev-main {
+      background-color: #ffffff;
+      color: var(--navy-blue);
+      border-color: #cbd5e1;
+    }
+
+    .btn-prev-main:hover {
+      background-color: #f1f5f9;
+      border-color: var(--navy-blue);
+    }
+
+    .btn-auto-main {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      min-width: 128px;
+    }
+
+    .btn-auto-main:hover { background-color: #dbeafe; }
+
+    .btn-auto-main.running {
+      background: linear-gradient(135deg, var(--auto-active) 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: var(--auto-active-dark);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 6px 14px rgba(5, 150, 105, 0.35);
+      animation: btnPulse 1.8s infinite ease-in-out;
+    }
+
+    .btn-repeat-main {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fcd34d;
+      min-width: 128px;
+    }
+
+    .btn-repeat-main:hover { background-color: #fef3c7; }
+
+    .btn-repeat-main.running {
+      background: linear-gradient(135deg, var(--repeat-active) 0%, #f59e0b 100%);
+      color: #ffffff;
+      border-color: var(--repeat-active-dark);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 6px 14px rgba(217, 119, 6, 0.35);
+      animation: btnPulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn-step-next {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #172554;
+      display: none;
+    }
+
+    .btn-step-next.visible { display: inline-flex; }
+
+    .counter-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted-gray);
+    }
+
+    .audio-badge {
+      position: fixed;
+      bottom: 8px;
+      right: 12px;
+      font-size: 11px;
+      color: #374151;
+      font-family: 'Cairo', sans-serif;
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      z-index: 20;
+    }
+
+    /* شاشة البداية */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.98);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .start-overlay.hidden { display: none; }
+
+    .action-btn {
+      background: var(--brand-green);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 19px;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(124, 181, 24, 0.32);
+      transition: transform 0.15s;
+      font-family: 'Cairo', 'Nunito', sans-serif;
+    }
+
+    .action-btn:active { transform: scale(0.96); }
+
+    .action-btn.primary-video {
+      background: #1e3a8a;
+      box-shadow: 0 8px 22px rgba(30, 58, 138, 0.32);
+    }
+
+    .action-btn.outline {
+      background: #f1f5f9;
+      color: #334155;
+      border: 2px solid #cbd5e1;
+      box-shadow: none;
+      font-size: 16px;
+      padding: 12px 24px;
+    }
+
+    .status-note {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      color: #374151;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      border-radius: 22px;
+      padding: 22px;
+      overflow-y: auto;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+    }
+
+    .ipa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .ipa-tile {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ipa-tile:hover, .ipa-tile:active {
+      border-color: var(--brand-green);
+      background: #f0fdf4;
+      transform: scale(1.04);
+    }
+
+    .ipa-sym {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+
+    .ipa-ex {
+      font-size: 11px;
+      color: #475569;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .pdf-form-group {
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pdf-form-group label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .pdf-text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Cairo', 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .pdf-text-input:focus { border-color: var(--brand-green); }
+
+    .pdf-words-area {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Andika', 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+    }
+
+    .pdf-words-area:focus { border-color: var(--brand-green); }
+  </style>
 </head>
 <body>
 
-    <h1>مكتبة الأستاذ حمادة التعليمية</h1>
-    <p>البوابـة المركزية الشاملة - اختر المرحلة أو القسم المطلوب:</p>
+  <video id="sourceVideo" preload="auto" playsinline style="display:none;"></video>
+  <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display:none;" />
+  <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" multiple style="display:none;" />
 
-    <div class="container">
-        
-        <!-- 1. الابتدائية - الصفوف الأولية -->
-        <div class="category-card">
-            <div class="section-title c-primary-early">ابتدائي: صفوف أولية</div>
-            <div class="button-group">
-                <a href="1primary.html" class="btn btn-p1">أول ابتدائي</a>
-                <a href="2primary.html" class="btn btn-p1">ثاني ابتدائي</a>
-                <a href="3primary.html" class="btn btn-p1">ثالث ابتدائي</a>
-            </div>
-        </div>
+  <!-- إشعار الحفظ الفوري للقوائم -->
+  <div class="toast-banner" id="toastBanner" dir="rtl">✅ تم حفظ القائمة في الأداة وتشغيلها تلقائياً!</div>
 
-        <!-- 2. الابتدائية - الصفوف العليا -->
-        <div class="category-card">
-            <div class="section-title c-primary-upper">ابتدائي: صفوف عليا</div>
-            <div class="button-group">
-                <a href="4primary.html" class="btn btn-p2">رابع ابتدائي</a>
-                <a href="5primary.html" class="btn btn-p2">خامس ابتدائي</a>
-                <a href="6primary.html" class="btn btn-p2">سادس ابتدائي</a>
-            </div>
-        </div>
+  <!-- شاشة البداية -->
+  <div class="start-overlay" id="startOverlay">
+    <div style="font-size: 62px;">📚🎙️</div>
+    <h1 style="font-size: 24px; color: #111827; font-family: 'Nunito', sans-serif;">Phonics Studio Pro • Permanent PDF Lists</h1>
+    <p class="status-note" id="overlayStatus" dir="rtl">
+      أي ملف <b>PDF</b> ترفعه من جهازك <b>يُحفظ تلقائياً في شريط القوائم</b> للأبد ويبدأ نطقه فوراً دون أي خطوات إضافية:
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px;">
+      <button class="action-btn primary-video" id="pickVideoBtn" dir="rtl">📁 ربط ملف الفيديو (video_1.mp4)</button>
+      <button class="action-btn outline" id="startBtn" dir="rtl">▶ ابدأ الآن</button>
+    </div>
+  </div>
 
-        <!-- 3. المرحلة المتوسطة -->
-        <div class="category-card">
-            <div class="section-title c-middle-school">المرحلة المتوسطة</div>
-            <div class="button-group">
-                <a href="1intermediate.html" class="btn btn-mid">أول متوسط</a>
-                <a href="2intermediate.html" class="btn btn-mid">ثاني متوسط</a>
-                <a href="3intermediate.html" class="btn btn-mid">ثالث متوسط</a>
-            </div>
-        </div>
+  <!-- الشريط العلوي الأخضر -->
+  <header class="top-bar">
+    <div class="top-left-actions">
+      <button class="icon-btn master-play-stop-btn is-stopped" id="masterPlayStopBtn" dir="rtl" title="إيقاف أو تشغيل القراءة بالكامل">
+        <span id="masterPlayStopIcon">▶</span>
+        <span id="masterPlayStopLabel">تشغيل</span>
+      </button>
 
-        <!-- 4. المرحلة الثانوية -->
-        <div class="category-card">
-            <div class="section-title c-high-school">المرحلة الثانوية</div>
-            <div class="button-group">
-                <a href="1secondary.html" class="btn btn-high">أول ثانوي</a>
-                <a href="2secondary.html" class="btn btn-high">ثاني ثانوي</a>
-                <a href="3secondary.html" class="btn btn-high">ثالث ثانوي</a>
-            </div>
-        </div>
+      <button class="icon-btn" id="restartBtn" title="العودة لأول كلمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
 
-        <!-- 5. المرحلة الجامعية (Unlock) -->
-        <div class="category-card">
-            <div class="section-title c-university-school">المرحلة الجامعية (Unlock)</div>
-            <div class="button-group">
-                <a href="unlock1.html" class="btn btn-uni">Unlock 1</a>
-                <a href="unlock2.html" class="btn btn-uni">Unlock 2</a>
-                <a href="unlock3.html" class="btn btn-uni">Unlock 3</a>
-            </div>
-        </div>
+      <!-- زر إضافة PDF المتجدد: يحفظ القائمة فوراً في الأداة ويشغلها -->
+      <button class="icon-btn pdf-add-btn" id="importPdfBtn" dir="rtl" title="اختر ملف PDF أو عدة ملفات وستُحفظ تلقائياً في شريط القوائم">
+        <span>📄</span>
+        <span>إضافة PDF</span>
+      </button>
 
-        <!-- 6. قسم اختبار STEP -->
-        <div class="category-card">
-            <div class="section-title c-step-school">قسم اختبار STEP</div>
-            <div class="button-group">
-                <a href="step-grammar.html" class="btn btn-step">Grammar (القواعد)</a>
-                <a href="step-writing.html" class="btn btn-step">Writing Analysis (التحليل الكتابي)</a>
-                <a href="step-reading.html" class="btn btn-step">Reading (القراءة)</a>
-                <a href="step-listening.html" class="btn btn-step">Listening (الاستماع)</a>
-            </div>
-        </div>
+      <!-- زر تصدير نسخة HTML مدمج بها كل قوائم الـ PDF التي أضفتها -->
+      <button class="icon-btn export-btn" id="exportHtmlBtn" dir="rtl" title="تنزيل نسخة HTML محدثة تحتوي على جميع قوائم الـ PDF المحفوظة لرفعها على GitHub أو فتحها في أي مكان">
+        <span>💾</span>
+        <span>تصدير بقوائمي</span>
+      </button>
 
-        <!-- 7. القسم العام وقواعد الصوتيات -->
-        <div class="category-card">
-            <div class="section-title c-general-school">قسم عام وقواعد الصوتيات</div>
-            <div class="button-group">
-                <a href="general-rules.html" class="btn btn-gen">قواعد عامة</a>
-                <a href="phonics-rules.html" class="btn btn-gen">قواعد الصوتيات (Phonics)</a>
-            </div>
-        </div>
+      <button class="icon-btn" id="topPickVideoBtn" dir="rtl">
+        <span>🎬</span>
+        <span id="topVideoLabel">ربط الفيديو</span>
+      </button>
 
+      <button class="icon-btn" id="projectorBtn" dir="rtl" title="تكبير البطاقة بالكامل للبروجيكتور">
+        <span>📺</span>
+        <span id="projectorLabel">تكبير للبروجيكتور</span>
+      </button>
+
+      <select id="voiceSelect" class="voice-select" title="اختر صوت الرجال الأمريكي من الجهاز">
+        <option value="">🎙️ US Male Voice</option>
+      </select>
+
+      <button class="icon-btn" id="modeToggleBtn" dir="rtl" title="التبديل بين القراءة العادية والقراءة خطوة بخطوة">
+        <span>🎯</span>
+        <span id="modeLabel">الوضع: عادي</span>
+      </button>
+
+      <button class="icon-btn" id="paceToggleBtn" dir="rtl" title="تغيير سرعة النطق">
+        <span>🐢</span>
+        <span id="paceLabel">السرعة: هادئة</span>
+      </button>
+
+      <button class="icon-btn" id="openIpaBtn" dir="rtl">
+        <span>🔤</span>
+        <span>الأصوات (66)</span>
+      </button>
     </div>
 
+    <div class="header-title">American Phonics</div>
+  </header>
+
+  <!-- شريط اختيار المجموعة + قوائم الـ PDF المحفوظة تلقائياً -->
+  <nav class="groups-bar" id="groupsBar" aria-label="Phonics Groups"></nav>
+
+  <!-- شريط كتابة أي كلمة إنجليزية -->
+  <div class="input-bar" dir="rtl">
+    <input
+      type="text"
+      id="wordInput"
+      class="word-input"
+      dir="ltr"
+      placeholder="Type any word(s)... e.g. book, bat, bit, bet, but, bake, bone, cube"
+      aria-label="Type any English word"
+    />
+    <button class="speak-input-btn" id="addWordBtn">🔊 انطق الكلمة</button>
+  </div>
+
+  <!-- منطقة العرض التفاعلية -->
+  <main class="stage" id="stage">
+    <div class="zoom-hud" title="كبّر بإصبعين وحرّك البطاقة بالكامل في جميع الاتجاهات">
+      <button type="button" class="zoom-hud-btn" id="zoomOutBtn" aria-label="تصغير">−</button>
+      <span class="zoom-level-badge" id="zoomLevelBadge" title="اضغط لإعادة الحجم والموضع الطبيعي 100%">100%</span>
+      <button type="button" class="zoom-hud-btn" id="zoomInBtn" aria-label="تكبير">+</button>
+    </div>
+
+    <div class="zoomable-board" id="zoomableBoard">
+      <div class="card-wrapper" id="cardWrapper">
+        <div class="group-badge" id="groupBadge">Page 1 • Short A (-at Family)</div>
+
+        <div class="media-slot" id="mediaSlot" title="اضغط للنطق">
+          <button class="speaker-btn" id="speakerBtn" aria-label="Play word sounds">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="word-stage-box" id="wordStageBox">
+          <svg class="arch-overlay" id="archOverlay"></svg>
+          <div class="word-row" id="wordRow"></div>
+        </div>
+
+        <div class="bottom-nav-controls" dir="rtl">
+          <button type="button" class="nav-pill-btn btn-next-main" id="nextBtn" title="الكلمة التالية">
+            <span>التالي</span>
+            <span>➔</span>
+          </button>
+
+          <button type="button" class="nav-pill-btn btn-auto-main" id="autoPlayBtn" title="تشغيل الانتقال والقراءة التلقائية للكلمات المتتالية">
+            <span id="autoIcon">⏭️</span>
+            <span id="autoLabel">التلقائي</span>
+          </button>
+
+          <button type="button" class="nav-pill-btn btn-repeat-main" id="repeatBtn" title="تكرار الكلمة الحالية بلا عدد معين حتى الإيقاف">
+            <span id="repeatIcon">🔄</span>
+            <span id="repeatLabel">تكرار</span>
+          </button>
+
+          <button type="button" class="nav-pill-btn btn-step-next" id="stepNextBtn" title="انطق الصوت التالي">
+            <span>الصوت التالي</span>
+            <span>🔊</span>
+          </button>
+
+          <button type="button" class="nav-pill-btn btn-prev-main" id="prevBtn" title="الكلمة السابقة">
+            <span>⬅</span>
+            <span>السابق</span>
+          </button>
+        </div>
+
+        <div class="counter-text" id="counterText">1 of 110</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audio-badge" id="audioStatus" dir="rtl">🇺🇸 صوت B (/b/) واضح + حفظ تلقائي لقوائم PDF</div>
+
+  <!-- نافذة تعديل قائمة محفوظة (اختيارية عند الضغط على ✏️) -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-sheet" dir="rtl">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:'Cairo',sans-serif; color:#0f172a;">✏️ تعديل القائمة المحفوظة</h3>
+        <button id="closePdfModalBtn" style="border:none; background:#e2e8f0; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="pdf-form-group">
+        <label for="pdfListTitleInput">اسم القائمة:</label>
+        <input type="text" id="pdfListTitleInput" class="pdf-text-input" />
+      </div>
+
+      <div class="pdf-form-group">
+        <label for="pdfWordsTextarea">الكلمات داخل القائمة (يمكنك الإضافة أو الحذف):</label>
+        <textarea id="pdfWordsTextarea" class="pdf-words-area" dir="ltr"></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+        <button type="button" id="savePdfListBtn" class="action-btn" style="font-size:16px; padding:10px 26px;">💾 حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة الأصوات -->
+  <div class="modal-backdrop" id="ipaModal">
+    <div class="modal-sheet" dir="rtl">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:'Cairo',sans-serif; color:#0f172a;">لوحة الأصوات (الـ R باللكنة الأمريكية + أصوات الفيديو)</h3>
+        <button id="closeIpaBtn" style="border:none; background:#e2e8f0; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div class="ipa-grid" id="ipaGrid" dir="ltr"></div>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // قوائم PDF المدمجة داخل الملف (تُحدّث تلقائياً عند الضغط على "تصدير بقوائمي")
+    const EMBEDDED_SAVED_PDF_GROUPS = [];
+
+    // =========================================================================
+    // 1. قاعدة البيانات الدائمة المزدوجة (IndexedDB + localStorage)
+    // =========================================================================
+    const DB_NAME = "PhonicsStudio_PermanentDB";
+    const STORE_VIDEO = "videoStore";
+    const STORE_IMAGES = "imageCacheStore";
+    const STORE_LISTS = "customPdfListsStore";
+    const VIDEO_KEY = "masterPhonicsVideo";
+    const LOCAL_LISTS_KEY = "PhonicsStudio_SavedLists_Permanent_v1";
+
+    function openAppDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_VIDEO)) db.createObjectStore(STORE_VIDEO);
+          if (!db.objectStoreNames.contains(STORE_IMAGES)) db.createObjectStore(STORE_IMAGES);
+          if (!db.objectStoreNames.contains(STORE_LISTS)) db.createObjectStore(STORE_LISTS, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(storeName, value, key = undefined) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readwrite");
+          const store = tx.objectStore(storeName);
+          if (key !== undefined) store.put(value, key);
+          else store.put(value);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
+    }
+
+    async function dbGet(storeName, key) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) { return null; }
+    }
+
+    async function dbGetAll(storeName) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (_) { return []; }
+    }
+
+    async function dbDelete(storeName, key) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
+    }
+
+    function mirrorListsToLocalStorage(groupsArray) {
+      try {
+        localStorage.setItem(LOCAL_LISTS_KEY, JSON.stringify(groupsArray));
+      } catch (_) {}
+    }
+
+    function readListsFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(LOCAL_LISTS_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) { return []; }
+    }
+
+    const toastBanner = document.getElementById("toastBanner");
+    let toastTimer = null;
+    function showToastMessage(msg, bgColor = "#14532d") {
+      toastBanner.textContent = msg;
+      toastBanner.style.background = bgColor;
+      toastBanner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 3200);
+    }
+
+    // =========================================================================
+    // 2. محرك الصور الحقيقية والرسوم الاحترافية لكل كلمة
+    // =========================================================================
+    const WIKI_IMAGE_TOPICS = {
+      bat: "Bat", cat: "Cat", fat: "Hamburger", hat: "Hat", mat: "Yoga_mat",
+      pat: "High_five", rat: "Rat", sat: "Chair", vat: "Barrel", wat: "Wat",
+      bit: "Jigsaw_puzzle", fit: "Physical_fitness", hit: "Baseball", kit: "Toolbox",
+      lit: "Candle", pit: "Hole", sit: "Armchair", wit: "Human_brain",
+      tit: "Great_tit", nit: "Magnifying_glass",
+      cot: "Camp_bed", dot: "Polka_dot", got: "Gift", hot: "Fire",
+      lot: "Parking_lot", not: "No_symbol", pot: "Cooking_pot", rot: "Compost",
+      tot: "Toddler", jot: "Handwriting",
+      bet: "Dice", get: "Handshake", jet: "Jet_aircraft", let: "Door",
+      met: "Greeting", net: "Fishing_net", pet: "Puppy", set: "Gear",
+      vet: "Veterinarian", wet: "Water_drop",
+      but: "Index_finger", cut: "Scissors", gut: "Human_digestive_system", hut: "Hut",
+      nut: "Nut_(fruit)", rut: "Dirt_road", cub: "Bear", hub: "Ferris_wheel",
+      rub: "Soap", sub: "Submarine_sandwich",
+      bake: "Baking", cake: "Cake", make: "Carpentry", take: "Hand",
+      lake: "Lake", fake: "Theatrical_mask", wake: "Alarm_clock", came: "Walking",
+      same: "Twins", name: "Name_tag",
+      dime: "Dime_(United_States_coin)", lime: "Lime_(fruit)", crime: "Police_car",
+      slime: "Slime_(toy)", grime: "Broom", nine: "9", pine: "Pine",
+      line: "Ruler", mine: "Mining", vine: "Grapevine",
+      feet: "Foot", meet: "Handshake", greet: "Wave_(gesture)", sweet: "Candy",
+      sheet: "Paper", deep: "Ocean", jeep: "Jeep", beep: "Megaphone",
+      weep: "Crying", sleep: "Sleep",
+      bone: "Bone", cone: "Ice_cream_cone", tone: "Musical_note", stone: "Rock_(geology)",
+      shone: "Sun", phone: "Smartphone", hole: "Hole", mole: "Mole_(animal)",
+      pole: "Flagpole", role: "Clapperboard",
+      cube: "Rubik's_Cube", tube: "Test_tube", lube: "Motor_oil", cute: "Rabbit",
+      mute: "Mute", flute: "Flute", brute: "Gorilla", chute: "Parachute",
+      huge: "Elephant", mule: "Mule",
+      car: "Car", star: "Star", park: "Park", her: "Woman",
+      bird: "Bird", girl: "Girl", turn: "Roundabout", fork: "Fork",
+      fair: "Ferris_wheel", ear: "Ear", hand: "Hand",
+      train: "Train", rain: "Rain", tree: "Tree", bee: "Bee",
+      moon: "Moon", spoon: "Spoon", book: "Book", cow: "Cattle",
+      owl: "Owl", boy: "Boy", toy: "Toy", shark: "Shark",
+      farm: "Farm", corn: "Maize", chair: "Chair", fish: "Fish",
+      ship: "Ship", duck: "Duck", king: "Crown", ring: "Ring_(jewellery)",
+      frog: "Frog", drum: "Drum", lamp: "Lamp", milk: "Milk",
+      apple: "Apple", house: "House", dog: "Dog", sun: "Sun"
+    };
+
+    const memoryImageUrls = new Map();
+    const pendingImageFetches = new Map();
+
+    function buildHDVectorIllustrationSVG(word, emojiFallback = "✨") {
+      const palettes = [
+        ["#dbeafe", "#93c5fd", "#1e3a8a"],
+        ["#dcfce7", "#86efac", "#14532d"],
+        ["#fef3c7", "#fcd34d", "#78350f"],
+        ["#fce7f3", "#f9a8d4", "#831843"],
+        ["#e0e7ff", "#a5b4fc", "#312e81"]
+      ];
+      let hash = 0;
+      for (let i = 0; i < word.length; i++) hash = (hash * 31 + word.charCodeAt(i)) | 0;
+      const [bg1, bg2, strokeCol] = palettes[Math.abs(hash) % palettes.length];
+
+      return `
+        <svg class="hd-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g_${word}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="120" height="120" rx="20" fill="url(#g_${word})"/>
+          <circle cx="96" cy="24" r="14" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="24" cy="96" r="18" fill="rgba(255,255,255,0.35)"/>
+          <text x="60" y="64" text-anchor="middle" dominant-baseline="central" font-size="64">${emojiFallback}</text>
+          <rect x="18" y="94" width="84" height="18" rx="9" fill="rgba(255,255,255,0.88)"/>
+          <text x="60" y="103" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="${strokeCol}">${word.toUpperCase()}</text>
+        </svg>
+      `;
+    }
+
+    async function fetchRealWordImageUrl(word) {
+      const clean = word.toLowerCase();
+      if (memoryImageUrls.has(clean)) return memoryImageUrls.get(clean);
+
+      const cachedBlob = await dbGet(STORE_IMAGES, clean);
+      if (cachedBlob) {
+        const objUrl = URL.createObjectURL(cachedBlob);
+        memoryImageUrls.set(clean, objUrl);
+        return objUrl;
+      }
+
+      if (pendingImageFetches.has(clean)) {
+        return pendingImageFetches.get(clean);
+      }
+
+      const task = (async () => {
+        try {
+          const topic = WIKI_IMAGE_TOPICS[clean] || (clean.charAt(0).toUpperCase() + clean.slice(1));
+          const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(topic)}&redirects=1&prop=pageimages&format=json&pithumbsize=420&origin=*`;
+          const resp = await fetch(apiUrl);
+          if (!resp.ok) return null;
+          const data = await resp.json();
+          const pages = data?.query?.pages || {};
+          const firstPage = Object.values(pages)[0];
+          const thumbUrl = firstPage?.thumbnail?.source;
+          if (!thumbUrl) return null;
+
+          const imgResp = await fetch(thumbUrl);
+          if (!imgResp.ok) return thumbUrl;
+          const imgBlob = await imgResp.blob();
+          await dbPut(STORE_IMAGES, imgBlob, clean);
+          const localUrl = URL.createObjectURL(imgBlob);
+          memoryImageUrls.set(clean, localUrl);
+          return localUrl;
+        } catch (_) {
+          return null;
+        } finally {
+          pendingImageFetches.delete(clean);
+        }
+      })();
+
+      pendingImageFetches.set(clean, task);
+      return task;
+    }
+
+    function showWordRealPicture(item) {
+      const clean = item.word.toLowerCase();
+      const cachedUrl = memoryImageUrls.get(clean);
+
+      if (cachedUrl) {
+        mediaSlot.innerHTML = `
+          <div class="real-pic-card">
+            <img src="${cachedUrl}" alt="${item.word}" />
+          </div>
+        `;
+        return;
+      }
+
+      mediaSlot.innerHTML = `
+        <div class="real-pic-card" id="picCard_${clean}">
+          ${buildHDVectorIllustrationSVG(item.word, item.emoji || "✨")}
+        </div>
+      `;
+
+      fetchRealWordImageUrl(clean).then((realUrl) => {
+        if (!realUrl) return;
+        const holder = document.getElementById(`picCard_${clean}`);
+        if (holder) {
+          const img = document.createElement("img");
+          img.src = realUrl;
+          img.alt = item.word;
+          img.onload = () => {
+            holder.innerHTML = "";
+            holder.appendChild(img);
+          };
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. محرك النطق الأمريكي لمقاطع حرف الـ R
+    // =========================================================================
+    const AMERICAN_R_UNITS = {
+      "ar":  { speak: "are",  rate: 0.62, label: "ar (/ɑr/ 🇺🇸)" },
+      "er":  { speak: "err",  rate: 0.62, label: "er (/ɝ/ 🇺🇸)" },
+      "ir":  { speak: "err",  rate: 0.62, label: "ir (/ɝ/ 🇺🇸)" },
+      "ur":  { speak: "err",  rate: 0.62, label: "ur (/ɝ/ 🇺🇸)" },
+      "or":  { speak: "or",   rate: 0.62, label: "or (/ɔr/ 🇺🇸)" },
+      "air": { speak: "air",  rate: 0.62, label: "air (/ɛr/ 🇺🇸)" },
+      "ear": { speak: "ear",  rate: 0.62, label: "ear (/ɪr/ 🇺🇸)" }
+    };
+
+    // =========================================================================
+    // 4. التوقيتات الدقيقة المراجعة من الفيديو (بما فيها توقيت b: 32.35 - 33.40)
+    // =========================================================================
+    const VIDEO_SOUND_CLIPS = {
+      "s":      { start: 0.65,   end: 1.85,   label: "s (/s/)" },
+      "a":      { start: 2.60,   end: 3.70,   label: "a (/æ/)" },
+      "t":      { start: 4.55,   end: 5.40,   label: "t (/t/)" },
+      "p":      { start: 6.25,   end: 7.35,   label: "p (/pʰ/)" },
+      "i":      { start: 8.55,   end: 9.50,   label: "i (/ɪ/)" },
+      "n":      { start: 10.45,  end: 11.50,  label: "n (/n/)" },
+      "m":      { start: 12.45,  end: 13.50,  label: "m (/m/)" },
+      "d":      { start: 14.50,  end: 15.35,  label: "d (/d/)" },
+      "g":      { start: 16.40,  end: 17.25,  label: "g (/ɡ/)" },
+      "o":      { start: 19.60,  end: 20.60,  label: "o (/ɑ/)" },
+      "c":      { start: 21.65,  end: 22.45,  label: "c (/k/)" },
+      "k":      { start: 23.55,  end: 24.35,  label: "k (/k/)" },
+      "e":      { start: 25.50,  end: 26.40,  label: "e (/ɛ/)" },
+      "u":      { start: 27.25,  end: 28.15,  label: "u (/ʌ/)" },
+      "r":      { start: 29.05,  end: 30.10,  label: "r (/r/)" },
+      "h":      { start: 31.05,  end: 31.90,  label: "h (/h/)" },
+      "b":      { start: 32.35,  end: 33.40,  label: "b (/b/)" },
+      "f":      { start: 34.50,  end: 35.50,  label: "f (/f/)" },
+      "l":      { start: 37.25,  end: 38.25,  label: "l (/l/)" },
+      "j":      { start: 39.10,  end: 40.00,  label: "j (/dʒ/)" },
+      "v":      { start: 40.90,  end: 41.85,  label: "v (/v/)" },
+      "w":      { start: 42.60,  end: 43.50,  label: "w (/w/)" },
+      "x":      { start: 44.05,  end: 44.95,  label: "x (/ks/)" },
+      "y":      { start: 45.35,  end: 46.20,  label: "y (/j/)" },
+      "z":      { start: 46.80,  end: 47.80,  label: "z (/z/)" },
+      "qu":     { start: 48.75,  end: 49.70,  label: "qu (/kw/)" },
+
+      "bb":     { start: 54.35,  end: 55.30,  label: "bb (/b/)" },
+      "dd":     { start: 55.85,  end: 56.70,  label: "dd" },
+      "ff":     { start: 57.15,  end: 58.20,  label: "ff" },
+      "gg":     { start: 58.90,  end: 59.75,  label: "gg" },
+      "ll":     { start: 60.45,  end: 61.45,  label: "ll" },
+      "mm":     { start: 61.95,  end: 63.00,  label: "mm" },
+      "nn":     { start: 63.55,  end: 64.55,  label: "nn" },
+      "pp":     { start: 66.65,  end: 67.75,  label: "pp (/pʰ/)" },
+      "rr":     { start: 68.35,  end: 69.40,  label: "rr" },
+      "ss":     { start: 70.45,  end: 71.50,  label: "ss" },
+      "tt":     { start: 72.50,  end: 73.35,  label: "tt" },
+      "zz":     { start: 74.35,  end: 75.40,  label: "zz" },
+      "ck":     { start: 75.75,  end: 76.60,  label: "ck (/k/)" },
+
+      "ch":     { start: 77.65,  end: 78.60,  label: "ch (/tʃ/)" },
+      "tch":    { start: 77.65,  end: 78.60,  label: "tch (/tʃ/)" },
+      "sh":     { start: 79.55,  end: 80.60,  label: "sh (/ʃ/)" },
+      "th_v":   { start: 81.30,  end: 82.30,  label: "th (/ð/)" },
+      "th":     { start: 82.90,  end: 83.90,  label: "th (/θ/)" },
+      "ng":     { start: 84.75,  end: 85.80,  label: "ng (/ŋ/)" },
+      "nk":     { start: 86.70,  end: 87.70,  label: "nk (/ŋk/)" },
+
+      "ai":     { start: 90.60,  end: 91.65,  label: "ai (/eɪ/)" },
+      "ee":     { start: 92.50,  end: 93.50,  label: "ee (/i/)" },
+      "igh":    { start: 94.20,  end: 95.25,  label: "igh (/aɪ/)" },
+      "oa":     { start: 95.80,  end: 96.85,  label: "oa (/oʊ/)" },
+      "oo":     { start: 97.50,  end: 98.55,  label: "oo (/u/)" },
+      "oo_s":   { start: 99.05,  end: 99.90,  label: "oo (/ʊ/)" },
+      "ow":     { start: 100.70, end: 101.70, label: "ow (/aʊ/)" },
+      "oi":     { start: 102.50, end: 103.50, label: "oi (/ɔɪ/)" },
+
+      "ar":     { start: 106.45, end: 107.50, label: "ar (/ɑr/ 🇺🇸)" },
+      "er":     { start: 108.10, end: 109.15, label: "er (/ɝ/ 🇺🇸)" },
+      "ir":     { start: 109.80, end: 110.85, label: "ir (/ɝ/ 🇺🇸)" },
+      "or":     { start: 111.60, end: 112.65, label: "or (/ɔr/ 🇺🇸)" },
+      "ur":     { start: 113.50, end: 114.55, label: "ur (/ɝ/ 🇺🇸)" },
+      "air":    { start: 115.25, end: 116.30, label: "air (/ɛr/ 🇺🇸)" },
+      "ear":    { start: 117.15, end: 118.20, label: "ear (/ɪr/ 🇺🇸)" },
+
+      "a_e":    { start: 121.95, end: 123.15, label: "a_e (/eɪ/)" },
+      "e_e":    { start: 123.95, end: 125.05, label: "e_e (/i/)" },
+      "i_e":    { start: 125.95, end: 127.05, label: "i_e (/aɪ/)" },
+      "o_e":    { start: 127.75, end: 128.95, label: "o_e (/oʊ/)" },
+      "u_e_oo": { start: 129.55, end: 130.75, label: "u_e (/u/)" },
+      "u_e_yu": { start: 131.25, end: 132.45, label: "u_e (/ju/)" },
+
+      "ay":     { start: 134.05, end: 135.10, label: "ay (/eɪ/)" },
+      "ea":     { start: 135.65, end: 136.70, label: "ea (/i/)" },
+      "ie":     { start: 137.35, end: 138.40, label: "ie (/aɪ/)" },
+      "ue_oo":  { start: 139.05, end: 140.10, label: "ue (/u/)" },
+      "ue_yu":  { start: 140.85, end: 141.90, label: "ue (/ju/)" },
+      "aw":     { start: 142.55, end: 143.60, label: "aw (/ɔ/)" },
+      "ou":     { start: 144.15, end: 145.20, label: "ou (/aʊ/)" },
+      "oy":     { start: 145.85, end: 146.90, label: "oy (/ɔɪ/)" },
+      "ew_oo":  { start: 148.85, end: 149.90, label: "ew (/u/)" },
+      "ew_yu":  { start: 150.65, end: 151.70, label: "ew (/ju/)" },
+      "oe":     { start: 152.45, end: 153.50, label: "oe (/oʊ/)" },
+      "au":     { start: 154.15, end: 155.20, label: "au (/ɔ/)" },
+      "wh":     { start: 155.85, end: 156.80, label: "wh (/w/)" },
+      "ph":     { start: 157.45, end: 158.50, label: "ph (/f/)" }
+    };
+
+    // =========================================================================
+    // 5. المجموعات الأساسية الـ 11 (110 كلمة)
+    // =========================================================================
+    const BASE_GROUPS = [
+      {
+        id: "short-a",
+        label: "1. Short A (-at)",
+        title: "Page 1 • Short A (-at Family)",
+        words: [
+          { word: "bat", units: ["b", "a", "t"], clips: ["b", "a", "t"], emoji: "🦇" },
+          { word: "cat", units: ["c", "a", "t"], clips: ["c", "a", "t"], emoji: "🐱" },
+          { word: "fat", units: ["f", "a", "t"], clips: ["f", "a", "t"], emoji: "🍔" },
+          { word: "hat", units: ["h", "a", "t"], clips: ["h", "a", "t"], emoji: "🎩" },
+          { word: "mat", units: ["m", "a", "t"], clips: ["m", "a", "t"], emoji: "🧘" },
+          { word: "pat", units: ["p", "a", "t"], clips: ["p", "a", "t"], emoji: "👋" },
+          { word: "rat", units: ["r", "a", "t"], clips: ["r", "a", "t"], emoji: "🐀" },
+          { word: "sat", units: ["s", "a", "t"], clips: ["s", "a", "t"], emoji: "🪑" },
+          { word: "vat", units: ["v", "a", "t"], clips: ["v", "a", "t"], emoji: "🪣" },
+          { word: "wat", units: ["w", "a", "t"], clips: ["w", "a", "t"], emoji: "🏛️" }
+        ]
+      },
+      {
+        id: "short-i",
+        label: "2. Short I (-it)",
+        title: "Page 2 • Short I (-it Family)",
+        words: [
+          { word: "bit", units: ["b", "i", "t"], clips: ["b", "i", "t"], emoji: "🧩" },
+          { word: "fit", units: ["f", "i", "t"], clips: ["f", "i", "t"], emoji: "💪" },
+          { word: "hit", units: ["h", "i", "t"], clips: ["h", "i", "t"], emoji: "⚾" },
+          { word: "kit", units: ["k", "i", "t"], clips: ["k", "i", "t"], emoji: "🧰" },
+          { word: "lit", units: ["l", "i", "t"], clips: ["l", "i", "t"], emoji: "🕯️" },
+          { word: "pit", units: ["p", "i", "t"], clips: ["p", "i", "t"], emoji: "🕳️" },
+          { word: "sit", units: ["s", "i", "t"], clips: ["s", "i", "t"], emoji: "💺" },
+          { word: "wit", units: ["w", "i", "t"], clips: ["w", "i", "t"], emoji: "🧠" },
+          { word: "tit", units: ["t", "i", "t"], clips: ["t", "i", "t"], emoji: "🐦" },
+          { word: "nit", units: ["n", "i", "t"], clips: ["n", "i", "t"], emoji: "🔍" }
+        ]
+      },
+      {
+        id: "short-o",
+        label: "3. Short O (-ot)",
+        title: "Page 3 • Short O (-ot Family)",
+        words: [
+          { word: "cot", units: ["c", "o", "t"], clips: ["c", "o", "t"], emoji: "🛏️" },
+          { word: "dot", units: ["d", "o", "t"], clips: ["d", "o", "t"], emoji: "⚫" },
+          { word: "got", units: ["g", "o", "t"], clips: ["g", "o", "t"], emoji: "🎁" },
+          { word: "hot", units: ["h", "o", "t"], clips: ["h", "o", "t"], emoji: "🔥" },
+          { word: "lot", units: ["l", "o", "t"], clips: ["l", "o", "t"], emoji: "📦" },
+          { word: "not", units: ["n", "o", "t"], clips: ["n", "o", "t"], emoji: "🚫" },
+          { word: "pot", units: ["p", "o", "t"], clips: ["p", "o", "t"], emoji: "🍲" },
+          { word: "rot", units: ["r", "o", "t"], clips: ["r", "o", "t"], emoji: "🍂" },
+          { word: "tot", units: ["t", "o", "t"], clips: ["t", "o", "t"], emoji: "👶" },
+          { word: "jot", units: ["j", "o", "t"], clips: ["j", "o", "t"], emoji: "✍️" }
+        ]
+      },
+      {
+        id: "short-e",
+        label: "4. Short E (-et)",
+        title: "Page 4 • Short E (-et Family)",
+        words: [
+          { word: "bet", units: ["b", "e", "t"], clips: ["b", "e", "t"], emoji: "🎲" },
+          { word: "get", units: ["g", "e", "t"], clips: ["g", "e", "t"], emoji: "🤲" },
+          { word: "jet", units: ["j", "e", "t"], clips: ["j", "e", "t"], emoji: "✈️" },
+          { word: "let", units: ["l", "e", "t"], clips: ["l", "e", "t"], emoji: "🚪" },
+          { word: "met", units: ["m", "e", "t"], clips: ["m", "e", "t"], emoji: "🤝" },
+          { word: "net", units: ["n", "e", "t"], clips: ["n", "e", "t"], emoji: "🥅" },
+          { word: "pet", units: ["p", "e", "t"], clips: ["p", "e", "t"], emoji: "🐶" },
+          { word: "set", units: ["s", "e", "t"], clips: ["s", "e", "t"], emoji: "⚙️" },
+          { word: "vet", units: ["v", "e", "t"], clips: ["v", "e", "t"], emoji: "🩺" },
+          { word: "wet", units: ["w", "e", "t"], clips: ["w", "e", "t"], emoji: "💧" }
+        ]
+      },
+      {
+        id: "short-u",
+        label: "5. Short U (-ut/-ub)",
+        title: "Page 5 • Short U (-ut & -ub Family)",
+        words: [
+          { word: "but", units: ["b", "u", "t"], clips: ["b", "u", "t"], emoji: "☝️" },
+          { word: "cut", units: ["c", "u", "t"], clips: ["c", "u", "t"], emoji: "✂️" },
+          { word: "gut", units: ["g", "u", "t"], clips: ["g", "u", "t"], emoji: "🫁" },
+          { word: "hut", units: ["h", "u", "t"], clips: ["h", "u", "t"], emoji: "🛖" },
+          { word: "nut", units: ["n", "u", "t"], clips: ["n", "u", "t"], emoji: "🥜" },
+          { word: "rut", units: ["r", "u", "t"], clips: ["r", "u", "t"], emoji: "🛤️" },
+          { word: "cub", units: ["c", "u", "b"], clips: ["c", "u", "b"], emoji: "🐻" },
+          { word: "hub", units: ["h", "u", "b"], clips: ["h", "u", "b"], emoji: "🎡" },
+          { word: "rub", units: ["r", "u", "b"], clips: ["r", "u", "b"], emoji: "🧼" },
+          { word: "sub", units: ["s", "u", "b"], clips: ["s", "u", "b"], emoji: "🥪" }
+        ]
+      },
+      {
+        id: "long-a",
+        label: "6. Long A (a⌒e)",
+        title: "Page 6 • Long A Split Digraph (a⌒e)",
+        words: [
+          { word: "bake", units: ["b", "a", "k", "e"], clips: ["b", "a_e", "k", null], splitPair: [1, 3], emoji: "🧁" },
+          { word: "cake", units: ["c", "a", "k", "e"], clips: ["c", "a_e", "k", null], splitPair: [1, 3], emoji: "🎂" },
+          { word: "make", units: ["m", "a", "k", "e"], clips: ["m", "a_e", "k", null], splitPair: [1, 3], emoji: "🛠️" },
+          { word: "take", units: ["t", "a", "k", "e"], clips: ["t", "a_e", "k", null], splitPair: [1, 3], emoji: "✋" },
+          { word: "lake", units: ["l", "a", "k", "e"], clips: ["l", "a_e", "k", null], splitPair: [1, 3], emoji: "🏞️" },
+          { word: "fake", units: ["f", "a", "k", "e"], clips: ["f", "a_e", "k", null], splitPair: [1, 3], emoji: "🎭" },
+          { word: "wake", units: ["w", "a", "k", "e"], clips: ["w", "a_e", "k", null], splitPair: [1, 3], emoji: "⏰" },
+          { word: "came", units: ["c", "a", "m", "e"], clips: ["c", "a_e", "m", null], splitPair: [1, 3], emoji: "🚶" },
+          { word: "same", units: ["s", "a", "m", "e"], clips: ["s", "a_e", "m", null], splitPair: [1, 3], emoji: "👯" },
+          { word: "name", units: ["n", "a", "m", "e"], clips: ["n", "a_e", "m", null], splitPair: [1, 3], emoji: "📛" }
+        ]
+      },
+      {
+        id: "long-i",
+        label: "7. Long I (i⌒e)",
+        title: "Page 7 • Long I Split Digraph (i⌒e)",
+        words: [
+          { word: "dime",  units: ["d", "i", "m", "e"],      clips: ["d", "i_e", "m", null],      splitPair: [1, 3], emoji: "🪙" },
+          { word: "lime",  units: ["l", "i", "m", "e"],      clips: ["l", "i_e", "m", null],      splitPair: [1, 3], emoji: "🍋" },
+          { word: "crime", units: ["c", "r", "i", "m", "e"], clips: ["c", "r", "i_e", "m", null], splitPair: [2, 4], emoji: "🚨" },
+          { word: "slime", units: ["s", "l", "i", "m", "e"], clips: ["s", "l", "i_e", "m", null], splitPair: [2, 4], emoji: "🟢" },
+          { word: "grime", units: ["g", "r", "i", "m", "e"], clips: ["g", "r", "i_e", "m", null], splitPair: [2, 4], emoji: "🧹" },
+          { word: "nine",  units: ["n", "i", "n", "e"],      clips: ["n", "i_e", "n", null],      splitPair: [1, 3], emoji: "9️⃣" },
+          { word: "pine",  units: ["p", "i", "n", "e"],      clips: ["p", "i_e", "n", null],      splitPair: [1, 3], emoji: "🌲" },
+          { word: "line",  units: ["l", "i", "n", "e"],      clips: ["l", "i_e", "n", null],      splitPair: [1, 3], emoji: "📏" },
+          { word: "mine",  units: ["m", "i", "n", "e"],      clips: ["m", "i_e", "n", null],      splitPair: [1, 3], emoji: "⛏️" },
+          { word: "vine",  units: ["v", "i", "n", "e"],      clips: ["v", "i_e", "n", null],      splitPair: [1, 3], emoji: "🍇" }
+        ]
+      },
+      {
+        id: "long-e",
+        label: "8. Long E (ee)",
+        title: "Page 8 • Long E Digraph (ee)",
+        words: [
+          { word: "feet",  units: ["f", "ee", "t"],      clips: ["f", "ee", "t"],      emoji: "🦶" },
+          { word: "meet",  units: ["m", "ee", "t"],      clips: ["m", "ee", "t"],      emoji: "🤝" },
+          { word: "greet", units: ["g", "r", "ee", "t"], clips: ["g", "r", "ee", "t"], emoji: "👋" },
+          { word: "sweet", units: ["s", "w", "ee", "t"], clips: ["s", "w", "ee", "t"], emoji: "🍬" },
+          { word: "sheet", units: ["sh", "ee", "t"],     clips: ["sh", "ee", "t"],     emoji: "📄" },
+          { word: "deep",  units: ["d", "ee", "p"],      clips: ["d", "ee", "p"],      emoji: "🌊" },
+          { word: "jeep",  units: ["j", "ee", "p"],      clips: ["j", "ee", "p"],      emoji: "🚙" },
+          { word: "beep",  units: ["b", "ee", "p"],      clips: ["b", "ee", "p"],      emoji: "📢" },
+          { word: "weep",  units: ["w", "ee", "p"],      clips: ["w", "ee", "p"],      emoji: "😢" },
+          { word: "sleep", units: ["s", "l", "ee", "p"], clips: ["s", "l", "ee", "p"], emoji: "😴" }
+        ]
+      },
+      {
+        id: "long-o",
+        label: "9. Long O (o⌒e)",
+        title: "Page 9 • Long O Split Digraph (o⌒e)",
+        words: [
+          { word: "bone",  units: ["b", "o", "n", "e"],      clips: ["b", "o_e", "n", null],      splitPair: [1, 3], emoji: "🦴" },
+          { word: "cone",  units: ["c", "o", "n", "e"],      clips: ["c", "o_e", "n", null],      splitPair: [1, 3], emoji: "🍦" },
+          { word: "tone",  units: ["t", "o", "n", "e"],      clips: ["t", "o_e", "n", null],      splitPair: [1, 3], emoji: "🎵" },
+          { word: "stone", units: ["s", "t", "o", "n", "e"], clips: ["s", "t", "o_e", "n", null], splitPair: [2, 4], emoji: "🪨" },
+          { word: "shone", units: ["sh", "o", "n", "e"],     clips: ["sh", "o_e", "n", null],     splitPair: [1, 3], emoji: "✨" },
+          { word: "phone", units: ["ph", "o", "n", "e"],     clips: ["ph", "o_e", "n", null],     splitPair: [1, 3], emoji: "📱" },
+          { word: "hole",  units: ["h", "o", "l", "e"],      clips: ["h", "o_e", "l", null],      splitPair: [1, 3], emoji: "🕳️" },
+          { word: "mole",  units: ["m", "o", "l", "e"],      clips: ["m", "o_e", "l", null],      splitPair: [1, 3], emoji: "🐹" },
+          { word: "pole",  units: ["p", "o", "l", "e"],      clips: ["p", "o_e", "l", null],      splitPair: [1, 3], emoji: "🚩" },
+          { word: "role",  units: ["r", "o", "l", "e"],      clips: ["r", "o_e", "l", null],      splitPair: [1, 3], emoji: "🎬" }
+        ]
+      },
+      {
+        id: "long-u",
+        label: "10. Long U (u⌒e)",
+        title: "Page 10 • Long U Split Digraph (u⌒e)",
+        words: [
+          { word: "cube",  units: ["c", "u", "b", "e"],      clips: ["c", "u_e_yu", "b", null],      splitPair: [1, 3], emoji: "🧊" },
+          { word: "tube",  units: ["t", "u", "b", "e"],      clips: ["t", "u_e_oo", "b", null],      splitPair: [1, 3], emoji: "🧪" },
+          { word: "lube",  units: ["l", "u", "b", "e"],      clips: ["l", "u_e_oo", "b", null],      splitPair: [1, 3], emoji: "🛢️" },
+          { word: "cute",  units: ["c", "u", "t", "e"],      clips: ["c", "u_e_yu", "t", null],      splitPair: [1, 3], emoji: "🐰" },
+          { word: "mute",  units: ["m", "u", "t", "e"],      clips: ["m", "u_e_yu", "t", null],      splitPair: [1, 3], emoji: "🔇" },
+          { word: "flute", units: ["f", "l", "u", "t", "e"], clips: ["f", "l", "u_e_oo", "t", null], splitPair: [2, 4], emoji: "🪈" },
+          { word: "brute", units: ["b", "r", "u", "t", "e"], clips: ["b", "r", "u_e_oo", "t", null], splitPair: [2, 4], emoji: "🦍" },
+          { word: "chute", units: ["ch", "u", "t", "e"],     clips: ["sh", "u_e_oo", "t", null],     splitPair: [1, 3], emoji: "🪂" },
+          { word: "huge",  units: ["h", "u", "g", "e"],      clips: ["h", "u_e_yu", "j", null],      splitPair: [1, 3], emoji: "🐘" },
+          { word: "mule",  units: ["m", "u", "l", "e"],      clips: ["m", "u_e_yu", "l", null],      splitPair: [1, 3], emoji: "🫏" }
+        ]
+      },
+      {
+        id: "american-r",
+        label: "11. American R (ar/er/or) 🇺🇸",
+        title: "Bonus • Rhotic American R (ar, er, ir, ur, or, air, ear)",
+        words: [
+          { word: "car",  units: ["c", "ar"],      clips: ["c", "ar"],      emoji: "🚗" },
+          { word: "star", units: ["s", "t", "ar"], clips: ["s", "t", "ar"], emoji: "⭐" },
+          { word: "park", units: ["p", "ar", "k"], clips: ["p", "ar", "k"], emoji: "🏞️" },
+          { word: "her",  units: ["h", "er"],      clips: ["h", "er"],      emoji: "👩" },
+          { word: "bird", units: ["b", "ir", "d"], clips: ["b", "ir", "d"], emoji: "🐦" },
+          { word: "girl", units: ["g", "ir", "l"], clips: ["g", "ir", "l"], emoji: "👧" },
+          { word: "turn", units: ["t", "ur", "n"], clips: ["t", "ur", "n"], emoji: "🔄" },
+          { word: "fork", units: ["f", "or", "k"], clips: ["f", "or", "k"], emoji: "🍴" },
+          { word: "fair", units: ["f", "air"],     clips: ["f", "air"],     emoji: "🎡" },
+          { word: "ear",  units: ["ear"],          clips: ["ear"],          emoji: "👂" }
+        ]
+      }
+    ];
+
+    const BASE_ALL_WORDS = BASE_GROUPS.flatMap(g =>
+      g.words.map(w => ({ ...w, groupTitle: g.title }))
+    );
+
+    const WORD_LOOKUP = new Map(BASE_ALL_WORDS.map(item => [item.word, item]));
+
+    // =========================================================================
+    // 6. محلل ذكي لأي كلمة إنجليزية
+    // =========================================================================
+    function analyzeEnglishWord(rawWord, customGroupTitle = "Custom Word") {
+      const clean = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+      if (!clean) return null;
+
+      if (WORD_LOOKUP.has(clean)) {
+        const found = WORD_LOOKUP.get(clean);
+        return {
+          word: found.word,
+          units: [...found.units],
+          clips: [...found.clips],
+          splitPair: found.splitPair ? [...found.splitPair] : null,
+          emoji: found.emoji,
+          groupTitle: customGroupTitle !== "Custom Word" ? customGroupTitle : found.groupTitle
+        };
+      }
+
+      const units = [];
+      const clips = [];
+      let splitPair = null;
+      const n = clean.length;
+      const isVowel = (ch) => "aeiouy".includes(ch);
+      let i = 0;
+
+      const hasMagicE =
+        n >= 4 &&
+        clean.endsWith("e") &&
+        !clean.endsWith("ee") &&
+        !clean.endsWith("le") &&
+        !clean.endsWith("re") &&
+        !isVowel(clean[n - 2]) &&
+        "aeiou".includes(clean[n - 3]) &&
+        (n - 4 < 0 || !isVowel(clean[n - 4]));
+
+      while (i < n) {
+        const rest = clean.slice(i);
+
+        if (rest.startsWith("tch")) { units.push("tch"); clips.push("tch"); i += 3; continue; }
+        if (rest.startsWith("igh")) { units.push("igh"); clips.push("igh"); i += 3; continue; }
+        if (rest.startsWith("air") || rest.startsWith("are")) { units.push(rest.slice(0, 3)); clips.push("air"); i += 3; continue; }
+        if (rest.startsWith("ear") || rest.startsWith("eer")) { units.push(rest.slice(0, 3)); clips.push("ear"); i += 3; continue; }
+
+        if (rest.startsWith("ch")) { units.push("ch"); clips.push("ch"); i += 2; continue; }
+        if (rest.startsWith("sh")) { units.push("sh"); clips.push("sh"); i += 2; continue; }
+        if (rest.startsWith("th")) { units.push("th"); clips.push(i === 0 && ["the","this","that","them","they","there","their"].includes(clean) ? "th_v" : "th"); i += 2; continue; }
+        if (rest.startsWith("ph")) { units.push("ph"); clips.push("ph"); i += 2; continue; }
+        if (rest.startsWith("wh")) { units.push("wh"); clips.push("wh"); i += 2; continue; }
+        if (rest.startsWith("ck")) { units.push("ck"); clips.push("ck"); i += 2; continue; }
+        if (rest.startsWith("ng")) { units.push("ng"); clips.push("ng"); i += 2; continue; }
+        if (rest.startsWith("nk")) { units.push("nk"); clips.push("nk"); i += 2; continue; }
+        if (rest.startsWith("qu")) { units.push("qu"); clips.push("qu"); i += 2; continue; }
+
+        if (rest.startsWith("ai")) { units.push("ai"); clips.push("ai"); i += 2; continue; }
+        if (rest.startsWith("ay")) { units.push("ay"); clips.push("ay"); i += 2; continue; }
+        if (rest.startsWith("ee")) { units.push("ee"); clips.push("ee"); i += 2; continue; }
+        if (rest.startsWith("ea")) { units.push("ea"); clips.push("ea"); i += 2; continue; }
+        if (rest.startsWith("ie")) { units.push("ie"); clips.push("ie"); i += 2; continue; }
+        if (rest.startsWith("oa")) { units.push("oa"); clips.push("oa"); i += 2; continue; }
+        if (rest.startsWith("oe")) { units.push("oe"); clips.push("oe"); i += 2; continue; }
+        if (rest.startsWith("oo")) {
+          const nextCh = clean[i + 2] || "";
+          units.push("oo"); clips.push("kd".includes(nextCh) ? "oo_s" : "oo"); i += 2; continue;
+        }
+        if (rest.startsWith("ou")) { units.push("ou"); clips.push("ou"); i += 2; continue; }
+        if (rest.startsWith("ow")) { units.push("ow"); clips.push(rest === "ow" || rest === "own" ? "oa" : "ow"); i += 2; continue; }
+        if (rest.startsWith("oi")) { units.push("oi"); clips.push("oi"); i += 2; continue; }
+        if (rest.startsWith("oy")) { units.push("oy"); clips.push("oy"); i += 2; continue; }
+        if (rest.startsWith("au")) { units.push("au"); clips.push("au"); i += 2; continue; }
+        if (rest.startsWith("aw")) { units.push("aw"); clips.push("aw"); i += 2; continue; }
+        if (rest.startsWith("ue")) { units.push("ue"); clips.push("ue_oo"); i += 2; continue; }
+        if (rest.startsWith("ew")) { units.push("ew"); clips.push("ew_oo"); i += 2; continue; }
+
+        if (rest.startsWith("ar")) { units.push("ar"); clips.push("ar"); i += 2; continue; }
+        if (rest.startsWith("er")) { units.push("er"); clips.push("er"); i += 2; continue; }
+        if (rest.startsWith("ir")) { units.push("ir"); clips.push("ir"); i += 2; continue; }
+        if (rest.startsWith("or")) { units.push("or"); clips.push("or"); i += 2; continue; }
+        if (rest.startsWith("ur")) { units.push("ur"); clips.push("ur"); i += 2; continue; }
+
+        if (i + 1 < n && clean[i] === clean[i + 1] && VIDEO_SOUND_CLIPS[clean[i] + clean[i]]) {
+          const dbl = clean[i] + clean[i];
+          units.push(dbl); clips.push(dbl); i += 2; continue;
+        }
+
+        const ch = clean[i];
+        const next = clean[i + 1] || "";
+
+        if (i === n - 1 && ch === "e" && hasMagicE) {
+          const endIdx = units.length;
+          units.push("e");
+          clips.push(null);
+          if (splitPair) splitPair[1] = endIdx;
+          i++;
+          continue;
+        }
+
+        if (hasMagicE && i === n - 3 && "aeiou".includes(ch)) {
+          const prevC = clean[i - 1] || "";
+          const uClip = "cmh".includes(prevC) ? "u_e_yu" : "u_e_oo";
+          const splitMap = { a: "a_e", e: "e_e", i: "i_e", o: "o_e", u: uClip };
+          splitPair = [units.length, -1];
+          units.push(ch);
+          clips.push(splitMap[ch]);
+          i++;
+          continue;
+        }
+
+        if (ch === "c" && "eiy".includes(next)) { units.push("c"); clips.push("s"); i++; continue; }
+        if (ch === "g" && "ey".includes(next) && i > 0) { units.push("g"); clips.push("j"); i++; continue; }
+
+        units.push(ch);
+        clips.push(VIDEO_SOUND_CLIPS[ch] ? ch : "u");
+        i++;
+      }
+
+      const customEmojis = { hand: "✋", sand: "🏖️", band: "🎸", land: "🌍", stand: "🧍", fast: "⚡", jump: "🦘", milk: "🥛", lamp: "💡", tent: "⛺", frog: "🐸", drum: "🥁", swim: "🏊", stop: "🛑", clap: "👏", flag: "🚩", crab: "🦀", nest: "🪺", desk: "🪑", gift: "🎁", king: "👑", ring: "💍", song: "🎶", duck: "🦆", sock: "🧦", clock: "🕒", ship: "🚢", shop: "🏪", fish: "🐟", dish: "🍽️", rich: "💰", chin: "🧔", chop: "🪓", bath: "🛁", path: "🛤️", moth: "🦋", rain: "🌧️", train: "🚆", tail: "🐕", snail: "🐌", boat: "⛵", coat: "🧥", goat: "🐐", soap: "🧼", road: "🛣️", tree: "🌳", bee: "🐝", seed: "🌱", moon: "🌙", spoon: "🥄", boot: "👢", food: "🍔", book: "📘", foot: "🦶", cook: "👨‍🍳", wood: "🪵", cow: "🐄", owl: "🦉", town: "🏘️", brown: "🤎", coin: "🪙", oil: "🛢️", boil: "♨️", boy: "👦", toy: "🧸", joy: "😄", shark: "🦈", farm: "🚜", barn: "🏚️", corn: "🌽", horn: "📯", storm: "⛈️", nurse: "👩‍⚕️", purse: "👛", church: "⛪", shirt: "👕", skirt: "👗", dirt: "🌱", chair: "🪑", hair: "💇", stair: "🪜", bear: "🐻", pear: "🍐", tear: "😢", apple: "🍎", house: "🏠", dog: "🐶", sun: "☀️" };
+
+      return {
+        word: clean,
+        units,
+        clips,
+        splitPair,
+        emoji: customEmojis[clean] || "📘",
+        groupTitle: customGroupTitle
+      };
+    }
+
+    // =========================================================================
+    // 7. اختيار صوت الرجال الأمريكي (en-US Male) من الجهاز نفسه
+    // =========================================================================
+    const voiceSelect = document.getElementById("voiceSelect");
+    let selectedMaleVoiceURI = "";
+
+    function getDeviceVoicesSorted() {
+      if (!("speechSynthesis" in window)) return [];
+      const all = window.speechSynthesis.getVoices() || [];
+      return all.filter(v => /^en/i.test(v.lang));
+    }
+
+    function detectBestUSMaleVoice(voices) {
+      if (!voices || voices.length === 0) return null;
+
+      const isMaleName = (name) =>
+        /#male|male|guy|david|mark|andrew|christopher|matthew|alex|daniel|aaron|brian|eric|steffan|roger|iom|tpd|tpf/i.test(name) &&
+        !/female/i.test(name);
+
+      return (
+        voices.find(v => /en-US/i.test(v.lang) && isMaleName(v.name)) ||
+        voices.find(v => /^en/i.test(v.lang) && isMaleName(v.name)) ||
+        voices.find(v => /en-US/i.test(v.lang) && !/female|samantha|aria|jenny|zira|victoria|libby|sonia/i.test(v.name)) ||
+        voices.find(v => /en-US/i.test(v.lang)) ||
+        voices[0]
+      );
+    }
+
+    function populateMaleVoiceSelector() {
+      const voices = getDeviceVoicesSorted();
+      if (voices.length === 0) return;
+
+      const best = detectBestUSMaleVoice(voices);
+      if (!selectedMaleVoiceURI && best) {
+        selectedMaleVoiceURI = best.voiceURI;
+      }
+
+      voiceSelect.innerHTML = "";
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        const shortName = v.name.replace(/Microsoft |Google |Android /gi, "");
+        opt.textContent = `🎙️ ${shortName} (${v.lang})`;
+        if (v.voiceURI === selectedMaleVoiceURI) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      selectedMaleVoiceURI = voiceSelect.value;
+      const item = wordList[currentIndex];
+      if (item) speakFullWordWithMaleDeviceVoice(item.word);
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => populateMaleVoiceSelector();
+      populateMaleVoiceSelector();
+    }
+
+    function getActiveMaleVoice() {
+      const voices = getDeviceVoicesSorted();
+      if (voices.length === 0) return null;
+      return voices.find(v => v.voiceURI === selectedMaleVoiceURI) || detectBestUSMaleVoice(voices);
+    }
+
+    function speakAmericanMaleTTS(text, rate = 0.84) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) {
+          setTimeout(resolve, 480);
+          return;
+        }
+
+        const wasSpeaking = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        if (wasSpeaking) window.speechSynthesis.cancel();
+
+        setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.volume = 1.0;
+          utter.rate = rate;
+
+          const voice = getActiveMaleVoice();
+          if (voice) {
+            utter.voice = voice;
+            const looksFemale = /female|samantha|aria|jenny|zira|victoria|libby|sonia/i.test(voice.name);
+            utter.pitch = looksFemale ? 0.78 : 0.96;
+          } else {
+            utter.pitch = 0.92;
+          }
+
+          let settled = false;
+          const done = () => {
+            if (!settled) {
+              settled = true;
+              resolve();
+            }
+          };
+
+          utter.onend = done;
+          utter.onerror = done;
+          setTimeout(done, 1900);
+
+          window.speechSynthesis.speak(utter);
+        }, wasSpeaking ? 30 : 0);
+      });
+    }
+
+    function speakFullWordWithMaleDeviceVoice(word) {
+      return speakAmericanMaleTTS(word, 0.85);
+    }
+
+    // =========================================================================
+    // 8. محرك الصوت الاحترافي: صوت B (/b/) و P (/pʰ/) وجميع الأصوات الـ 66
+    // =========================================================================
+    let audioCtx = null;
+    let decodedVideoBuffer = null;
+    let videoElementReady = false;
+    let interPhonemeGapMs = 520;
+    const activeBufferSources = new Set();
+
+    const sourceVideo = document.getElementById("sourceVideo");
+    const videoFileInput = document.getElementById("videoFileInput");
+    const startOverlay = document.getElementById("startOverlay");
+    const overlayStatus = document.getElementById("overlayStatus");
+    const pickVideoBtn = document.getElementById("pickVideoBtn");
+    const topPickVideoBtn = document.getElementById("topPickVideoBtn");
+    const topVideoLabel = document.getElementById("topVideoLabel");
+    const startBtn = document.getElementById("startBtn");
+    const audioStatus = document.getElementById("audioStatus");
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function stopAllActiveAudioImmediately() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      try {
+        sourceVideo.pause();
+      } catch (_) {}
+      activeBufferSources.forEach((src) => {
+        try { src.stop(); } catch (_) {}
+      });
+      activeBufferSources.clear();
+    }
+
+    function playCrispVoicedBSound(durationSec = 0.36) {
+      return new Promise((resolve) => {
+        ensureAudioContext();
+        const ctx = audioCtx;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(118, now);
+        osc.frequency.linearRampToValueAtTime(136, now + 0.11);
+        osc.frequency.linearRampToValueAtTime(116, now + durationSec);
+
+        const warmth = ctx.createBiquadFilter();
+        warmth.type = "lowpass";
+        warmth.frequency.setValueAtTime(520, now);
+        warmth.frequency.linearRampToValueAtTime(2800, now + 0.12);
+        osc.connect(warmth);
+
+        const voiceGain = ctx.createGain();
+        voiceGain.gain.setValueAtTime(0.01, now);
+        voiceGain.gain.linearRampToValueAtTime(0.55, now + 0.025);
+        voiceGain.gain.setValueAtTime(0.68, now + 0.12);
+        voiceGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+        const formants = [
+          { s: 230, e: 490, q: 4.5, g: 1.2 },
+          { s: 820, e: 1420, q: 6.0, g: 0.75 },
+          { s: 2150, e: 2420, q: 7.0, g: 0.35 }
+        ];
+
+        formants.forEach((f) => {
+          const bpf = ctx.createBiquadFilter();
+          bpf.type = "bandpass";
+          bpf.frequency.setValueAtTime(f.s, now);
+          bpf.frequency.linearRampToValueAtTime(f.e, now + durationSec);
+          bpf.Q.value = f.q;
+          const fg = ctx.createGain();
+          fg.gain.value = f.g;
+          warmth.connect(bpf);
+          bpf.connect(fg);
+          fg.connect(voiceGain);
+        });
+
+        voiceGain.connect(ctx.destination);
+
+        const burstLen = Math.floor(ctx.sampleRate * 0.09);
+        const burstBuf = ctx.createBuffer(1, burstLen, ctx.sampleRate);
+        const bData = burstBuf.getChannelData(0);
+        for (let k = 0; k < burstLen; k++) bData[k] = Math.random() * 2 - 1;
+
+        const burstSrc = ctx.createBufferSource();
+        burstSrc.buffer = burstBuf;
+        const burstFilter = ctx.createBiquadFilter();
+        burstFilter.type = "bandpass";
+        burstFilter.frequency.value = 680;
+        burstFilter.Q.value = 1.3;
+
+        const burstGain = ctx.createGain();
+        burstGain.gain.setValueAtTime(1.15, now + 0.085);
+        burstGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+        burstSrc.connect(burstFilter);
+        burstFilter.connect(burstGain);
+        burstGain.connect(ctx.destination);
+
+        activeBufferSources.add(osc);
+        activeBufferSources.add(burstSrc);
+
+        osc.start(now);
+        osc.stop(now + durationSec);
+        burstSrc.start(now + 0.085);
+        burstSrc.stop(now + 0.175);
+
+        osc.onended = () => {
+          activeBufferSources.delete(osc);
+          activeBufferSources.delete(burstSrc);
+          resolve();
+        };
+      });
+    }
+
+    function playCrispAspiratedPSound(durationSec = 0.34) {
+      return new Promise((resolve) => {
+        ensureAudioContext();
+        const ctx = audioCtx;
+        const now = ctx.currentTime;
+
+        const len = Math.floor(ctx.sampleRate * durationSec);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let k = 0; k < len; k++) data[k] = Math.random() * 2 - 1;
+
+        const burstSrc = ctx.createBufferSource();
+        burstSrc.buffer = buf;
+        const burstFilter = ctx.createBiquadFilter();
+        burstFilter.type = "bandpass";
+        burstFilter.frequency.value = 780;
+        burstFilter.Q.value = 1.2;
+
+        const burstGain = ctx.createGain();
+        burstGain.gain.setValueAtTime(1.35, now);
+        burstGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+        burstSrc.connect(burstFilter);
+        burstFilter.connect(burstGain);
+        burstGain.connect(ctx.destination);
+
+        const aspSrc = ctx.createBufferSource();
+        aspSrc.buffer = buf;
+        const aspFilter = ctx.createBiquadFilter();
+        aspFilter.type = "bandpass";
+        aspFilter.frequency.value = 1650;
+        aspFilter.Q.value = 0.9;
+
+        const aspGain = ctx.createGain();
+        aspGain.gain.setValueAtTime(0.001, now + 0.03);
+        aspGain.gain.linearRampToValueAtTime(0.62, now + 0.07);
+        aspGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+        aspSrc.connect(aspFilter);
+        aspFilter.connect(aspGain);
+        aspGain.connect(ctx.destination);
+
+        activeBufferSources.add(burstSrc);
+        activeBufferSources.add(aspSrc);
+
+        burstSrc.start(now);
+        burstSrc.stop(now + 0.12);
+        aspSrc.start(now + 0.03);
+        aspSrc.stop(now + durationSec);
+
+        aspSrc.onended = () => {
+          activeBufferSources.delete(burstSrc);
+          activeBufferSources.delete(aspSrc);
+          resolve();
+        };
+      });
+    }
+
+    function playBuiltInClipFallback(clipKey) {
+      const carrierMap = {
+        s: "sss", a: "aah", t: "t", i: "ih", n: "nnn", m: "mmm", d: "duh", g: "guh",
+        o: "ah", c: "k", k: "k", ck: "k", e: "eh", u: "uh", r: "rrr", h: "hhh",
+        f: "fff", l: "lll", j: "juh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz", qu: "kw",
+        dd: "duh", ff: "fff", gg: "guh", ll: "lll", mm: "mmm", nn: "nnn", rr: "rrr", ss: "sss", tt: "t", zz: "zzz",
+        ch: "ch", tch: "ch", sh: "shh", th_v: "th", th: "th", ng: "ng", nk: "nk",
+        ai: "ay", ay: "ay", a_e: "ay", ee: "eee", ea: "eee", e_e: "eee",
+        igh: "eye", ie: "eye", i_e: "eye", oa: "oh", oe: "oh", o_e: "oh",
+        oo: "oooh", ue_oo: "oooh", ew_oo: "oooh", u_e_oo: "oooh", oo_s: "ooh",
+        u_e_yu: "you", ue_yu: "you", ew_yu: "you",
+        ow: "ow", ou: "ow", oi: "oy", oy: "oy", aw: "aw", au: "aw", wh: "wuh", ph: "fff"
+      };
+      const text = carrierMap[clipKey] || clipKey;
+      return speakAmericanMaleTTS(text, 0.68);
+    }
+
+    function markVideoConnected(labelText) {
+      topPickVideoBtn.classList.add("connected");
+      topVideoLabel.textContent = "الفيديو محفوظ ✓";
+      audioStatus.style.background = "#dcfce7";
+      audioStatus.style.color = "#14532d";
+      audioStatus.textContent = labelText;
+      overlayStatus.innerHTML = `<span style="color:#15803d;font-weight:bold;">✅ الفيديو مربوط وقوائم الـ PDF تُحفظ تلقائياً!</span> اضغط «ابدأ الآن».`;
+    }
+
+    async function attachVideoBlob(blob, displayName = "video_1.mp4") {
+      ensureAudioContext();
+      const blobUrl = URL.createObjectURL(blob);
+      sourceVideo.src = blobUrl;
+      sourceVideo.muted = false;
+      sourceVideo.volume = 1.0;
+
+      await new Promise((res) => {
+        sourceVideo.onloadedmetadata = () => {
+          videoElementReady = true;
+          res();
+        };
+        sourceVideo.onerror = () => res();
+      });
+
+      try {
+        const arr = await blob.arrayBuffer();
+        decodedVideoBuffer = await audioCtx.decodeAudioData(arr);
+      } catch (_) {}
+
+      markVideoConnected(`🇺🇸 صوت B (/b/) + ${displayName}`);
+    }
+
+    async function initVideoStorageAndAutoLoad() {
+      const candidates = [
+        "video_1.mp4",
+        "Screen_Recording_٢٠٢٦١٢٠٣_١٠٥٧١٩_The Phonics App.mp4",
+        "The Phonics App.mp4"
+      ];
+      for (const name of candidates) {
+        try {
+          const resp = await fetch(name);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            await dbPut(STORE_VIDEO, blob, VIDEO_KEY);
+            await attachVideoBlob(blob, name);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      const savedBlob = await dbGet(STORE_VIDEO, VIDEO_KEY);
+      if (savedBlob) {
+        await attachVideoBlob(savedBlob, "ذاكرة التطبيق الدائمة ✓");
+      }
+    }
+
+    pickVideoBtn.addEventListener("click", () => videoFileInput.click());
+    topPickVideoBtn.addEventListener("click", () => videoFileInput.click());
+
+    videoFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      overlayStatus.textContent = "جاري حفظ الفيديو وتفعيل النطق...";
+      await dbPut(STORE_VIDEO, file, VIDEO_KEY);
+      await attachVideoBlob(file, file.name);
+
+      if (startOverlay.classList.contains("hidden")) {
+        playFullSequence();
+      }
+    });
+
+    function playClipFromAudioBuffer(clip, boostGain = 1.8, noFadeIn = false) {
+      return new Promise((resolve) => {
+        ensureAudioContext();
+        const duration = Math.max(0.28, clip.end - clip.start);
+        const src = audioCtx.createBufferSource();
+        src.buffer = decodedVideoBuffer;
+
+        const gain = audioCtx.createGain();
+        const now = audioCtx.currentTime;
+        if (noFadeIn) {
+          gain.gain.setValueAtTime(boostGain, now);
+        } else {
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(boostGain, now + 0.012);
+        }
+        gain.gain.setValueAtTime(boostGain, now + duration - 0.02);
+        gain.gain.linearRampToValueAtTime(0.001, now + duration);
+
+        src.connect(gain);
+        gain.connect(audioCtx.destination);
+        activeBufferSources.add(src);
+        src.start(now, clip.start, duration);
+        src.onended = () => {
+          activeBufferSources.delete(src);
+          resolve();
+        };
+      });
+    }
+
+    function playClipFromVideoElement(clip) {
+      return new Promise((resolve) => {
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          sourceVideo.pause();
+          resolve();
+        };
+
+        sourceVideo.muted = false;
+        sourceVideo.volume = 1.0;
+        sourceVideo.currentTime = Math.max(0.01, clip.start);
+        sourceVideo.play().then(() => {
+          const checkTime = () => {
+            if (finished) return;
+            if (sourceVideo.currentTime >= clip.end || sourceVideo.paused) finish();
+            else requestAnimationFrame(checkTime);
+          };
+          requestAnimationFrame(checkTime);
+          setTimeout(finish, (clip.end - clip.start) * 1000 + 250);
+        }).catch(() => finish());
+      });
+    }
+
+    async function speakClipKey(clipKey) {
+      if (!clipKey) return;
+
+      if (clipKey === "b" || clipKey === "bb") {
+        const clip = VIDEO_SOUND_CLIPS[clipKey];
+        if (decodedVideoBuffer && clip) {
+          await playClipFromAudioBuffer(clip, 2.85, true);
+        } else if (videoElementReady && clip) {
+          await playClipFromVideoElement(clip);
+        } else {
+          await playCrispVoicedBSound(0.38);
+        }
+        return;
+      }
+
+      if (clipKey === "p" || clipKey === "pp") {
+        const clip = VIDEO_SOUND_CLIPS[clipKey];
+        if (decodedVideoBuffer && clip) {
+          await Promise.all([
+            playClipFromAudioBuffer(clip, 2.8, true),
+            playCrispAspiratedPSound(0.36)
+          ]);
+        } else if (videoElementReady && clip) {
+          await Promise.all([
+            playClipFromVideoElement(clip),
+            playCrispAspiratedPSound(0.36)
+          ]);
+        } else {
+          await playCrispAspiratedPSound(0.38);
+        }
+        return;
+      }
+
+      if (AMERICAN_R_UNITS[clipKey]) {
+        const rCfg = AMERICAN_R_UNITS[clipKey];
+        await speakAmericanMaleTTS(rCfg.speak, rCfg.rate);
+        return;
+      }
+
+      const clip = VIDEO_SOUND_CLIPS[clipKey];
+      if (!clip) return;
+
+      const isPlosive = ["t", "tt", "k", "c", "ck", "d", "dd", "g", "gg"].includes(clipKey);
+      if (decodedVideoBuffer) {
+        await playClipFromAudioBuffer(clip, isPlosive ? 2.4 : 1.75, isPlosive);
+        return;
+      }
+      if (videoElementReady) {
+        await playClipFromVideoElement(clip);
+        return;
+      }
+
+      await playBuiltInClipFallback(clipKey);
+    }
+
+    // =========================================================================
+    // 9. زر الإيقاف والتشغيل الرئيسي (Master Play / Stop Control)
+    // =========================================================================
+    const masterPlayStopBtn = document.getElementById("masterPlayStopBtn");
+    const masterPlayStopIcon = document.getElementById("masterPlayStopIcon");
+    const masterPlayStopLabel = document.getElementById("masterPlayStopLabel");
+
+    let isSystemPlaying = false;
+
+    function updateMasterPlayStopUI(playing) {
+      isSystemPlaying = playing;
+      if (playing) {
+        masterPlayStopBtn.classList.remove("is-stopped");
+        masterPlayStopBtn.classList.add("is-playing");
+        masterPlayStopIcon.textContent = "⏸";
+        masterPlayStopLabel.textContent = "إيقاف";
+      } else {
+        masterPlayStopBtn.classList.remove("is-playing");
+        masterPlayStopBtn.classList.add("is-stopped");
+        masterPlayStopIcon.textContent = "▶";
+        masterPlayStopLabel.textContent = "تشغيل";
+      }
+    }
+
+    function stopEverythingNow() {
+      sequenceToken++;
+      setAutoAdvance(false);
+      setInfiniteRepeat(false);
+      stopAllActiveAudioImmediately();
+      clearHighlights();
+      showSpeakerIcon(false);
+      updateMasterPlayStopUI(false);
+    }
+
+    masterPlayStopBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isSystemPlaying) {
+        stopEverythingNow();
+      } else {
+        if (isStepMode) {
+          advanceOneStep();
+        } else {
+          playFullSequence();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 10. نظام التكبير والتحريك الموحد للوحة كاملة
+    // =========================================================================
+    const stage = document.getElementById("stage");
+    const zoomableBoard = document.getElementById("zoomableBoard");
+    const wordStageBox = document.getElementById("wordStageBox");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const zoomLevelBadge = document.getElementById("zoomLevelBadge");
+    const projectorBtn = document.getElementById("projectorBtn");
+    const projectorLabel = document.getElementById("projectorLabel");
+
+    let currentZoomScale = 1.0;
+    let panX = 0;
+    let panY = 0;
+    const MIN_ZOOM = 0.85;
+    const MAX_ZOOM = 3.5;
+
+    function getOptimalProjectorScale() {
+      const naturalW = zoomableBoard.offsetWidth || 420;
+      const targetW = window.innerWidth * 0.88;
+      const computed = targetW / naturalW;
+      return Math.max(1.38, Math.min(2.15, Number(computed.toFixed(2))));
+    }
+
+    function applyBoardTransform(newScale, newPanX = panX, newPanY = panY, isInteractingNow = false) {
+      currentZoomScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(newScale.toFixed(2))));
+
+      if (Math.abs(currentZoomScale - 1.0) < 0.03 && Math.abs(newPanX) < 12 && Math.abs(newPanY) < 12) {
+        currentZoomScale = 1.0;
+        panX = 0;
+        panY = 0;
+      } else {
+        const maxPanX = Math.max(220, window.innerWidth * 0.7);
+        const maxPanY = Math.max(200, window.innerHeight * 0.65);
+        panX = Math.max(-maxPanX, Math.min(maxPanX, newPanX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, newPanY));
+      }
+
+      if (isInteractingNow) {
+        zoomableBoard.classList.add("interacting");
+      } else {
+        zoomableBoard.classList.remove("interacting");
+      }
+
+      zoomableBoard.style.transform = `translate(${panX}px, ${panY}px) scale(${currentZoomScale})`;
+
+      const pct = Math.round(currentZoomScale * 100);
+      zoomLevelBadge.textContent = `${pct}%`;
+
+      if (currentZoomScale > 1.05 || Math.abs(panX) > 4 || Math.abs(panY) > 4) {
+        projectorBtn.classList.add("projector-on");
+        projectorLabel.textContent = `إعادة الحجم (${pct}%)`;
+      } else {
+        projectorBtn.classList.remove("projector-on");
+        projectorLabel.textContent = "تكبير للبروجيكتور";
+      }
+    }
+
+    function resetBoardZoomAndPan() {
+      applyBoardTransform(1.0, 0, 0, false);
+    }
+
+    function toggleGiantProjectorZoom() {
+      if (currentZoomScale > 1.12 || Math.abs(panX) > 10 || Math.abs(panY) > 10) {
+        resetBoardZoomAndPan();
+      } else {
+        applyBoardTransform(getOptimalProjectorScale(), 0, 0, false);
+      }
+    }
+
+    projectorBtn.addEventListener("click", () => toggleGiantProjectorZoom());
+    zoomInBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyBoardTransform(currentZoomScale + 0.25, panX, panY, false);
+    });
+    zoomOutBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyBoardTransform(currentZoomScale - 0.25, panX, panY, false);
+    });
+    zoomLevelBadge.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetBoardZoomAndPan();
+    });
+
+    let initialPinchDist = null;
+    let initialPinchScale = 1.0;
+    let lastPinchMidX = 0;
+    let lastPinchMidY = 0;
+    let isPinchGestureActive = false;
+
+    let singleTouchStartX = 0;
+    let singleTouchStartY = 0;
+    let singleTouchStartPanX = 0;
+    let singleTouchStartPanY = 0;
+    let isSingleTouchPanning = false;
+    let wasDraggedRecently = false;
+
+    function getTouchDistance(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    function getTouchMidpoint(t1, t2) {
+      return {
+        x: (t1.clientX + t2.clientX) / 2,
+        y: (t1.clientY + t2.clientY) / 2
+      };
+    }
+
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        isPinchGestureActive = true;
+        isSingleTouchPanning = false;
+        initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
+        initialPinchScale = currentZoomScale;
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        lastPinchMidX = mid.x;
+        lastPinchMidY = mid.y;
+      } else if (e.touches.length === 1) {
+        if (e.target.closest("button") || e.target.closest(".zoom-hud")) return;
+        isSingleTouchPanning = true;
+        singleTouchStartX = e.touches[0].clientX;
+        singleTouchStartY = e.touches[0].clientY;
+        singleTouchStartPanX = panX;
+        singleTouchStartPanY = panY;
+      }
+    }, { passive: true });
+
+    stage.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && initialPinchDist) {
+        e.preventDefault();
+        const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+        const ratio = currentDist / initialPinchDist;
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        const dx = mid.x - lastPinchMidX;
+        const dy = mid.y - lastPinchMidY;
+        lastPinchMidX = mid.x;
+        lastPinchMidY = mid.y;
+        applyBoardTransform(initialPinchScale * ratio, panX + dx, panY + dy, true);
+      } else if (e.touches.length === 1 && isSingleTouchPanning) {
+        const dx = e.touches[0].clientX - singleTouchStartX;
+        const dy = e.touches[0].clientY - singleTouchStartY;
+        if (Math.hypot(dx, dy) > 8) {
+          e.preventDefault();
+          wasDraggedRecently = true;
+          applyBoardTransform(currentZoomScale, singleTouchStartPanX + dx, singleTouchStartPanY + dy, true);
+        }
+      }
+    }, { passive: false });
+
+    stage.addEventListener("touchend", (e) => {
+      if (e.touches.length < 2 && isPinchGestureActive) {
+        initialPinchDist = null;
+        zoomableBoard.classList.remove("interacting");
+        setTimeout(() => { isPinchGestureActive = false; }, 140);
+      }
+      if (e.touches.length === 0 && isSingleTouchPanning) {
+        isSingleTouchPanning = false;
+        zoomableBoard.classList.remove("interacting");
+        setTimeout(() => { wasDraggedRecently = false; }, 160);
+      }
+    });
+
+    let pointerStartX = null;
+    let pointerStartY = null;
+    let pointerStartPanX = 0;
+    let pointerStartPanY = 0;
+    let isMousePanning = false;
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || isPinchGestureActive) return;
+      if (e.target.closest("button") || e.target.closest(".zoom-hud")) return;
+
+      pointerStartX = e.clientX;
+      pointerStartY = e.clientY;
+      pointerStartPanX = panX;
+      pointerStartPanY = panY;
+      isMousePanning = true;
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || !isMousePanning || pointerStartX === null) return;
+      const dx = e.clientX - pointerStartX;
+      const dy = e.clientY - pointerStartY;
+      if (Math.hypot(dx, dy) > 6) {
+        wasDraggedRecently = true;
+        applyBoardTransform(currentZoomScale, pointerStartPanX + dx, pointerStartPanY + dy, true);
+      }
+    });
+
+    stage.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch") return;
+      if (isMousePanning) {
+        isMousePanning = false;
+        pointerStartX = null;
+        zoomableBoard.classList.remove("interacting");
+        setTimeout(() => { wasDraggedRecently = false; }, 160);
+      }
+    });
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      applyBoardTransform(currentZoomScale + delta, panX, panY, false);
+    }, { passive: false });
+
+    // =========================================================================
+    // 11. الاستيراد الفوري والحفظ التلقائي الدائم لملفات الـ PDF + التصدير المدمج
+    // =========================================================================
+    const importPdfBtn = document.getElementById("importPdfBtn");
+    const exportHtmlBtn = document.getElementById("exportHtmlBtn");
+    const pdfFileInput = document.getElementById("pdfFileInput");
+    const pdfModal = document.getElementById("pdfModal");
+    const closePdfModalBtn = document.getElementById("closePdfModalBtn");
+    const pdfListTitleInput = document.getElementById("pdfListTitleInput");
+    const pdfWordsTextarea = document.getElementById("pdfWordsTextarea");
+    const savePdfListBtn = document.getElementById("savePdfListBtn");
+
+    let customPdfGroups = [];
+    let editingGroupId = null;
+
+    function filterExtractedEnglishWords(rawText) {
+      const stopHeaders = new Set([
+        "page", "family", "short", "long", "unit", "lesson", "grade",
+        "words", "word", "phonics", "english", "read", "reading", "list"
+      ]);
+
+      const matches = rawText.match(/[A-Za-z]{2,20}/g) || [];
+      const uniqueOrdered = [];
+      const seen = new Set();
+
+      for (const token of matches) {
+        const lower = token.toLowerCase();
+        if (stopHeaders.has(lower)) continue;
+        if (!seen.has(lower)) {
+          seen.add(lower);
+          uniqueOrdered.push(lower);
+        }
+      }
+      return uniqueOrdered;
+    }
+
+    async function extractWordsFromPDFFile(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      let fullText = "";
+
+      if (window.pdfjsLib) {
+        try {
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+            const page = await pdfDoc.getPage(pageNum);
+            const content = await page.getTextContent();
+            const pageStr = content.items.map(item => item.str).join(" ");
+            fullText += " " + pageStr;
+          }
+        } catch (_) {}
+      }
+
+      if (!fullText.trim()) {
+        const decoder = new TextDecoder("latin1");
+        const rawPdf = decoder.decode(new Uint8Array(arrayBuffer));
+        const parenMatches = rawPdf.match(/\(([A-Za-z\s\-]{2,})\)/g) || [];
+        fullText = parenMatches.map(s => s.slice(1, -1)).join(" ");
+      }
+
+      return filterExtractedEnglishWords(fullText);
+    }
+
+    async function persistAllCustomGroups() {
+      mirrorListsToLocalStorage(customPdfGroups);
+      for (const grp of customPdfGroups) {
+        await dbPut(STORE_LISTS, grp);
+      }
+    }
+
+    importPdfBtn.addEventListener("click", () => pdfFileInput.click());
+
+    // بمجرد اختيار ملف PDF (أو عدة ملفات) تُحفظ القائمة تلقائياً في الأداة وتعمل فوراً!
+    pdfFileInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      pdfFileInput.value = "";
+
+      showToastMessage("⏳ جاري استخراج الكلمات وحفظ القائمة تلقائياً...", "#1e3a8a");
+
+      let lastCreatedGroup = null;
+      let totalAddedWords = 0;
+
+      for (const file of files) {
+        const baseName = file.name.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim() || "قائمة PDF";
+        const words = await extractWordsFromPDFFile(file);
+        const parsedWords = words.map(w => analyzeEnglishWord(w, baseName)).filter(Boolean);
+
+        if (parsedWords.length === 0) continue;
+
+        const newGroup = {
+          id: "pdf_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          titleName: baseName,
+          label: `📄 ${baseName} (${parsedWords.length})`,
+          title: `📄 ${baseName} • ${parsedWords.length} Words`,
+          isCustomPdf: true,
+          words: parsedWords
+        };
+
+        customPdfGroups.push(newGroup);
+        lastCreatedGroup = newGroup;
+        totalAddedWords += parsedWords.length;
+      }
+
+      if (!lastCreatedGroup) {
+        // فتح نافذة الإدخال اليدوي فقط إذا كان الـ PDF عبارة عن صور ممسوحة ضوئياً بلا نص
+        editingGroupId = null;
+        pdfListTitleInput.value = "قائمة جديدة";
+        pdfWordsTextarea.value = "";
+        pdfModal.classList.add("open");
+        showToastMessage("⚠️ هذا الـ PDF صور بدون نص؛ الصق الكلمات هنا لحفظها", "#b45309");
+        return;
+      }
+
+      await persistAllCustomGroups();
+      renderGroupChips();
+
+      // تشغيل القائمة المضافة تلقائياً على الفور
+      selectGroup(lastCreatedGroup.id, true);
+      showToastMessage(`✅ تم حفظ "${lastCreatedGroup.titleName}" (${totalAddedWords} كلمة) في قوائمك الدائمة!`);
+    });
+
+    function openEditGroupModal(grp) {
+      editingGroupId = grp.id;
+      pdfListTitleInput.value = grp.titleName || grp.label.replace(/^📄\s*/, "").replace(/\s*\(\d+\)$/, "");
+      pdfWordsTextarea.value = grp.words.map(w => w.word).join(", ");
+      pdfModal.classList.add("open");
+    }
+
+    closePdfModalBtn.addEventListener("click", () => pdfModal.classList.remove("open"));
+    pdfModal.addEventListener("click", (e) => { if (e.target === pdfModal) pdfModal.classList.remove("open"); });
+
+    savePdfListBtn.addEventListener("click", async () => {
+      const titleName = pdfListTitleInput.value.trim() || "قائمة محفوظة";
+      const rawWords = pdfWordsTextarea.value.trim();
+      const tokens = rawWords.split(/[\s,،;\n\r]+/).map(w => w.trim()).filter(Boolean);
+      const parsedWords = tokens.map(t => analyzeEnglishWord(t, titleName)).filter(Boolean);
+
+      if (parsedWords.length === 0) {
+        alert("يرجى إدخال كلمة إنجليزية واحدة على الأقل.");
+        return;
+      }
+
+      if (editingGroupId) {
+        const idx = customPdfGroups.findIndex(g => g.id === editingGroupId);
+        if (idx !== -1) {
+          customPdfGroups[idx] = {
+            ...customPdfGroups[idx],
+            titleName,
+            label: `📄 ${titleName} (${parsedWords.length})`,
+            title: `📄 ${titleName} • ${parsedWords.length} Words`,
+            words: parsedWords
+          };
+          await persistAllCustomGroups();
+          pdfModal.classList.remove("open");
+          selectGroup(editingGroupId, true);
+          showToastMessage(`✅ تم تحديث وحفظ قائمة "${titleName}"!`);
+          return;
+        }
+      }
+
+      const newGroup = {
+        id: "pdf_" + Date.now(),
+        titleName,
+        label: `📄 ${titleName} (${parsedWords.length})`,
+        title: `📄 ${titleName} • ${parsedWords.length} Words`,
+        isCustomPdf: true,
+        words: parsedWords
+      };
+
+      customPdfGroups.push(newGroup);
+      await persistAllCustomGroups();
+      pdfModal.classList.remove("open");
+      selectGroup(newGroup.id, true);
+      showToastMessage(`✅ تم حفظ قائمة "${titleName}" في قوائمك الدائمة!`);
+    });
+
+    // تصدير نسخة HTML قائمة بذاتها تحتوي على جميع قوائم الـ PDF المضافة بداخلها
+    exportHtmlBtn.addEventListener("click", () => {
+      const currentHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(customPdfGroups);
+      const updatedHtml = currentHtml.replace(
+        /const EMBEDDED_SAVED_PDF_GROUPS = \[[\s\S]*?\];/,
+        `const EMBEDDED_SAVED_PDF_GROUPS = ${serialized};`
+      );
+
+      const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToastMessage(`💾 تم تصدير index.html مدمجاً به (${customPdfGroups.length}) قائمة PDF دائمة!`);
+    });
+
+    async function loadSavedCustomPdfLists() {
+      const fromDb = await dbGetAll(STORE_LISTS);
+      const fromLs = readListsFromLocalStorage();
+
+      // دمج القوائم من المصادر الثلاثة (المدمجة في الملف + IndexedDB + localStorage) دون تكرار
+      const mergedMap = new Map();
+      [...EMBEDDED_SAVED_PDF_GROUPS, ...fromLs, ...fromDb].forEach((grp) => {
+        if (grp && grp.id && Array.isArray(grp.words) && grp.words.length > 0) {
+          mergedMap.set(grp.id, grp);
+        }
+      });
+
+      customPdfGroups = Array.from(mergedMap.values());
+      if (customPdfGroups.length > 0) {
+        await persistAllCustomGroups();
+      }
+      renderGroupChips();
+    }
+
+    // =========================================================================
+    // 12. إدارة القوائم + زر «التلقائي» + زر «تكرار» + إضاءة الكلمة كاملة
+    // =========================================================================
+    let wordList = [...BASE_ALL_WORDS];
+    let activeGroupId = "all";
+    let currentIndex = 0;
+    let sequenceToken = 0;
+    let isStepMode = false;
+    let isAutoAdvance = false;
+    let isInfiniteRepeat = false;
+    let currentStepPointer = 0;
+
+    const groupsBar = document.getElementById("groupsBar");
+    const groupBadge = document.getElementById("groupBadge");
+    const wordInput = document.getElementById("wordInput");
+    const addWordBtn = document.getElementById("addWordBtn");
+    const cardWrapper = document.getElementById("cardWrapper");
+    const mediaSlot = document.getElementById("mediaSlot");
+    const archOverlay = document.getElementById("archOverlay");
+    const wordRow = document.getElementById("wordRow");
+    const counterText = document.getElementById("counterText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const autoIcon = document.getElementById("autoIcon");
+    const autoLabel = document.getElementById("autoLabel");
+    const repeatBtn = document.getElementById("repeatBtn");
+    const repeatIcon = document.getElementById("repeatIcon");
+    const repeatLabel = document.getElementById("repeatLabel");
+    const stepNextBtn = document.getElementById("stepNextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const ipaModal = document.getElementById("ipaModal");
+    const ipaGrid = document.getElementById("ipaGrid");
+    const paceToggleBtn = document.getElementById("paceToggleBtn");
+    const paceLabel = document.getElementById("paceLabel");
+    const modeToggleBtn = document.getElementById("modeToggleBtn");
+    const modeLabel = document.getElementById("modeLabel");
+
+    function updateAutoPlayButtonUI() {
+      if (isAutoAdvance) {
+        autoPlayBtn.classList.add("running");
+        autoIcon.textContent = "▶";
+        autoLabel.textContent = "التلقائي: شغّال";
+      } else {
+        autoPlayBtn.classList.remove("running");
+        autoIcon.textContent = "⏭️";
+        autoLabel.textContent = "التلقائي";
+      }
+    }
+
+    function updateRepeatButtonUI() {
+      if (isInfiniteRepeat) {
+        repeatBtn.classList.add("running");
+        repeatIcon.textContent = "🔁";
+        repeatLabel.textContent = "تكرار: شغّال";
+      } else {
+        repeatBtn.classList.remove("running");
+        repeatIcon.textContent = "🔄";
+        repeatLabel.textContent = "تكرار";
+      }
+    }
+
+    function setAutoAdvance(enabled) {
+      isAutoAdvance = enabled;
+      if (isAutoAdvance) {
+        setInfiniteRepeat(false);
+        if (isStepMode) {
+          isStepMode = false;
+          modeToggleBtn.classList.remove("mode-step");
+          modeLabel.textContent = "الوضع: عادي";
+          stepNextBtn.classList.remove("visible");
+        }
+      }
+      updateAutoPlayButtonUI();
+    }
+
+    function setInfiniteRepeat(enabled) {
+      isInfiniteRepeat = enabled;
+      if (isInfiniteRepeat) {
+        isAutoAdvance = false;
+        updateAutoPlayButtonUI();
+        if (isStepMode) {
+          isStepMode = false;
+          modeToggleBtn.classList.remove("mode-step");
+          modeLabel.textContent = "الوضع: عادي";
+          stepNextBtn.classList.remove("visible");
+        }
+      }
+      updateRepeatButtonUI();
+    }
+
+    autoPlayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!isAutoAdvance) {
+        setAutoAdvance(true);
+        playFullSequence();
+      } else {
+        stopEverythingNow();
+      }
+    });
+
+    repeatBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!isInfiniteRepeat) {
+        setInfiniteRepeat(true);
+        playFullSequence();
+      } else {
+        stopEverythingNow();
+      }
+    });
+
+    function getAllCombinedWords() {
+      const customWords = customPdfGroups.flatMap(g =>
+        g.words.map(w => ({ ...w, groupTitle: g.title }))
+      );
+      return [...customWords, ...BASE_ALL_WORDS];
+    }
+
+    function renderGroupChips() {
+      groupsBar.innerHTML = "";
+
+      // 0. زر سريع متجدد لإضافة PDF مباشر من شريط القوائم
+      const quickAddChip = document.createElement("button");
+      quickAddChip.className = "group-chip add-pdf-chip";
+      quickAddChip.innerHTML = "<span>+ PDF</span>";
+      quickAddChip.title = "إضافة ملف PDF جديد وحفظه تلقائياً في القوائم";
+      quickAddChip.addEventListener("click", () => pdfFileInput.click());
+      groupsBar.appendChild(quickAddChip);
+
+      // 1. جميع القوائم المستوردة من PDF (دائمة ومتجددة)
+      customPdfGroups.forEach((grp) => {
+        const chip = document.createElement("button");
+        chip.className = `group-chip custom-pdf-chip ${activeGroupId === grp.id ? "active" : ""}`;
+        chip.innerHTML = `
+          <span>${grp.label}</span>
+          <span class="chip-action edit" title="تعديل اسم أو كلمات القائمة">✏️</span>
+          <span class="chip-action del" title="حذف هذه القائمة">×</span>
+        `;
+
+        chip.querySelector(".chip-action.edit").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEditGroupModal(grp);
+        });
+
+        chip.querySelector(".chip-action.del").addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await dbDelete(STORE_LISTS, grp.id);
+          customPdfGroups = customPdfGroups.filter(item => item.id !== grp.id);
+          mirrorListsToLocalStorage(customPdfGroups);
+          if (activeGroupId === grp.id) {
+            selectGroup("all");
+          } else {
+            renderGroupChips();
+          }
+          showToastMessage("🗑️ تم حذف القائمة", "#991b1b");
+        });
+
+        chip.addEventListener("click", () => selectGroup(grp.id));
+        groupsBar.appendChild(chip);
+      });
+
+      // 2. زر الكل (يشمل الكلمات الأساسية + كلمات الـ PDF المحفوظة)
+      const combinedAll = getAllCombinedWords();
+      const allChip = document.createElement("button");
+      allChip.className = `group-chip ${activeGroupId === "all" ? "active" : ""}`;
+      allChip.textContent = `All (${combinedAll.length} Words)`;
+      allChip.addEventListener("click", () => selectGroup("all"));
+      groupsBar.appendChild(allChip);
+
+      // 3. المجموعات الأساسية الـ 11
+      BASE_GROUPS.forEach((grp) => {
+        const chip = document.createElement("button");
+        chip.className = `group-chip ${activeGroupId === grp.id ? "active" : ""}`;
+        chip.textContent = grp.label;
+        chip.addEventListener("click", () => selectGroup(grp.id));
+        groupsBar.appendChild(chip);
+      });
+    }
+
+    function selectGroup(groupId, autoStartReading = false) {
+      activeGroupId = groupId;
+      if (groupId === "all") {
+        wordList = getAllCombinedWords();
+      } else {
+        const customGrp = customPdfGroups.find(g => g.id === groupId);
+        if (customGrp) {
+          wordList = customGrp.words.map(w => ({ ...w, groupTitle: customGrp.title }));
+        } else {
+          const baseGrp = BASE_GROUPS.find(g => g.id === groupId);
+          wordList = baseGrp ? baseGrp.words.map(w => ({ ...w, groupTitle: baseGrp.title })) : getAllCombinedWords();
+        }
+      }
+      currentIndex = 0;
+      renderGroupChips();
+      renderCard(0);
+
+      if (autoStartReading) {
+        setAutoAdvance(true);
+        playFullSequence();
+      } else if (!isStepMode) {
+        playFullSequence();
+      }
+    }
+
+    modeToggleBtn.addEventListener("click", () => {
+      isStepMode = !isStepMode;
+      sequenceToken++;
+      clearHighlights();
+      if (isStepMode) {
+        setAutoAdvance(false);
+        setInfiniteRepeat(false);
+        stopAllActiveAudioImmediately();
+        updateMasterPlayStopUI(false);
+        modeToggleBtn.classList.add("mode-step");
+        modeLabel.textContent = "الوضع: خطوة بخطوة";
+        stepNextBtn.classList.add("visible");
+        currentStepPointer = 0;
+        showSpeakerIcon(false);
+      } else {
+        modeToggleBtn.classList.remove("mode-step");
+        modeLabel.textContent = "الوضع: عادي";
+        stepNextBtn.classList.remove("visible");
+        playFullSequence();
+      }
+    });
+
+    const PACE_MODES = [
+      { gap: 520, label: "السرعة: هادئة" },
+      { gap: 820, label: "السرعة: بطيئة جداً" },
+      { gap: 260, label: "السرعة: عادية" }
+    ];
+    let paceIdx = 0;
+    paceToggleBtn.addEventListener("click", () => {
+      paceIdx = (paceIdx + 1) % PACE_MODES.length;
+      interPhonemeGapMs = PACE_MODES[paceIdx].gap;
+      paceLabel.textContent = PACE_MODES[paceIdx].label;
+      if (!isStepMode) playFullSequence();
+    });
+
+    function showSpeakerIcon(isPlaying = false) {
+      mediaSlot.innerHTML = `
+        <button class="speaker-btn ${isPlaying ? "playing" : ""}" aria-label="Play word sounds">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      `;
+    }
+
+    function drawSplitDigraphArch(splitPair) {
+      archOverlay.innerHTML = "";
+      if (!splitPair || splitPair.length !== 2 || splitPair[1] < 0) return;
+
+      const units = wordRow.querySelectorAll(".letter-unit");
+      const firstEl = units[splitPair[0]];
+      const secondEl = units[splitPair[1]];
+      if (!firstEl || !secondEl) return;
+
+      const rowOffset = wordRow.offsetLeft;
+      const x1 = rowOffset + firstEl.offsetLeft + firstEl.offsetWidth / 2;
+      const x2 = rowOffset + secondEl.offsetLeft + secondEl.offsetWidth / 2;
+      const midX = (x1 + x2) / 2;
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${x1} 26 Q ${midX} 2 ${x2} 26`);
+      path.setAttribute("class", "split-arch-path");
+      path.setAttribute("id", "splitArchPath");
+      archOverlay.appendChild(path);
+    }
+
+    function highlightUnitIndex(idx) {
+      clearHighlights();
+      const item = wordList[currentIndex];
+      const units = wordRow.querySelectorAll(".letter-unit");
+      if (units[idx]) units[idx].classList.add("active");
+
+      if (item.splitPair && item.splitPair[0] === idx) {
+        const partnerIdx = item.splitPair[1];
+        if (units[partnerIdx]) units[partnerIdx].classList.add("active");
+        const arch = document.getElementById("splitArchPath");
+        if (arch) arch.classList.add("active");
+      }
+    }
+
+    function activateWholeWordPop(active) {
+      if (active) {
+        clearHighlights();
+        wordStageBox.classList.add("whole-word-active");
+        wordRow.classList.remove("whole-word-pop");
+        void wordRow.offsetWidth;
+        wordRow.classList.add("whole-word-pop");
+      } else {
+        wordStageBox.classList.remove("whole-word-active");
+        wordRow.classList.remove("whole-word-pop");
+      }
+    }
+
+    function clearHighlights() {
+      wordRow.querySelectorAll(".letter-unit").forEach(el => el.classList.remove("active"));
+      const arch = document.getElementById("splitArchPath");
+      if (arch) arch.classList.remove("active");
+      activateWholeWordPop(false);
+    }
+
+    function renderCard(index) {
+      const item = wordList[index];
+      currentStepPointer = 0;
+      groupBadge.textContent = item.groupTitle || "Phonics";
+      showSpeakerIcon(false);
+      wordRow.innerHTML = "";
+      wordRow.classList.remove("whole-word-pop");
+      wordStageBox.classList.remove("whole-word-active");
+      archOverlay.innerHTML = "";
+
+      const charCount = item.word.length;
+      const dynamicSize = charCount > 9
+        ? "clamp(42px, 8.5vw, 80px)"
+        : charCount > 6
+          ? "clamp(54px, 10.5vw, 102px)"
+          : "clamp(64px, 12vw, 120px)";
+      wordRow.style.setProperty("--word-font-size", dynamicSize);
+
+      item.units.forEach((grapheme, idx) => {
+        const isPartnerE = item.splitPair && item.splitPair[1] === idx;
+        const effectiveIdx = isPartnerE ? item.splitPair[0] : idx;
+        const clipKey = item.clips[effectiveIdx];
+        const isDigraph = grapheme.length > 1;
+
+        const unit = document.createElement("div");
+        unit.className = "letter-unit";
+        unit.innerHTML = `
+          <span class="letter-char">${grapheme}</span>
+          <span class="sound-dot ${isPartnerE ? "split-placeholder" : isDigraph ? "digraph-bar" : ""}"></span>
+        `;
+
+        unit.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          if (isPinchGestureActive || wasDraggedRecently) return;
+          setAutoAdvance(false);
+          setInfiniteRepeat(false);
+          sequenceToken++;
+          const myTapToken = sequenceToken;
+          updateMasterPlayStopUI(true);
+          highlightUnitIndex(effectiveIdx);
+          await speakClipKey(clipKey);
+          if (myTapToken === sequenceToken) {
+            setTimeout(() => {
+              if (myTapToken === sequenceToken) {
+                clearHighlights();
+                updateMasterPlayStopUI(false);
+              }
+            }, 220);
+          }
+        });
+
+        wordRow.appendChild(unit);
+      });
+
+      counterText.textContent = `${index + 1} of ${wordList.length}`;
+      requestAnimationFrame(() => {
+        drawSplitDigraphArch(item.splitPair);
+        applyBoardTransform(currentZoomScale, panX, panY, false);
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      const item = wordList[currentIndex];
+      if (item) drawSplitDigraphArch(item.splitPair);
+      applyBoardTransform(currentZoomScale, panX, panY, false);
+    });
+
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+    async function playFullSequence() {
+      const myToken = ++sequenceToken;
+      const item = wordList[currentIndex];
+
+      updateMasterPlayStopUI(true);
+      clearHighlights();
+      showSpeakerIcon(true);
+
+      await sleep(180);
+      if (myToken !== sequenceToken) return;
+
+      for (let i = 0; i < item.clips.length; i++) {
+        if (myToken !== sequenceToken) return;
+        const clipKey = item.clips[i];
+        if (clipKey === null) continue;
+
+        highlightUnitIndex(i);
+        await speakClipKey(clipKey);
+        if (myToken !== sequenceToken) return;
+
+        const isPlosiveOrLong = ["b", "bb", "p", "pp"].includes(clipKey) || (item.splitPair && item.splitPair[0] === i);
+        await sleep(isPlosiveOrLong ? interPhonemeGapMs + 160 : interPhonemeGapMs);
+      }
+
+      if (myToken !== sequenceToken) return;
+
+      showWordRealPicture(item);
+      activateWholeWordPop(true);
+      await speakFullWordWithMaleDeviceVoice(item.word);
+      if (myToken !== sequenceToken) return;
+
+      await sleep(280);
+      if (myToken !== sequenceToken) return;
+      activateWholeWordPop(false);
+
+      if (isInfiniteRepeat) {
+        await sleep(750);
+        if (myToken !== sequenceToken || !isInfiniteRepeat) return;
+        playFullSequence();
+        return;
+      }
+
+      if (isAutoAdvance) {
+        await sleep(850);
+        if (myToken !== sequenceToken || !isAutoAdvance) return;
+        goToWord(currentIndex + 1, "next");
+        return;
+      }
+
+      updateMasterPlayStopUI(false);
+    }
+
+    async function advanceOneStep() {
+      const myToken = ++sequenceToken;
+      const item = wordList[currentIndex];
+      const playableIndices = item.clips
+        .map((c, idx) => (c !== null ? idx : -1))
+        .filter(idx => idx !== -1);
+
+      updateMasterPlayStopUI(true);
+
+      if (currentStepPointer < playableIndices.length) {
+        const unitIdx = playableIndices[currentStepPointer];
+        currentStepPointer++;
+        highlightUnitIndex(unitIdx);
+        await speakClipKey(item.clips[unitIdx]);
+        if (myToken === sequenceToken) updateMasterPlayStopUI(false);
+      } else {
+        showWordRealPicture(item);
+        activateWholeWordPop(true);
+        await speakFullWordWithMaleDeviceVoice(item.word);
+        if (myToken !== sequenceToken) return;
+        await sleep(280);
+        if (myToken !== sequenceToken) return;
+        activateWholeWordPop(false);
+        currentStepPointer = 0;
+        updateMasterPlayStopUI(false);
+      }
+    }
+
+    function goToWord(newIndex, direction = "next") {
+      if (wordList.length === 0) return;
+      if (wordList.length === 1) {
+        if (!isStepMode) playFullSequence();
+        return;
+      }
+
+      const targetIndex = (newIndex + wordList.length) % wordList.length;
+
+      sequenceToken++;
+      stopAllActiveAudioImmediately();
+
+      const outClass = direction === "next" ? "slide-out-left" : "slide-out-right";
+      const inClass = direction === "next" ? "slide-in-right" : "slide-in-left";
+
+      cardWrapper.classList.add(outClass);
+
+      setTimeout(() => {
+        currentIndex = targetIndex;
+        renderCard(currentIndex);
+        cardWrapper.classList.remove(outClass);
+        cardWrapper.classList.add(inClass);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cardWrapper.classList.remove(inClass);
+            if (!isStepMode) {
+              playFullSequence();
+            } else {
+              updateMasterPlayStopUI(false);
+            }
+          });
+        });
+      }, 200);
+    }
+
+    function handleCustomWordsInput() {
+      const raw = wordInput.value.trim();
+      if (!raw) return;
+
+      const tokens = raw.split(/[\s,،;]+/).map(w => w.trim()).filter(Boolean);
+      const parsed = tokens.map(t => analyzeEnglishWord(t)).filter(Boolean);
+      if (parsed.length === 0) return;
+
+      if (parsed.length === 1) {
+        const existingIdx = wordList.findIndex(item => item.word === parsed[0].word);
+        if (existingIdx !== -1) {
+          currentIndex = existingIdx;
+        } else {
+          wordList.push(parsed[0]);
+          currentIndex = wordList.length - 1;
+        }
+      } else {
+        wordList = parsed;
+        currentIndex = 0;
+      }
+
+      wordInput.value = "";
+      renderCard(currentIndex);
+      if (!isStepMode) playFullSequence();
+    }
+
+    nextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goToWord(currentIndex + 1, "next");
+    });
+
+    prevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goToWord(currentIndex - 1, "prev");
+    });
+
+    stepNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      advanceOneStep();
+    });
+
+    mediaSlot.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (wasDraggedRecently) return;
+      currentStepPointer = 0;
+      playFullSequence();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      if (currentIndex === 0) playFullSequence();
+      else goToWord(0, "prev");
+    });
+
+    addWordBtn.addEventListener("click", handleCustomWordsInput);
+    wordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleCustomWordsInput();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === wordInput || pdfModal.classList.contains("open")) return;
+      if (e.key === "ArrowRight") goToWord(currentIndex + 1, "next");
+      if (e.key === "ArrowLeft") goToWord(currentIndex - 1, "prev");
+      if (e.key === "+" || e.key === "=") applyBoardTransform(currentZoomScale + 0.25, panX, panY, false);
+      if (e.key === "-") applyBoardTransform(currentZoomScale - 0.25, panX, panY, false);
+      if (e.key === "0") resetBoardZoomAndPan();
+      if (e.key === " ") {
+        e.preventDefault();
+        if (isSystemPlaying) stopEverythingNow();
+        else if (isStepMode) advanceOneStep();
+        else playFullSequence();
+      }
+    });
+
+    Object.entries(VIDEO_SOUND_CLIPS).forEach(([key, info]) => {
+      const tile = document.createElement("button");
+      tile.className = "ipa-tile";
+      tile.innerHTML = `<span class="ipa-sym">${key.split("_")[0]}</span><span class="ipa-ex">${info.label}</span>`;
+      tile.addEventListener("click", () => speakClipKey(key));
+      ipaGrid.appendChild(tile);
+    });
+
+    document.getElementById("openIpaBtn").addEventListener("click", () => ipaModal.classList.add("open"));
+    document.getElementById("closeIpaBtn").addEventListener("click", () => ipaModal.classList.remove("open"));
+    ipaModal.addEventListener("click", (e) => { if (e.target === ipaModal) ipaModal.classList.remove("open"); });
+
+    startBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      populateMaleVoiceSelector();
+      startOverlay.classList.add("hidden");
+      renderCard(0);
+      playFullSequence();
+    });
+
+    // تهيئة التطبيق وتحميل القوائم المحفوظة تلقائياً
+    (async function bootstrapApp() {
+      await loadSavedCustomPdfLists();
+      wordList = getAllCombinedWords();
+      renderGroupChips();
+      renderCard(0);
+      initVideoStorageAndAutoLoad();
+    })();
+  </script>
 </body>
 </html>
