@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مراجعة ثاني ثانوي الترم الأول - اختبار الفترة الثانية (الوحدات 2، 3، 4)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Tajawal', 'Segoe UI', sans-serif; 
+            background: #111827;
+            display: flex; justify-content: center; padding: 20px; margin: 0; min-height: 100vh;
+        }
+        
+        .page { 
+            background-color: #ffffff; width: 100%; max-width: 1200px; padding: 35px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; border: 4px solid #facc15; 
+        }
+        
+        .main-title { text-align: center; color: #1e3a8a; font-size: 2.2em; font-weight: 900; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .sub-title { text-align: center; color: #475569; font-size: 1.35em; margin-bottom: 25px; font-weight: bold; }
+        .creator-info { text-align: center; color: #facc15; background-color: #1e3a8a; font-size: 1.2em; font-weight: bold; margin-bottom: 25px; padding: 12px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+
+        /* التبويبات */
+        .tab-buttons { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background-color: #ffffff; border: 2px solid #cbd5e1; cursor: pointer; padding: 12px 20px; font-size: 1.1em; font-weight: 900; color: #475569; border-radius: 10px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+        .tab-btn:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+        .tab-btn.active { background-color: #1e3a8a; color: #facc15; border-color: #1e3a8a; box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4); transform: scale(1.05);}
+        
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لوحة التحكم الذكية */
+        .group-control-bar { display: flex; justify-content: center; align-items: center; flex-direction: column; margin-bottom: 30px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; gap:15px;}
+        .control-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        
+        .mode-btn { color: white; border: none; padding: 15px 30px; font-size: 1.25em; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .btn-study { background-color: #3b82f6; } 
+        .btn-exam { background-color: #64748b; } 
+        
+        .btn-study.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-exam.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        .action-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        .action-btn { color: white; border: none; padding: 15px 25px; font-size: 1.2em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; max-width: 915px;}
+        .btn-show-all { background-color: #16a34a; } .btn-show-all:hover { background-color: #15803d; }
+        .btn-show-all.active-shown { background-color: #f59e0b; }
+        .btn-result { background-color: #f59e0b; display: none; } .btn-result:hover { background-color: #d97706; }
+
+        .section-result { font-weight: 900; font-size: 1.8em; color: #1e3a8a; background: #eff6ff; padding: 20px 30px; border-radius: 8px; display: none; text-align: center; width: 100%; border: 2px solid #3b82f6; margin-top: 15px; line-height: 1.5;}
+
+        /* الأسئلة والخيارات */
+        .question-row { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 15px; transition: 0.3s; position: relative;}
+        .question-row:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+        
+        .q-header { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 5px; width: 100%; flex-wrap: wrap; gap: 10px;}
+        .btn-toggle { background-color: #10b981; color: white; padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 15px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-toggle:hover { background-color: #059669; transform: translateY(-2px);}
+        .btn-toggle.playing { background-color: #f59e0b; }
+
+        .q-text-container { display: flex; align-items: flex-start; gap: 15px; width: 100%; direction: ltr;}
+        .q-number-span { font-size: 26px; font-weight: 900; color: #dc2626; flex-shrink: 0; padding-top: 25px; min-width: 45px; text-align: left; font-family: Arial, sans-serif;}
+        
+        .q-text { font-size: 1.4em; font-weight: bold; color: #0f172a; text-align: left; width: 100%; line-height: 2.8; transition: 0.3s; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;}
+        
+        .full-sentence-translation { color: #b91c1c; font-size: 1.25em; font-weight: 900; background-color: #fef2f2; border-right: 4px solid #ef4444; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; direction: rtl; text-align: right; }
+
+        .options-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; direction: ltr; width: 100%; margin-top: 10px;}
+        
+        .opt-item { display: flex; align-items: stretch; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; transition: 0.2s; cursor: pointer; overflow: visible !important; min-height: 80px;}
+        .choice-badge { background: #e2e8f0; color: #1e293b; padding: 15px; font-weight: bold; font-size: 1.2em; border-right: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; min-width: 50px; border-radius: 8px 0 0 8px; transition: 0.2s;}
+        
+        .question-row:not(.answered) .opt-item:hover { border-color: #3b82f6; background: #eff6ff;}
+        .choice-text { padding: 20px 15px 15px 15px; font-weight: bold; font-size: 1.2em; color: #334155; display: flex; align-items: center; width:100%; flex-wrap: wrap; gap: 10px;}
+
+        /* التصحيح الفوري الآلي */
+        .opt-item.selected { border-color: #3b82f6 !important; background-color: #eff6ff !important;}
+        .opt-item.selected .choice-badge { background-color: #3b82f6 !important; color: white !important; }
+        
+        .opt-item.correct { background-color: #22c55e !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-badge { background-color: #15803d !important; color: white !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-text, .opt-item.correct .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.correct .word-group .ar { color: #fef08a !important; } 
+        
+        .opt-item.wrong { background-color: #ef4444 !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-badge { background-color: #b91c1c !important; color: white !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-text, .opt-item.wrong .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.wrong .word-group .ar { color: #fef08a !important; }
+
+        /* الكلمات التفاعلية - توسيط دقيق وتقليل المسافة */
+        .word-group { display: inline-flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; cursor: pointer; margin: 0 4px; position: relative; vertical-align: bottom; }
+        .word-group .ar { color: #b91c1c; font-size: 16px; font-family: 'Tajawal', sans-serif; font-weight: 900; white-space: nowrap; pointer-events: none; margin-bottom: -4px; width: 100%; text-align: center !important; direction: rtl; line-height: 1;}
+        .word-group .en { font-size: 22px; font-weight: bold; padding: 2px 6px 4px 6px; border-radius: 6px; transition: 0.2s; color: #1e293b; direction: ltr; font-family: Arial, sans-serif; width: 100%; text-align: center !important; line-height: 1;}
+        
+        .word-group.highlight .en { background-color: #fde047 !important; color: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+        .blank-space { letter-spacing: 2px; color: #000; }
+
+        /* أزرار الشرح */
+        .answer-action-container { width: 100%; display: flex; justify-content: flex-start; margin-top: 10px;}
+        .btn-answer { background-color: #8b5cf6; color: white; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 16px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-answer:hover { background-color: #7c3aed; transform: translateY(-2px);}
+        
+        .answer-box { margin-top: 15px; padding: 20px; background-color: #fefce8; border-right: 5px solid #eab308; border-radius: 8px; display: none; direction: rtl; text-align: right; animation: fadeIn 0.4s;}
+        .correct-word-text { font-weight: bold; font-size: 20px; color: #15803d; margin-bottom: 15px; line-height: 2.5;}
+        .en-ans { display: inline-flex; align-items: flex-end; gap: 5px; flex-wrap: wrap; direction: ltr; margin-right: 10px;}
+        .grammar-explanation { padding: 15px; background-color: #eff6ff; border-right: 4px solid #3b82f6; border-radius: 6px; color: #1e293b; font-size: 18px; line-height: 2.2; font-weight:bold; }
+
+        /* ================= وضع الاختبار الصارم ================= */
+        .exam-mode { background-color: #fffcfc; border-color: #fca5a5;}
+        .exam-mode .full-sentence-translation { display: none !important; }
+        .exam-mode .answer-action-container { display: none !important; }
+        .exam-mode .answer-box { display: none !important; }
+        .exam-mode .btn-toggle { display: none !important; } 
+        .exam-mode .word-group .ar { display: none !important; } 
+        .exam-mode .word-group { pointer-events: none !important; } 
+        .exam-mode .q-text { line-height: 1.8 !important; }
+        .exam-mode .choice-text { line-height: 1.5 !important; }
+        .exam-mode .q-number-span { padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">مراجعة ثاني ثانوي الترم الأول، اختبار الفترة الثانية (الوحدات الثانية والثالثة والرابعة)</div>
+    <div class="sub-title">Mega Goal 2 - Units 2, 3, 4 (Vocabulary &amp; Grammar)</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="tab-buttons" id="tabs-container"></div>
+    <div id="units-container"></div>
+</div>
+
+<script>
+(function initImperialApp() {
+    try {
+        const sectionsData = {
+            unit2: { title: "الوحدة الثانية: Crime Doesn't Pay (1-13)", startNum: 1 },
+            unit3: { title: "الوحدة الثالثة: Far and Away (1-17)", startNum: 1 },
+            unit4: { title: "الوحدة الرابعة: TV Around the World (1-18)", startNum: 1 }
+        };
+
+        const db = {
+            unit2: [
+                {q:"A|رجل man|ـ tried|حاول to|أن ........|........ my|ـي car|سيارة today,|اليوم but|لكن I|أنا locked|أغلقت the|الـ door|باب and|و sped|انطلقت away.|مسرعاً", o:["hijack|يخطف/يسرق_مركبة", "rejected|رُفض", "abandon|يهجر", "inmate|سجين"], c:0, t:"حاول رجل سرقة سيارتي اليوم، لكنني أغلقت الباب وانطلقت مسرعاً.", e:"hijack هنا بمعنى الاستيلاء أو محاولة سرقة سيارة أو مركبة."},
+                {q:"The|الـ crime|جريمة was|كانت a|ـ ........|........ so|لذلك he|هو will|سوف probably|من_المحتمل not|لا go|يذهب to|إلى jail.|السجن", o:["misdemeanor|جنحة/مخالفة_بسيطة", "inmate|سجين", "hijack|خطف", "rejected|مرفوض"], c:0, t:"كانت الجريمة جنحة بسيطة لذلك من المحتمل ألا يذهب إلى السجن.", e:"misdemeanor تعني جنحة أو مخالفة خفيفة لا تستوجب السجن غالباً."},
+                {q:"The|الـ criminals|مجرمون had|اضطروا to|أن ........|........ the|الـ car|سيارة because|لأن it|كانت was|ـ too|جداً small.|صغيرة", o:["abandon|يتركوا/يهجروا", "rejected|رُفض", "misdemeanor|جنحة", "inmate|سجين"], c:0, t:"اضطر المجرمون إلى ترك السيارة لأنها كانت صغيرة جداً.", e:"abandon تعني يترك أو يتخلى عن شيء مثل ترك السيارة."},
+                {q:"He|هو has|كان been|ـ an|ـ ........|........ at|في that|ذلك prison|سجن for|لمدة ten|عشر years.|سنوات", o:["inmate|سجين/نزيل", "abandon|يهجر", "misdemeanor|جنحة", "hijack|يخطف"], c:0, t:"لقد كان سجيناً في ذلك السجن لمدة عشر سنوات.", e:"inmate تعني سجين أو نزيل في السجن."},
+                {q:"When|عندما I|أنا tried|حاولت to|أن use|أستخدم my|ـي credit|ائتمان card|بطاقة today,|اليوم it|كانت was|ـ ........|........", o:["rejected|مرفوضة", "abandon|يهجر", "misdemeanor|جنحة", "inmate|سجين"], c:0, t:"عندما حاولت استخدام بطاقتي الائتمانية اليوم، تم رفضها.", e:"rejected تعني مرفوضة عند فشل عملية الدفع بالبطاقة."},
+                {q:"The|الـ sign|لافتة on|على the|الـ beach|شاطئ says|تقول \"No|لا ........|........ vehicles.\"|مركبات That|ذلك means|يعني we|نحن can't|لا_نستطيع drive.|القيادة", o:["unauthorized|غير_مصرح_لها", "rejected|مرفوضة", "abandon|ترك", "inmate|سجين"], c:0, t:"تقول اللافتة على الشاطئ: ممنوع دخول المركبات غير المصرح لها، وهذا يعني أننا لا نستطيع القيادة.", e:"unauthorized vehicles تعني المركبات غير المصرح بدخولها."},
+                {q:"Don't|لا ........|........ your|ـك family|عائلة and|و friends.|أصدقاء", o:["abandon|تهجر/تتخلى_عن", "inmate|سجين", "hijack|تختطف", "hide|تختبئ"], c:0, t:"لا تتخلَّ عن عائلتك وأصدقائك.", e:"abandon تعني يترك أو يتخلى عن الأشخاص المقربين."},
+                {q:"Yesterday,|أمس the|الـ stolen|المسروقة jewels|مجوهرات ........|........ in|في a|ـ child's|طفل backpack.|حقيبة_ظهر", o:["were|تم found|العثور_عليها", "is|يكون found|موجود", "are|تكون found|موجودة", "am|أكون found|موجود"], c:0, t:"بالأمس تم العثور على المجوهرات المسروقة في حقيبة ظهر طفل.", e:"جملة مبنية للمجهول في الماضي البسيط (Yesterday) والفاعل (jewels) جمع، فتأخذ were found."},
+                {q:"Tomorrow,|غداً the|الـ thief|لص ........|........ to|إلى prison.|السجن", o:["will|سيتم be|ـ sent|إرساله", "is|يكون sending|مرسل", "are|يكونون sent|مرسلون", "were|كانوا sent|مرسلين"], c:0, t:"غداً سيتم إرسال اللص إلى السجن.", e:"المستقبل (Tomorrow) في المبني للمجهول يستخدم will be + التصريف الثالث (sent)."},
+                {q:"The|الـ painting|لوحة ........|........ from|من the|الـ museum|متحف two|سنتين years|ـ ago.|مضت", o:["was|سُرقت stolen|ـ", "are|تكون stolen|مسروقة", "were|كانت stolen|مسروقة", "will|ستكون be|ـ stolen|مسروقة"], c:0, t:"سُرقت اللوحة من المتحف منذ سنتين.", e:"الماضي البسيط المجهول مع المفرد (The painting) يستخدم was stolen."},
+                {q:"I|أنا ........|........ lunch|الغداء when|عندما I|أنا heard|سمعت a|ـ strange|غريباً noise.|ضجيجاً", o:["was|كنت eating|أتناول", "has|قد eaten|أكل", "had|كان been|قد_كان eating|يأكل", "am|أكون eaten|مأكول"], c:0, t:"كنت أتناول الغداء عندما سمعت ضجيجاً غريباً.", e:"حدث مستمر في الماضي (كنت أتناول الغداء) قطعه حدث مفاجئ في الماضي البسيط (heard)، فنستخدم was eating."},
+                {q:"He|هو ........|........ the|الـ letter,|رسالة but|لكن it|إنها never|لم arrived.|تصل", o:["had|كان sent|قد_أرسل", "are|يكونون sending|يرسلون", "were|كانوا sending|يرسلون", "have|يملكون sent|أرسل"], c:0, t:"كان قد أرسل الرسالة، لكنها لم تصل أبداً.", e:"إرسال الرسالة وقع أولاً قبل عدم وصولها في الماضي، فنستخدم الماضي التام (had sent)."},
+                {q:"When|عندما she|كانت was|ـ younger,|أصغر_سناً she|هي ........|........ afraid|خائفة of|من the|الـ dark.|ظلام", o:["used|اعتادت to|أن be|تكون", "would|سوف be|تكون", "used|اعتاد to|أن", "use|يستخدم"], c:0, t:"عندما كانت أصغر سناً، كانت تخاف من الظلام.", e:"للتعبير عن حالة أو عادة سابقة في الماضي وانتهت نستخدم used to be."}
+            ],
+            unit3: [
+                {q:"Too|الكثير many|جداً tourists|سياح can|يمكن أن harm|يضروا the|الـ rainforest's|الغابة_المطيرة natural|الطبيعي ........|........", o:["ecosystem|نظام_بيئي", "unique|فريد", "alternative|بديل", "undisturbed|غير_مضطرب/سليم"], c:0, t:"قد يضر العدد الكبير جداً من السياح بالنظام البيئي الطبيعي للغابة المطيرة.", e:"ecosystem تعني النظام البيئي."},
+                {q:"That|ذلك treetop|أعلى_الأشجار hotel|فندق is|يكون totally|تماماً ........|........ There|لا is|يوجد not|ـ another|آخر hotel|فندق like|مثل it.|ـه", o:["unique|فريد_من_نوعه", "ecosystem|نظام_بيئي", "alternative|بديل", "undisturbed|غير_مضطرب"], c:0, t:"ذلك الفندق الموجود أعلى الأشجار فريد تماماً؛ فلا يوجد فندق آخر مثله.", e:"unique تعني فريد من نوعه ولا مثيل له."},
+                {q:"Ecotourism|السياحة_البيئية is|تكون an|ـ ........|........ to|لـ traditional|التقليدية tourism.|السياحة", o:["alternative|بديل", "ecosystem|نظام_بيئي", "unique|فريد", "undisturbed|سليم"], c:0, t:"السياحة البيئية بديل للسياحة التقليدية.", e:"alternative تعني بديل."},
+                {q:"The|الـ goal|هدف of|من ecotourism|السياحة_البيئية is|هو to|أن experience|نختبر nature|الطبيعة while|بينما leaving|نترك it|ـها ........|........", o:["undisturbed|دون_إزعاج/سليمة", "ecosystem|نظام_بيئي", "unique|فريدة", "alternative|بديل"], c:0, t:"هدف السياحة البيئية هو تجربة الطبيعة مع تركها دون إزعاج أو إفساد.", e:"undisturbed تعني غير مضطرب أو سليم دون إزعاج."},
+                {q:"The|الـ underwater|تحت_الماء hotel|فندق is|يقع located|ـ six|ستة meters|أمتار below|تحت the|الـ ........|........", o:["surface|السطح", "ecosystem|نظام_بيئي", "alternative|بديل", "undisturbed|سليم"], c:0, t:"يقع الفندق المائي على عمق ستة أمتار تحت السطح.", e:"surface تعني السطح (سطح الماء)."},
+                {q:"Ecotourism|السياحة_البيئية is|تكون important|مهمة to|لـ ........|........ development|التنمية in|في Brazil.|البرازيل", o:["commercial|التجارية", "ecosystem|نظام_بيئي", "surface|سطح", "undisturbed|سليم"], c:0, t:"السياحة البيئية مهمة للتنمية التجارية في البرازيل.", e:"commercial development تعني التنمية التجارية."},
+                {q:"Mom:|الأم ........|........ are|سوف you|أنت going|ذاهب to|لكي travel?|تسافر Ali:|علي We|نحن are|سوف going|ذاهبون to|لكي go|نذهب by|بـ train.|القطار", o:["How|كيف", "When|متى", "Why|لماذا", "How|كم long|مدة"], c:0, t:"الأم: كيف ستسافرون؟ علي: سنسافر بالقطار.", e:"الإجابة (by train) تحدد وسيلة السفر، فالسؤال عنها يكون بـ How."},
+                {q:"........|........ you|أنت finished|أنهيت your|ـك homework|واجب yet?|بعد", o:["Have|هل", "Do|هل", "Did|هل", "Is|هل"], c:0, t:"هل أنهيت واجبك بعد؟", e:"وجود التصريف الثالث (finished) وكلمة yet يدل على المضارع التام، ومع you نستخدم Have."},
+                {q:"I|أنا tried|حاولت to|أن call|أتصل you.|بك ........|........ your|ـك phone|هاتف working?|يعمل", o:["Is|هل", "Does|هل", "Are|هل", "Has|هل"], c:0, t:"حاولت الاتصال بك. هل هاتفك يعمل؟", e:"الفاعل مفرد (your phone) مع فعل مضاف له ing كحالة حالية يأخذ Is."},
+                {q:"The|الـ library|مكتبة ........|........ used|تُستخدم by|بواسطة everyone|الجميع in|في town.|البلدة", o:["is|تكون", "were|كانوا", "has|تملك", "does|تفعل"], c:0, t:"تُستخدم المكتبة من قِبل الجميع في البلدة.", e:"مبني للمجهول في المضارع البسيط للمفرد (The library) يأخذ is used."},
+                {q:"He|هو ........|........ forgotten|نسي to|أن lock|يقفل the|الـ door|باب before|قبل he|هو left.|غادر", o:["had|كان", "has|قد", "does|يفعل", "did|فعل"], c:0, t:"كان قد نسي إقفال الباب قبل أن يغادر.", e:"نسيان قفل الباب حدث قبل المغادرة في الماضي، فنستخدم الماضي التام (had forgotten)."},
+                {q:"They|هم ........|........ driving|يقودون to|إلى school|المدرسة when|عندما their|ـهم car|سيارة broke|تعطلت down.|ـ", o:["were|كانوا", "have|يملكون", "has|يملك", "are|يكونون"], c:0, t:"كانوا متوجهين بالسيارة إلى المدرسة عندما تعطلت سيارتهم.", e:"حدث مستمر في الماضي مع الجمع (They) يأخذ were driving."},
+                {q:"The|الـ criminal|مجرم ........|........ found|وُجد guilty.|مذنباً", o:["was|تم", "did|فعل", "are|يكونون", "have|يملكون"], c:0, t:"ثبت أن المجرم مذنب (وُجد مذنباً).", e:"مبني للمجهول في الماضي للمفرد (The criminal) يأخذ was found."},
+                {q:"We|نحن ........|........ gone|ذهبنا to|إلى the|الـ store|متجر earlier|في_وقت_سابق in|في the|الـ day.|اليوم", o:["had|كنا", "did|فعلنا", "have|قد", "has|قد"], c:0, t:"كنا قد ذهبنا إلى المتجر في وقت سابق من اليوم.", e:"الماضي التام مع الفعل gone في هذا السياق يستخدم had gone."},
+                {q:"He|هو ........|........ been|كان sleeping|نائماً before|قبل I|أنا woke|أوقظته him|ـ up.|ـ", o:["had|كان", "has|قد", "is|يكون", "was|كان"], c:0, t:"كان نائماً قبل أن أوقظه.", e:"النوم استمر قبل الإيقاظ في الماضي، فنستخدم الماضي التام المستمر (had been sleeping)."},
+                {q:"It|الجو is|يكون ........|........ cold|بارداً outside.|بالخارج Let's|دعنا stay|نبقى indoors.|بالداخل", o:["too|جداً_بشكل_مزعج", "Almost|تقريباً", "completely|تماماً", "enough|بما_يكفي"], c:0, t:"الجو بارد جداً بالخارج. لنبقَ في الداخل.", e:"too تعبر عن درجة زائدة تجعل البقاء بالخارج غير مناسب."},
+                {q:"It|الجو is|يكون ........|........ dark.|مظلماً Let's|دعنا hurry|نسرع home.|للمنزل", o:["very|جداً", "barely|بالكاد", "nearly|تقريباً", "completely|تماماً"], c:0, t:"الجو مظلم جداً. لنسرع إلى المنزل.", e:"very تقوّي الصفة العادية dark بشكل طبيعي ومباشر."}
+            ],
+            unit4: [
+                {q:"........|........ means|يعني to|أن transmit|يبث to|إلى an|ـ audience|جمهور by|عبر radio|الراديو or|أو TV.|التلفاز", o:["broadcast|البث_الإذاعي_والتلفزيوني", "contestants|المتسابقون", "fictional|خيالي", "plot|الحبكة"], c:0, t:"البث يعني الإرسال إلى الجمهور عبر الراديو أو التلفاز.", e:"broadcast هو نقل وبث البرامج عبر الراديو أو التلفاز."},
+                {q:"........|........ means|يعني people|أشخاص who|الذين are|يكونون in|في a|ـ contest.|مسابقة", o:["contestants|المتسابقون", "puzzling|محير", "version|نسخة", "prosperous|مزدهر"], c:0, t:"المتسابقون هم الأشخاص المشاركون في مسابقة.", e:"contestants هم المشاركون في المسابقات أو البرامج التنافسية."},
+                {q:"........|........ means|يعني not|ليس real.|حقيقياً", o:["fictional|خيالي", "broadcast|بث", "plot|حبكة", "version|نسخة"], c:0, t:"الخيالي يعني غير حقيقي.", e:"fictional تعني خيالي أو من نسج الخيال وليس واقعياً."},
+                {q:"........|........ means|يعني having|امتلاك or|أو making|جني a|ـ lot|الكثير of|من money.|المال", o:["prosperous|مزدهر/ناجح_مالياً", "puzzling|محير", "contestants|متسابقون", "version|نسخة"], c:0, t:"المزدهر يعني امتلاك أو جني الكثير من المال.", e:"prosperous تعني مزدهر أو ثري وناجح."},
+                {q:"........|........ means|يعني hard|صعب to|أن understand.|تفهمه", o:["puzzling|محير", "broadcast|بث", "version|نسخة", "fictional|خيالي"], c:0, t:"المحير يعني صعب الفهم.", e:"puzzling تعني محير أو غامض يصعب فهمه."},
+                {q:"I|أنا love|أحب the|الـ ........|........ of|لـ coffee.|القهوة", o:["aroma|رائحة_زكية", "bitter|مُر", "puzzling|محير", "version|نسخة"], c:0, t:"أحب رائحة القهوة الزكية.", e:"aroma تعني الرائحة العطرة أو الزكية كرائحة القهوة."},
+                {q:"The|الـ medicine|دواء tastes|طعمه too|جداً ........|........", o:["bitter|مُر", "puzzling|محير", "version|نسخة", "aroma|رائحة"], c:0, t:"طعم الدواء مُر جداً.", e:"bitter تعني مُر المذاق."},
+                {q:"She|هي wants|تريد to|أن get|تحصل_على ........|........ to|لـ drive|قيادة her|لها new|الجديدة car.|سيارة", o:["licensed|مرخصة", "broadcast|بث", "version|نسخة", "fictional|خيالية"], c:0, t:"تريد الحصول على رخصة/تصريح لقيادة سيارتها الجديدة.", e:"licensed هنا بمعنى حصولها على إذن أو رخصة قانونية للقيادة."},
+                {q:"Let's|دعنا ........|........ that|تلك old|القديمة car|سيارة and|و buy|نشتري a|ـ new|جديدة one.|واحدة", o:["get|نتخلص rid|من of|ـ", "look|نتطلع forward|ـ to|إلى", "call|نستدعي for|ـ", "look|نفحص into|ـ"], c:0, t:"لنتخلص من تلك السيارة القديمة ونشتري سيارة جديدة.", e:"get rid of تعني يتخلص من شيء."},
+                {q:"He|هو ........|........ his|ـه car|سيارة very|جداً well.|جيداً", o:["maintains|يعتني_بـ/يصون", "broadcast|يبث", "version|نسخة", "fictional|خيالي"], c:0, t:"هو يحافظ على سيارته ويصونها جيداً جداً.", e:"maintains تعني يحافظ على أو يصون."},
+                {q:"Why|لماذا did|فعلت she|هي do|تفعل that?|ذلك I|أنا just|فقط can't|لا_أستطيع ........|........", o:["figure|أفهم it|الأمر out|ـ", "look|أتطلع forward|ـ to|إلى it|ـ", "call|أدعو it|ـ for|ـ", "look|أفحص into|ـ"], c:0, t:"لماذا فعلت ذلك؟ لا أستطيع فهم الأمر ببساطة.", e:"figure it out تعني يفهم أو يكتشف حلاً أو سبباً."},
+                {q:"Can|هل you|أنت see|ترى ........|........ moon?|قمر", o:["the|الـ", "a|ـ", "no|لا article|أداة", "an|ـ"], c:0, t:"هل يمكنك رؤية القمر؟", e:"القمر (moon) فريد ومحدد فيأخذ أداة التعريف the."},
+                {q:"You|أنت can't|لا_يمكنك just|فقط expect|تتوقع me|مني ........|........ make|صنع this|هذا poster.|ملصق", o:["to|أن", "in|في", "for|لـ", "with|مع"], c:0, t:"لا يمكنك أن تتوقع مني ببساطة أن أعدّ هذا الملصق.", e:"الفعل expect يتبعه غالباً (to + المصدر) عند الإشارة إلى قيام شخص بفعل."},
+                {q:"Never|لا speak|تتحدث ........|........ me|إلي like|مثل this|هذا again!|مرة_أخرى", o:["to|إلى", "in|في", "for|لـ", "with|مع"], c:0, t:"لا تتحدث إلي بهذه الطريقة مرة أخرى أبداً!", e:"speak to me تعني يتحدث إلي."},
+                {q:"We|نحن need|نحتاج ........|........ tomatoes.|طماطم", o:["a|ـ few|قليل_من", "any|أي", "little|قليل", "a|ـ little|قليل"], c:0, t:"نحتاج إلى بعض الطماطم (قليل منها).", e:"tomatoes جمع معدود في الجملة المثبتة، فنستخدم a few."},
+                {q:"They|هم went|ذهبوا on|في vacation|إجازة to|إلى ........|........ island|جزيرة of|ـ Mauritius.|موريشيوس", o:["the|الـ", "a|ـ", "no|لا article|أداة", "an|ـ"], c:0, t:"ذهبوا في إجازة إلى جزيرة موريشيوس.", e:"تُستخدم the مع التحديد الواضح لاسم المكان المضاف (the island of Mauritius)."},
+                {q:"The|الـ Hail|حائل Rally|رالي is|يكون a|ـ car|سيارات race|سباق ........|........ attracts|يجذب many|العديد_من spectators.|المتفرجين", o:["which|الذي", "whom|الذي", "when|عندما", "who|الذي"], c:0, t:"رالي حائل هو سباق سيارات يجذب العديد من المتفرجين.", e:"سباق السيارات (car race) غير عاقل فيأخذ ضمير الوصل which."},
+                {q:"A|مهندس sound|صوت engineer|ـ is|يكون a|ـ person|شخص ........|........ mixes|يمزج the|الـ sounds|أصوات in|في a|ـ film.|فيلم", o:["who|الذي", "whom|الذي", "when|عندما", "which|الذي"], c:0, t:"مهندس الصوت هو الشخص الذي يمزج الأصوات في الفيلم.", e:"الشخص (person) عاقل فيأخذ ضمير الوصل who."}
+            ]
+        };
+
+        // تنويع مواضع الإجابة الصحيحة بين A (0) و B (1) و C (2) في وضع التدريب
+        Object.keys(db).forEach(key => {
+            db[key].forEach((item, idx) => {
+                let targetPos = idx % 3;
+                if (targetPos !== item.c && item.o.length > targetPos) {
+                    let temp = item.o[item.c];
+                    item.o[item.c] = item.o[targetPos];
+                    item.o[targetPos] = temp;
+                    item.c = targetPos;
+                }
+            });
+        });
+
+        let synth = window.speechSynthesis;
+        let activeQuestionId = null; 
+        let isPaused = false; 
+        let currentSequence = []; 
+        let currentSeqIndex = 0;
+        let cancelForPause = false;
+        let allAnswersShownState = {};
+
+        function buildApp() {
+            const tabsContainer = document.getElementById('tabs-container');
+            const unitsContainer = document.getElementById('units-container');
+
+            Object.keys(sectionsData).forEach((key, index) => {
+                let sInfo = sectionsData[key];
+                allAnswersShownState[key] = false;
+                
+                let tabBtn = document.createElement('button');
+                tabBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                tabBtn.innerText = sInfo.title;
+                tabBtn.onclick = (e) => openTab(e, `sec-${key}`);
+                tabsContainer.appendChild(tabBtn);
+
+                let secDiv = document.createElement('div');
+                secDiv.className = `tab-content ${index === 0 ? 'active' : ''}`;
+                secDiv.id = `sec-${key}`;
+
+                let controlBar = document.createElement('div');
+                controlBar.className = 'group-control-bar';
+                controlBar.innerHTML = `
+                    <div class="control-buttons-row">
+                        <button id="btn-study-${key}" class="mode-btn btn-study active-mode" onclick="setMode('${key}', 'train')">🎓 وضع التدريب (ترتيب كالملف + مساعدة)</button>
+                        <button id="btn-exam-${key}" class="mode-btn btn-exam" onclick="setMode('${key}', 'exam')"><span style="color:#ef4444;">🔴</span> وضع الاختبار (ترتيب عشوائي + بدون مساعدة)</button>
+                    </div>
+                    <div class="action-buttons-row">
+                        <button id="show-all-btn-${key}" class="action-btn btn-show-all" onclick="toggleShowAllAnswers('${key}')">✅ إظهار</button>
+                        <button id="btn-result-${key}" class="action-btn btn-result" onclick="showSectionResult('${key}')">📋 إظهار النتيجة</button>
+                    </div>
+                    <div class="section-result" id="res-${key}"></div>
+                `;
+                secDiv.appendChild(controlBar);
+
+                let qContainer = document.createElement('div');
+                qContainer.className = 'questions-container train-mode';
+                qContainer.id = `q-container-${key}`;
+
+                let qWrapper = document.createElement('div');
+                qWrapper.className = 'section-wrapper';
+                db[key].forEach((qObj, idx) => {
+                    qObj.originalIndex = idx;
+                    qObj.globalId = key + '-q-' + Math.random().toString(36).substr(2, 5); 
+                    qWrapper.appendChild(createQuestionBlock(qObj));
+                });
+                qContainer.appendChild(qWrapper);
+
+                secDiv.appendChild(qContainer);
+                unitsContainer.appendChild(secDiv);
+                
+                refreshNumberingAndLetters(qContainer, sInfo.startNum);
+            });
+        }
+
+        function createQuestionBlock(qObj) {
+            let block = document.createElement('div');
+            block.className = 'question-row';
+            block.id = `q-${qObj.globalId}`;
+            block.setAttribute('data-ans', qObj.o[qObj.c].split('|')[0].replace(/_/g, ' ').trim());
+            block.setAttribute('data-base-id', qObj.globalId);
+            block.setAttribute('data-original-index', qObj.originalIndex); 
+
+            let pairs = qObj.q.split(' ').map(p => p.trim()).filter(p => p !== '');
+            
+            let wordsHtml = pairs.map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, ''); 
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;'); 
+                
+                if(enW === '........') {
+                    return `<span class="word-group" data-speak=""><span class="ar">&nbsp;</span><span class="en blank-space">........</span></span>`;
+                }
+                return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW.replace(/_/g, ' ')}</span></span>`;
+            }).join(' ');
+
+            let letters = ["A", "B", "C", "D"];
+            let correctLetter = letters[qObj.c];
+
+            let optsHtml = `<div class="options-inline" id="opts-area-${qObj.globalId}">` + qObj.o.map((opt, i) => {
+                let optPairs = opt.trim().split(' ').filter(p => p !== '');
+                let optWordsHtml = optPairs.map(op => {
+                    let pSplit = op.split('|');
+                    let enO = pSplit[0]; let arO = pSplit[1] || '&nbsp;'; 
+                    let cw = enO.replace(/[^a-zA-Z0-9'-]/g, '');
+                    let safeWord = cw.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                    return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arO.replace(/_/g, ' ')}</span><span class="en">${enO.replace(/_/g, ' ')}</span></span>`;
+                }).join(' ');
+                
+                let isCorrect = (i === qObj.c) ? 'true' : 'false';
+                return `<div class="opt-item" data-correct="${isCorrect}" data-original-index="${i}" onclick="selectOption(this, event)"><div class="choice-badge">${letters[i]}</div><div class="choice-text">${optWordsHtml}</div></div>`;
+            }).join('') + `</div>`;
+
+            let correctOpt = qObj.o[qObj.c];
+            let correctAnsHtml = correctOpt.split(' ').filter(p=>p!=='').map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, '');
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                return `<span class="word-group explanation-word" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW.replace(/_/g, ' ')}</span></span>`;
+            }).join(' ');
+
+            let translationHtml = (qObj.t && qObj.t.trim() !== '') ? `<div class="full-sentence-translation">📝 ${qObj.t}</div>` : '';
+            let btnPlayHtml = `<button id="toggle-btn-${qObj.globalId}" class="btn-toggle" onclick="window.togglePlayQuestion('${qObj.globalId}')">▶ تشغيل الصوت (مع الترجمة)</button>`;
+            
+            block.innerHTML = `
+                <div class="q-header">
+                    ${btnPlayHtml}
+                </div>
+                <div class="q-text-container">
+                    <span class="q-number-span" id="num-${qObj.globalId}"></span>
+                    <div class="q-text" id="sent-area-${qObj.globalId}">${wordsHtml}</div>
+                </div>
+                ${translationHtml}
+                ${optsHtml}
+                <div class="answer-action-container">
+                    <button class="btn-answer" id="btn-ans-${qObj.globalId}" onclick="window.revealAnswer('${qObj.globalId}')">👁️ إظهار الإجابة والشرح</button>
+                </div>
+                <div class="answer-box" id="ans-box-${qObj.globalId}">
+                    <div class="correct-word-text">✅ الاختيار الصحيح هو (<span class="ans-letter-display">${correctLetter}</span>): <span class="en-ans">${correctAnsHtml}</span></div>
+                    <div class="grammar-explanation">💡 <strong>السبب والشرح:</strong> <span dir="rtl">${qObj.e}</span></div>
+                </div>
+            `;
+            return block;
+        }
+
+        window.toggleShowAllAnswers = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnShowAll = document.getElementById(`show-all-btn-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+
+            if (!allAnswersShownState[key]) {
+                allAnswersShownState[key] = true;
+                btnShowAll.innerHTML = '🙈 إخفاء جميع الإجابات';
+                btnShowAll.classList.add('active-shown');
+
+                rows.forEach(row => {
+                    row.classList.add('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'wrong');
+                        if (item.getAttribute('data-correct') === 'true') {
+                            item.classList.add('correct');
+                        }
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (!container.classList.contains('exam-mode')) {
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (btnAns) btnAns.innerHTML = '🙈 إخفاء الإجابة والشرح';
+                    }
+                });
+            } else {
+                allAnswersShownState[key] = false;
+                btnShowAll.innerHTML = '✅ إظهار';
+                btnShowAll.classList.remove('active-shown');
+
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (ansBox) ansBox.style.display = 'none';
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+            }
+        };
+
+        window.openTab = function(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            if(synth) synth.cancel();
+        };
+
+        window.setMode = function(key, mode) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnStudy = document.getElementById(`btn-study-${key}`);
+            let btnExam = document.getElementById(`btn-exam-${key}`);
+            let btnShowAll = document.getElementById(`show-all-btn-${key}`);
+            let btnResult = document.getElementById(`btn-result-${key}`);
+            
+            if(synth) synth.cancel();
+            activeQuestionId = null;
+            allAnswersShownState[key] = false;
+            btnShowAll.innerHTML = '✅ إظهار';
+            btnShowAll.classList.remove('active-shown');
+            document.getElementById(`res-${key}`).style.display = 'none';
+
+            if (mode === 'exam') {
+                container.classList.add('exam-mode');
+                btnExam.classList.add('active-mode');
+                btnStudy.classList.remove('active-mode');
+                btnShowAll.style.display = 'none';
+                btnResult.style.display = 'block'; 
+            } else {
+                container.classList.remove('exam-mode');
+                btnStudy.classList.add('active-mode');
+                btnExam.classList.remove('active-mode');
+                btnShowAll.style.display = 'block';
+                btnResult.style.display = 'none'; 
+            }
+            
+            let startNum = sectionsData[key].startNum;
+            reorderQuestions(container, mode, startNum);
+        };
+
+        function reorderQuestions(container, mode, startNum) {
+            let sections = container.querySelectorAll('.section-wrapper');
+            
+            sections.forEach(section => {
+                let rows = Array.from(section.querySelectorAll('.question-row'));
+                
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    if (ansBox) ansBox.style.display = 'none';
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+
+                if (mode === 'exam') {
+                    rows.forEach(row => {
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort(() => Math.random() - 0.5);
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                    for (let i = rows.length - 1; i > 0; i--) {
+                        let j = Math.floor(Math.random() * (i + 1));
+                        section.appendChild(rows[j]);
+                        let temp = rows[i]; rows[i] = rows[j]; rows[j] = temp;
+                    }
+                } else {
+                    rows.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                    rows.forEach(row => {
+                        section.appendChild(row); 
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                }
+            });
+            
+            refreshNumberingAndLetters(container, startNum);
+        }
+
+        function refreshNumberingAndLetters(container, startNum) {
+            let allRows = container.querySelectorAll('.question-row');
+            let letters = ["A", "B", "C", "D"];
+            
+            allRows.forEach((row, index) => {
+                let qNumSpan = row.querySelector('.q-number-span');
+                if (qNumSpan) qNumSpan.textContent = (startNum + index) + ". ";
+                
+                let opts = row.querySelectorAll('.opt-item');
+                opts.forEach((opt, oIdx) => {
+                    opt.querySelector('.choice-badge').textContent = letters[oIdx];
+                    if (opt.getAttribute('data-correct') === 'true') {
+                        let letterDisplay = row.querySelector('.ans-letter-display');
+                        if (letterDisplay) letterDisplay.textContent = letters[oIdx];
+                    }
+                });
+            });
+        }
+
+        window.selectOption = function(optItem, event) {
+            if (event && event.target.closest('.word-group')) {
+                return; 
+            }
+            
+            let row = optItem.closest('.question-row');
+            if(row.classList.contains('answered')) return; 
+
+            row.classList.add('answered'); 
+            optItem.classList.add('selected');
+            
+            let items = row.querySelectorAll('.opt-item');
+            items.forEach(item => {
+                if (item.getAttribute('data-correct') === 'true') {
+                    item.classList.add('correct');
+                }
+            });
+            
+            if (optItem.getAttribute('data-correct') !== 'true') {
+                optItem.classList.add('wrong');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            let container = e.target.closest('.questions-container');
+            if(container && container.classList.contains('exam-mode')) return;
+
+            let wg = e.target.closest('.word-group');
+            if (wg) {
+                let speakTextAttr = wg.getAttribute('data-speak');
+                if (speakTextAttr && synth) {
+                    if(activeQuestionId !== null && !isPaused) return; 
+                    synth.cancel();
+                    document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                    wg.classList.add('highlight');
+                    
+                    let txt = speakTextAttr.replace(/[\._]/g, '').trim();
+                    if(txt) {
+                        let u = new SpeechSynthesisUtterance(txt);
+                        u.lang = 'en-US'; u.rate = 0.85;
+                        u.onend = function() { wg.classList.remove('highlight'); };
+                        u.onerror = function() { wg.classList.remove('highlight'); };
+                        synth.speak(u);
+                        setTimeout(() => wg.classList.remove('highlight'), Math.max(1000, txt.length * 100));
+                    } else {
+                        wg.classList.remove('highlight');
+                    }
+                }
+            }
+        });
+
+        window.togglePlayQuestion = function(id) {
+            if(!synth) return;
+            let btn = document.getElementById(`toggle-btn-${id}`);
+            
+            if (activeQuestionId === id) {
+                if (isPaused) { 
+                    isPaused = false; 
+                    btn.innerHTML = '⏸ إيقاف مؤقت'; 
+                    btn.classList.remove('paused');
+                    btn.classList.add('playing'); 
+                    playNextInSequence(); 
+                } else { 
+                    isPaused = true; 
+                    btn.innerHTML = '▶ استئناف'; 
+                    btn.classList.remove('playing'); 
+                    btn.classList.add('paused');
+                    cancelForPause = true; 
+                    synth.cancel(); 
+                }
+                return;
+            }
+            
+            if (activeQuestionId !== null) { 
+                synth.cancel(); 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight')); 
+                let prevBtn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(prevBtn) {
+                    prevBtn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    prevBtn.classList.remove('playing', 'paused');
+                }
+            }
+            
+            activeQuestionId = id; 
+            isPaused = false;
+            btn.innerHTML = '⏸ إيقاف مؤقت'; 
+            btn.classList.add('playing');
+            cancelForPause = false;
+            
+            buildSequenceForQuestion(id);
+            currentSeqIndex = 0;
+            playNextInSequence();
+        }
+
+        window.buildSequenceForQuestion = function(id) {
+            currentSequence = [];
+            let sentArea = document.getElementById(`sent-area-${id}`);
+            let optsArea = document.getElementById(`opts-area-${id}`);
+            
+            let questionRow = document.getElementById(`q-${id}`);
+            let isExamMode = questionRow ? questionRow.closest('.questions-container').classList.contains('exam-mode') : false;
+            
+            let correctOptItem = null;
+            let correctSpeakText = "";
+
+            if(sentArea) {
+                sentArea.querySelectorAll('.word-group').forEach(w => {
+                    let speakText = w.getAttribute('data-speak');
+                    if (speakText) speakText = speakText.replace(/[\._]/g, '').trim();
+                    if(speakText) currentSequence.push({type: 'word', text: speakText, element: w});
+                });
+            }
+
+            if(optsArea) {
+                optsArea.querySelectorAll('.opt-item').forEach((optItem) => {
+                    let isCorrect = (optItem.getAttribute('data-correct') === 'true');
+                    let optWords = [];
+
+                    optItem.querySelectorAll('.word-group').forEach(w => {
+                        let speakText = w.getAttribute('data-speak');
+                        if (speakText) {
+                            speakText = speakText.replace(/[\._]/g, '').trim();
+                            if(speakText) {
+                                currentSequence.push({type: 'word', text: speakText, element: w, container: optItem});
+                                optWords.push(speakText);
+                            }
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correctOptItem = optItem;
+                        correctSpeakText = optWords.join(' ');
+                    }
+                });
+            }
+
+            if (!isExamMode && correctOptItem) {
+                currentSequence.push({ type: 'delay', delayMs: 2500, text: null });
+                currentSequence.push({ type: 'reveal_correct', text: "The correct answer is, " + correctSpeakText, element: correctOptItem });
+            }
+        };
+
+        window.playNextInSequence = function() {
+            if(!synth || isPaused || activeQuestionId === null) return; 
+
+            if (currentSeqIndex >= currentSequence.length) { 
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                let btn = document.getElementById(`toggle-btn-${activeQuestionId}`);
+                if(btn) { 
+                    btn.innerHTML = '▶ تشغيل الصوت (مع الترجمة)';
+                    btn.classList.remove('playing', 'paused'); 
+                }
+                activeQuestionId = null;
+                return; 
+            }
+
+            let item = currentSequence[currentSeqIndex];
+
+            if (item.type === 'delay') {
+                document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                setTimeout(() => {
+                    if (cancelForPause) { cancelForPause = false; return; }
+                    currentSeqIndex++;
+                    if(!isPaused) playNextInSequence();
+                }, item.delayMs);
+                return;
+            }
+
+            if (!item.text) {
+                currentSeqIndex++;
+                playNextInSequence();
+                return;
+            }
+
+            document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+
+            if (item.type === 'reveal_correct') {
+                if (item.element) {
+                    item.element.classList.add('selected', 'correct');
+                    let row = item.element.closest('.question-row');
+                    if(row) {
+                        row.classList.add('answered');
+                        let ansBox = row.querySelector('.answer-box');
+                        let btnAns = row.querySelector('.btn-answer');
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (btnAns) btnAns.innerHTML = '🙈 إخفاء الإجابة والشرح';
+                    }
+                }
+            } else if (item.element) {
+                item.element.classList.add('highlight'); 
+            }
+
+            let u = new SpeechSynthesisUtterance(item.text); u.lang = 'en-US'; u.rate = 0.85;
+            
+            u.onend = function() {
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence();
+            };
+            u.onerror = function() { 
+                if (cancelForPause) { cancelForPause = false; return; }
+                if (item.element && item.type !== 'reveal_correct') item.element.classList.remove('highlight');
+                currentSeqIndex++; 
+                if(!isPaused) playNextInSequence(); 
+            };
+            synth.speak(u);
+        };
+
+        window.revealAnswer = function(id) {
+            let box = document.getElementById(`ans-box-${id}`); 
+            let btn = document.getElementById(`btn-ans-${id}`);
+            
+            if (box.style.display === 'none' || box.style.display === '') { 
+                box.style.display = 'block'; 
+                btn.innerHTML = '🙈 إخفاء الإجابة والشرح'; 
+            } else { 
+                box.style.display = 'none'; 
+                btn.innerHTML = '👁️ إظهار الإجابة والشرح'; 
+            }
+        };
+
+        window.showSectionResult = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+            let correctCount = 0; let answeredCount = 0; let totalCount = rows.length;
+            
+            rows.forEach(row => {
+                let selectedOpt = row.querySelector('.opt-item.selected');
+                if (selectedOpt) {
+                    answeredCount++;
+                    if(selectedOpt.getAttribute('data-correct') === 'true') correctCount++;
+                }
+            });
+            
+            let resEl = document.getElementById(`res-${key}`);
+            let msg = "";
+            if (answeredCount < totalCount) {
+                msg = `⚠️ يرجى مراجعة جميع الأسئلة، لقد أجبت على ${answeredCount} من ${totalCount}.<br> النتيجة الحالية: ${correctCount} / ${totalCount}`;
+            } else {
+                msg = `النتيجة النهائية: ${correctCount} / ${totalCount}<br>`;
+                if(correctCount === totalCount) msg += "🏆 أداء ممتاز! إجابات مثالية، أحسنت!";
+                else if(correctCount >= totalCount/2) msg += "🌟 عمل رائع! مستوى جميل واستمر في المراجعة!";
+                else msg += "💪 يمكنك تحقيق نتيجة أفضل، راجع الشرح وحاول مرة أخرى!";
+            }
+            resEl.innerHTML = msg;
+            resEl.style.display = "block";
+        };
+
+        buildApp();
+
+    } catch (e) {
+        document.body.innerHTML += '<div style="color:white; background:#e74c3c; padding:20px; font-size:18px; text-align:right; direction:rtl; margin-top:20px; border-radius:10px;"><b>خطأ برمجي:</b><br>' + e.message + '</div>';
+        console.error(e);
+    }
+})();
+</script>
+
+</body>
+</html>
