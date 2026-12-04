@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>أداة القطع والمطابقة التفاعلية</title>
+<style>
+  :root {
+    --bg: #f0f6ff;
+    --card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* الشريط العلوي */
+  .topbar {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-light {
+    background: #ffffff;
+    color: #1e3a8a;
+  }
+
+  .btn-warning {
+    background: #fbbf24;
+    color: #1e293b;
+  }
+
+  .btn-success {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* لوحة المعلم / الاستوديو */
+  .teacher-panel {
+    background: var(--card);
+    border: 2px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .teacher-panel.hidden {
+    display: none;
+  }
+
+  .panel-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 0 0 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .upload-box {
+    border: 2.5px dashed #3b82f6;
+    background: #eff6ff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .upload-box:hover {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+  }
+
+  .upload-box .icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .upload-box .title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #1e3a8a;
+    display: block;
+  }
+
+  .upload-box .desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* قائمة العناصر المعدة */
+  .items-editor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .editor-card {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .editor-card img {
+    width: 100%;
+    height: 105px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .editor-card input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    direction: ltr;
+    color: #0f172a;
+  }
+
+  .editor-card input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .editor-remove {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* شريط تحكم الطالب */
+  .game-controls {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    border: 2px solid #e2e8f0;
+  }
+
+  .score-badge {
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  /* منطقة الكلمات المتحركة (فوق) */
+  .zone-box {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  .words-zone {
+    border: 3px solid #3b82f6;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  }
+
+  .pictures-zone {
+    border: 3px solid #10b981;
+    background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+  }
+
+  .zone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zone-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .words-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    min-height: 76px;
+    padding: 8px;
+  }
+
+  .word-chip {
+    background: linear-gradient(180deg, #ffffff, #f1f5f9);
+    border: 3px solid #2563eb;
+    color: #0f172a;
+    border-radius: 16px;
+    padding: 12px 26px;
+    font-size: 1.65rem;
+    font-weight: 800;
+    direction: ltr;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 5px 0 #1d4ed8;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .word-chip:hover {
+    transform: translateY(-2px);
+    background: #dbeafe;
+  }
+
+  .word-chip.selected {
+    background: #fef08a;
+    border-color: #d97706;
+    box-shadow: 0 5px 0 #b45309;
+    transform: scale(1.06);
+  }
+
+  .word-chip.dragging-source {
+    opacity: 0.35;
+  }
+
+  .word-chip.used {
+    display: none;
+  }
+
+  /* بطاقة السحب العائمة */
+  .floating-chip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    background: #fef08a;
+    border: 3px solid #d97706;
+    color: #0f172a;
+    border-radius: 16px;
+    padding: 12px 26px;
+    font-size: 1.7rem;
+    font-weight: 800;
+    direction: ltr;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  /* منطقة الصور الثابتة (تحت) */
+  .pictures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .pic-card {
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .pic-card.drag-over {
+    border-color: #2563eb;
+    background: #eff6ff;
+    transform: scale(1.03);
+  }
+
+  .pic-card.matched {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  .pic-card.wrong-shake {
+    animation: shake 0.4s ease;
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+
+  /* خانة إفلات الكلمة فوق كل صورة */
+  .drop-slot {
+    width: 100%;
+    min-height: 58px;
+    border: 2.5px dashed #94a3b8;
+    border-radius: 14px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #64748b;
+    direction: ltr;
+    padding: 6px 12px;
+    transition: all 0.15s;
+  }
+
+  .pic-card.drag-over .drop-slot {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  .pic-card.matched .drop-slot {
+    border: 2.5px solid #16a34a;
+    background: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+  }
+
+  .pic-wrapper {
+    width: 100%;
+    height: 175px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+
+  .pic-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* نافذة أداة القص (Cropper Modal) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 22px;
+    max-width: 960px;
+    width: 100%;
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .crop-canvas-wrap {
+    background: #1e293b;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 10px 0;
+    touch-action: none;
+  }
+
+  #cropCanvas {
+    max-width: 100%;
+    max-height: 52vh;
+    cursor: crosshair;
+    touch-action: none;
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  .cropped-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 14px;
+    min-height: 90px;
+  }
+
+  .cropped-mini {
+    background: #fff;
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 6px;
+    width: 135px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+  }
+
+  .cropped-mini img {
+    width: 100%;
+    height: 75px;
+    object-fit: contain;
+  }
+
+  .cropped-mini input {
+    width: 100%;
+    padding: 5px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 700;
+    direction: ltr;
+  }
+
+  /* رسالة الفوز */
+  .celebration-banner {
+    display: none;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.3);
+  }
+
+  .celebration-banner.show {
+    display: block;
+    animation: popIn 0.35s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<script>
+      localStorage.setItem('smart_cut_match_items_v1', "[{\"id\":\"item_1\",\"word\":\"rain\",\"img\":\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e0f2fe%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%A7%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E\"},{\"id\":\"item_2\",\"word\":\"read\",\"img\":\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fef3c7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%96%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E\"},{\"id\":\"item_3\",\"word\":\"sheep\",\"img\":\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23dcfce7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%90%91%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E\"},{\"id\":\"item_4\",\"word\":\"play\",\"img\":\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fce7f3%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%E2%9A%BD%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E\"}]");
+    </script>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand">✂️ أداة القطع والمطابقة التفاعلية</div>
+    <div class="top-actions">
+      <button class="btn btn-warning" id="toggleModeBtn" onclick="toggleStudentMode()">🎮 وضع الطالب (ملء الشاشة)</button>
+      <button class="btn btn-light" onclick="exportStandaloneHTML()">💾 حفظ كملف HTML للطلاب</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- لوحة المعلم (الاستوديو والقص) -->
+    <section class="teacher-panel" id="teacherPanel">
+      <div class="panel-title">
+        <span>📂 استوديو المعلم: تحميل الصور وقصها وإدخال الكلمات</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger" onclick="clearAllItems()">🗑️ مسح الكل</button>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- الخيار 1: قص من ورقة عمل واحدة -->
+        <label class="upload-box" for="worksheetInput">
+          <span class="icon">✂️</span>
+          <span class="title">1. قص الصور من ورقة عمل (من الاستوديو)</span>
+          <span class="desc">اختر صورة ورقة عمل تحتوي على عدة صور واقطع كل صورة بإصبعك واكتب كلمتها</span>
+          <input type="file" id="worksheetInput" accept="image/*" style="display:none" onchange="handleWorksheetUpload(event)">
+        </label>
+
+        <!-- الخيار 2: تحميل عدة صور جاهزة -->
+        <label class="upload-box" for="multiImagesInput">
+          <span class="icon">🖼️</span>
+          <span class="title">2. تحميل صور جاهزة مباشرة (من الاستوديو)</span>
+          <span class="desc">اختر عدة صور معاً وستظهر بنفس حجمها وألوانها دون أي تغيير</span>
+          <input type="file" id="multiImagesInput" accept="image/*" multiple="" style="display:none" onchange="handleMultipleImagesUpload(event)">
+        </label>
+      </div>
+
+      <!-- معاينة وتعديل الكلمات لكل صورة -->
+      <div style="font-weight:700; color:#334155; margin-top:8px;">
+        ✏️ الكلمات والصور المعتمدة حالياً (يمكنك تعديل أي كلمة أو إضافة صورة جديدة):
+      </div>
+      <div class="items-editor" id="itemsEditor"><div class="editor-card">
+        <button class="editor-remove" title="حذف" onclick="removeItem('item_1')">✕</button>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e0f2fe%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%A7%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="صورة 1">
+        <input type="text" value="rain" placeholder="اكتب الكلمة..." oninput="updateItemWord('item_1', this.value)">
+      </div><div class="editor-card">
+        <button class="editor-remove" title="حذف" onclick="removeItem('item_2')">✕</button>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fef3c7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%96%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="صورة 2">
+        <input type="text" value="read" placeholder="اكتب الكلمة..." oninput="updateItemWord('item_2', this.value)">
+      </div><div class="editor-card">
+        <button class="editor-remove" title="حذف" onclick="removeItem('item_3')">✕</button>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23dcfce7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%90%91%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="صورة 3">
+        <input type="text" value="sheep" placeholder="اكتب الكلمة..." oninput="updateItemWord('item_3', this.value)">
+      </div><div class="editor-card">
+        <button class="editor-remove" title="حذف" onclick="removeItem('item_4')">✕</button>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fce7f3%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%E2%9A%BD%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="صورة 4">
+        <input type="text" value="play" placeholder="اكتب الكلمة..." oninput="updateItemWord('item_4', this.value)">
+      </div></div>
+    </section>
+
+    <!-- شريط تحكم الجولة -->
+    <section class="game-controls">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="btn btn-primary" onclick="shuffleAll()">🔀 لخبط الصور والكلمات</button>
+        <button class="btn btn-light" style="border:2px solid #cbd5e1;" onclick="shuffleWordsOnly()">🔤 لخبط الكلمات فقط</button>
+        <button class="btn btn-light" style="border:2px solid #cbd5e1;" onclick="shufflePicsOnly()">🖼️ لخبط الصور فقط</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button class="btn btn-light" id="soundToggleBtn" style="border:2px solid #cbd5e1;" onclick="toggleSound()">🔊 النطق: يعمل</button>
+        <div class="score-badge" id="scoreBadge">⭐ النتيجة: 0 / 4</div>
+      </div>
+    </section>
+
+    <!-- رسالة الإنجاز عند إتمام المطابقة -->
+    <section class="celebration-banner" id="celebrationBanner">
+      <div style="font-size:1.5rem; font-weight:800; margin-bottom:8px;">🎉 أحسنت يا بطل! طابقت جميع الكلمات والصور بنجاح!</div>
+      <button class="btn btn-warning" style="font-size:1.1rem;" onclick="shuffleAll()">🔀 جولة جديدة ولخبطة عشوائية</button>
+    </section>
+
+    <!-- القسم العلوي: الكلمات المتحركة (فوق) -->
+    <section class="zone-box words-zone">
+      <div class="zone-header">
+        <div class="zone-title" style="color:#1e3a8a;">🔤 الكلمات المتحركة (اسحب الكلمة أو انقر عليها)</div>
+      </div>
+      <div class="words-bank" id="wordsBank"><div class="word-chip" data-id="item_1"><span>rain</span> <span style="font-size:1.1rem;">🔊</span></div><div class="word-chip" data-id="item_4"><span>play</span> <span style="font-size:1.1rem;">🔊</span></div><div class="word-chip" data-id="item_2"><span>read</span> <span style="font-size:1.1rem;">🔊</span></div><div class="word-chip" data-id="item_3"><span>sheep</span> <span style="font-size:1.1rem;">🔊</span></div></div>
+    </section>
+
+    <!-- القسم السفلي: الصور الثابتة (تحت) -->
+    <section class="zone-box pictures-zone">
+      <div class="zone-header">
+        <div class="zone-title" style="color:#065f46;">🖼️ الصور الثابتة (أفلت الكلمة الصحيحة فوق صورتها)</div>
+      </div>
+      <div class="pictures-grid" id="picturesGrid"><div class="pic-card" data-id="item_4"><div class="drop-slot">⬇️ ضع الكلمة هنا</div><div class="pic-wrapper"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fce7f3%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%E2%9A%BD%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="play"></div></div><div class="pic-card" data-id="item_3"><div class="drop-slot">⬇️ ضع الكلمة هنا</div><div class="pic-wrapper"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23dcfce7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%90%91%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="sheep"></div></div><div class="pic-card" data-id="item_1"><div class="drop-slot">⬇️ ضع الكلمة هنا</div><div class="pic-wrapper"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e0f2fe%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%A7%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="rain"></div></div><div class="pic-card" data-id="item_2"><div class="drop-slot">⬇️ ضع الكلمة هنا</div><div class="pic-wrapper"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fef3c7%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22120%22%20y%3D%22112%22%20font-size%3D%2286%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%96%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E" alt="read"></div></div></div>
+    </section>
+
+  </main>
+
+  <!-- نافذة أداة القص الذكية (Cropper Modal) -->
+  <div class="modal-backdrop" id="cropModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0; color:#1e3a8a;">✂️ أداة القطع: اسحب مربعاً حول كل صورة لقصها</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-light" style="border:1.5px solid #94a3b8;" onclick="autoSliceColumns(4)">⚡ تقسيم تلقائي (4 خانات)</button>
+          <button class="btn btn-light" style="border:1.5px solid #94a3b8;" onclick="autoSliceColumns(3)">⚡ (3 خانات)</button>
+          <button class="btn btn-danger" onclick="closeCropModal()">إغلاق</button>
+        </div>
+      </div>
+      <p style="margin:6px 0; color:#475569; font-size:0.95rem;">
+        مرّر إصبعك أو الفأرة على الصورة في الأسفل لتحديد مستطيل حول كل رسمة، وستظهر فوراً في الشريط بالأسفل لتكتب كلمتها:
+      </p>
+
+      <div class="crop-canvas-wrap">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+
+      <div style="font-weight:700; color:#0f172a; margin-top:8px;">🧩 القطع المقصوصة (اكتب الكلمة أسفل كل صورة):</div>
+      <div class="cropped-strip" id="croppedStrip"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <button class="btn btn-success" style="font-size:1.1rem; padding:12px 24px;" onclick="commitCroppedItems()">✅ اعتماد القطع وبدء اللعبة</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // بيانات نموذجية أولية مطابقة لورقة العمل (rain, read, sheep, play) لحين تحميل صورك من الاستوديو
+  function makeSampleSVG(label, emoji, bg) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180">
+      <rect width="240" height="180" rx="18" fill="${bg}"/>
+      <text x="120" y="112" font-size="86" text-anchor="middle">${emoji}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  const DEFAULT_ITEMS = [
+    { id: 'item_1', word: 'rain', img: makeSampleSVG('rain', '🌧️', '#e0f2fe') },
+    { id: 'item_2', word: 'read', img: makeSampleSVG('read', '📖', '#fef3c7') },
+    { id: 'item_3', word: 'sheep', img: makeSampleSVG('sheep', '🐑', '#dcfce7') },
+    { id: 'item_4', word: 'play', img: makeSampleSVG('play', '⚽', '#fce7f3') }
+  ];
+
+  let items = [];
+  let wordsOrder = [];
+  let picsOrder = [];
+  let matchedIds = new Set();
+  let selectedWordId = null;
+  let soundEnabled = true;
+  let studentOnlyMode = false;
+
+  // تحميل البيانات المحفوظة أو النموذج الافتراضي
+  function initApp() {
+    try {
+      const saved = localStorage.getItem('smart_cut_match_items_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          items = parsed;
+        }
+      }
+    } catch (e) {}
+
+    if (items.length === 0) {
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    renderEditor();
+    shuffleAll();
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem('smart_cut_match_items_v1', JSON.stringify(items));
+    } catch (e) {
+      // في حال امتلاء ذاكرة المتصفح بصور كبيرة جداً
+    }
+  }
+
+  // خوارزمية اللخبطة العشوائية (تضمن تغير الترتيب في كل مرة)
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    if (copy.length <= 1) return copy;
+    let attempts = 0;
+    do {
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      attempts++;
+    } while (
+      attempts < 8 &&
+      copy.every((val, idx) => val.id === arr[idx].id)
+    );
+    return copy;
+  }
+
+  // لخبطة الصور والكلمات معاً
+  function shuffleAll() {
+    matchedIds.clear();
+    selectedWordId = null;
+    wordsOrder = shuffleArray(items);
+    picsOrder = shuffleArray(items);
+    document.getElementById('celebrationBanner').classList.remove('show');
+    renderGame();
+  }
+
+  function shuffleWordsOnly() {
+    matchedIds.clear();
+    selectedWordId = null;
+    wordsOrder = shuffleArray(wordsOrder);
+    document.getElementById('celebrationBanner').classList.remove('show');
+    renderGame();
+  }
+
+  function shufflePicsOnly() {
+    matchedIds.clear();
+    selectedWordId = null;
+    picsOrder = shuffleArray(picsOrder);
+    document.getElementById('celebrationBanner').classList.remove('show');
+    renderGame();
+  }
+
+  // رسم لوحة تعديل المعلم
+  function renderEditor() {
+    const container = document.getElementById('itemsEditor');
+    container.innerHTML = '';
+    items.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'editor-card';
+      card.innerHTML = `
+        <button class="editor-remove" title="حذف" onclick="removeItem('${item.id}')">✕</button>
+        <img src="${item.img}" alt="صورة ${index + 1}" />
+        <input type="text" value="${escapeHtml(item.word)}" placeholder="اكتب الكلمة..." oninput="updateItemWord('${item.id}', this.value)" />
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function updateItemWord(id, newWord) {
+    const target = items.find(i => i.id === id);
+    if (target) {
+      target.word = newWord.trim() || 'word';
+      saveToStorage();
+      renderGame();
+    }
+  }
+
+  function removeItem(id) {
+    items = items.filter(i => i.id !== id);
+    saveToStorage();
+    renderEditor();
+    shuffleAll();
+  }
+
+  function clearAllItems() {
+    items = [];
+    saveToStorage();
+    renderEditor();
+    shuffleAll();
+  }
+
+  // رسم شاشة اللعبة (الكلمات فوق + الصور تحت)
+  function renderGame() {
+    const wordsBank = document.getElementById('wordsBank');
+    const picturesGrid = document.getElementById('picturesGrid');
+    wordsBank.innerHTML = '';
+    picturesGrid.innerHTML = '';
+
+    // 1. الكلمات المتحركة في الأعلى
+    wordsOrder.forEach(item => {
+      const currentItem = items.find(x => x.id === item.id) || item;
+      const chip = document.createElement('div');
+      chip.className = 'word-chip';
+      if (matchedIds.has(currentItem.id)) chip.classList.add('used');
+      if (selectedWordId === currentItem.id) chip.classList.add('selected');
+      chip.dataset.id = currentItem.id;
+      chip.innerHTML = `<span>${escapeHtml(currentItem.word)}</span> <span style="font-size:1.1rem;">🔊</span>`;
+
+      setupDraggableWord(chip, currentItem);
+      wordsBank.appendChild(chip);
+    });
+
+    // 2. الصور الثابتة في الأسفل
+    picsOrder.forEach(item => {
+      const currentItem = items.find(x => x.id === item.id) || item;
+      const isMatched = matchedIds.has(currentItem.id);
+
+      const card = document.createElement('div');
+      card.className = 'pic-card' + (isMatched ? ' matched' : '');
+      card.dataset.id = currentItem.id;
+
+      const slot = document.createElement('div');
+      slot.className = 'drop-slot';
+      slot.textContent = isMatched ? `✅ ${currentItem.word}` : '⬇️ ضع الكلمة هنا';
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'pic-wrapper';
+      const img = document.createElement('img');
+      img.src = currentItem.img;
+      img.alt = currentItem.word;
+      imgWrap.appendChild(img);
+
+      card.appendChild(slot);
+      card.appendChild(imgWrap);
+
+      // دعم النقر على الصورة إذا اختار الطالب كلمة مسبقاً
+      card.addEventListener('click', () => {
+        if (isMatched) {
+          speakWord(currentItem.word);
+          return;
+        }
+        if (selectedWordId) {
+          attemptMatch(selectedWordId, currentItem.id, card);
+        }
+      });
+
+      picturesGrid.appendChild(card);
+    });
+
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('scoreBadge').textContent = `⭐ النتيجة: ${matchedIds.size} / ${items.length}`;
+    if (items.length > 0 && matchedIds.size === items.length) {
+      document.getElementById('celebrationBanner').classList.add('show');
+    }
+  }
+
+  // نظام السحب والإفلات باللمس والفأرة (Pointer Events)
+  function setupDraggableWord(chip, item) {
+    let isDragging = false;
+    let startX = 0, startY = 0;
+    let floatingEl = null;
+    let currentHoveredCard = null;
+
+    chip.addEventListener('pointerdown', (e) => {
+      if (matchedIds.has(item.id)) return;
+      e.preventDefault();
+      chip.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      isDragging = false;
+      speakWord(item.word);
+    });
+
+    chip.addEventListener('pointermove', (e) => {
+      if (!chip.hasPointerCapture(e.pointerId)) return;
+      const dx = Math.abs(e.clientX - startX);
+      const dy = Math.abs(e.clientY - startY);
+
+      if (!isDragging && (dx > 6 || dy > 6)) {
+        isDragging = true;
+        selectedWordId = item.id;
+        chip.classList.add('dragging-source');
+
+        floatingEl = document.createElement('div');
+        floatingEl.className = 'floating-chip';
+        floatingEl.textContent = item.word;
+        document.body.appendChild(floatingEl);
+      }
+
+      if (isDragging && floatingEl) {
+        floatingEl.style.left = e.clientX + 'px';
+        floatingEl.style.top = e.clientY + 'px';
+
+        // تحديد بطاقة الصورة أسفل الإصبع/المؤشر
+        const elBelow = document.elementFromPoint(e.clientX, e.clientY);
+        const picCard = elBelow ? elBelow.closest('.pic-card') : null;
+
+        if (currentHoveredCard && currentHoveredCard !== picCard) {
+          currentHoveredCard.classList.remove('drag-over');
+        }
+        if (picCard && !picCard.classList.contains('matched')) {
+          picCard.classList.add('drag-over');
+          currentHoveredCard = picCard;
+        } else {
+          currentHoveredCard = null;
+        }
+      }
+    });
+
+    chip.addEventListener('pointerup', (e) => {
+      if (!chip.hasPointerCapture(e.pointerId)) return;
+      chip.releasePointerCapture(e.pointerId);
+
+      if (floatingEl) {
+        floatingEl.remove();
+        floatingEl = null;
+      }
+      chip.classList.remove('dragging-source');
+
+      if (currentHoveredCard) {
+        currentHoveredCard.classList.remove('drag-over');
+      }
+
+      if (isDragging) {
+        const elBelow = document.elementFromPoint(e.clientX, e.clientY);
+        const picCard = elBelow ? elBelow.closest('.pic-card') : null;
+        if (picCard && !picCard.classList.contains('matched')) {
+          attemptMatch(item.id, picCard.dataset.id, picCard);
+        } else {
+          selectedWordId = null;
+          renderGame();
+        }
+      } else {
+        // نقرة عادية: تحديد/إلغاء تحديد الكلمة
+        selectedWordId = (selectedWordId === item.id) ? null : item.id;
+        renderGame();
+      }
+      isDragging = false;
+    });
+  }
+
+  // التحقق من المطابقة
+  function attemptMatch(wordId, picId, cardElement) {
+    if (wordId === picId) {
+      matchedIds.add(wordId);
+      selectedWordId = null;
+      playTone('success');
+      const matchedItem = items.find(i => i.id === wordId);
+      if (matchedItem) speakWord(matchedItem.word);
+      renderGame();
+    } else {
+      playTone('error');
+      if (cardElement) {
+        cardElement.classList.remove('wrong-shake');
+        void cardElement.offsetWidth;
+        cardElement.classList.add('wrong-shake');
+      }
+      selectedWordId = null;
+      setTimeout(() => renderGame(), 420);
+    }
+  }
+
+  // تحميل صور متعددة مباشرة من الاستوديو بنفس أبعادها
+  function handleMultipleImagesUpload(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+
+    // إذا كان النموذج الافتراضي هو الموجود فقط، نستبدله بصور المعلم
+    const isOnlyDefault = items.length === DEFAULT_ITEMS.length &&
+      items.every((it, idx) => it.id === DEFAULT_ITEMS[idx].id);
+    if (isOnlyDefault) items = [];
+
+    let loadedCount = 0;
+    files.forEach((file, idx) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || `word ${items.length + 1}`;
+        items.push({
+          id: 'img_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+          word: cleanName,
+          img: e.target.result
+        });
+        loadedCount++;
+        if (loadedCount === files.length) {
+          saveToStorage();
+          renderEditor();
+          shuffleAll();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    event.target.value = '';
+  }
+
+  // ==========================================
+  // أداة القطع الذكية (Cropper من ورقة عمل واحدة)
+  // ==========================================
+  let loadedWorksheetImg = null;
+  let tempCrops = [];
+  let isDrawingCrop = false;
+  let cropStart = { x: 0, y: 0 };
+  let cropCurrent = { x: 0, y: 0 };
+
+  function handleWorksheetUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        loadedWorksheetImg = img;
+        tempCrops = [];
+        document.getElementById('croppedStrip').innerHTML = '';
+        openCropModal();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+  }
+
+  function openCropModal() {
+    const modal = document.getElementById('cropModal');
+    modal.classList.add('open');
+    const canvas = document.getElementById('cropCanvas');
+    canvas.width = loadedWorksheetImg.naturalWidth;
+    canvas.height = loadedWorksheetImg.naturalHeight;
+    redrawCropCanvas();
+  }
+
+  function closeCropModal() {
+    document.getElementById('cropModal').classList.remove('open');
+  }
+
+  function redrawCropCanvas() {
+    const canvas = document.getElementById('cropCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(loadedWorksheetImg, 0, 0);
+
+    // رسم المستطيلات التي تم قصها مسبقاً بلون أخضر خفيف
+    tempCrops.forEach((c, idx) => {
+      ctx.save();
+      ctx.strokeStyle = '#16a34a';
+      ctx.lineWidth = Math.max(3, canvas.width * 0.004);
+      ctx.strokeRect(c.rect.x, c.rect.y, c.rect.w, c.rect.h);
+      ctx.fillStyle = 'rgba(22, 163, 74, 0.15)';
+      ctx.fillRect(c.rect.x, c.rect.y, c.rect.w, c.rect.h);
+      ctx.restore();
+    });
+
+    // رسم المستطيل الجاري سحبه الآن
+    if (isDrawingCrop) {
+      const x = Math.min(cropStart.x, cropCurrent.x);
+      const y = Math.min(cropStart.y, cropCurrent.y);
+      const w = Math.abs(cropCurrent.x - cropStart.x);
+      const h = Math.abs(cropCurrent.y - cropStart.y);
+
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = Math.max(4, canvas.width * 0.005);
+      ctx.setLineDash([12, 8]);
+      ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.18)';
+      ctx.fillRect(x, y, w, h);
+      ctx.restore();
+    }
+  }
+
+  function getCanvasCoords(canvas, clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return {
+      x: Math.max(0, Math.min(canvas.width, (clientX - rect.left) * scaleX)),
+      y: Math.max(0, Math.min(canvas.height, (clientY - rect.top) * scaleY))
+    };
+  }
+
+  const cropCanvas = document.getElementById('cropCanvas');
+  cropCanvas.addEventListener('pointerdown', (e) => {
+    if (!loadedWorksheetImg) return;
+    e.preventDefault();
+    cropCanvas.setPointerCapture(e.pointerId);
+    isDrawingCrop = true;
+    cropStart = getCanvasCoords(cropCanvas, e.clientX, e.clientY);
+    cropCurrent = { ...cropStart };
+    redrawCropCanvas();
+  });
+
+  cropCanvas.addEventListener('pointermove', (e) => {
+    if (!isDrawingCrop) return;
+    e.preventDefault();
+    cropCurrent = getCanvasCoords(cropCanvas, e.clientX, e.clientY);
+    redrawCropCanvas();
+  });
+
+  cropCanvas.addEventListener('pointerup', (e) => {
+    if (!isDrawingCrop) return;
+    isDrawingCrop = false;
+    cropCanvas.releasePointerCapture(e.pointerId);
+
+    const x = Math.round(Math.min(cropStart.x, cropCurrent.x));
+    const y = Math.round(Math.min(cropStart.y, cropCurrent.y));
+    const w = Math.round(Math.abs(cropCurrent.x - cropStart.x));
+    const h = Math.round(Math.abs(cropCurrent.y - cropStart.y));
+
+    if (w > 20 && h > 20) {
+      extractCropPiece(x, y, w, h);
+    }
+    redrawCropCanvas();
+  });
+
+  function extractCropPiece(x, y, w, h) {
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = w;
+    offCanvas.height = h;
+    const offCtx = offCanvas.getContext('2d');
+    offCtx.drawImage(loadedWorksheetImg, x, y, w, h, 0, 0, w, h);
+
+    const dataUrl = offCanvas.toDataURL('image/png');
+    const cropObj = {
+      id: 'crop_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      img: dataUrl,
+      word: '',
+      rect: { x, y, w, h }
+    };
+    tempCrops.push(cropObj);
+    renderCroppedStrip();
+    redrawCropCanvas();
+  }
+
+  // تقسيم أفقي تلقائي سريع لورقة العمل
+  function autoSliceColumns(cols) {
+    if (!loadedWorksheetImg) return;
+    tempCrops = [];
+    const W = loadedWorksheetImg.naturalWidth;
+    const H = loadedWorksheetImg.naturalHeight;
+    const sliceW = Math.floor(W / cols);
+    for (let i = 0; i < cols; i++) {
+      extractCropPiece(i * sliceW, 0, sliceW, H);
+    }
+  }
+
+  function renderCroppedStrip() {
+    const strip = document.getElementById('croppedStrip');
+    strip.innerHTML = '';
+    tempCrops.forEach((c, idx) => {
+      const box = document.createElement('div');
+      box.className = 'cropped-mini';
+      box.innerHTML = `
+        <button class="editor-remove" style="width:24px;height:24px;font-size:0.75rem;" onclick="removeTempCrop('${c.id}')">✕</button>
+        <img src="${c.img}" />
+        <input type="text" value="${escapeHtml(c.word)}" placeholder="الكلمة ${idx + 1}" oninput="updateTempCropWord('${c.id}', this.value)" />
+      `;
+      strip.appendChild(box);
+    });
+    // التركيز على آخر حقل كتابة
+    const inputs = strip.querySelectorAll('input');
+    if (inputs.length > 0) inputs[inputs.length - 1].focus();
+  }
+
+  function updateTempCropWord(id, val) {
+    const found = tempCrops.find(c => c.id === id);
+    if (found) found.word = val.trim();
+  }
+
+  function removeTempCrop(id) {
+    tempCrops = tempCrops.filter(c => c.id !== id);
+    renderCroppedStrip();
+    redrawCropCanvas();
+  }
+
+  function commitCroppedItems() {
+    if (tempCrops.length === 0) {
+      alert('يرجى قص صورة واحدة على الأقل أولاً.');
+      return;
+    }
+    const isOnlyDefault = items.length === DEFAULT_ITEMS.length &&
+      items.every((it, idx) => it.id === DEFAULT_ITEMS[idx].id);
+    if (isOnlyDefault) items = [];
+
+    tempCrops.forEach((c, idx) => {
+      items.push({
+        id: c.id,
+        word: c.word || `word ${items.length + 1}`,
+        img: c.img
+      });
+    });
+
+    saveToStorage();
+    renderEditor();
+    shuffleAll();
+    closeCropModal();
+  }
+
+  // تبديل وضع الطالب (إخفاء لوحة المعلم)
+  function toggleStudentMode() {
+    studentOnlyMode = !studentOnlyMode;
+    const panel = document.getElementById('teacherPanel');
+    const btn = document.getElementById('toggleModeBtn');
+    if (studentOnlyMode) {
+      panel.classList.add('hidden');
+      btn.textContent = '🛠️ إظهار أدوات المعلم والاستوديو';
+    } else {
+      panel.classList.remove('hidden');
+      btn.textContent = '🎮 وضع الطالب (ملء الشاشة)';
+    }
+  }
+
+  // النطق الصوتي باللكنة الأمريكية + مؤثرات التشجيع
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 النطق: يعمل' : '🔇 النطق: صامت';
+  }
+
+  function speakWord(text) {
+    if (!soundEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.88;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.lang.includes('en-US') && /David|Mark|Guy|Male|Google US English/i.test(v.name))
+                   || voices.find(v => v.lang.includes('en-US'));
+    if (preferred) utter.voice = preferred;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (type === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(210, ctx.currentTime);
+        osc.frequency.setValueAtTime(165, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.32);
+      }
+    } catch (e) {}
+  }
+
+  // تصدير ملف HTML مستقل جاهز للطلاب بالصور والكلمات الحالية
+  function exportStandaloneHTML() {
+    let htmlContent = document.documentElement.outerHTML;
+    const injectedScript = `<script>
+      localStorage.setItem('smart_cut_match_items_v1', ${JSON.stringify(JSON.stringify(items))});
+    <\/script>`;
+    htmlContent = '<!DOCTYPE html>\n' + htmlContent.replace('<body>', '<body>\n' + injectedScript);
+
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'أداة_القطع_والمطابقة.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  initApp();
+</script>
+
+</body></html>
