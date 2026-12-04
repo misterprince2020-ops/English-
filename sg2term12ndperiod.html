@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مراجعة الصف الثاني المتوسط - الترم الأول - الفترة الثانية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Tajawal', 'Segoe UI', sans-serif; 
+            background: #111827;
+            display: flex; justify-content: center; padding: 20px; margin: 0; min-height: 100vh;
+        }
+        
+        .page { 
+            background-color: #ffffff; width: 100%; max-width: 1200px; padding: 35px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; border: 4px solid #facc15; 
+        }
+        
+        .main-title { text-align: center; color: #1e3a8a; font-size: 2.1em; font-weight: 900; margin-bottom: 8px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .sub-title { text-align: center; color: #475569; font-size: 1.3em; margin-bottom: 20px; font-weight: bold; }
+        .creator-info { text-align: center; color: #facc15; background-color: #1e3a8a; font-size: 1.2em; font-weight: bold; margin-bottom: 25px; padding: 12px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+
+        /* التبويبات الرئيسية */
+        .main-cats { display: flex; justify-content: center; gap: 15px; margin-bottom: 18px; flex-wrap: wrap; }
+        .cat-btn { background-color: #e2e8f0; border: 2px solid #94a3b8; cursor: pointer; padding: 12px 24px; font-size: 1.15em; font-weight: 900; color: #1e293b; border-radius: 10px; transition: 0.3s; }
+        .cat-btn.active { background-color: #0f172a; color: #facc15; border-color: #0f172a; transform: scale(1.04); }
+
+        /* التبويبات الفرعية */
+        .tab-buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background-color: #ffffff; border: 2px solid #cbd5e1; cursor: pointer; padding: 10px 18px; font-size: 1.05em; font-weight: 900; color: #475569; border-radius: 10px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+        .tab-btn:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+        .tab-btn.active { background-color: #1e3a8a; color: #facc15; border-color: #1e3a8a; box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4); transform: scale(1.05);}
+        
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لوحة التحكم الذكية */
+        .group-control-bar { display: flex; justify-content: center; align-items: center; flex-direction: column; margin-bottom: 30px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; gap:15px;}
+        .control-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        
+        .mode-btn { color: white; border: none; padding: 15px 30px; font-size: 1.25em; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .btn-study { background-color: #3b82f6; } 
+        .btn-exam { background-color: #64748b; } 
+        
+        .btn-study.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-exam.active-mode { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        .action-buttons-row { display: flex; gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap;}
+        .action-btn { color: white; border: none; padding: 15px 25px; font-size: 1.2em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; max-width: 915px;}
+        .btn-show-all { background-color: #16a34a; } .btn-show-all:hover { background-color: #15803d; }
+        .btn-show-all.active-shown { background-color: #f59e0b; }
+        .btn-result { background-color: #f59e0b; display: none; } .btn-result:hover { background-color: #d97706; }
+
+        .section-result { font-weight: 900; font-size: 1.8em; color: #1e3a8a; background: #eff6ff; padding: 20px 30px; border-radius: 8px; display: none; text-align: center; width: 100%; border: 2px solid #3b82f6; margin-top: 15px; line-height: 1.5;}
+
+        /* الأسئلة والخيارات */
+        .question-row { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 15px; transition: 0.3s; position: relative;}
+        .question-row:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+
+        .q-text-container { display: flex; align-items: flex-start; gap: 15px; width: 100%; direction: ltr;}
+        .q-number-span { font-size: 26px; font-weight: 900; color: #dc2626; flex-shrink: 0; padding-top: 25px; min-width: 55px; text-align: left; font-family: Arial, sans-serif;}
+        
+        .q-text { font-size: 1.4em; font-weight: bold; color: #0f172a; text-align: left; width: 100%; line-height: 2.8; transition: 0.3s; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;}
+        
+        .options-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; direction: ltr; width: 100%; margin-top: 10px;}
+        
+        .opt-item { display: flex; align-items: stretch; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; transition: 0.2s; cursor: pointer; overflow: visible !important; min-height: 75px;}
+        .choice-badge { background: #e2e8f0; color: #1e293b; padding: 15px; font-weight: bold; font-size: 1.2em; border-right: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; min-width: 50px; border-radius: 8px 0 0 8px; transition: 0.2s;}
+        
+        .question-row:not(.answered) .opt-item:hover { border-color: #3b82f6; background: #eff6ff;}
+        .choice-text { padding: 18px 15px 14px 15px; font-weight: bold; font-size: 1.25em; color: #334155; display: flex; align-items: center; width:100%; flex-wrap: wrap; gap: 10px;}
+
+        /* التصحيح الفوري الآلي */
+        .opt-item.selected { border-color: #3b82f6 !important; background-color: #eff6ff !important;}
+        .opt-item.selected .choice-badge { background-color: #3b82f6 !important; color: white !important; }
+        
+        .opt-item.correct { background-color: #22c55e !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-badge { background-color: #15803d !important; color: white !important; border-color: #15803d !important; }
+        .opt-item.correct .choice-text, .opt-item.correct .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.correct .word-group .ar { color: #fef08a !important; } 
+        
+        .opt-item.wrong { background-color: #ef4444 !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-badge { background-color: #b91c1c !important; color: white !important; border-color: #b91c1c !important; }
+        .opt-item.wrong .choice-text, .opt-item.wrong .word-group .en { color: white !important; background: transparent !important; }
+        .opt-item.wrong .word-group .ar { color: #fef08a !important; }
+
+        /* الكلمات التفاعلية - توسيط دقيق وتقليل المسافة */
+        .word-group { display: inline-flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; cursor: pointer; margin: 0 4px; position: relative; vertical-align: bottom; }
+        .word-group .ar { color: #b91c1c; font-size: 16px; font-family: 'Tajawal', sans-serif; font-weight: 900; white-space: nowrap; pointer-events: none; margin-bottom: -4px; width: 100%; text-align: center !important; direction: rtl; line-height: 1;}
+        .word-group .en { font-size: 22px; font-weight: bold; padding: 2px 6px 4px 6px; border-radius: 6px; transition: 0.2s; color: #1e293b; direction: ltr; font-family: Arial, sans-serif; width: 100%; text-align: center !important; line-height: 1;}
+        
+        .word-group.highlight .en { background-color: #fde047 !important; color: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+        .blank-space { letter-spacing: 2px; color: #000; }
+        .missing-letter { color: #dc2626 !important; border-bottom: 2px dashed #dc2626; padding-bottom: 1px; }
+
+        /* أزرار الشرح */
+        .answer-action-container { width: 100%; display: flex; justify-content: flex-start; margin-top: 10px;}
+        .btn-answer { background-color: #8b5cf6; color: white; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; font-size: 16px; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .btn-answer:hover { background-color: #7c3aed; transform: translateY(-2px);}
+        
+        .answer-box { margin-top: 15px; padding: 20px; background-color: #fefce8; border-right: 5px solid #eab308; border-radius: 8px; display: none; direction: rtl; text-align: right; animation: fadeIn 0.4s;}
+        .correct-word-text { font-weight: bold; font-size: 20px; color: #15803d; margin-bottom: 15px; line-height: 2.5;}
+        .en-ans { display: inline-flex; align-items: flex-end; gap: 5px; flex-wrap: wrap; direction: ltr; margin-right: 10px;}
+        .grammar-explanation { padding: 15px; background-color: #eff6ff; border-right: 4px solid #3b82f6; border-radius: 6px; color: #1e293b; font-size: 18px; line-height: 2.2; font-weight:bold; }
+
+        /* ================= وضع الاختبار الصارم ================= */
+        .exam-mode { background-color: #fffcfc; border-color: #fca5a5;}
+        .exam-mode .answer-action-container { display: none !important; }
+        .exam-mode .answer-box { display: none !important; }
+        .exam-mode .word-group .ar { display: none !important; } 
+        .exam-mode .word-group { pointer-events: none !important; } 
+        .exam-mode .q-text { line-height: 1.8 !important; }
+        .exam-mode .choice-text { line-height: 1.5 !important; }
+        .exam-mode .q-number-span { padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">مراجعة الصف الثاني المتوسط، الترم الأول، الفترة الثانية (الوحدات الرابعة والخامسة والسادسة)</div>
+    <div class="sub-title">Super Goal 2 - Revision (125 Grammar | 60 Vocabulary | 60 Orthography)</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="main-cats" id="main-cats-container"></div>
+    <div class="tab-buttons" id="tabs-container"></div>
+    <div id="units-container"></div>
+</div>
+
+<script>
+(function initImperialApp() {
+    try {
+        const categories = {
+            grammar: {
+                label: "أولاً: القواعد - Grammar (125 سؤالاً)",
+                tabs: {
+                    g1: { title: "القواعد 1 (1-25)", startNum: 1 },
+                    g2: { title: "القواعد 2 (26-50)", startNum: 26 },
+                    g3: { title: "القواعد 3 (51-75)", startNum: 51 },
+                    g4: { title: "القواعد 4 (76-100)", startNum: 76 },
+                    g5: { title: "القواعد 5 (101-125)", startNum: 101 }
+                }
+            },
+            vocab: {
+                label: "ثانياً: المفردات - Vocabulary (60 سؤالاً)",
+                tabs: {
+                    v1: { title: "المفردات 1 (1-20)", startNum: 1 },
+                    v2: { title: "المفردات 2 (21-40)", startNum: 21 },
+                    v3: { title: "المفردات 3 (41-60)", startNum: 41 }
+                }
+            },
+            ortho: {
+                label: "ثالثاً: الحرف الناقص - Orthography (60 سؤالاً)",
+                tabs: {
+                    o1: { title: "الحرف الناقص 1 (1-20)", startNum: 1 },
+                    o2: { title: "الحرف الناقص 2 (21-40)", startNum: 21 },
+                    o3: { title: "الحرف الناقص 3 (41-60)", startNum: 41 }
+                }
+            }
+        };
+
+        const wordDict = {
+            "i": "أنا", "work": "أتمرن", "out": "ـ", "after": "بعد", "school": "المدرسة", "last": "الماضي", "week": "أسبوع",
+            "usually": "عادةً", "yesterday": "أمس", "he": "هو", "can't": "لا_يطيق", "stand": "تحمل", "in": "في", "long": "طويلة",
+            "lines": "طوابير", "waiting": "الانتظار", "wait": "ينتظر", "waited": "انتظر", "play": "ألعب", "tennis": "التنس",
+            "on": "يوم", "sunday": "الأحد", "and": "و", "tuesday": "الثلاثاء", "each": "كل", "every": "كل", "day": "يوم",
+            "once": "مرة", "a": "في", "twice": "مرتين", "there": "يوجد", "are": "ـ", "tomatoes": "طماطم", "the": "الـ",
+            "salad": "سلطة", "some": "بعض", "much": "كثير", "people": "أشخاص", "here": "هنا", "we": "نحن", "find": "نجد",
+            "table": "طاولة", "too": "أكثر_مما_ينبغي", "many": "من", "little": "قليل", "what": "ماذا", "you": "أنت",
+            "like": "تود", "to": "أن", "drink": "تشرب", "sir": "سيدي", "have": "تملك", "would": "تود", "tickets": "التذاكر",
+            "expensive": "غالية", "was": "كان", "were": "كانت", "is": "يكون", "didn't": "لم", "exhibit": "المعرض",
+            "visit": "نزر", "visited": "زار", "visiting": "زيارة", "sometimes": "أحياناً", "at": "في", "night": "الليل",
+            "goes": "يذهب", "go": "أذهب", "going": "ذهاب", "she": "هي", "knows": "تعرف", "how": "كيف", "cook": "تطبخ",
+            "cooking": "الطبخ", "cooks": "تطبخ", "football": "كرة_قدم", "player": "لاعب", "be": "أكون", "being": "كون",
+            "coffee": "قهوة", "an": "ـ", "egg": "بيضة", "carrots": "جزر", "soup": "حساء", "any": "أي", "they": "هم",
+            "home": "المنزل", "bought": "اشترت", "buy": "تشتري", "buys": "تشتري", "often": "مرة", "huda": "هدى",
+            "does": "تفعل", "do": "تفعل", "doing": "فعل", "omar": "عمر", "enjoys": "يستمتع", "park": "الحديقة",
+            "skateboard": "يتزلج", "skateboarding": "بالتزلج", "isn't": "لا_يوجد", "milk": "حليب", "fridge": "الثلاجة",
+            "please": "من_فضلك", "there's": "يوجد", "salt": "ملح", "it's": "إنه", "salty": "مالح", "few": "قليل",
+            "yesterday's": "أمس", "museum": "المتحف", "tour": "جولة", "interesting": "ممتعة", "did": "هل", "game": "المباراة",
+            "watched": "شاهد", "watch": "تشاهد", "watching": "مشاهدة", "saturday": "السبت", "went": "ذهبنا", "my": "ـي",
+            "sister": "أختي", "bike": "دراجة", "ride": "تركب", "rides": "تركب", "riding": "ركوب", "gym": "النادي",
+            "works": "تتمرن", "working": "تمرين", "love": "أحب", "model": "نماذج", "planes": "طائرات", "fly": "أطير",
+            "flying": "الطيران", "juice": "عصير", "glass": "الكأس", "crowded": "مزدحم", "let's": "دعنا", "leave": "نغادر",
+            "enough": "كافٍ", "two": "اثنان", "exhibits": "معارض", "pizza": "بيتزا", "eat": "نأكل", "ate": "أكلنا",
+            "eaten": "مأكول", "show": "العرض", "really": "حقاً", "ali": "علي", "french": "فرنسية", "classes": "حصص",
+            "take": "يأخذ", "takes": "يأخذ", "taking": "أخذ", "hospital": "المستشفى", "worked": "عمل", "plane": "طائرة",
+            "flies": "يطير", "videogames": "ألعاب_فيديو", "playing": "لعب", "plays": "يلعب", "read": "يقرأون",
+            "story": "القصة", "doesn't": "لا", "don't": "لا", "aren't": "ليسوا", "father": "والدي", "car": "سيارة",
+            "bmw": "بي_إم_دبليو", "who": "الذي_(للعاقل)", "which": "التي_(لغير_العاقل)", "where": "حيث", "prefer": "أفضل",
+            "drinks": "يشرب", "drinking": "شرب", "makkah": "مكة", "visits": "يزور", "most": "معظم", "fries": "بطاطس_مقلية",
+            "hear": "أسمع", "asleep": "نائماً", "anything": "أي_شيء", "nothing": "لا_شيء", "something": "شيء_ما",
+            "thing": "شيء", "amal": "أمل", "line": "الطابور", "waits": "ينتظر", "remas": "ريماس", "played": "لعبت",
+            "japan": "اليابان", "next": "القادم", "math": "رياضيات", "study": "يدرس", "studied": "درس", "studying": "دراسة",
+            "book": "كتاب", "want": "تريد", "someone": "شخص_ما", "no": "لا", "one": "أحد", "great": "رائعاً",
+            "very": "جداً", "know": "أعرف", "gives": "يعطي", "yoga": "يوغا", "lessons": "دروس", "driver's": "قيادة",
+            "license": "رخصة", "more": "أكثر", "neither": "ولا", "so": "وكذلك", "tv": "التلفاز", "this": "هذا",
+            "morning": "الصباح", "scared": "خائفة", "because": "لأن", "driving": "يقود", "fast": "بسرعة",
+            "english": "الإنجليزية", "well": "جيداً", "speaks": "يتحدث", "speak": "يتحدثون", "spoke": "تحدث",
+            "speaking": "تحدث", "drink": "تشرب", "drank": "شربت", "pilot": "الطيار", "airplane": "الطائرة",
+            "ice": "آيس", "cream": "كريم", "hot": "حارة", "days": "أيام", "water": "ماء", "cooler": "المبرد",
+            "count": "معدود", "noun": "اسم", "apple": "تفاحة", "rice": "أرز", "tall": "طويلة", "reach": "تصل",
+            "shelf": "الرف", "stayed": "بقيت", "stay": "يبقى", "stays": "يبقى", "staying": "بقاء", "weekend": "عطلة_نهاية_الأسبوع",
+            "three": "ثلاثة", "accidents": "حوادث", "good": "جيدة", "news": "أخبار", "sunday": "الأحد",
+            "brother": "أخي", "bear": "دباً", "hour": "ساعة", "ago": "مضت", "seen": "مرئي", "saw": "رأى",
+            "sees": "يرى", "seeing": "رؤية", "absolutely": "مطلقاً", "completely": "تماماً", "totally": "كلياً",
+            "accident": "حادث", "highway": "الطريق_السريع", "worried": "قلق", "fahd": "فهد", "test": "اختبار",
+            "tomorrow": "غداً", "why": "لماذا", "your": "ـك", "house": "منزل", "but": "لكن", "none": "لا_أحد",
+            "james": "جيمس", "robert": "روبرت", "am": "أكون", "stores": "متاجر", "around": "حول",
+            "mariam": "مريم", "store": "المتجر", "alexa": "أليكسا", "pair": "زوج", "shoes": "أحذية",
+            "will": "سوف", "mike": "مايك", "grandmother": "جدته", "manager": "المدير", "late": "متأخر",
+            "worker": "العامل", "dinosaur": "الديناصور", "skeleton": "هيكل_عظمي", "natural": "الطبيعي",
+            "history": "التاريخ", "big": "كبير", "enormous": "ضخم", "quite": "نوعاً_ما", "huge": "ضخم",
+            "driver": "السائق", "start": "بدأ", "shout": "يصرخ", "angry": "غاضب", "bill": "بيل", "dan": "دان",
+            "amira": "أميرة", "doesn't": "لا", "yet": "بعد", "never": "أبداً", "jack": "جاك", "kate": "كيت",
+            "mall": "المول", "badria": "بدرية", "seldom": "نادراً", "always": "دائماً", "i'd": "أود",
+            "cheese": "جبن", "sandwich": "شطيرة", "french": "فرنسية", "steak": "شريحة_اللحم", "lots": "كثير",
+            "i'm": "أنا", "thirsty": "عطشان", "may": "هل_يمكن", "of": "من", "piece": "قطعة", "cup": "كوب",
+            "bottle": "زجاجة", "bag": "كيس", "slice": "شريحة", "can": "هل_يمكن", "phrase": "عبارة",
+            "means": "تعني", "spend": "تقضي", "time": "الوقت", "hang": "تقضي_الوقت", "eat": "تأكل",
+            "shopping": "التسوق", "say": "تقول", "food": "طعامك", "for": "هنا", "pastime": "هواية",
+            "free": "فراغ", "early": "مبكر", "dinosaurs": "ديناصورات", "sport": "رياضة", "plate": "صحن",
+            "pie": "فطيرة", "enter": "تدخل", "guide": "مرشد", "beverage": "مشروب", "ticket": "تذكرة",
+            "robot": "روبوت", "art": "فن", "science": "علوم", "sports": "رياضة", "calligraphy": "فن_الخط",
+            "beautiful": "جميلة", "writing": "كتابة", "fast": "سريعة", "reading": "قراءة", "photos": "صور",
+            "he's": "هو", "chef": "طاهٍ", "teacher": "معلم", "architect": "مهندس_معماري", "care": "رعاية",
+            "sick": "مرضى", "policeman": "شرطي", "director": "مخرج", "doctor": "طبيب", "courts": "ساحات",
+            "or": "أو", "streets": "شوارع", "schools": "مدارس", "restaurants": "مطاعم", "plains": "سهول",
+            "cake": "كعكة", "looked": "نظرنا", "birds": "الطيور", "through": "عبر", "mirror": "مرآة",
+            "binocular": "منظار", "sky": "سماء", "glasses": "نظارة", "talking": "يتحدث", "his": "ـه",
+            "lamp": "مصباح", "window": "نافذة", "cell": "جوال", "phone": "هاتف", "thuluth": "خط_الثلث",
+            "elegant": "أنيق", "script": "خط", "kufic": "كوفي", "shuttle": "مكوك", "lose": "تفقد",
+            "cool": "هدوءك", "get": "تغضب", "happy": "سعيد", "sad": "حزين", "shake": "تصافح",
+            "hands": "الأيدي", "moving": "متحرك", "witness": "شاهد", "insurance": "تأمين", "injury": "إصابة",
+            "hurt": "أذى", "from": "من", "nurse": "ممرضة", "travel": "سفر", "agent": "وكيل",
+            "salesperson": "بائع", "cheesecake": "تشيز_كيك", "chocolate": "شوكولاتة", "cakes": "كعك",
+            "kinds": "أنواع", "main": "رئيسي", "dish": "طبق", "appetizer": "مقبلات", "dessert": "حلوى",
+            "graphic": "جرافيك", "designer": "مصمم", "different": "مختلفة", "bad": "سيئة", "heard": "سمعت",
+            "cry": "صرخة", "help": "مساعدة", "over": "هنا", "stuck": "عالق", "fence": "السياج",
+            "smile": "ابتسامة", "laugh": "ضحكة", "ahmed": "أحمد", "toothache": "ألم_أسنان", "should": "ينبغي",
+            "dentist": "طبيب_أسنان", "that's": "هذا", "sorry": "متأسف", "shows": "يعرض", "wonderful": "رائعاً",
+            "modern": "حديثاً", "spanish": "إسباني", "artist": "فنان", "gallery": "معرض_فني", "museums": "متاحف",
+            "lucy": "لوسي", "jen": "جين", "ann": "آن", "stayed": "سهرت", "up": "ـ", "sleepy": "نعسانة",
+            "see": "ترى", "yes": "نعم", "intersection": "تقاطع", "suits": "تناسب", "picture": "الصورة",
+            "dinosaur": "ديناصور", "washing": "غسالة", "machine": "آلة", "officer": "ضابط", "temporary": "مؤقت",
+            "famous": "مشهورة", "works": "أعمال", "town": "المدينة", "creative": "إبداعية", "big": "كبيرة",
+            "nathalie": "ناتالي", "helen": "هيلين", "kiara": "كيارا", "dogs": "الكلاب", "tired": "متعبة",
+            "liked": "محبوبة", "brian": "براين", "surprised": "متفاجئ", "youth": "الشباب", "just": "فقط",
+            "meet": "يلتقون", "talk": "يتحدثون", "seventy": "سبعة", "six": "وستة", "percent": "بالمئة",
+            "us": "الأمريكيين", "teens": "مراهقون", "information": "معلومات", "about": "عن", "events": "أحداث",
+            "online": "عبر_الإنترنت", "current": "جارية", "rink": "حلبة", "leisure": "فراغ", "court": "ملعب",
+            "exciting": "ممتعة", "hobby": "هواية", "attracting": "تجذب", "all": "جميع", "ages": "الأعمار",
+            "aeromodelling": "نماذج_طائرات", "aircrafts": "طائرات", "electric": "كهربائية", "motors": "محركات",
+            "shrimps": "الجمبري", "appetizers": "مقبلات", "beverages": "مشروبات", "courses": "أطباق",
+            "shrimp": "الجمبري", "served": "تقديمه", "grilled": "مشوياً", "boiled": "مسلوقاً", "burnt": "محروقاً",
+            "baked": "مخبوزاً", "mixed": "مشكلة", "may": "قد", "contains": "تحتوي", "onions": "بصل",
+            "cucumbers": "خيار", "pasta": "معكرونة", "tea": "شاي", "fresh": "طازج", "fruit": "فاكهة",
+            "mushrooms": "فطر", "omelet": "عجة", "ingredients": "مكونات", "directions": "اتجاهات",
+            "intentions": "نوايا", "recipe": "وصفة", "pour": "اسكب", "eggs": "البيض", "into": "في",
+            "pan": "مقلاة", "frying": "قلي", "fry": "يقلي", "fried": "مقلي", "odd": "المختلفة",
+            "word": "كلمة", "green": "خضراء"
+        };
+
+        function tagSentence(sentence) {
+            return sentence.split(' ').filter(w => w !== '').map(w => {
+                if (w.includes('____') || w === '...') return '........|........';
+                let clean = w.replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase();
+                let ar = wordDict[clean] || 'ـ';
+                return `${w}|${ar}`;
+            }).join(' ');
+        }
+
+        function tagOption(opt) {
+            return opt.trim().split(' ').filter(w => w !== '').map(w => {
+                let clean = w.replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase();
+                let ar = wordDict[clean] || 'ـ';
+                return `${w}|${ar}`;
+            }).join(' ');
+        }
+
+        // 1. بناء 125 سؤالاً في القواعد (108 من قائمتك + 14 من PDF + 3 إضافية)
+        const rawGrammar = [
+            ["I ______ work out after school.", ["last week", "usually", "yesterday"], 1, "نستخدم usually (عادة) مع المضارع البسيط للتعبير عن الروتين."],
+            ["He can't stand ______ in long lines.", ["waiting", "wait", "waited"], 0, "الفعل can't stand يتبعه دائماً فعل مضاف له ing."],
+            ["I play tennis on Sunday and Tuesday each week. I play ______.", ["every day", "once a week", "twice a week"], 2, "الأحد والثلاثاء هما مرتان في الأسبوع (twice a week)."],
+            ["There are ______ tomatoes in the salad.", ["some", "a", "much"], 0, "الجملة مثبتة والاسم جمع معدود (tomatoes) فنستخدم some."],
+            ["There are ______ people here. We can't find a table.", ["too much", "too many", "a little"], 1, "كلمة people جمع معدود فنستخدم معها too many."],
+            ["What ______ you like to drink, sir?", ["have", "are", "would"], 2, "صيغة العرض والطلب المهذب هي What would you like."],
+            ["The tickets ______ expensive last week.", ["was", "were", "is"], 1, "الفاعل جمع (tickets) والزمن ماضي (last week) فنستخدم were."],
+            ["We didn't ______ the exhibit yesterday.", ["visit", "visited", "visiting"], 0, "بعد didn't نستخدم الفعل في المصدر بدون إضافات (visit)."],
+            ["I sometimes ______ out at night.", ["goes", "go", "going"], 1, "الضمير I في المضارع البسيط يأخذ الفعل في المصدر (go)."],
+            ["She knows how to ______.", ["cook", "cooking", "cooks"], 0, "بعد how to نستخدم الفعل في المصدر (cook)."],
+            ["I would like ______ a football player.", ["be", "being", "to be"], 2, "الفعل would like يتبعه دائماً (to + المصدر)."],
+            ["Would you like ______ coffee?", ["some", "a", "an"], 0, "في العرض والطلب مع غير المعدود (coffee) نستخدم some."],
+            ["I would like ______ egg.", ["a", "an", "are"], 1, "كلمة egg اسم مفرد يبدأ بحرف متحرك فيأخذ an."],
+            ["There are too ______ carrots in the soup.", ["much", "any", "many"], 2, "كلمة carrots جمع معدود فتأخذ many."],
+            ["They ______ at home last night.", ["was", "were", "is"], 1, "الضمير They في الماضي البسيط يأخذ were."],
+            ["She ______ a book yesterday.", ["bought", "buy", "buys"], 0, "كلمة yesterday تدل على الماضي البسيط، وماضي buy هو bought."],
+            ["How often ______ Huda play tennis?", ["do", "does", "doing"], 1, "الفاعل مفرد (Huda) في المضارع البسيط فيأخذ does."],
+            ["Omar enjoys ______ in the park.", ["to skateboard", "skateboard", "skateboarding"], 2, "الفعل enjoy يتبعه دائماً فعل مضاف له ing."],
+            ["There isn't ______ milk in the fridge.", ["any", "a", "many"], 0, "الجملة منفية (isn't) والاسم غير معدود فنستخدم any."],
+            ["I'd like ______ egg, please.", ["a", "many", "an"], 2, "اسم مفرد يبدأ بحرف متحرك (egg) يأخذ an."],
+            ["There's ______ salt in the soup. It's too salty.", ["too many", "too much", "a few"], 1, "الملح (salt) غير معدود فيأخذ too much."],
+            ["Yesterday's museum tour ______ interesting.", ["was", "are", "were"], 0, "الجولة (tour) مفرد والزمن ماضي (Yesterday) فتأخذ was."],
+            ["Did you ______ the game last night?", ["watched", "watch", "watching"], 1, "بعد Did في السؤال نستخدم الفعل في المصدر (watch)."],
+            ["We ______ to the museum last Saturday.", ["go", "going", "went"], 2, "كلمة last Saturday تدل على الماضي البسيط (went)."],
+            ["My sister knows how to ______ a bike.", ["ride", "rides", "riding"], 0, "بعد how to نستخدم الفعل في المصدر (ride)."],
+            ["Huda usually ______ out at the gym.", ["work", "works", "working"], 1, "الفاعل مفرد (Huda) في المضارع البسيط نضيف s للفعل (works)."],
+            ["I'd love ______ model planes.", ["fly", "flying", "to fly"], 2, "الفعل would love يتبعه (to + المصدر)."],
+            ["There is ______ juice in the glass.", ["some", "a", "many"], 0, "جملة مثبتة مع اسم غير معدود (juice) نستخدم some."],
+            ["It's ______ crowded here. Let's leave.", ["too many", "enough", "too"], 2, "قبل الصفة (crowded) نستخدم too بمعنى جداً لدرجة سلبية."],
+            ["There ______ two exhibits yesterday.", ["was", "were", "is"], 1, "الاسم جمع (two exhibits) والزمن ماضي (yesterday) فنستخدم were."],
+            ["We ______ pizza last night.", ["eat", "ate", "eaten"], 1, "كلمة last night تدل على الماضي البسيط (ate)."],
+            ["The show was ______ interesting.", ["enough", "too many", "really"], 2, "قبل الصفة العادية (interesting) نستخدم really."],
+            ["Ali usually ______ French classes.", ["take", "takes", "taking"], 1, "الفاعل مفرد (Ali) في المضارع البسيط نضيف s للفعل (takes)."],
+            ["Omar ______ at hospital.", ["works", "worked", "working"], 0, "حقيقة ثابتة في المضارع البسيط مع المفرد (Omar) تأخذ works."],
+            ["He knows how to ______ a plane.", ["flying", "fly", "flies"], 1, "بعد how to نستخدم الفعل في المصدر (fly)."],
+            ["They like ______ videogames.", ["play", "playing", "plays"], 1, "الفعل like يتبعه فعل مضاف له ing (playing)."],
+            ["They ______ read the story.", ["doesn't", "don't", "aren't"], 1, "نفي المضارع البسيط مع الفاعل الجمع They يستخدم don't."],
+            ["My father bought a car ______ is BMW.", ["who", "which", "where"], 1, "السيارة غير عاقل فتأخذ ضمير الوصل which."],
+            ["How often ______ you work out?", ["do", "does", "doing"], 0, "الضمير you في المضارع البسيط يأخذ do."],
+            ["I prefer to ______ coffee.", ["drinks", "drinking", "drink"], 2, "بعد to يأتي الفعل في المصدر (drink)."],
+            ["We would like ______ Makkah.", ["visiting", "to visit", "visit", "visits"], 1, "الفعل would like يتبعه (to + المصدر)."],
+            ["There is ______ juice.", ["any", "most", "some", "many"], 2, "جملة مثبتة مع غير المعدود (juice) نستخدم some."],
+            ["There aren't ______ fries.", ["most", "much", "some", "any"], 3, "جملة منفية (aren't) مع الجمع نستخدم any."],
+            ["He ______ at home last night.", ["were", "was", "is", "are"], 1, "الضمير المفرد He في الماضي يأخذ was."],
+            ["I didn't hear ______ I was asleep.", ["anything", "nothing", "something", "thing"], 0, "في الجملة المنفية (didn't) نستخدم anything."],
+            ["Amal can't stand ______ in line.", ["wait", "waits", "waiting"], 2, "الفعل can't stand يتبعه فعل مضاف له ing."],
+            ["There isn't ______ milk in the fridge.", ["a", "any", "some"], 1, "في الجملة المنفية نستخدم any."],
+            ["Remas ______ tennis last week.", ["play", "plays", "played"], 2, "كلمة last week تدل على الماضي البسيط (played)."],
+            ["I would like ______ to Japan next week.", ["to go", "going", "go"], 0, "الفعل would like يتبعه (to + المصدر)."],
+            ["Omar ______ Math yesterday.", ["study", "studied", "studying"], 1, "كلمة yesterday تدل على الماضي البسيط (studied)."],
+            ["There ______ a book on the table.", ["was", "were", "are"], 0, "الاسم مفرد (a book) فيأخذ was."],
+            ["Do you want ______ to eat?", ["someone", "no one", "anything"], 2, "في السؤال عن الأشياء نستخدم anything."],
+            ["Where ______ the football game?", ["was", "were", "am"], 0, "المباراة (game) مفرد فتأخذ was."],
+            ["The museum was ______ great.", ["very", "too", "a"], 0, "نستخدم very لتقوية الصفة."],
+            ["They ______ at school.", ["was", "were", "do"], 1, "الضمير الجمع They يأخذ were."],
+            ["I know ______ who gives yoga lessons.", ["something", "someone", "anything"], 1, "وجود who يدل على شخص عاقل فنختار someone."],
+            ["I don't have a driver's license. ______ do I.", ["more", "Neither", "So"], 1, "للموافقة على جملة منفية (don't) نستخدم Neither."],
+            ["Did you ______ TV this morning?", ["watch", "watched", "watching"], 0, "بعد Did في السؤال نستخدم المصدر (watch)."],
+            ["She was scared ______ he was driving too fast.", ["because", "so", "too"], 0, "لبيان السبب نستخدم because."],
+            ["They ______ English very well.", ["speaks", "speak", "spoke", "speaking"], 1, "الضمير الجمع They في المضارع البسيط يأخذ الفعل في المصدر (speak)."],
+            ["My sister ______ milk every day.", ["drink", "drank", "drinking", "drinks"], 3, "الفاعل المفرد (My sister) في المضارع البسيط يأخذ s (drinks)."],
+            ["A pilot is someone ______ flies airplane.", ["What", "Who", "Which"], 1, "للعاقل (someone) نستخدم ضمير الوصل Who."],
+            ["How often do you ______ out?", ["working", "works", "work", "worked"], 2, "بعد do في السؤال نستخدم الفعل في المصدر (work)."],
+            ["I like ______ ice cream on hot days.", ["ate", "eats", "eating", "eat"], 2, "الفعل like يتبعه فعل مضاف له ing (eating)."],
+            ["There isn't ______ water in the cooler.", ["any", "some", "too", "many"], 0, "في الجملة المنفية (isn't) نستخدم any."],
+            ["Which one is a count noun?", ["apple", "water", "coffee", "rice"], 0, "التفاحة (apple) اسم معدود يمكن جمعه، بينما البقية غير معدودة."],
+            ["She is tall ______ to reach the shelf.", ["enough", "too", "to", "much"], 0, "كلمة enough تأتي بعد الصفة (tall enough)."],
+            ["I ______ home yesterday.", ["stayed", "stay", "stays", "staying"], 0, "كلمة yesterday تدل على الماضي البسيط (stayed)."],
+            ["What ______ you do last weekend?", ["do", "does", "did", "doing"], 2, "السؤال في الماضي (last weekend) يستخدم الفعل المساعد did."],
+            ["There ______ three accidents last week.", ["was", "is", "are", "were"], 3, "الاسم جمع (three accidents) والزمن ماضي (last week) فنستخدم were."],
+            ["I didn't hear ______ I was asleep.", ["nothing", "anything"], 1, "في الجملة المنفية نستخدم anything."],
+            ["A. I have some good news. / B. ______ do I.", ["Neither", "So"], 1, "للموافقة على جملة مثبتة (I have) نستخدم So."],
+            ["Omar ______ Math yesterday.", ["study", "studied", "studying"], 1, "كلمة yesterday تدل على الماضي البسيط (studied)."],
+            ["There ______ a book on the table.", ["was", "were", "are"], 0, "الاسم مفرد (a book) فيأخذ was."],
+            ["They ______ at school.", ["was", "were", "do"], 1, "الضمير الجمع They يأخذ were."],
+            ["Do you want ______ to eat?", ["someone", "no one", "anything"], 2, "في السؤال عن الأشياء نستخدم anything."],
+            ["She was scared ______ he was driving too fast.", ["so", "because", "to"], 1, "لبيان السبب نستخدم because."],
+            ["I don't have a driver's license. ______ do I.", ["Neither", "So", "more"], 0, "للموافقة على النفي نستخدم Neither."],
+            ["What did she ______ on Sunday?", ["does", "do", "did"], 1, "بعد did في السؤال يأتي الفعل في المصدر (do)."],
+            ["Where ______ the football game?", ["was", "were", "am"], 0, "المباراة مفرد فتأخذ was."],
+            ["How was the museum tour? - It ______ good.", ["was", "are", "were", "none"], 0, "الفاعل مفرد (It) والزمن ماضي (was) فيأخذ was."],
+            ["What did you do last weekend? - I ______ home.", ["stay", "stayed", "staying", "stays"], 1, "الإجابة عن سؤال في الماضي تأتي في الماضي البسيط (stayed)."],
+            ["My brother ______ a bear an hour ago.", ["seen", "saw", "sees", "seeing"], 1, "كلمة ago تدل على الماضي البسيط، وماضي see هو saw."],
+            ["The museum exhibit was ______ interesting.", ["absolutely", "completely", "really", "totally"], 2, "الصفة العادية (interesting) تقوّى بـ really."],
+            ["______ an accident on the highway this morning.", ["Were there", "There were", "Was there", "There was"], 3, "جملة خبرية مفردة (an accident) في الماضي فتأخذ There was."],
+            ["Ali: Why are you worried? - Fahd: ______ I have a test tomorrow.", ["Because", "Why", "Were", "ago"], 0, "الإجابة عن سؤال Why تبدأ بـ Because."],
+            ["I went to your house, but ______ was home.", ["something", "no one", "nothing", "anything"], 1, "للدلالة على عدم وجود أي شخص في المنزل نستخدم no one."],
+            ["James: I didn't go out this weekend. - Robert: ______.", ["Neither do I.", "So am I.", "Neither did I.", "So did I."], 2, "للموافقة على جملة منفية في الماضي (didn't) نستخدم Neither did I."],
+            ["They ______ at school yesterday.", ["was", "were", "do"], 1, "الضمير الجمع They في الماضي يأخذ were."],
+            ["Do you want ______ to eat now?", ["someone", "no one", "anything"], 2, "في السؤال نستخدم anything."],
+            ["Where ______ the football game last night?", ["was", "were", "am"], 0, "المباراة مفرد في الماضي فتأخذ was."],
+            ["Did you ______ TV this morning?", ["watch", "watched", "watching"], 0, "بعد Did نستخدم المصدر (watch)."],
+            ["She was scared ______ he was driving fast.", ["so", "because", "to"], 1, "لبيان السبب نستخدم because."],
+            ["I don't have a car. ______ do I.", ["Neither", "So", "more"], 0, "للموافقة على النفي نستخدم Neither."],
+            ["There ______ many stores around here.", ["was", "were", "do"], 1, "الاسم جمع (many stores) فيأخذ were."],
+            ["I know ______ who teaches English.", ["something", "anything", "someone"], 2, "للعاقل نستخدم someone."],
+            ["The museum was ______ great.", ["very", "too", "many"], 0, "نستخدم very قبل الصفة."],
+            ["Omar ______ English yesterday.", ["study", "studied", "studying"], 1, "الماضي البسيط من study هو studied."],
+            ["The show was ______ interesting.", ["absolutely", "completely", "really", "totally"], 2, "الصفة العادية (interesting) تأخذ really."],
+            ["Mariam: What did you buy yesterday? Alexa: I ______ a pair of shoes.", ["buy", "will buy", "did buy", "bought"], 3, "الماضي البسيط من buy هو bought."],
+            ["______ Mike visit his grandmother last night?", ["Did", "Does", "Are", "none"], 0, "السؤال في الماضي (last night) يبدأ بـ Did."],
+            ["______ are you worried? - Because I have a test tomorrow.", ["Why", "When", "What", "Where"], 0, "الإجابة بـ Because تعني أن السؤال بدأ بـ Why."],
+            ["Manager: Why are you late? Worker: ______ an accident this morning.", ["Were there", "There were", "Was there", "There was"], 3, "المفرد في الماضي يأخذ There was."],
+            ["How was the tour? - It ______ good.", ["were", "is", "was", "none"], 2, "المفرد في الماضي يأخذ was."],
+            ["The exhibit was ______ interesting.", ["absolutely", "completely", "really", "totally"], 2, "الصفة العادية تأخذ really."],
+            ["The dinosaur skeleton at the Museum is ______.", ["completely big", "absolutely enormous", "quite a big", "very huge"], 1, "الصفة القوية (enormous) تأخذ absolutely."],
+            ["______ are you worried? - Because I have an exam.", ["Why", "When", "What", "Where"], 0, "السؤال عن السبب يستخدم Why."],
+            ["Why did the driver shout? ______ he was angry.", ["What", "Because", "There", "Have"], 1, "لإعطاء السبب نستخدم Because."],
+            // 14 سؤال من الملف المرفق (PDF)
+            ["Bill: ______ do you work out? Dan: I work out twice a week.", ["Who often", "How often", "When often", "Often"], 1, "للسؤال عن عدد مرات التكرار نستخدم How often."],
+            ["Amira ______ cooks dinner. She doesn't know how to cook yet.", ["always", "often", "never", "usually"], 2, "عدم المعرفة بالطبخ يعني أنها لا تطبخ أبداً (never)."],
+            ["Jack ______ works out. He goes to the gym once a week.", ["always", "sometimes", "often", "never"], 1, "الذهاب مرة في الأسبوع يدل على التكرار المتقطع (sometimes)."],
+            ["Kate: Do you hang out at the mall often? Badria: No, I ______ hang out there.", ["usually", "seldom", "always", "often"], 1, "بعد No نستخدم ظرفاً يفيد الندرة وهو seldom."],
+            ["I'd like ______ cheese sandwich.", ["some", "a", "any", "an"], 1, "الاسم المفرد المعدود المبدوء بحرف ساكن يأخذ a."],
+            ["Would you like ______ French fries with your steak?", ["some", "lots", "a", "an"], 0, "في العرض والطلب مع الجمع نستخدم some."],
+            ["I'm thirsty. May I have ______ glass of water?", ["a", "some", "an", "any"], 0, "كلمة glass مفرد يبدأ بحرف ساكن فيأخذ a."],
+            ["Is there ______ juice?", ["some", "any", "a", "an"], 1, "في السؤال عن غير المعدود نستخدم any."],
+            ["How was the museum tour? - It ______ good.", ["were", "is", "was", "none"], 2, "المفرد في الماضي يأخذ was."],
+            ["The museum exhibit was ______ interesting.", ["absolutely", "completely", "really", "totally"], 2, "الصفة العادية interesting تقوّى بـ really."],
+            ["The dinosaur skeleton at the Natural History Museum is ______.", ["completely big", "absolutely enormous", "quite a big", "very huge"], 1, "الصفة القوية enormous تأخذ absolutely."],
+            ["Are there ______ drinks?", ["any", "much", "many", "some"], 0, "في السؤال عن الجمع نستخدم any."],
+            ["I would like a ______ of pizza.", ["cup", "bottle", "glass", "piece"], 3, "البيتزا تُجزّأ بكلمة piece."],
+            ["Can I have a ______ of juice?", ["piece", "bottle", "bag", "slice"], 1, "السوائل توضع في زجاجة (bottle)."],
+            // 3 أسئلة إضافية لإكمال الـ 125 سؤالاً
+            ["She ______ to school by bus every morning.", ["go", "goes", "going", "went"], 1, "الفاعل المفرد She في المضارع البسيط يأخذ goes."],
+            ["We ______ watching a movie when the phone rang.", ["was", "were", "are", "is"], 1, "الضمير الجمع We في الماضي المستمر يأخذ were."],
+            ["How ______ sugar do you want in your tea?", ["many", "much", "few", "a"], 1, "السكر غير معدود فنسأل عنه بـ How much."]
+        ];
+
+        // 2. بناء 60 سؤالاً في المفردات (41 من قائمتك + 15 من PDF + 4 إضافية)
+        const rawVocab = [
+            ["Which phrase means \"spend time with friends\"?", ["hang out", "eat out", "go shopping"], 0, "عبارة hang out تعني قضاء الوقت مع الأصدقاء."],
+            ["What do you say to take your food home?", ["No, thank you.", "For here, please.", "To go, please."], 2, "لطلب الطعام سفرياً للمنزل نقول To go, please."],
+            ["A pastime is something you do in your ______ time.", ["free", "late", "early"], 0, "الهواية تمارس في وقت الفراغ (free time)."],
+            ["We can see dinosaurs at a museum of natural ______.", ["food", "sport", "history"], 2, "متحف التاريخ الطبيعي يسمى museum of natural history."],
+            ["I would like a ______ of coffee.", ["cup", "piece", "plate"], 0, "القهوة تُقدم في فنجان أو كوب (cup)."],
+            ["Which food is a dessert?", ["Rice", "Apple pie", "Soup"], 1, "فطيرة التفاح (Apple pie) من الحلويات."],
+            ["You buy a ______ to enter an exhibit.", ["guide", "beverage", "ticket"], 2, "للدخول إلى معرض نشتري تذكرة (ticket)."],
+            ["You can see a robot at the ______ Museum.", ["Art", "Science", "Sports"], 1, "الروبوتات تُعرض في متحف العلوم (Science Museum)."],
+            ["What does \"calligraphy\" mean?", ["Beautiful writing", "Fast reading", "Taking photos"], 0, "كلمة calligraphy تعني فن الخط والكتابة الجميلة."],
+            ["He's a ______. He knows how to cook.", ["chef", "teacher", "architect"], 0, "من يجيد الطبخ هو الطاهي (chef)."],
+            ["A ______ takes care of sick people.", ["policeman", "director", "doctor"], 2, "الطبيب (doctor) يعتني بالمرضى."],
+            ["They eat in food courts or ______.", ["streets", "Schools", "restaurants", "plains"], 2, "تناول الطعام يكون في المطاعم (restaurants)."],
+            ["I'd like a piece of ______.", ["water", "juice", "cake", "cup"], 2, "الكعكة (cake) هي التي تُؤخذ بالقطعة."],
+            ["We looked at the birds through ______.", ["mirror", "binocular", "sky", "glasses"], 1, "لمراقبة الطيور من بعيد نستخدم المنظار (binocular)."],
+            ["He was talking on his ______.", ["lamp", "car", "window", "cell phone"], 3, "التحدث يكون عبر الهاتف الجوال (cell phone)."],
+            ["Thuluth is a long and elegant ______.", ["script", "Kufic", "shuttle"], 0, "خط الثلث هو نوع من الخطوط العربية (script)."],
+            ["Don't lose your cool means: Don't get ______.", ["angry", "happy", "sad"], 0, "لا تفقد هدوءك تعني لا تغضب (angry)."],
+            ["You can shake hands with a moving robot at ______ museum.", ["Science", "history", "art"], 0, "متحف العلوم (Science) يعرض الروبوتات المتحركة."],
+            ["______ means: Hurt from an accident.", ["witness", "insurance", "injury"], 2, "الإصابة الناتجة عن حادث تسمى injury."],
+            ["A ______ takes care of sick people.", ["nurse", "travel agent", "salesperson"], 0, "الممرضة (nurse) تعتني بالمرضى."],
+            ["Ice cream, cheesecake, and chocolate cakes are kinds of ______.", ["main dish", "appetizer", "dessert"], 2, "الآيس كريم والتشيز كيك من أنواع الحلويات (dessert)."],
+            ["He knows how to speak English. He is ______.", ["an English teacher", "a pilot", "a graphic designer"], 0, "معلم اللغة الإنجليزية (an English teacher) يجيد التحدث بالإنجليزية."],
+            ["The word calligraphy means ______.", ["different writing", "beautiful writing", "good writing", "bad writing"], 1, "فن الخط (calligraphy) يعني الكتابة الجميلة."],
+            ["I heard a ______ for help. \"Over here! I'm stuck in the fence.\"", ["smile", "laugh", "love", "cry"], 3, "صرخة الاستغاثة تسمى cry for help."],
+            ["Ahmed has a toothache. He should go to the ______.", ["nurse", "teacher", "dentist", "doctor"], 2, "ألم الأسنان يستدعي الذهاب لطبيب الأسنان (dentist)."],
+            ["(That's too bad) means to show you are ______.", ["happy", "scared", "sorry", "Laugh"], 2, "تُقال للتعبير عن الأسف والتعاطف (sorry)."],
+            ["That ______ shows wonderful modern art by a Spanish artist.", ["exhibit", "museums", "history", "gallery"], 3, "المعرض الفني يسمى gallery."],
+            ["Lucy: Why is Jen so ______? - Ann: Because she stayed up late last night.", ["sleepy", "angry", "worried", "happy"], 0, "السهر ليلاً يسبب النعاس (sleepy)."],
+            ["Dan: Did you see the accident? - Jack: Yes. I was ______.", ["insurance", "an injury", "a witness", "an intersection"], 2, "من يشاهد الحادث يسمى شاهداً (a witness)."],
+            ["A prehistoric giant reptile is a ______.", ["Calligraphy", "Plane", "dinosaur"], 2, "الزاحف العملاق المنقرض هو الديناصور (dinosaur)."],
+            ["A person who enforces the law is a ______.", ["Washing machine", "Accident", "Police officer"], 2, "رجل الشرطة (Police officer) يطبق القانون."],
+            ["Yesterday we saw a dinosaur skeleton at the natural ______ museum.", ["gallery", "exhibit", "museums", "history"], 3, "متحف التاريخ الطبيعي (natural history museum)."],
+            ["There is a temporary ______ of famous works in town this week.", ["museums", "history", "exhibit", "gallery"], 2, "العرض المؤقت للأعمال الفنية يسمى exhibit."],
+            ["The word 'calligraphy' means:", ["creative writing", "beautiful writing", "bad writing", "big writing"], 1, "تعني الكتابة الجميلة."],
+            ["Lucy: Why is Jen so ______? - Ann: Because she stayed up late.", ["happy", "angry", "worried", "sleepy"], 3, "السهر يسبب النعاس (sleepy)."],
+            ["Nathalie: Why is Helen so ______? - Kiara: Because someone ate her lunch.", ["happy", "scared", "angry", "sleepy"], 2, "أكل طعامها جعلها غاضبة (angry)."],
+            ["That ______ shows wonderful modern art.", ["gallery", "exhibit", "history", "museums"], 0, "صالة العرض الفني تسمى gallery."],
+            ["She is ______ of dogs, she can't buy one.", ["tired", "scared", "sleepy", "liked"], 1, "تخاف من الكلاب (scared of)."],
+            ["Calligraphy is the art of ______.", ["creative writing", "beautiful writing", "bad writing", "big writing"], 1, "فن الخط هو فن الكتابة الجميلة."],
+            ["Jen stayed up late last night, so she is ______.", ["happy", "angry", "worried", "sleepy"], 3, "النتيجة المنطقية للسهر هي النعاس (sleepy)."],
+            ["Bill: Why is Brian so ______? - Ali: Because his brother was in an accident.", ["Happy", "tried", "surprised", "worried"], 3, "تعرض أخيه لحادث يجعله قلقاً (worried)."],
+            // 15 سؤال مفردات من PDF
+            ["Youth usually ______ with their friends. They just meet and talk.", ["hang on", "hang up", "hang out", "hang in"], 2, "hang out تعني قضاء الوقت مع الأصدقاء."],
+            ["Seventy six percent of US teens like to get news about ______ events online.", ["current", "rink", "leisure", "court"], 0, "الأحداث الجارية تسمى current events."],
+            ["______ is an exciting hobby attracting people of all ages.", ["Aircrafts", "electric motors", "airplanes", "Aeromodelling"], 3, "هواية نماذج الطائرات تسمى Aeromodelling."],
+            ["Shrimps and soup are two kinds of ______.", ["salad", "drinks", "desserts", "appetizers"], 3, "الجمبري والحساء من المقبلات (appetizers)."],
+            ["Cheesecake and ice cream are kinds of ______.", ["salad", "beverages", "desserts", "main courses"], 2, "التشيز كيك والآيس كريم من الحلويات (desserts)."],
+            ["Shrimp can be served ______ or fried.", ["boiled", "grilled", "burnt", "baked"], 1, "يُقدم الجمبري مشوياً (grilled) أو مقلياً."],
+            ["Mixed salad may contain tomatoes, onions, carrots and ______.", ["cucumbers", "pie", "tea", "pasta"], 0, "الخيار (cucumbers) من مكونات السلطة."],
+            ["Coffee, tea and fresh fruit juice are kinds of ______.", ["appetizers", "desserts", "beverages", "salad"], 2, "المشروبات تسمى beverages."],
+            ["What are the ______ of cheese and mushrooms omelet?", ["directions", "intentions", "ingredients", "recipe"], 2, "مكونات الطبخة تسمى ingredients."],
+            ["Pour the eggs into the ______ pan.", ["fry", "fried", "fries", "frying"], 3, "مقلاة القلي تسمى frying pan."],
+            ["That ______ shows wonderful modern art by a Spanish artist.", ["gallery", "exhibit", "history", "museums"], 0, "المعرض الفني هو gallery."],
+            ["She is ______ of dogs, she can't buy one.", ["tired", "scared", "sleepy", "liked"], 1, "خائفة من الكلاب (scared)."],
+            ["The word 'calligraphy' means:", ["creative writing", "beautiful writing", "bad writing", "big writing"], 1, "الكتابة الجميلة."],
+            ["Choose the odd word:", ["ice cream", "apple pie", "green salad", "cheesecake"], 2, "السلطة الخضراء (green salad) ليست من الحلويات."],
+            ["Choose the odd word:", ["desserts", "carrots", "appetizers", "beverages"], 1, "الجزر (carrots) خضار وليس تصنيفاً لقائمة الطعام."],
+            // 4 أسئلة إضافية لإكمال الـ 60 سؤالاً
+            ["A person who travels to visit new places is a ______.", ["tourist", "pilot", "chef", "driver"], 0, "السائح (tourist) يسافر لزيارة أماكن جديدة."],
+            ["People come to the ______ to watch a football game.", ["stadium", "library", "hospital", "bank"], 0, "مشاهدة مباريات كرة القدم تكون في الملعب (stadium)."],
+            ["You look at the ______ in a restaurant to order food.", ["menu", "ticket", "passport", "map"], 0, "قائمة الطعام تسمى menu."],
+            ["A person who helps tourists learn about new places is a ______.", ["guide", "mechanic", "farmer", "dentist"], 0, "المرشد السياحي يسمى guide."]
+        ];
+
+        // 3. بناء 60 سؤالاً في الحرف الناقص (50 من قائمتك + 10 من PDF)
+        const rawOrtho = [
+            ["pa_nting", ["e", "i", "u"], 1, "الكلمة الصحيحة هي painting (لوحة/رسم)."],
+            ["o_ten", ["t", "c", "f"], 2, "الكلمة الصحيحة هي often (غالباً)."],
+            ["foot_all", ["b", "p", "d"], 0, "الكلمة الصحيحة هي football (كرة القدم)."],
+            ["ti_ket", ["s", "c", "k"], 1, "الكلمة الصحيحة هي ticket (تذكرة)."],
+            ["coff_e", ["a", "i", "e"], 2, "الكلمة الصحيحة هي coffee (قهوة)."],
+            ["chi_ken", ["c", "s", "k"], 0, "الكلمة الصحيحة هي chicken (دجاج)."],
+            ["hobb_", ["i", "y", "a"], 1, "الكلمة الصحيحة هي hobby (هواية)."],
+            ["t_cket", ["a", "e", "i"], 2, "الكلمة الصحيحة هي ticket (تذكرة)."],
+            ["hock_y", ["e", "a", "u"], 0, "الكلمة الصحيحة هي hockey (هوكي)."],
+            ["exhi_it", ["v", "b", "d"], 1, "الكلمة الصحيحة هي exhibit (معرض)."],
+            ["p_tato", ["a", "u", "o"], 2, "الكلمة الصحيحة هي potato (بطاطس)."],
+            ["bi_oculars", ["n", "m", "r"], 0, "الكلمة الصحيحة هي binoculars (منظار)."],
+            ["bas_etball", ["b", "k", "r"], 1, "الكلمة الصحيحة هي basketball (كرة السلة)."],
+            ["cr_wded", ["a", "e", "o"], 2, "الكلمة الصحيحة هي crowded (مزدحم)."],
+            ["photo_rapher", ["g", "j", "q"], 0, "الكلمة الصحيحة هي photographer (مصور)."],
+            ["i_e cream", ["s", "c", "k"], 1, "الكلمة الصحيحة هي ice cream (آيس كريم)."],
+            ["_ournalist", ["d", "z", "j"], 2, "الكلمة الصحيحة هي journalist (صحفي)."],
+            ["_hotographer", ["p", "s", "z"], 0, "الكلمة الصحيحة هي photographer (مصور)."],
+            ["a_tist", ["l", "r", "n"], 1, "الكلمة الصحيحة هي artist (فنان)."],
+            ["de_tist", ["m", "r", "n"], 2, "الكلمة الصحيحة هي dentist (طبيب أسنان)."],
+            ["calli_raphy", ["g", "b", "k"], 0, "الكلمة الصحيحة هي calligraphy (فن الخط)."],
+            ["sto_", ["r", "p", "d"], 1, "الكلمة الصحيحة هي stop (توقف)."],
+            ["del_cious", ["e", "a", "i"], 2, "الكلمة الصحيحة هي delicious (لذيذ)."],
+            ["ba_ed", ["k", "c", "s"], 0, "الكلمة الصحيحة هي baked (مخبوز)."],
+            ["p_ay", ["r", "l", "n"], 1, "الكلمة الصحيحة هي play (يلعب)."],
+            ["o_der", ["l", "n", "r"], 2, "الكلمة الصحيحة هي order (يطلب)."],
+            ["wor_ied", ["r", "d", "e"], 0, "الكلمة الصحيحة هي worried (قلق)."],
+            ["calligra_hy", ["o", "p", "h"], 1, "الكلمة الصحيحة هي calligraphy (فن الخط)."],
+            ["bar_ecue", ["p", "v", "b"], 2, "الكلمة الصحيحة هي barbecue (شواء)."],
+            ["a_tronaut", ["s", "c", "z"], 0, "الكلمة الصحيحة هي astronaut (رائد فضاء)."],
+            ["pas_ime", ["d", "t", "b"], 1, "الكلمة الصحيحة هي pastime (هواية)."],
+            ["san_wich", ["n", "t", "d"], 2, "الكلمة الصحيحة هي sandwich (شطيرة)."],
+            ["En_ineer", ["g", "t", "n"], 0, "الكلمة الصحيحة هي Engineer (مهندس)."],
+            ["Stea_", ["s", "k", "c"], 1, "الكلمة الصحيحة هي Steak (شريحة لحم)."],
+            ["stadiu_", ["g", "n", "m"], 2, "الكلمة الصحيحة هي stadium (ملعب)."],
+            ["_hy", ["s", "h", "c"], 0, "الكلمة الصحيحة هي shy (خجول)."],
+            ["si_k", ["s", "c", "l"], 1, "الكلمة الصحيحة هي sick (مريض)."],
+            ["wor_ied", ["d", "e", "r"], 2, "الكلمة الصحيحة هي worried (قلق)."],
+            ["calligra_hy", ["p", "o", "h"], 0, "الكلمة الصحيحة هي calligraphy (فن الخط)."],
+            ["piz_eria", ["d", "z", "o"], 1, "الكلمة الصحيحة هي pizzeria (مطعم بيتزا)."],
+            ["sto_", ["j", "k", "p"], 2, "الكلمة الصحيحة هي stop (توقف)."],
+            ["tu_ned", ["r", "a", "n"], 0, "الكلمة الصحيحة هي turned (استدار)."],
+            ["ne_ative", ["c", "g", "w"], 1, "الكلمة الصحيحة هي negative (سلبي)."],
+            ["_icket", ["H", "D", "T"], 2, "الكلمة الصحيحة هي Ticket (تذكرة)."],
+            ["Stadiu_", ["m", "q", "n"], 0, "الكلمة الصحيحة هي Stadium (ملعب)."],
+            ["gui_e", ["v", "d", "b"], 1, "الكلمة الصحيحة هي guide (مرشد)."],
+            ["A_abic", ["v", "s", "r"], 2, "الكلمة الصحيحة هي Arabic (العربية)."],
+            ["Inj_ry", ["u", "v", "c"], 0, "الكلمة الصحيحة هي Injury (إصابة)."],
+            ["his_ory", ["p", "t", "m"], 1, "الكلمة الصحيحة هي history (تاريخ)."],
+            ["slee_y", ["s", "c", "p"], 2, "الكلمة الصحيحة هي sleepy (نعسان)."],
+            // 10 كلمات من PDF (Spelling)
+            ["sal_ry", ["a", "e", "o"], 0, "الكلمة الصحيحة هي salary (راتب)."],
+            ["leis_re", ["a", "u", "o"], 1, "الكلمة الصحيحة هي leisure (وقت فراغ)."],
+            ["app_tizers", ["a", "i", "e"], 2, "الكلمة الصحيحة هي appetizers (مقبلات)."],
+            ["dess_rt", ["e", "a", "u"], 0, "الكلمة الصحيحة هي dessert (حلوى)."],
+            ["m_nu", ["a", "e", "i"], 1, "الكلمة الصحيحة هي menu (قائمة طعام)."],
+            ["des_gn", ["e", "a", "i"], 2, "الكلمة الصحيحة هي design (تصميم)."],
+            ["c_mpany", ["o", "a", "u"], 0, "الكلمة الصحيحة هي company (شركة)."],
+            ["shr_mp", ["e", "i", "a"], 1, "الكلمة الصحيحة هي shrimp (جمبري)."],
+            ["so_p", ["a", "e", "u"], 2, "الكلمة الصحيحة هي soup (حساء)."],
+            ["ch_colate", ["o", "a", "u"], 0, "الكلمة الصحيحة هي chocolate (شوكولاتة)."]
+        ];
+
+        const db = {
+            g1: rawGrammar.slice(0, 25).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            g2: rawGrammar.slice(25, 50).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            g3: rawGrammar.slice(50, 75).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            g4: rawGrammar.slice(75, 100).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            g5: rawGrammar.slice(100, 125).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+
+            v1: rawVocab.slice(0, 20).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            v2: rawVocab.slice(20, 40).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+            v3: rawVocab.slice(40, 60).map(x => ({ q: tagSentence(x[0]), o: x[1].map(tagOption), c: x[2], e: x[3] })),
+
+            o1: rawOrtho.slice(0, 20).map(x => ({ q: `${x[0]}|اختر_الحرف_الناقص`, o: x[1].map(l => `${l}|حرف`), c: x[2], e: x[3], isOrtho: true })),
+            o2: rawOrtho.slice(20, 40).map(x => ({ q: `${x[0]}|اختر_الحرف_الناقص`, o: x[1].map(l => `${l}|حرف`), c: x[2], e: x[3], isOrtho: true })),
+            o3: rawOrtho.slice(40, 60).map(x => ({ q: `${x[0]}|اختر_الحرف_الناقص`, o: x[1].map(l => `${l}|حرف`), c: x[2], e: x[3], isOrtho: true }))
+        };
+
+        let synth = window.speechSynthesis;
+        let allAnswersShownState = {};
+        let currentCategory = 'grammar';
+
+        function buildApp() {
+            const mainCatsContainer = document.getElementById('main-cats-container');
+            const tabsContainer = document.getElementById('tabs-container');
+            const unitsContainer = document.getElementById('units-container');
+
+            Object.keys(categories).forEach((catKey, cIdx) => {
+                let catBtn = document.createElement('button');
+                catBtn.className = `cat-btn ${cIdx === 0 ? 'active' : ''}`;
+                catBtn.innerText = categories[catKey].label;
+                catBtn.onclick = () => selectCategory(catKey, catBtn);
+                mainCatsContainer.appendChild(catBtn);
+
+                let tabsObj = categories[catKey].tabs;
+                Object.keys(tabsObj).forEach((tabKey, tIdx) => {
+                    let sInfo = tabsObj[tabKey];
+                    allAnswersShownState[tabKey] = false;
+
+                    let tabBtn = document.createElement('button');
+                    tabBtn.className = `tab-btn cat-tab-${catKey} ${(cIdx === 0 && tIdx === 0) ? 'active' : ''}`;
+                    tabBtn.style.display = (cIdx === 0) ? 'inline-block' : 'none';
+                    tabBtn.innerText = sInfo.title;
+                    tabBtn.onclick = (e) => openTab(e, `sec-${tabKey}`);
+                    tabsContainer.appendChild(tabBtn);
+
+                    let secDiv = document.createElement('div');
+                    secDiv.className = `tab-content ${(cIdx === 0 && tIdx === 0) ? 'active' : ''}`;
+                    secDiv.id = `sec-${tabKey}`;
+
+                    let controlBar = document.createElement('div');
+                    controlBar.className = 'group-control-bar';
+                    controlBar.innerHTML = `
+                        <div class="control-buttons-row">
+                            <button id="btn-study-${tabKey}" class="mode-btn btn-study active-mode" onclick="setMode('${tabKey}', 'train')">🎓 وضع التدريب (ترتيب كالملف + مساعدة)</button>
+                            <button id="btn-exam-${tabKey}" class="mode-btn btn-exam" onclick="setMode('${tabKey}', 'exam')"><span style="color:#ef4444;">🔴</span> وضع الاختبار (ترتيب عشوائي + بدون مساعدة)</button>
+                        </div>
+                        <div class="action-buttons-row">
+                            <button id="show-all-btn-${tabKey}" class="action-btn btn-show-all" onclick="toggleShowAllAnswers('${tabKey}')">✅ إظهار</button>
+                            <button id="btn-result-${tabKey}" class="action-btn btn-result" onclick="showSectionResult('${tabKey}')">📋 إظهار النتيجة</button>
+                        </div>
+                        <div class="section-result" id="res-${tabKey}"></div>
+                    `;
+                    secDiv.appendChild(controlBar);
+
+                    let qContainer = document.createElement('div');
+                    qContainer.className = 'questions-container train-mode';
+                    qContainer.id = `q-container-${tabKey}`;
+
+                    let qWrapper = document.createElement('div');
+                    qWrapper.className = 'section-wrapper';
+                    db[tabKey].forEach((qObj, idx) => {
+                        qObj.originalIndex = idx;
+                        qObj.globalId = tabKey + '-q-' + Math.random().toString(36).substr(2, 5); 
+                        qWrapper.appendChild(createQuestionBlock(qObj));
+                    });
+                    qContainer.appendChild(qWrapper);
+
+                    secDiv.appendChild(qContainer);
+                    unitsContainer.appendChild(secDiv);
+                    
+                    refreshNumberingAndLetters(qContainer, sInfo.startNum);
+                });
+            });
+        }
+
+        window.selectCategory = function(catKey, btnEl) {
+            currentCategory = catKey;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.style.display = 'none';
+                b.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            let catTabs = document.querySelectorAll(`.cat-tab-${catKey}`);
+            catTabs.forEach((b, idx) => {
+                b.style.display = 'inline-block';
+                if (idx === 0) {
+                    b.classList.add('active');
+                    let firstTabKey = Object.keys(categories[catKey].tabs)[0];
+                    document.getElementById(`sec-${firstTabKey}`).classList.add('active');
+                }
+            });
+            if(synth) synth.cancel();
+        };
+
+        function createQuestionBlock(qObj) {
+            let block = document.createElement('div');
+            block.className = 'question-row';
+            block.id = `q-${qObj.globalId}`;
+            block.setAttribute('data-ans', qObj.o[qObj.c].split('|')[0].replace(/_/g, ' ').trim());
+            block.setAttribute('data-base-id', qObj.globalId);
+            block.setAttribute('data-original-index', qObj.originalIndex); 
+
+            let pairs = qObj.q.split(' ').map(p => p.trim()).filter(p => p !== '');
+            
+            let wordsHtml = pairs.map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/_/g, qObj.o[qObj.c].split('|')[0]).replace(/[^a-zA-Z0-9'-]/g, ''); 
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;'); 
+                
+                if(enW === '........') {
+                    return `<span class="word-group" data-speak=""><span class="ar">&nbsp;</span><span class="en blank-space">........</span></span>`;
+                }
+                let formattedEn = qObj.isOrtho ? enW.replace(/_/g, '<span class="missing-letter">_</span>') : enW.replace(/_/g, ' ');
+                return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${formattedEn}</span></span>`;
+            }).join(' ');
+
+            let letters = ["A", "B", "C", "D"];
+            let correctLetter = letters[qObj.c];
+
+            let optsHtml = `<div class="options-inline" id="opts-area-${qObj.globalId}">` + qObj.o.map((opt, i) => {
+                let optPairs = opt.trim().split(' ').filter(p => p !== '');
+                let optWordsHtml = optPairs.map(op => {
+                    let pSplit = op.split('|');
+                    let enO = pSplit[0]; let arO = pSplit[1] || '&nbsp;'; 
+                    let cw = enO.replace(/[^a-zA-Z0-9'-]/g, '');
+                    let safeWord = cw.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                    return `<span class="word-group" data-speak="${safeWord}"><span class="ar">${arO.replace(/_/g, ' ')}</span><span class="en">${enO.replace(/_/g, ' ')}</span></span>`;
+                }).join(' ');
+                
+                let isCorrect = (i === qObj.c) ? 'true' : 'false';
+                return `<div class="opt-item" data-correct="${isCorrect}" data-original-index="${i}" onclick="selectOption(this, event)"><div class="choice-badge">${letters[i]}</div><div class="choice-text">${optWordsHtml}</div></div>`;
+            }).join('') + `</div>`;
+
+            let correctOpt = qObj.o[qObj.c];
+            let correctAnsHtml = correctOpt.split(' ').filter(p=>p!=='').map(pair => {
+                let pSplit = pair.split('|');
+                let enW = pSplit[0]; let arW = pSplit[1] || '&nbsp;'; 
+                let cleanW = enW.replace(/[^a-zA-Z0-9'-]/g, '');
+                let safeWord = cleanW.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+                return `<span class="word-group explanation-word" data-speak="${safeWord}"><span class="ar">${arW.replace(/_/g, ' ')}</span><span class="en">${enW.replace(/_/g, ' ')}</span></span>`;
+            }).join(' ');
+
+            block.innerHTML = `
+                <div class="q-text-container">
+                    <span class="q-number-span" id="num-${qObj.globalId}"></span>
+                    <div class="q-text" id="sent-area-${qObj.globalId}">${wordsHtml}</div>
+                </div>
+                ${optsHtml}
+                <div class="answer-action-container">
+                    <button class="btn-answer" id="btn-ans-${qObj.globalId}" onclick="window.revealAnswer('${qObj.globalId}')">👁️ إظهار الإجابة والشرح</button>
+                </div>
+                <div class="answer-box" id="ans-box-${qObj.globalId}">
+                    <div class="correct-word-text">✅ الاختيار الصحيح هو (<span class="ans-letter-display">${correctLetter}</span>): <span class="en-ans">${correctAnsHtml}</span></div>
+                    <div class="grammar-explanation">💡 <strong>السبب والشرح:</strong> <span dir="rtl">${qObj.e}</span></div>
+                </div>
+            `;
+            return block;
+        }
+
+        window.toggleShowAllAnswers = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnShowAll = document.getElementById(`show-all-btn-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+
+            if (!allAnswersShownState[key]) {
+                allAnswersShownState[key] = true;
+                btnShowAll.innerHTML = '🙈 إخفاء جميع الإجابات';
+                btnShowAll.classList.add('active-shown');
+
+                rows.forEach(row => {
+                    row.classList.add('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'wrong');
+                        if (item.getAttribute('data-correct') === 'true') {
+                            item.classList.add('correct');
+                        }
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (!container.classList.contains('exam-mode')) {
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (btnAns) btnAns.innerHTML = '🙈 إخفاء الإجابة والشرح';
+                    }
+                });
+            } else {
+                allAnswersShownState[key] = false;
+                btnShowAll.innerHTML = '✅ إظهار';
+                btnShowAll.classList.remove('active-shown');
+
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (ansBox) ansBox.style.display = 'none';
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+            }
+        };
+
+        window.openTab = function(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            if(synth) synth.cancel();
+        };
+
+        window.setMode = function(key, mode) {
+            let container = document.getElementById(`q-container-${key}`);
+            let btnStudy = document.getElementById(`btn-study-${key}`);
+            let btnExam = document.getElementById(`btn-exam-${key}`);
+            let btnShowAll = document.getElementById(`show-all-btn-${key}`);
+            let btnResult = document.getElementById(`btn-result-${key}`);
+            
+            if(synth) synth.cancel();
+            allAnswersShownState[key] = false;
+            btnShowAll.innerHTML = '✅ إظهار';
+            btnShowAll.classList.remove('active-shown');
+            document.getElementById(`res-${key}`).style.display = 'none';
+
+            if (mode === 'exam') {
+                container.classList.add('exam-mode');
+                btnExam.classList.add('active-mode');
+                btnStudy.classList.remove('active-mode');
+                btnShowAll.style.display = 'none';
+                btnResult.style.display = 'block'; 
+            } else {
+                container.classList.remove('exam-mode');
+                btnStudy.classList.add('active-mode');
+                btnExam.classList.remove('active-mode');
+                btnShowAll.style.display = 'block';
+                btnResult.style.display = 'none'; 
+            }
+            
+            let startNum = categories[currentCategory].tabs[key].startNum;
+            reorderQuestions(container, mode, startNum);
+        };
+
+        function reorderQuestions(container, mode, startNum) {
+            let sections = container.querySelectorAll('.section-wrapper');
+            
+            sections.forEach(section => {
+                let rows = Array.from(section.querySelectorAll('.question-row'));
+                
+                rows.forEach(row => {
+                    row.classList.remove('answered');
+                    row.querySelectorAll('.opt-item').forEach(item => {
+                        item.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    let ansBox = row.querySelector('.answer-box');
+                    if (ansBox) ansBox.style.display = 'none';
+                    let btnAns = row.querySelector('.btn-answer');
+                    if (btnAns) btnAns.innerHTML = '👁️ إظهار الإجابة والشرح';
+                });
+
+                if (mode === 'exam') {
+                    rows.forEach(row => {
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort(() => Math.random() - 0.5);
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                    for (let i = rows.length - 1; i > 0; i--) {
+                        let j = Math.floor(Math.random() * (i + 1));
+                        section.appendChild(rows[j]);
+                        let temp = rows[i]; rows[i] = rows[j]; rows[j] = temp;
+                    }
+                } else {
+                    rows.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                    rows.forEach(row => {
+                        section.appendChild(row); 
+                        let optContainer = row.querySelector('.options-inline');
+                        let opts = Array.from(optContainer.querySelectorAll('.opt-item'));
+                        opts.sort((a, b) => parseInt(a.getAttribute('data-original-index')) - parseInt(b.getAttribute('data-original-index')));
+                        opts.forEach(opt => optContainer.appendChild(opt)); 
+                    });
+                }
+            });
+            
+            refreshNumberingAndLetters(container, startNum);
+        }
+
+        function refreshNumberingAndLetters(container, startNum) {
+            let allRows = container.querySelectorAll('.question-row');
+            let letters = ["A", "B", "C", "D"];
+            
+            allRows.forEach((row, index) => {
+                let qNumSpan = row.querySelector('.q-number-span');
+                if (qNumSpan) qNumSpan.textContent = (startNum + index) + ". ";
+                
+                let opts = row.querySelectorAll('.opt-item');
+                opts.forEach((opt, oIdx) => {
+                    opt.querySelector('.choice-badge').textContent = letters[oIdx];
+                    if (opt.getAttribute('data-correct') === 'true') {
+                        let letterDisplay = row.querySelector('.ans-letter-display');
+                        if (letterDisplay) letterDisplay.textContent = letters[oIdx];
+                    }
+                });
+            });
+        }
+
+        window.selectOption = function(optItem, event) {
+            if (event && event.target.closest('.word-group')) {
+                return; 
+            }
+            
+            let row = optItem.closest('.question-row');
+            if(row.classList.contains('answered')) return; 
+
+            row.classList.add('answered'); 
+            optItem.classList.add('selected');
+            
+            let items = row.querySelectorAll('.opt-item');
+            items.forEach(item => {
+                if (item.getAttribute('data-correct') === 'true') {
+                    item.classList.add('correct');
+                }
+            });
+            
+            if (optItem.getAttribute('data-correct') !== 'true') {
+                optItem.classList.add('wrong');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            let container = e.target.closest('.questions-container');
+            if(container && container.classList.contains('exam-mode')) return;
+
+            let wg = e.target.closest('.word-group');
+            if (wg) {
+                let speakTextAttr = wg.getAttribute('data-speak');
+                if (speakTextAttr && synth) {
+                    synth.cancel();
+                    document.querySelectorAll('.word-group.highlight').forEach(el => el.classList.remove('highlight'));
+                    wg.classList.add('highlight');
+                    
+                    let txt = speakTextAttr.replace(/[\._]/g, '').trim();
+                    if(txt) {
+                        let u = new SpeechSynthesisUtterance(txt);
+                        u.lang = 'en-US'; u.rate = 0.85;
+                        u.onend = function() { wg.classList.remove('highlight'); };
+                        u.onerror = function() { wg.classList.remove('highlight'); };
+                        synth.speak(u);
+                        setTimeout(() => wg.classList.remove('highlight'), Math.max(1000, txt.length * 100));
+                    } else {
+                        wg.classList.remove('highlight');
+                    }
+                }
+            }
+        });
+
+        window.revealAnswer = function(id) {
+            let box = document.getElementById(`ans-box-${id}`); 
+            let btn = document.getElementById(`btn-ans-${id}`);
+            
+            if (box.style.display === 'none' || box.style.display === '') { 
+                box.style.display = 'block'; 
+                btn.innerHTML = '🙈 إخفاء الإجابة والشرح'; 
+            } else { 
+                box.style.display = 'none'; 
+                btn.innerHTML = '👁️ إظهار الإجابة والشرح'; 
+            }
+        };
+
+        window.showSectionResult = function(key) {
+            let container = document.getElementById(`q-container-${key}`);
+            let rows = container.querySelectorAll('.question-row');
+            let correctCount = 0; let answeredCount = 0; let totalCount = rows.length;
+            
+            rows.forEach(row => {
+                let selectedOpt = row.querySelector('.opt-item.selected');
+                if (selectedOpt) {
+                    answeredCount++;
+                    if(selectedOpt.getAttribute('data-correct') === 'true') correctCount++;
+                }
+            });
+            
+            let resEl = document.getElementById(`res-${key}`);
+            let msg = "";
+            if (answeredCount < totalCount) {
+                msg = `⚠️ يرجى مراجعة جميع الأسئلة، لقد أجبت على ${answeredCount} من ${totalCount}.<br> النتيجة الحالية: ${correctCount} / ${totalCount}`;
+            } else {
+                msg = `النتيجة النهائية: ${correctCount} / ${totalCount}<br>`;
+                if(correctCount === totalCount) msg += "🏆 أداء ممتاز! إجابات مثالية، أحسنت!";
+                else if(correctCount >= totalCount/2) msg += "🌟 عمل رائع! مستوى جميل واستمر في المراجعة!";
+                else msg += "💪 يمكنك تحقيق نتيجة أفضل، راجع الشرح وحاول مرة أخرى!";
+            }
+            resEl.innerHTML = msg;
+            resEl.style.display = "block";
+        };
+
+        buildApp();
+
+    } catch (e) {
+        document.body.innerHTML += '<div style="color:white; background:#e74c3c; padding:20px; font-size:18px; text-align:right; direction:rtl; margin-top:20px; border-radius:10px;"><b>خطأ برمجي:</b><br>' + e.message + '</div>';
+        console.error(e);
+    }
+})();
+</script>
+
+</body>
+</html>
