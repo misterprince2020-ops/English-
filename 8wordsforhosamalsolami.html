@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدريبات المفردات الإنجليزية التفاعلية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --highlight: #fef08a;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 15px;
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg);
+    color: #1e293b;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    padding: 18px 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(30, 58, 138, 0.2);
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    margin: 0 0 12px 0;
+    font-size: 1.7rem;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-amber { background: #f59e0b; color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-purple { background: #7c3aed; color: #fff; }
+  .btn-dark { background: #0f172a; color: #fff; }
+
+  .section-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .section-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.4rem;
+  }
+
+  /* Interlinear Ruby Translation */
+  .en-word-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: bottom;
+    margin: 0 3px;
+    line-height: 1.15;
+  }
+
+  .ar-sub {
+    font-family: 'Cairo', sans-serif;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 800;
+    min-height: 18px;
+    transition: opacity 0.2s;
+  }
+
+  body.hide-trans .ar-sub {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .en-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  /* Section 1: Missing Letters Grid */
+  .missing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    direction: ltr;
+  }
+
+  .word-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .word-card.speaking {
+    background-color: var(--highlight) !important;
+    border-color: #eab308;
+    transform: scale(1.03);
+  }
+
+  .word-card.solved {
+    background: #dcfce7;
+    border-color: #16a34a;
+  }
+
+  .card-top-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .mini-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .mini-btn:hover { background: #cbd5e1; }
+
+  .word-ar-main {
+    font-family: 'Cairo', sans-serif;
+    color: #dc2626;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .missing-display {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #1e3a8a;
+    margin: 10px 0;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .missing-slot {
+    display: inline-block;
+    min-width: 26px;
+    border-bottom: 4px solid #dc2626;
+    color: #dc2626;
+    text-align: center;
+    padding: 0 3px;
+  }
+
+  .missing-slot.filled {
+    border-bottom-color: #16a34a;
+    color: #16a34a;
+  }
+
+  .choices-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .letter-choice {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid #3b82f6;
+    background: white;
+    color: #1e3a8a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .letter-choice:hover {
+    background: #dbeafe;
+  }
+
+  .letter-choice.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #dc2626;
+    animation: shake 0.3s;
+  }
+
+  .letter-choice.correct {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: white;
+  }
+
+  /* Section 2: Word Bank & Sentences */
+  .word-bank {
+    background: #eff6ff;
+    border: 3px dashed #3b82f6;
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    direction: ltr;
+    min-height: 85px;
+  }
+
+  .bank-item {
+    background: white;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    padding: 6px 14px;
+    cursor: grab;
+    box-shadow: 0 3px 6px rgba(37, 99, 235, 0.15);
+    transition: transform 0.15s, background 0.15s;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bank-item:hover {
+    transform: translateY(-2px);
+    background: #fef9c3;
+  }
+
+  .bank-item.selected {
+    background: #fde047;
+    border-color: #ca8a04;
+    transform: scale(1.06);
+  }
+
+  .bank-item.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .bank-item .en-text {
+    font-size: 1.2rem;
+    color: #1e3a8a;
+  }
+
+  .sentences-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    direction: ltr;
+  }
+
+  .sentence-row {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background 0.2s;
+  }
+
+  .sentence-row.speaking {
+    background-color: var(--highlight) !important;
+    border-color: #eab308;
+  }
+
+  .sentence-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 1.25rem;
+  }
+
+  .sentence-num {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    color: #3b82f6;
+    margin-right: 8px;
+    font-size: 1.2rem;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 140px;
+    min-height: 48px;
+    border-bottom: 3px dashed #2563eb;
+    background: #ffffff;
+    border-radius: 8px 8px 0 0;
+    padding: 2px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+  }
+
+  .drop-zone.filled-correct {
+    border-bottom: 3px solid #16a34a;
+    background: #dcfce7;
+  }
+
+  .drop-zone.filled-wrong {
+    border-bottom: 3px solid #dc2626;
+    background: #fee2e2;
+    animation: shake 0.3s;
+  }
+
+  .speak-sent-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  }
+
+  .speak-sent-btn:hover { background: #1d4ed8; }
+
+  .score-badge {
+    background: #16a34a;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @media (max-width: 600px) {
+    .sentence-content { font-size: 1.05rem; }
+    .missing-display { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header & Global Controls -->
+  <div class="header">
+    <h1>🎯 تدريبات المفردات الإنجليزية التفاعلية</h1>
+    <div class="controls-bar">
+      <button class="btn btn-amber" onclick="toggleTranslation()">👁️ إظهار / إخفاء الترجمة الحمراء</button>
+      <button class="btn btn-green" onclick="playAllWords()">🔊 نطق كل الكلمات</button>
+      <button class="btn btn-purple" onclick="playAllSentences()">🔊 نطق كل الجمل</button>
+      <button class="btn btn-red" onclick="stopSpeech()">⏹️ إيقاف الصوت</button>
+    </div>
+  </div>
+
+  <!-- Exercise 1: Dynamic Missing Letters -->
+  <div class="section-card">
+    <div class="section-title">
+      <h2>1️⃣ التمرين الأول: الحرف الناقص المتغير (متحرك / ساكن)</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="cycleAllMissingLetters()">🔄 تغيير الحروف الناقصة (متحرك / ساكن)</button>
+        <button class="btn btn-dark" onclick="resetMissingExercise()">🔁 إعادة التمرين</button>
+      </div>
+    </div>
+    <p style="margin-top:0; color:#475569; font-weight:600;">
+      💡 اضغط على زر <b>"تغيير الحروف الناقصة"</b> في كل مرة ليتغير الحرف المطلوب بين الحروف المتحركة والساكنة حتى يتقن الطالب إملاء الكلمة بالكامل.
+    </p>
+    <div class="missing-grid" id="missingGrid"></div>
+  </div>
+
+  <!-- Exercise 2: Word Bank & Drag/Click to Fill Sentences -->
+  <div class="section-card">
+    <div class="section-title">
+      <h2>2️⃣ التمرين الثاني: اسحب الكلمة أو اضغط عليها وضعها في الجملة المناسبة</h2>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="score-badge" id="scoreBadge">النتيجة: 0 / 8</span>
+        <button class="btn btn-dark" onclick="resetSentencesExercise()">🔁 إعادة الجمل</button>
+      </div>
+    </div>
+
+    <!-- Word Bank -->
+    <div class="word-bank" id="wordBank"></div>
+
+    <!-- Sentences -->
+    <div class="sentences-list" id="sentencesList"></div>
+  </div>
+</div>
+
+<script>
+  // Vocabulary Data with cycling missing letter indices (mixing vowels & consonants)
+  const vocabData = [
+    {
+      id: 'pizza',
+      word: 'pizza',
+      ar: 'بيتزا',
+      // indices: 1='i'(vowel), 2='z'(consonant), 4='a'(vowel), 0='p'(consonant)
+      cycles: [1, 2, 4, 0]
+    },
+    {
+      id: 'soup',
+      word: 'soup',
+      ar: 'شوربة / حساء',
+      // indices: 1='o'(vowel), 3='p'(consonant), 2='u'(vowel), 0='s'(consonant)
+      cycles: [1, 3, 2, 0]
+    },
+    {
+      id: 'workout',
+      word: 'workout',
+      ar: 'تمرين رياضي',
+      // indices: 1='o'(vowel), 0='w'(consonant), 2='r'(consonant), 4='o'(vowel), 3='k'(consonant)
+      cycles: [1, 0, 2, 4, 3]
+    },
+    {
+      id: 'orange juice',
+      word: 'orange juice',
+      ar: 'عصير برتقال',
+      // indices: 0='o'(vowel), 1='r'(consonant), 7='j'(consonant), 8='u'(vowel), 3='n'(consonant)
+      cycles: [0, 1, 7, 8, 3]
+    },
+    {
+      id: 'chef',
+      word: 'chef',
+      ar: 'طاهٍ / شيف',
+      // indices: 2='e'(vowel), 0='c'(consonant), 3='f'(consonant), 1='h'(consonant)
+      cycles: [2, 0, 3, 1]
+    },
+    {
+      id: 'skateboarding',
+      word: 'skateboarding',
+      ar: 'التزلج باللوح',
+      // indices: 2='a'(vowel), 0='s'(consonant), 6='o'(vowel), 8='r'(consonant), 9='d'(consonant)
+      cycles: [2, 0, 6, 8, 9]
+    },
+    {
+      id: 'stadium',
+      word: 'stadium',
+      ar: 'ملعب / استاد',
+      // indices: 2='a'(vowel), 3='d'(consonant), 4='i'(vowel), 1='t'(consonant), 5='u'(vowel)
+      cycles: [2, 3, 4, 1, 5]
+    },
+    {
+      id: 'astronaut',
+      word: 'astronaut',
+      ar: 'رائد فضاء',
+      // indices: 0='a'(vowel), 3='r'(consonant), 4='o'(vowel), 5='n'(consonant), 6='a'(vowel)
+      cycles: [0, 3, 4, 5, 6]
+    }
+  ];
+
+  // Sentences with word-by-word Arabic translation
+  const sentencesData = [
+    {
+      answer: 'pizza',
+      arAnswer: 'بيتزا',
+      before: [
+        { en: 'I', ar: 'أنا' },
+        { en: 'like', ar: 'أحب' },
+        { en: 'eating', ar: 'أكل' },
+        { en: 'hot', ar: 'ساخنة' }
+      ],
+      after: [
+        { en: 'with', ar: 'مع' },
+        { en: 'cheese.', ar: 'الجبن.' }
+      ]
+    },
+    {
+      answer: 'soup',
+      arAnswer: 'شوربة',
+      before: [
+        { en: 'My', ar: 'أمي' },
+        { en: 'mother', ar: 'تطبخ' },
+        { en: 'cooks', ar: 'لذيذة' },
+        { en: 'warm', ar: 'دافئة' }
+      ],
+      after: [
+        { en: 'in', ar: 'في' },
+        { en: 'winter.', ar: 'الشتاء.' }
+      ]
+    },
+    {
+      answer: 'workout',
+      arAnswer: 'تمرين رياضي',
+      before: [
+        { en: 'He', ar: 'هو' },
+        { en: 'does', ar: 'يمارس' },
+        { en: 'a', ar: '' },
+        { en: 'daily', ar: 'يومي' }
+      ],
+      after: [
+        { en: 'at', ar: 'في' },
+        { en: 'the', ar: '' },
+        { en: 'gym.', ar: 'النادي.' }
+      ]
+    },
+    {
+      answer: 'orange juice',
+      arAnswer: 'عصير برتقال',
+      before: [
+        { en: 'I', ar: 'أنا' },
+        { en: 'drink', ar: 'أشرب' },
+        { en: 'fresh', ar: 'طازج' }
+      ],
+      after: [
+        { en: 'every', ar: 'كل' },
+        { en: 'morning.', ar: 'صباح.' }
+      ]
+    },
+    {
+      answer: 'chef',
+      arAnswer: 'طاهٍ',
+      before: [
+        { en: 'The', ar: 'الـ' },
+        { en: 'clever', ar: 'الماهر' }
+      ],
+      after: [
+        { en: 'prepares', ar: 'يُحضر' },
+        { en: 'delicious', ar: 'لذيذ' },
+        { en: 'food.', ar: 'طعام.' }
+      ]
+    },
+    {
+      answer: 'skateboarding',
+      arAnswer: 'التزلج باللوح',
+      before: [
+        { en: 'The', ar: 'الـ' },
+        { en: 'boy', ar: 'الولد' },
+        { en: 'enjoys', ar: 'يستمتع بـ' }
+      ],
+      after: [
+        { en: 'in', ar: 'في' },
+        { en: 'the', ar: '' },
+        { en: 'park.', ar: 'الحديقة.' }
+      ]
+    },
+    {
+      answer: 'stadium',
+      arAnswer: 'ملعب',
+      before: [
+        { en: 'We', ar: 'نحن' },
+        { en: 'watch', ar: 'نشاهد' },
+        { en: 'football', ar: 'كرة القدم' },
+        { en: 'at', ar: 'في' },
+        { en: 'the', ar: '' }
+      ],
+      after: [
+        { en: 'today.', ar: 'اليوم.' }
+      ]
+    },
+    {
+      answer: 'astronaut',
+      arAnswer: 'رائد فضاء',
+      before: [
+        { en: 'An', ar: '' }
+      ],
+      after: [
+        { en: 'travels', ar: 'يسافر' },
+        { en: 'to', ar: 'إلى' },
+        { en: 'space', ar: 'الفضاء' },
+        { en: 'in', ar: 'في' },
+        { en: 'a', ar: '' },
+        { en: 'rocket.', ar: 'صاروخ.' }
+      ]
+    }
+  ];
+
+  // State
+  let cycleStep = 0;
+  let cardStates = vocabData.map(() => ({ step: 0, solved: false }));
+  let selectedBankWord = null;
+  let score = 0;
+  let isPlayingAll = false;
+  let playTimeout = null;
+
+  const vowels = ['a', 'e', 'i', 'o', 'u'];
+  const consonants = ['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w', 'z'];
+
+  // Speech Synthesis Setup (Clear American Voice)
+  function speakText(text, onEndCallback = null) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.85;
+    utterance.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Aria')))
+                 || voices.find(v => v.lang.startsWith('en-US'))
+                 || voices.find(v => v.lang.startsWith('en'));
+    if (usVoice) utterance.voice = usVoice;
+
+    utterance.onend = () => {
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.speechSynthesis.onvoiceschanged = () => {};
+
+  function stopSpeech() {
+    isPlayingAll = false;
+    clearTimeout(playTimeout);
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+  }
+
+  function toggleTranslation() {
+    document.body.classList.toggle('hide-trans');
+  }
+
+  // Generate 3 choices (1 correct + 2 distractors of similar type)
+  function generateLetterChoices(correctChar) {
+    const lower = correctChar.toLowerCase();
+    const isVowel = vowels.includes(lower);
+    const pool = isVowel ? vowels : consonants;
+    const filtered = pool.filter(c => c !== lower);
+    filtered.sort(() => Math.random() - 0.5);
+    const choices = [lower, filtered[0], filtered[1]];
+    return choices.sort(() => Math.random() - 0.5);
+  }
+
+  // Render Exercise 1: Missing Letters
+  function renderMissingGrid() {
+    const grid = document.getElementById('missingGrid');
+    grid.innerHTML = '';
+
+    vocabData.forEach((item, idx) => {
+      const state = cardStates[idx];
+      const missingIdx = item.cycles[state.step % item.cycles.length];
+      const targetChar = item.word[missingIdx];
+      const isVowel = vowels.includes(targetChar.toLowerCase());
+      const choices = generateLetterChoices(targetChar);
+
+      const card = document.createElement('div');
+      card.className = `word-card ${state.solved ? 'solved' : ''}`;
+      card.id = `word-card-${idx}`;
+
+      // Build word HTML with missing slot
+      let wordHtml = '';
+      for (let i = 0; i < item.word.length; i++) {
+        const ch = item.word[i];
+        if (ch === ' ') {
+          wordHtml += `<span style="width:12px; display:inline-block;"></span>`;
+        } else if (i === missingIdx) {
+          wordHtml += `<span class="missing-slot ${state.solved ? 'filled' : ''}" id="slot-${idx}">${state.solved ? ch : '_'}</span>`;
+        } else {
+          wordHtml += `<span>${ch}</span>`;
+        }
+      }
+
+      card.innerHTML = `
+        <div class="card-top-actions">
+          <button class="mini-btn" onclick="speakWordCard(${idx})" title="استمع للكلمة">🔊 نطق</button>
+          <span style="font-size:0.75rem; background:#e0e7ff; color:#1e3a8a; padding:3px 8px; border-radius:6px; font-weight:700;">
+            ${isVowel ? 'حرف متحرك' : 'حرف ساكن'}
+          </span>
+          <button class="mini-btn" onclick="cycleSingleCard(${idx})" title="تغيير الحرف الناقص">🔄 حرف آخر</button>
+        </div>
+        <div class="word-ar-main ar-sub">${item.ar}</div>
+        <div class="missing-display">${wordHtml}</div>
+        <div class="choices-row" id="choices-${idx}">
+          ${choices.map(ch => `
+            <button class="letter-choice ${state.solved && ch === targetChar.toLowerCase() ? 'correct' : ''}"
+              onclick="checkLetter(${idx}, '${ch}', '${targetChar.toLowerCase()}', this)">
+              ${ch}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+  }
+
+  function speakWordCard(idx) {
+    stopSpeech();
+    const card = document.getElementById(`word-card-${idx}`);
+    card.classList.add('speaking');
+    speakText(vocabData[idx].word, () => {
+      card.classList.remove('speaking');
+    });
+  }
+
+  function checkLetter(idx, chosen, correct, btnEl) {
+    if (cardStates[idx].solved) {
+      speakWordCard(idx);
+      return;
+    }
+
+    if (chosen === correct) {
+      cardStates[idx].solved = true;
+      const slot = document.getElementById(`slot-${idx}`);
+      slot.textContent = correct;
+      slot.classList.add('filled');
+      btnEl.classList.add('correct');
+      document.getElementById(`word-card-${idx}`).classList.add('solved');
+      speakWordCard(idx);
+    } else {
+      btnEl.classList.add('wrong');
+      setTimeout(() => btnEl.classList.remove('wrong'), 400);
+    }
+  }
+
+  function cycleSingleCard(idx) {
+    cardStates[idx].step++;
+    cardStates[idx].solved = false;
+    renderMissingGrid();
+  }
+
+  function cycleAllMissingLetters() {
+    cycleStep++;
+    cardStates.forEach(st => {
+      st.step = cycleStep;
+      st.solved = false;
+    });
+    renderMissingGrid();
+  }
+
+  function resetMissingExercise() {
+    cardStates.forEach(st => {
+      st.solved = false;
+    });
+    renderMissingGrid();
+  }
+
+  function playAllWords() {
+    stopSpeech();
+    isPlayingAll = true;
+    let i = 0;
+
+    function nextWord() {
+      if (!isPlayingAll || i >= vocabData.length) {
+        isPlayingAll = false;
+        return;
+      }
+      const card = document.getElementById(`word-card-${i}`);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('speaking');
+
+      speakText(vocabData[i].word, () => {
+        card.classList.remove('speaking');
+        i++;
+        playTimeout = setTimeout(nextWord, 700);
+      });
+    }
+    nextWord();
+  }
+
+  // Render Exercise 2: Word Bank & Sentences
+  function renderWordBankAndSentences() {
+    const bank = document.getElementById('wordBank');
+    const list = document.getElementById('sentencesList');
+    bank.innerHTML = '';
+    list.innerHTML = '';
+    score = 0;
+    selectedBankWord = null;
+    updateScore();
+
+    // Shuffle word bank
+    const shuffledVocab = [...vocabData].sort(() => Math.random() - 0.5);
+
+    shuffledVocab.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'bank-item';
+      div.draggable = true;
+      div.dataset.word = item.word;
+      div.dataset.ar = item.ar;
+      div.innerHTML = `
+        <span class="ar-sub">${item.ar}</span>
+        <span class="en-text">${item.word}</span>
+      `;
+
+      // Drag events
+      div.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', item.word);
+        selectBankItem(div);
+      });
+
+      // Click/Tap event (Tablet & Smartboard friendly)
+      div.addEventListener('click', () => {
+        speakText(item.word);
+        selectBankItem(div);
+      });
+
+      bank.appendChild(div);
+    });
+
+    // Render Sentences
+    sentencesData.forEach((sent, idx) => {
+      const row = document.createElement('div');
+      row.className = 'sentence-row';
+      row.id = `sent-row-${idx}`;
+
+      const content = document.createElement('div');
+      content.className = 'sentence-content';
+
+      // Sentence number
+      const numSpan = document.createElement('span');
+      numSpan.className = 'sentence-num';
+      numSpan.textContent = `${idx + 1}.`;
+      content.appendChild(numSpan);
+
+      // Words before blank
+      sent.before.forEach(w => content.appendChild(createWordRuby(w.en, w.ar)));
+
+      // Drop zone
+      const dropZone = document.createElement('div');
+      dropZone.className = 'drop-zone';
+      dropZone.dataset.answer = sent.answer;
+      dropZone.dataset.arAnswer = sent.arAnswer;
+      dropZone.dataset.filled = 'false';
+      dropZone.innerHTML = `<span class="ar-sub" style="opacity:0.4;">؟</span><span class="en-text" style="color:#94a3b8;">......</span>`;
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('drag-over');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const word = e.dataTransfer.getData('text/plain');
+        handleDropAttempt(dropZone, word, idx);
+      });
+
+      dropZone.addEventListener('click', () => {
+        if (selectedBankWord) {
+          handleDropAttempt(dropZone, selectedBankWord.dataset.word, idx);
+        }
+      });
+
+      content.appendChild(dropZone);
+
+      // Words after blank
+      sent.after.forEach(w => content.appendChild(createWordRuby(w.en, w.ar)));
+
+      // Speak button
+      const speakBtn = document.createElement('button');
+      speakBtn.className = 'speak-sent-btn';
+      speakBtn.innerHTML = '🔊';
+      speakBtn.title = 'استمع للجملة كاملة';
+      speakBtn.onclick = () => speakSingleSentence(idx);
+
+      row.appendChild(content);
+      row.appendChild(speakBtn);
+      list.appendChild(row);
+    });
+  }
+
+  function createWordRuby(en, ar) {
+    const wrap = document.createElement('span');
+    wrap.className = 'en-word-wrap';
+    wrap.innerHTML = `
+      <span class="ar-sub">${ar || '&nbsp;'}</span>
+      <span class="en-text">${en}</span>
+    `;
+    return wrap;
+  }
+
+  function selectBankItem(el) {
+    if (el.classList.contains('used')) return;
+    document.querySelectorAll('.bank-item').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedBankWord = el;
+  }
+
+  function handleDropAttempt(dropZone, word, sentIdx) {
+    if (dropZone.dataset.filled === 'true') return;
+
+    const correctWord = dropZone.dataset.answer;
+    const arWord = dropZone.dataset.arAnswer;
+
+    if (word === correctWord) {
+      dropZone.dataset.filled = 'true';
+      dropZone.classList.remove('filled-wrong');
+      dropZone.classList.add('filled-correct');
+      dropZone.innerHTML = `
+        <span class="ar-sub">${arWord}</span>
+        <span class="en-text" style="color:#15803d;">${correctWord}</span>
+      `;
+
+      // Mark bank item as used
+      const bankItem = Array.from(document.querySelectorAll('.bank-item')).find(b => b.dataset.word === word);
+      if (bankItem) {
+        bankItem.classList.remove('selected');
+        bankItem.classList.add('used');
+      }
+      selectedBankWord = null;
+      score++;
+      updateScore();
+      speakSingleSentence(sentIdx);
+    } else {
+      dropZone.classList.add('filled-wrong');
+      setTimeout(() => dropZone.classList.remove('filled-wrong'), 450);
+    }
+  }
+
+  function updateScore() {
+    document.getElementById('scoreBadge').textContent = `النتيجة: ${score} / ${sentencesData.length}`;
+  }
+
+  function getFullSentenceText(idx) {
+    const s = sentencesData[idx];
+    const beforeTxt = s.before.map(w => w.en).join(' ');
+    const afterTxt = s.after.map(w => w.en).join(' ');
+    return `${beforeTxt} ${s.answer} ${afterTxt}`.replace(/\s+/g, ' ').trim();
+  }
+
+  function speakSingleSentence(idx) {
+    stopSpeech();
+    const row = document.getElementById(`sent-row-${idx}`);
+    row.classList.add('speaking');
+    speakText(getFullSentenceText(idx), () => {
+      row.classList.remove('speaking');
+    });
+  }
+
+  function playAllSentences() {
+    stopSpeech();
+    isPlayingAll = true;
+    let i = 0;
+
+    function nextSentence() {
+      if (!isPlayingAll || i >= sentencesData.length) {
+        isPlayingAll = false;
+        return;
+      }
+      const row = document.getElementById(`sent-row-${i}`);
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('speaking');
+
+      speakText(getFullSentenceText(i), () => {
+        row.classList.remove('speaking');
+        i++;
+        playTimeout = setTimeout(nextSentence, 800);
+      });
+    }
+    nextSentence();
+  }
+
+  function resetSentencesExercise() {
+    stopSpeech();
+    renderWordBankAndSentences();
+  }
+
+  // Initialize
+  renderMissingGrid();
+  renderWordBankAndSentences();
+</script>
+</body>
+</html>
