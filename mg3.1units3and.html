@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mega Goal Book 3 - Units 3 &amp; 4</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .page {
+            max-width: 1320px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 4px solid #facc15;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2.05em;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #475569;
+            font-size: 1.18em;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .creator-info {
+            text-align: center;
+            color: #facc15;
+            background-color: #1e3a8a;
+            font-size: 1.15em;
+            font-weight: 900;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .nav-tab {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-size: 1.08em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-color: #1e3a8a;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .control-bar {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sub-select {
+            padding: 11px 16px;
+            font-size: 1.05em;
+            font-weight: 900;
+            font-family: 'Tajawal', sans-serif;
+            border: 2px solid #1e3a8a;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #1e3a8a;
+            cursor: pointer;
+        }
+
+        .ctrl-btn {
+            border: none;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-mode-train { background: #3b82f6; }
+        .btn-mode-exam { background: #64748b; }
+        .active-outline { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-show-hide { background: #16a34a; }
+        .btn-play-voice { background: #0ea5e9; }
+        .btn-play-voice.is-playing { background: #dc2626; }
+        .btn-play-voice.is-paused { background: #f59e0b; }
+        .btn-score { background: #f59e0b; display: none; }
+
+        .section-panel.exam-mode .btn-score { display: inline-block; }
+        .section-panel.exam-mode .btn-show-hide { display: none; }
+
+        .score-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            color: #1e3a8a;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.25em;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .q-header-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .q-line {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            direction: ltr;
+            text-align: left;
+            flex-wrap: wrap;
+            line-height: 2.7;
+            font-size: 1.3em;
+            font-weight: 800;
+            width: 100%;
+        }
+
+        .q-num {
+            color: #dc2626;
+            font-weight: 900;
+            margin-right: 6px;
+        }
+
+        .full-ar-second-line {
+            display: block;
+            width: 100%;
+            color: #dc2626;
+            font-size: 1.12em;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 7px 14px;
+            border-radius: 8px;
+            margin-top: 2px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            direction: ltr;
+            margin-top: 14px;
+        }
+
+        .opt-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 62px;
+        }
+
+        .opt-letter {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            padding: 12px 14px;
+            border-right: 2px solid #cbd5e1;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .opt-val {
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .opt-box.selected-exam {
+            border-color: #3b82f6 !important;
+            background: #eff6ff !important;
+        }
+
+        .opt-box.selected-exam .opt-letter {
+            background: #3b82f6 !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+        }
+
+        .opt-box.correct .opt-letter {
+            background: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct .word-unit .en { color: #ffffff !important; }
+        .opt-box.correct .word-unit .ar { color: #fef08a !important; }
+
+        .opt-box.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+        }
+
+        .opt-box.wrong .opt-letter {
+            background: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.wrong .word-unit .en { color: #ffffff !important; }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            margin: 0 3px;
+            vertical-align: bottom;
+        }
+
+        .word-unit .ar {
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .word-unit .en {
+            color: #0f172a;
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 5px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .ar,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .ar {
+            color: #16a34a !important;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en {
+            background: #dcfce7 !important;
+            border-radius: 6px;
+        }
+
+        .word-unit.speaking .en {
+            background: #fde047 !important;
+            color: #000000 !important;
+            border-radius: 6px;
+        }
+
+        .explain-btn {
+            margin-top: 12px;
+            background: #8b5cf6;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .explain-box {
+            display: none;
+            margin-top: 10px;
+            background: #fefce8;
+            border-right: 5px solid #eab308;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .q-card.revealed .explain-box { display: block; }
+
+        .section-panel.exam-mode .explain-btn,
+        .section-panel.exam-mode .explain-box,
+        .section-panel.exam-mode .word-unit .ar,
+        .section-panel.exam-mode .full-ar-second-line {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">Mega Goal Book 3 - Units 3 &amp; 4</div>
+    <div class="sub-title">What Will They Think of Next? • The World of TV</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('unit3-sec', this)">1. الوحدة الثالثة (Unit 3)</button>
+        <button class="nav-tab" onclick="switchTab('unit4-sec', this)">2. الوحدة الرابعة (Unit 4)</button>
+    </div>
+
+    <!-- UNIT 3 TAB -->
+    <div id="unit3-sec" class="section-panel active train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <label for="u3-sub-select">القسم:</label>
+                <select id="u3-sub-select" class="sub-select" onchange="onUnitSubChange('unit3-sec')">
+                    <option value="vocab">Vocabulary (1 – 9)</option>
+                    <option value="grammar">Grammar (10 – 20)</option>
+                </select>
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('unit3-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('unit3-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('unit3-sec', 'u3-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-u3-list" onclick="toggleSequenceVoice('unit3-sec', 'u3-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('unit3-sec', 'u3-list', 'score-unit3-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-unit3-sec" class="score-box"></div>
+        </div>
+        <div id="u3-list"></div>
+    </div>
+
+    <!-- UNIT 4 TAB -->
+    <div id="unit4-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <label for="u4-sub-select">القسم:</label>
+                <select id="u4-sub-select" class="sub-select" onchange="onUnitSubChange('unit4-sec')">
+                    <option value="vocab">Vocabulary (1 – 10)</option>
+                    <option value="grammar">Grammar (11 – 15)</option>
+                </select>
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('unit4-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('unit4-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('unit4-sec', 'u4-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-u4-list" onclick="toggleSequenceVoice('unit4-sec', 'u4-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('unit4-sec', 'u4-list', 'score-unit4-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-unit4-sec" class="score-box"></div>
+        </div>
+        <div id="u4-list"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arMap = {
+        "this": "هذا", "clothing": "الملابس", "shop": "المتجر", "has": "قد", "been": "كان",
+        "very": "جداً", "lucrative": "مربحاً", "it": "هو", "made": "حقق", "a": "ـ",
+        "lot": "كثيراً", "of": "من", "money": "المال", "for": "لـ", "the": "الـ",
+        "owner": "المالك", "commonplace": "شائعاً", "span": "يمتد_فوق", "condensed": "مختصراً",
+        "was": "كان", "determined": "حازماً/مصمماً", "that": "لدرجة_أن", "he": "هو",
+        "is": "يكون", "now": "الآن", "richest": "الأغنى", "man": "رجل", "in": "في",
+        "world": "العالم", "ranks": "يحتل_مرتبة", "steep": "مرتفعة_جداً", "cost": "تكلفة",
+        "housing": "السكن", "city": "المدينة", "not": "ليس", "many": "كثيراً", "people": "الناس",
+        "can": "يستطيعون", "afford": "تحمّل_تكلفة", "large": "كبيرة", "apartment": "شقة",
+        "chain": "سلسلة", "mcdonalds": "ماكدونالدز", "restaurant": "مطعم", "there": "توجد",
+        "are": "تكون", "restaurants": "مطاعم", "all": "جميع", "over": "أنحاء",
+        "english": "الإنجليزية", "second": "الثانية", "as": "كـ", "most": "الأكثر",
+        "spoken": "تحدثاً", "language": "لغة", "personal": "الشخصية", "computers": "الحواسيب",
+        "they": "هم", "have": "يملكون", "them": "ـها", "building": "يبنون", "new": "جديداً",
+        "bridge": "جسراً", "to": "كي", "river": "النهر", "research": "البحث", "paper": "الورقة",
+        "too": "أكثر_مما_ينبغي", "long": "طويلة", "needs": "تحتاج", "be": "تُختصر",
+        "sun": "الشمس", "at": "في", "center": "مركز", "our": "ـنا", "solar": "الشمسي",
+        "system": "النظام", "orbits": "مدارات", "gas": "غاز", "gravity": "الجاذبية",
+        "nura": "نورة", "going": "سوف", "stop": "تتوقف", "store": "المتجر",
+        "before": "قبل", "she": "هي", "comes": "تأتي", "home": "للمنزل", "came": "أتت",
+        "coming": "قادمة", "moved": "انتقلت", "here": "هنا", "january": "يناير",
+        "by": "بحلول", "july": "يوليو", "i": "أنا", "live": "أعيش", "will": "سوف",
+        "have": "أكون", "lived": "عشت", "living": "عائشاً", "six": "ستة", "months": "أشهر",
+        "time": "الوقت", "we": "نحن", "finish": "ننهي", "breakfast": "الإفطار",
+        "leave": "نغادر", "work": "العمل", "finished": "أنهينا", "finishing": "إنهاء",
+        "got": "تزوجنا", "married": "متزوجين", "2015": "2015", "2020": "2020",
+        "five": "خمس", "years": "سنوات", "marry": "نتزوج", "marrying": "الزواج",
+        "started": "بدأ", "wait": "ينتظر", "2": "الثانية", "o'clock": "الساعة",
+        "3": "الثالثة", "an": "ـ", "hour": "ساعة", "waiting": "ينتظر", "waited": "انتظر",
+        "ibrahim": "إبراهيم", "continue": "يستمر", "factory": "المصنع", "retires": "يتقاعد",
+        "when": "عندما", "while": "بينما", "since": "منذ", "finishes": "ينهي",
+        "school": "المدرسة", "apply": "يتقدم", "job": "لوظيفة", "computer": "كمبيوتر",
+        "company": "شركة", "did": "فعلت", "write": "أكتب", "but": "لكن",
+        "then": "بعد_ذلك", "spilled": "سكبت", "coffee": "القهوة", "so": "لذلك",
+        "and": "و", "getting": "يصبح", "very": "جداً", "late": "متأخراً",
+        "decided": "قررنا", "watching": "مشاهدة", "movie": "الفيلم", "next": "التالي",
+        "day": "اليوم", "favorite": "المفضل", "tv": "التلفاز", "show": "البرنامج",
+        "series": "مسلسلاً", "out": "ـ", "month": "الشهر", "hope": "أتمنى",
+        "good": "جيداً", "better": "أفضل", "worse": "أسوأ", "more": "أكثر",
+        "read": "أقرأ", "about": "عن", "film": "الفيلم", "less": "أقل",
+        "excited": "حماساً", "become": "أصبح", "don't": "لا", "think": "أعتقد",
+        "want": "أريد", "see": "أشاهده", "after": "بعد", "nile": "النيل",
+        "longest": "الأطول", "young": "الشاب", "actor's": "الممثل", "retirement": "تقاعد",
+        "due": "بسبب", "serious": "خطيرة", "health": "صحية", "problem": "مشكلة",
+        "saddened": "أحزن", "everyone": "الجميع", "untimely": "المبكر/غير_المتوقع",
+        "abrupt": "المفاجئ", "documentary": "وثائقي", "animated": "رسوم_متحركة",
+        "good": "الجيدون", "photographers": "المصورون", "able": "قادرون",
+        "capture": "التقاط", "significant": "المهمة", "moments": "اللحظات",
+        "end": "النهاية", "startled": "أذهلتنا", "us": "ـنا", "expected": "توقعنا",
+        "story": "القصة", "continue": "تستمر", "john": "جون", "nash": "ناش",
+        "prominent": "بارز", "mathematician": "عالم_رياضيات", "who": "الذي",
+        "won": "فاز", "nobel": "نوبل", "prize": "بجائزة", "struggle": "كفاح",
+        "control": "التحكم", "his": "ـه", "mental": "العقلية", "state": "الحالة",
+        "prestigious": "المرموقة", "idiosyncratic": "غريب_الأطوار", "ally": "حليف",
+        "life": "حياة", "desert": "الصحراء", "lions": "الأسود", "films": "الأفلام",
+        "meant": "المخصصة", "children": "للأطفال", "families": "والعائلات",
+        "like": "مثل", "creative": "المبدعين", "geniuses": "العباقرة",
+        "director": "مخرج", "whose": "الذي", "behavior": "سلوكه",
+        "unpredictable": "غير_متوقع", "superhero": "البطل_الخارق",
+        "adventure": "المغامرة", "usually": "عادةً", "relies": "يعتمد",
+        "help": "للمساعدة", "support": "والدعم", "enduring": "دائم/مستمر",
+        "means": "يعني", "changed": "متغير", "lasting": "دائم",
+        "opposite": "عكس", "comedy": "الكوميديا", "is": "يكون",
+        "tragedy": "التراجيديا/المأساة", "comic": "كوميدي", "funny": "مضحكاً",
+        "appropriate": "مناسباً", "whole": "كامل", "family": "العائلة",
+        "neither": "لا", "john's": "جون", "nor": "ولا", "bill's": "بيل",
+        "works": "يعمل", "coming": "قادمان", "watch": "لمشاهدة", "game": "المباراة",
+        "tell": "تخبرني", "happened": "حدث", "someone": "شخص", "else": "آخر"
+    };
+
+    const dataStore = {
+        unit3: {
+            vocab: [
+                { q: "This clothing shop has been very ________. It has made a lot of money for the owner.", fullAr: "هذا المتجر للملابس مربح جداً. لقد حقق مالاً كثيراً للمالك.", o: ["lucrative", "commonplace", "span", "condensed"], c: 0, clues: ["made", "a", "lot", "of", "money"], e: "اخترنا (lucrative = مربح) عشان الدليل made a lot of money (تحقيق أرباح كبيرة)." },
+                { q: "It was ________ that he is now the richest man in the world.", fullAr: "كان مصمماً لدرجة أنه أصبح الآن أغنى رجل في العالم.", o: ["chain", "determined", "ranks", "steep"], c: 1, clues: ["richest", "man", "in", "the", "world"], e: "اخترنا (determined = مصمم / عازم) عشان الوصول إلى richest man in the world يتطلب عزيمة وإصراراً." },
+                { q: "The cost of housing in the city is ________. Not many people can afford a large apartment.", fullAr: "تكلفة السكن في المدينة مرتفعة جداً. لا يستطيع كثير من الناس تحمّل تكلفة شقة كبيرة.", o: ["chain", "determined", "ranks", "steep"], c: 3, clues: ["cost", "not", "many", "people", "can", "afford"], e: "اخترنا (steep = مرتفعة جداً) عشان الدليل cost و not many people can afford (ارتفاع التكلفة)." },
+                { q: "McDonalds is a restaurant ________. There are restaurants all over the world.", fullAr: "ماكدونالدز سلسلة مطاعم. توجد مطاعم في جميع أنحاء العالم.", o: ["chain", "determined", "ranks", "steep"], c: 0, clues: ["restaurants", "all", "over", "the", "world"], e: "اخترنا (chain = سلسلة) عشان الدليل restaurants all over the world (فروع متعددة في العالم)." },
+                { q: "English ________ second as the most spoken language in the world.", fullAr: "تحتل الإنجليزية المرتبة الثانية كأكثر لغة تحدثاً في العالم.", o: ["chain", "determined", "ranks", "steep"], c: 2, clues: ["second", "most", "spoken", "language"], e: "اخترنا (ranks = يحتل مرتبة) عشان الدليل ranks second (المرتبة الثانية)." },
+                { q: "Personal computers are ________ now. Many people have them.", fullAr: "الحواسيب الشخصية شائعة الآن. كثير من الناس يملكونها.", o: ["lucrative", "commonplace", "span", "condensed"], c: 1, clues: ["now", "many", "people", "have", "them"], e: "اخترنا (commonplace = شائع / مألوف) عشان الدليل Many people have them (انتشار بين الناس)." },
+                { q: "They are building a new bridge to ________ the river.", fullAr: "يبنون جسراً جديداً ليمتد فوق النهر.", o: ["lucrative", "commonplace", "span", "condensed"], c: 2, clues: ["bridge", "river"], e: "اخترنا (span = يمتد عبر / يقطع) عشان الدليل bridge و river (الجسر يمتد فوق النهر)." },
+                { q: "This research paper is too long. It needs to be ________.", fullAr: "ورقة البحث هذه طويلة جداً. تحتاج إلى أن تُختصر.", o: ["lucrative", "commonplace", "span", "condensed"], c: 3, clues: ["too", "long", "needs"], e: "اخترنا (condensed = مختصر / مكثف) عشان الدليل too long (اختصار النص الطويل)." },
+                { q: "The sun is at the center of our ________.", fullAr: "الشمس في مركز نظامنا الشمسي.", o: ["orbits", "gas", "solar system", "gravity"], c: 2, clues: ["sun", "center"], e: "اخترنا (solar system = النظام الشمسي) عشان الدليل sun و center." }
+            ],
+            grammar: [
+                { q: "Nura is going to stop at the store before she ________ home.", fullAr: "سوف تتوقف نورة عند المتجر قبل أن تعود إلى المنزل.", o: ["comes", "came", "coming", "to come"], c: 0, clues: ["before", "she"], e: "اخترنا (comes) عشان بعد رابط الزمن before مع مستقبل نستخدم مضارعاً بسيطاً للمفرد she." },
+                { q: "I moved here in January. By July, I ________ here for six months.", fullAr: "انتقلت إلى هنا في يناير. بحلول يوليو، سأكون قد عشت هنا ستة أشهر.", o: ["live", "will live", "will have lived", "will be living"], c: 2, clues: ["by", "july", "six", "months"], e: "اخترنا (will have lived) عشان الدليل By July + مدة six months يدل على المستقبل التام." },
+                { q: "By the time we ________ breakfast, it will be time to leave for work.", fullAr: "بحلول الوقت الذي ننهي فيه الإفطار، سيكون حان وقت المغادرة للعمل.", o: ["will finish", "finished", "finishing", "finish"], c: 3, clues: ["by", "the", "time", "we", "will", "be"], e: "اخترنا (finish) عشان بعد By the time مع جملة مستقبل نستخدم مضارعاً بسيطاً مع we." },
+                { q: "We got married in 2015. By 2020, we ________ for five years.", fullAr: "تزوجنا عام 2015. بحلول عام 2020، سنكون قد قضينا خمس سنوات متزوجين.", o: ["will have been married", "will be married", "will marry", "will been marrying"], c: 0, clues: ["by", "2020", "five", "years"], e: "اخترنا (will have been married) عشان الدليل By 2020 + خمس سنوات يدل على المستقبل التام." },
+                { q: "He started to wait at 2 o'clock. By 3 o'clock, he ________ for an hour.", fullAr: "بدأ الانتظار الساعة الثانية. بحلول الساعة الثالثة، سيكون قد انتظر لمدة ساعة.", o: ["will wait", "will be waiting", "will be waited", "will have been waiting"], c: 3, clues: ["by", "3", "o'clock", "hour"], e: "اخترنا (will have been waiting) عشان الدليل By 3 o'clock + استمرار لمدة ساعة يدل على المستقبل التام المستمر." },
+                { q: "Ibrahim will continue to work at the factory ________ he retires.", fullAr: "سيستمر إبراهيم في العمل في المصنع حتى يتقاعد.", o: ["before", "while", "until", "since"], c: 2, clues: ["continue", "to", "work", "retires"], e: "اخترنا (until = حتى) عشان الاستمرار في العمل يستمر إلى غاية التقاعد retires." },
+                { q: "________ he finishes school, he is going to apply for a job at a computer company.", fullAr: "عندما ينهي المدرسة، سوف يتقدم لوظيفة في شركة حواسيب.", o: ["Until", "Since", "When", "While"], c: 2, clues: ["finishes", "school", "going", "to", "apply"], e: "اخترنا (When = عندما) لربط إنهاء الدراسة بالالتحاق بالوظيفة." },
+                { q: "I did write my research paper, ________ then I spilled coffee all over it.", fullAr: "لقد كتبت ورقة بحثي بالفعل، لكنني بعد ذلك سكبت القهوة عليها بالكامل.", o: ["or", "but", "so", "and"], c: 1, clues: ["write", "spilled", "coffee"], e: "اخترنا (but = لكن) لأن الجملة الثانية تعبر عن نتيجة معاكسة ومؤسفة بعد الكتابة." },
+                { q: "It was getting very late, ________ we decided to finish watching the movie the next day.", fullAr: "كان الوقت يتأخر جداً، لذلك قررنا إكمال مشاهدة الفيلم في اليوم التالي.", o: ["or", "but", "so", "and"], c: 2, clues: ["very", "late", "decided"], e: "اخترنا (so = لذلك) لأن تأخر الوقت سبب لقرار تأجيل إكمال الفيلم." },
+                { q: "My favorite TV show has a new series out this month. I hope it ________ the last series.", fullAr: "لبرنامجي التلفزيوني المفضل جزء جديد هذا الشهر. أتمنى أن يكون بمستوى الجزء الأخير.", o: ["isn't be as good as", "is as good as", "is better", "is worse"], c: 1, clues: ["hope", "last", "series"], e: "اخترنا (is as good as) لصياغة المقارنة المتساوية في الجودة مع الأمل في نجاح الجزء الجديد." },
+                { q: "The more I read about the TV film, the ________ excited I become. I don't think I want to see it after all.", fullAr: "كلما قرأت أكثر عن الفيلم التلفزيوني، قلّ حماسي. لا أعتقد أنني أريد مشاهدته في النهاية.", o: ["least", "less", "much", "most"], c: 1, clues: ["the", "more", "the", "don't", "think", "want"], e: "اخترنا (less = أقل) عشان الدليل don't think I want to see it يدل على تراجع الحماس." },
+                { q: "The Nile river is the ________ in the world.", fullAr: "نهر النيل هو الأطول في العالم.", o: ["long", "longer", "longest", "more long"], c: 2, clues: ["the", "in", "the", "world"], e: "اخترنا (longest) عشان الدليل the قبل الفراغ و in the world يدل على التفضيل الأعلى." }
+            ]
+        },
+        unit4: {
+            vocab: [
+                { q: "The young actor's ________ retirement, due to a serious health problem, saddened everyone.", fullAr: "تقاعد الممثل الشاب المبكر بسبب مشكلة صحية خطيرة أحزن الجميع.", o: ["untimely", "abrupt", "documentary", "animated"], c: 0, clues: ["young", "retirement", "serious", "health", "problem"], e: "اخترنا (untimely = مبكر في غير أوانه) عشان الدليل young actor و serious health problem." },
+                { q: "Good photographers are able to ________ significant moments on film.", fullAr: "المصورون الجيدون قادرون على التقاط اللحظات المهمة على الفيلم.", o: ["untimely", "abrupt", "documentary", "animated"], c: 3, clues: ["photographers", "moments", "film"], e: "اخترنا (capture = يلتقط) عشان الدليل photographers و moments on film." },
+                { q: "The ________ end of the film startled us. We expected the story to continue.", fullAr: "النهاية المفاجئة للفيلم أذهلتنا. كنا نتوقع أن تستمر القصة.", o: ["untimely", "abrupt", "documentary", "animated"], c: 1, clues: ["end", "startled", "expected"], e: "اخترنا (abrupt = مفاجئ) عشان الدليل startled us و expected the story to continue." },
+                { q: "John Nash is a prominent mathematician who won the ________ Nobel Prize after years of struggle to control his mental state.", fullAr: "جون ناش عالم رياضيات بارز فاز بجائزة نوبل المرموقة بعد سنوات من الكفاح للتحكم في حالته العقلية.", o: ["prestigious", "idiosyncratic", "ally", "capture"], c: 0, clues: ["won", "nobel", "prize"], e: "اخترنا (prestigious = مرموق / ذو مكانة) عشان الكلمة الدالة Nobel Prize." },
+                { q: "This is a ________ about the life of desert lions.", fullAr: "هذا فيلم وثائقي عن حياة أسود الصحراء.", o: ["untimely", "abrupt", "documentary", "animated"], c: 2, clues: ["life", "of", "desert", "lions"], e: "اخترنا (documentary = وثائقي) عشان الدليل life of desert lions (موضوع واقعي في الطبيعة)." },
+                { q: "Many films meant for children and families are ________.", fullAr: "العديد من الأفلام المخصصة للأطفال والعائلات هي أفلام رسوم متحركة.", o: ["untimely", "abrupt", "documentary", "animated"], c: 3, clues: ["films", "children", "families"], e: "اخترنا (animated = رسوم متحركة) عشان الدليل meant for children and families." },
+                { q: "Like most creative geniuses, he is an ________ director whose behavior can be unpredictable.", fullAr: "كمعظم العباقرة المبدعين، هو مخرج غريب الأطوار يمكن أن يكون سلوكه غير متوقع.", o: ["prestigious", "idiosyncratic", "ally", "capture"], c: 1, clues: ["director", "behavior", "unpredictable"], e: "اخترنا (idiosyncratic = غريب الأطوار / مميز بسلوك خاص) عشان الدليل behavior can be unpredictable." },
+                { q: "The superhero in an adventure story usually relies on an ________ for help and support.", fullAr: "يعتمد البطل الخارق في قصة المغامرة عادةً على حليف للمساعدة والدعم.", o: ["prestigious", "idiosyncratic", "ally", "capture"], c: 2, clues: ["relies", "help", "support"], e: "اخترنا (ally = حليف / نصير) عشان الدليل relies on ... for help and support." },
+                { q: "\"Enduring\" means ________.", fullAr: "كلمة enduring تعني دائماً / مستمراً.", o: ["changed", "idiosyncratic", "ally", "lasting"], c: 3, clues: ["enduring"], e: "اخترنا (lasting = دائم / مستمر) لأنها المرادف المباشر لكلمة enduring." },
+                { q: "The opposite of \"comedy\" is ________.", fullAr: "عكس كلمة كوميديا هو تراجيديا / مأساة.", o: ["changed", "tragedy", "comic", "lasting"], c: 1, clues: ["opposite", "comedy"], e: "اخترنا (tragedy = مأساة / تراجيديا) لأنها الضد المباشر لكلمة comedy." }
+            ],
+            grammar: [
+                { q: "I want to be not only your teacher, ________ your friend.", fullAr: "أريد أن أكون ليس فقط معلمك، بل أيضاً صديقك.", o: ["but also", "either", "both", "neither"], c: 0, clues: ["not", "only"], e: "اخترنا (but also) لأنها تأتي دائماً لتكملة التركيب التلازمي not only ... but also." },
+                { q: "My favorite color is ________ red or blue. I can't decide.", fullAr: "لوني المفضل هو إما الأحمر أو الأزرق. لا أستطيع أن أقرر.", o: ["but also", "either", "both", "neither"], c: 1, clues: ["or", "blue"], e: "اخترنا (either) لأنها تأتي مع حرف العطف or في الاختيار بين شيئين (either ... or)." },
+                { q: "We like this film because it is ________ funny and appropriate for the whole family.", fullAr: "نحن نحب هذا الفيلم لأنه مضحك ومناسب لجميع أفراد العائلة.", o: ["but also", "either", "both", "neither"], c: 2, clues: ["and", "appropriate"], e: "اخترنا (both) لأنها تأتي مع and لجمع صفتين معاً (both ... and)." },
+                { q: "________ John's TV nor Bill's TV works. They are coming here to watch the game.", fullAr: "لا تلفاز جون ولا تلفاز بيل يعمل. هما قادمان إلى هنا لمشاهدة المباراة.", o: ["But also", "Either", "Both", "Neither"], c: 3, clues: ["nor", "works"], e: "اخترنا (Neither) لأنها تأتي مع nor للنفي المزدوج (Neither ... nor)." },
+                { q: "You can tell me what happened, ________ someone else will tell me.", fullAr: "يمكنك أن تخبرني بما حدث، أو أن شخصاً آخر سيخبرني.", o: ["or", "but", "so", "and"], c: 0, clues: ["can", "tell", "someone", "else"], e: "اخترنا (or = أو) لأنها تقدم بديلاً آخر في الجملة." }
+            ]
+        }
+    };
+
+    const unitConfig = {
+        "unit3-sec": { selectId: "u3-sub-select", listId: "u3-list", scoreId: "score-unit3-sec", data: dataStore.unit3 },
+        "unit4-sec": { selectId: "u4-sub-select", listId: "u4-list", scoreId: "score-unit4-sec", data: dataStore.unit4 }
+    };
+
+    let voicePlayState = "idle";
+    let pausedVoiceCheckpoint = null;
+
+    function speak(text, onDone = null) {
+        if (!("speechSynthesis" in window)) {
+            if (onDone) onDone();
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const clean = (text || "").replace(/[^a-zA-Z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+        if (!clean) {
+            if (onDone) onDone();
+            return;
+        }
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = "en-US";
+        u.rate = 0.88;
+        u.onend = function () {
+            if (onDone) onDone();
+        };
+        u.onerror = function () {
+            if (onDone) onDone();
+        };
+        window.speechSynthesis.speak(u);
+    }
+
+    function updateVoiceButtonUI(listId, state) {
+        const btn = document.getElementById(`play-btn-${listId}`);
+        if (!btn) return;
+        btn.classList.remove("is-playing", "is-paused");
+        if (state === "playing") {
+            btn.classList.add("is-playing");
+            btn.textContent = "⏸ إيقاف مؤقت";
+        } else if (state === "paused") {
+            btn.classList.add("is-paused");
+            btn.textContent = "▶ استئناف من حيث توقف";
+        } else {
+            btn.textContent = "🔊 تشغيل جميع الأسئلة صوت";
+        }
+    }
+
+    function resetVoiceCompletely(clearCheckpoint = true) {
+        const prevList = pausedVoiceCheckpoint ? pausedVoiceCheckpoint.listId : null;
+        voicePlayState = "idle";
+        if (clearCheckpoint) pausedVoiceCheckpoint = null;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        document.querySelectorAll(".btn-play-voice").forEach(btn => {
+            btn.classList.remove("is-playing", "is-paused");
+            btn.textContent = "🔊 تشغيل جميع الأسئلة صوت";
+        });
+        if (!clearCheckpoint && prevList) updateVoiceButtonUI(prevList, "paused");
+    }
+
+    function renderWordUnit(token, isClue = false) {
+        const clean = token.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+        const ar = arMap[clean] || "";
+        const clueCls = isClue ? " clue-word" : "";
+        return `<span class="word-unit${clueCls}" onclick="onWordTap(event, this, '${clean}')"><span class="ar">${ar.replace(/_/g, " ")}</span><span class="en">${token}</span></span>`;
+    }
+
+    function renderSentenceWithClues(sentence, clues = []) {
+        const clueSet = new Set(clues.map(c => c.toLowerCase()));
+        return sentence.split(/\s+/).filter(Boolean).map(tok => {
+            if (tok.includes("____")) {
+                return `<span class="word-unit is-blank-unit"><span class="ar">&nbsp;</span><span class="en">________</span></span>`;
+            }
+            const clean = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            return renderWordUnit(tok, clueSet.has(clean));
+        }).join(" ");
+    }
+
+    window.onWordTap = function (ev, el, word) {
+        ev.stopPropagation();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(word);
+        setTimeout(() => el.classList.remove("speaking"), 1200);
+    };
+
+    function renderMCList(containerId, items, mode = "train", startNumber = 1) {
+        const host = document.getElementById(containerId);
+        host.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        const list = mode === "exam" ? [...items].sort(() => Math.random() - 0.5) : [...items];
+
+        list.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "q-card";
+            card.dataset.correctAns = item.o[item.c];
+
+            const opts = mode === "exam"
+                ? item.o.map((val, i) => ({ val, isRight: i === item.c })).sort(() => Math.random() - 0.5)
+                : item.o.map((val, i) => ({ val, isRight: i === item.c }));
+
+            const optsHtml = opts.map((op, i) => {
+                const words = op.val.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ");
+                return `<div class="opt-box" data-right="${op.isRight}" data-val="${op.val}" onclick="chooseOption(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${words}</div></div>`;
+            }).join("");
+
+            const fullArHtml = item.fullAr ? `<div class="full-ar-second-line">${item.fullAr}</div>` : "";
+
+            card.innerHTML = `
+                <div class="q-header-flex">
+                    <div class="q-line">
+                        <span class="q-num">${startNumber + idx}.</span>
+                        ${renderSentenceWithClues(item.q, item.clues || [])}
+                    </div>
+                    ${fullArHtml}
+                </div>
+                <div class="opts-grid">${optsHtml}</div>
+                <button class="explain-btn" onclick="toggleSingleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+                <div class="explain-box">${item.e}</div>
+            `;
+            host.appendChild(card);
+        });
+    }
+
+    window.onUnitSubChange = function (panelId) {
+        resetVoiceCompletely(true);
+        const cfg = unitConfig[panelId];
+        const sec = document.getElementById(panelId);
+        const mode = sec.classList.contains("exam-mode") ? "exam" : "train";
+        const subVal = document.getElementById(cfg.selectId).value;
+        document.getElementById(cfg.scoreId).style.display = "none";
+        sec.dataset.allShown = "false";
+
+        let startNum = 1;
+        if (panelId === "unit3-sec" && subVal === "grammar") startNum = 10;
+        if (panelId === "unit4-sec" && subVal === "grammar") startNum = 11;
+
+        renderMCList(cfg.listId, cfg.data[subVal], mode, startNum);
+    };
+
+    window.chooseOption = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        if (!card) return;
+        const panel = card.closest(".section-panel");
+        const isExam = panel && panel.classList.contains("exam-mode");
+
+        if (isExam) {
+            card.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected-exam"));
+            optBox.classList.add("selected-exam");
+            return;
+        }
+
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+
+        const allOpts = card.querySelectorAll(".opt-box");
+        allOpts.forEach(box => {
+            if (box.dataset.right === "true") {
+                box.classList.add("correct");
+            }
+        });
+
+        if (optBox.dataset.right !== "true") {
+            optBox.classList.add("wrong");
+        }
+    };
+
+    window.showExamScore = function (panelId, listId, scoreBoxId) {
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        let score = 0;
+        cards.forEach(card => {
+            const chosen = card.querySelector(".opt-box.selected-exam");
+            if (chosen && chosen.dataset.right === "true") {
+                score++;
+                chosen.classList.add("correct");
+            } else if (chosen) {
+                chosen.classList.add("wrong");
+                const rightOpt = card.querySelector('.opt-box[data-right="true"]');
+                if (rightOpt) rightOpt.classList.add("correct");
+            }
+        });
+        const box = document.getElementById(scoreBoxId);
+        if (box) {
+            box.style.display = "block";
+            box.textContent = `النتيجة النهائية: ${score} / ${cards.length}`;
+        }
+    };
+
+    window.toggleSingleExplain = function (btn) {
+        const card = btn.closest(".q-card");
+        card.classList.toggle("revealed");
+    };
+
+    window.toggleAllAnswers = function (panelId, listId) {
+        resetVoiceCompletely(true);
+        const panel = document.getElementById(panelId);
+        const cards = document.querySelectorAll(`#${listId} .q-card`);
+        const shouldShow = panel.dataset.allShown !== "true";
+        panel.dataset.allShown = shouldShow ? "true" : "false";
+
+        cards.forEach(card => {
+            card.querySelectorAll(".opt-box").forEach(box => {
+                box.classList.remove("correct", "wrong", "selected-exam");
+                if (shouldShow && box.dataset.right === "true") {
+                    box.classList.add("correct");
+                }
+            });
+            card.classList.toggle("answered", shouldShow);
+            card.classList.toggle("revealed", shouldShow);
+        });
+    };
+
+    window.setPanelMode = function (panelId, mode, btn) {
+        resetVoiceCompletely(true);
+        const panel = document.getElementById(panelId);
+        const info = unitConfig[panelId];
+        panel.classList.toggle("exam-mode", mode === "exam");
+        panel.classList.toggle("train-mode", mode !== "exam");
+        panel.dataset.allShown = "false";
+
+        panel.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+
+        window.onUnitSubChange(panelId);
+    };
+
+    window.toggleSequenceVoice = function (panelId, listId, btn) {
+        if (!("speechSynthesis" in window)) return;
+
+        if (voicePlayState === "playing") {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            voicePlayState = "paused";
+            updateVoiceButtonUI(listId, "paused");
+            return;
+        }
+
+        const panel = document.getElementById(panelId);
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        if (cards.length === 0) return;
+
+        let startQIdx = 0;
+        let startPhase = "question";
+        let startUnitIdx = 0;
+
+        if (voicePlayState === "paused" && pausedVoiceCheckpoint && pausedVoiceCheckpoint.listId === listId) {
+            startQIdx = pausedVoiceCheckpoint.qIdx;
+            startPhase = pausedVoiceCheckpoint.phase;
+            startUnitIdx = pausedVoiceCheckpoint.unitIdx;
+        } else {
+            pausedVoiceCheckpoint = { panelId, listId, qIdx: 0, phase: "question", unitIdx: 0 };
+        }
+
+        voicePlayState = "playing";
+        updateVoiceButtonUI(listId, "playing");
+
+        let qIdx = startQIdx;
+
+        function speakOneByOne(units, phaseName, initialIdx, onDone) {
+            let uIdx = initialIdx;
+            function nextUnit() {
+                if (voicePlayState !== "playing") {
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = phaseName;
+                        pausedVoiceCheckpoint.unitIdx = uIdx;
+                    }
+                    return;
+                }
+                if (uIdx >= units.length) {
+                    onDone();
+                    return;
+                }
+                if (pausedVoiceCheckpoint) {
+                    pausedVoiceCheckpoint.qIdx = qIdx;
+                    pausedVoiceCheckpoint.phase = phaseName;
+                    pausedVoiceCheckpoint.unitIdx = uIdx;
+                }
+
+                const current = units[uIdx];
+                document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+                if (current.el) current.el.classList.add("speaking");
+
+                const u = new SpeechSynthesisUtterance(current.text);
+                u.lang = "en-US";
+                u.rate = 0.88;
+                u.onend = function () {
+                    if (current.el) current.el.classList.remove("speaking");
+                    if (voicePlayState !== "playing") {
+                        if (pausedVoiceCheckpoint) {
+                            pausedVoiceCheckpoint.qIdx = qIdx;
+                            pausedVoiceCheckpoint.phase = phaseName;
+                            pausedVoiceCheckpoint.unitIdx = Math.min(uIdx + 1, units.length);
+                        }
+                        return;
+                    }
+                    uIdx++;
+                    nextUnit();
+                };
+                u.onerror = function () {
+                    if (current.el) current.el.classList.remove("speaking");
+                    uIdx++;
+                    nextUnit();
+                };
+                window.speechSynthesis.speak(u);
+            }
+            nextUnit();
+        }
+
+        function runNextQuestion() {
+            if (voicePlayState !== "playing") return;
+            if (qIdx >= cards.length) {
+                resetVoiceCompletely(true);
+                return;
+            }
+
+            const card = cards[qIdx];
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            const qWordEls = Array.from(card.querySelectorAll(".q-line .word-unit:not(.is-blank-unit)"));
+            const questionUnits = qWordEls.map(wg => {
+                const enTxt = wg.querySelector(".en")?.textContent || "";
+                const spoken = enTxt.replace(/[^a-zA-Z0-9'-]/g, "");
+                return { text: spoken, el: wg };
+            }).filter(x => x.text.trim() !== "");
+
+            const optWordEls = Array.from(card.querySelectorAll(".opts-grid .opt-box .word-unit"));
+            const optionUnits = optWordEls.map(wg => {
+                const enTxt = wg.querySelector(".en")?.textContent || "";
+                return { text: enTxt.replace(/[^a-zA-Z0-9'-]/g, " ").trim(), el: wg };
+            }).filter(x => x.text.trim() !== "");
+
+            const rightBox = card.querySelector('.opt-box[data-right="true"]');
+            const ansText = rightBox ? rightBox.dataset.val : (card.dataset.correctAns || "");
+
+            const runAnswerPhase = function () {
+                if (voicePlayState !== "playing") {
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = "answer";
+                        pausedVoiceCheckpoint.unitIdx = 0;
+                    }
+                    return;
+                }
+                if (pausedVoiceCheckpoint) {
+                    pausedVoiceCheckpoint.qIdx = qIdx;
+                    pausedVoiceCheckpoint.phase = "answer";
+                    pausedVoiceCheckpoint.unitIdx = 0;
+                }
+                if (rightBox) {
+                    card.classList.add("answered");
+                    if (panel && !panel.classList.contains("exam-mode")) {
+                        card.classList.add("revealed");
+                    }
+                    rightBox.classList.add("correct");
+                }
+                const uAns = new SpeechSynthesisUtterance(`The correct answer is ${ansText}`);
+                uAns.lang = "en-US";
+                uAns.rate = 0.9;
+                uAns.onend = function () {
+                    if (voicePlayState !== "playing") {
+                        if (pausedVoiceCheckpoint) {
+                            pausedVoiceCheckpoint.qIdx = qIdx + 1;
+                            pausedVoiceCheckpoint.phase = "question";
+                            pausedVoiceCheckpoint.unitIdx = 0;
+                        }
+                        return;
+                    }
+                    qIdx++;
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = "question";
+                        pausedVoiceCheckpoint.unitIdx = 0;
+                    }
+                    setTimeout(() => {
+                        if (voicePlayState === "playing") runNextQuestion();
+                    }, 700);
+                };
+                uAns.onerror = function () {
+                    qIdx++;
+                    if (voicePlayState === "playing") runNextQuestion();
+                };
+                window.speechSynthesis.speak(uAns);
+            };
+
+            const runOptionsPhase = function (optStartIdx) {
+                speakOneByOne(optionUnits, "options", optStartIdx, runAnswerPhase);
+            };
+
+            if (qIdx === startQIdx && startPhase === "options") {
+                runOptionsPhase(startUnitIdx);
+            } else if (qIdx === startQIdx && startPhase === "answer") {
+                runAnswerPhase();
+            } else {
+                const qStartIdx = (qIdx === startQIdx && startPhase === "question") ? startUnitIdx : 0;
+                speakOneByOne(questionUnits, "question", qStartIdx, function () {
+                    runOptionsPhase(0);
+                });
+            }
+        }
+
+        runNextQuestion();
+    };
+
+    window.switchTab = function (secId, btn) {
+        resetVoiceCompletely(true);
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.getElementById(secId).classList.add("active");
+        if (btn) btn.classList.add("active");
+    };
+
+    Object.keys(unitConfig).forEach(pId => {
+        window.onUnitSubChange(pId);
+    });
+})();
+</script>
+</body>
+</html>
