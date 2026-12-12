@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELIS 110 Speaking Project - Mohammed Al-Sulami</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --border-color: #2d3748;
+    --bg-header: #edf2f7;
+    --highlight-yellow: #fef08a;
+    --text-black: #000000;
+    --text-red: #d00000;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: var(--text-black);
+    margin: 0;
+    padding: 15px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hint-badge {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: 'Tahoma', sans-serif;
+  }
+
+  .btn-intro-toggle {
+    background-color: #1a365d;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Tahoma', sans-serif;
+  }
+
+  .btn-intro-toggle:hover {
+    background-color: #2c5282;
+  }
+
+  .btn-stop {
+    background-color: #dc2626;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Tahoma', sans-serif;
+  }
+
+  /* Student Introduction Box (Hidden by default, toggled via button) */
+  .intro-box {
+    display: none;
+    background-color: #f8fafc;
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .intro-box.visible {
+    display: block;
+  }
+
+  .intro-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-family: 'Tahoma', sans-serif;
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Main Table matching the PDF layout */
+  table.interview-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.interview-table th,
+  table.interview-table td {
+    border: 1.5px solid var(--border-color);
+    padding: 10px 8px;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  table.interview-table th {
+    background-color: var(--bg-header);
+    font-size: 16px;
+    text-align: center;
+    color: #000;
+  }
+
+  table.interview-table th:first-child {
+    width: 34%;
+    text-align: left;
+  }
+
+  table.interview-table th:not(:first-child) {
+    width: 22%;
+  }
+
+  /* Text and Fixed Red Translation Styling */
+  .en-text {
+    color: var(--text-black);
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .ar-text {
+    color: var(--text-red);
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  }
+
+  /* Clickable words styling */
+  .word-span {
+    padding: 1px 3px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    display: inline-block;
+  }
+
+  .word-span:hover {
+    background-color: #fde047;
+  }
+
+  .active-word {
+    background-color: var(--highlight-yellow) !important;
+    color: #000;
+  }
+
+  .active-line {
+    background-color: var(--highlight-yellow);
+    border-radius: 4px;
+    padding: 2px 4px;
+  }
+
+  /* Audio Controls beside each question & answer */
+  .controls {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s;
+    font-family: 'Tahoma', sans-serif;
+  }
+
+  .btn-full {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border-color: #1e40af;
+  }
+
+  .btn-full:hover {
+    background-color: #1e40af;
+  }
+
+  .btn-word {
+    background-color: #0f766e;
+    color: #ffffff;
+    border-color: #115e59;
+  }
+
+  .btn-word:hover {
+    background-color: #115e59;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 10px;
+    }
+    table.interview-table {
+      display: block;
+      overflow-x: auto;
+    }
+    table.interview-table th,
+    table.interview-table td {
+      min-width: 190px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="toolbar">
+    <span class="hint-badge">💡 اضغط على أي كلمة إنجليزية في الصفحة لنطقها منفردة</span>
+    <div class="toolbar-actions">
+      <button class="btn-intro-toggle" id="toggleIntroBtn" onclick="toggleIntro()">👤 عرض تقديم محمد السلمي</button>
+      <button class="btn-stop" onclick="stopSpeech()">⏹ إيقاف الصوت (Stop)</button>
+    </div>
+  </div>
+
+  <!-- Student Introduction Section (Toggled via button) -->
+  <div class="intro-box" id="introSection"></div>
+
+  <!-- Main Table -->
+  <table class="interview-table" id="mainTable">
+    <thead>
+      <tr>
+        <th class="speakable-text">Question</th>
+        <th class="speakable-text">Classmate 1</th>
+        <th class="speakable-text">Classmate 2</th>
+        <th class="speakable-text">Classmate 3</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Rows injected via JS -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+const introData = {
+  en: "My name is Mohammed Al-Sulami. I am Saudi. I am 18 years old. I am from Jeddah. I am a student at KAU. Today I will take part in step three by asking my classmates the following questions.",
+  ar: "اسمي محمد السلمي. أنا سعودي. عمري ١٨ سنة. أنا من جدة. أنا طالب في جامعة الملك عبد العزيز. اليوم سأشارك في الخطوة الثالثة بطرح الأسئلة التالية على زملائي في الفصل."
+};
+
+const interviewData = [
+  {
+    q: { en: "What is your name?", ar: "ما اسمك؟" },
+    c1: { en: "Ahmed", ar: "أحمد" },
+    c2: { en: "Khalid", ar: "خالد" },
+    c3: { en: "Omar", ar: "عمر" }
+  },
+  {
+    q: { en: "1. How many members are there in your family?", ar: "١. كم عدد أفراد عائلتك؟" },
+    c1: { en: "5 members", ar: "٥ أفراد" },
+    c2: { en: "3 people", ar: "٣ أشخاص" },
+    c3: { en: "A large family of 8", ar: "عائلة كبيرة مكونة من ٨ أفراد" }
+  },
+  {
+    q: { en: "2. Where does your family usually spend the summer holidays?", ar: "٢. أين تقضي عائلتك عطلة الصيف عادةً؟" },
+    c1: { en: "In Abha", ar: "في أبها" },
+    c2: { en: "We travel to Dubai", ar: "نسافر إلى دبي" },
+    c3: { en: "Usually in Europe", ar: "عادةً في أوروبا" }
+  },
+  {
+    q: { en: "3. What are your plans for your career after you graduate?", ar: "٣. ما هي خططك لمسيرتك المهنية بعد التخرج؟" },
+    c1: { en: "Work as an engineer", ar: "العمل كمهندس" },
+    c2: { en: "Start my own business", ar: "بدء عملي الخاص" },
+    c3: { en: "Get a master's degree", ar: "الحصول على درجة الماجستير" }
+  },
+  {
+    q: { en: "4. What time do you usually wake up to start your day?", ar: "٤. في أي وقت تستيقظ عادةً لتبدأ يومك؟" },
+    c1: { en: "Around 6:00 AM", ar: "حوالي الساعة ٦:٠٠ صباحًا" },
+    c2: { en: "At 5:30 AM for prayer", ar: "في الساعة ٥:٣٠ صباحًا للصلاة" },
+    c3: { en: "Usually at 7:00 AM", ar: "عادةً في الساعة ٧:٠٠ صباحًا" }
+  },
+  {
+    q: { en: "5. How do you spend your free time on the weekends?", ar: "٥. كيف تقضي وقت فراغك في عطلة نهاية الأسبوع؟" },
+    c1: { en: "Playing football", ar: "لعب كرة القدم" },
+    c2: { en: "Reading and resting", ar: "القراءة والراحة" },
+    c3: { en: "Hanging out with friends", ar: "التنزه مع الأصدقاء" }
+  },
+  {
+    q: { en: "6. What is your favorite hobby when you want to relax?", ar: "٦. ما هي هوايتك المفضلة عندما تريد الاسترخاء؟" },
+    c1: { en: "Playing video games", ar: "لعب ألعاب الفيديو" },
+    c2: { en: "Listening to podcasts", ar: "الاستماع إلى البودكاست" },
+    c3: { en: "Drawing", ar: "الرسم" }
+  }
+];
+
+function toggleIntro() {
+  const introBox = document.getElementById('introSection');
+  const toggleBtn = document.getElementById('toggleIntroBtn');
+  const isVisible = introBox.classList.toggle('visible');
+  if (isVisible) {
+    toggleBtn.textContent = '✖ إخفاء تقديم محمد السلمي';
+  } else {
+    stopSpeech();
+    toggleBtn.textContent = '👤 عرض تقديم محمد السلمي';
+  }
+}
+
+function wrapClickableWords(text, idPrefix = '') {
+  const words = text.split(/\s+/);
+  return words.map((w, idx) => {
+    const idAttr = idPrefix ? `id="${idPrefix}-w-${idx}"` : '';
+    const safeWord = w.replace(/'/g, "\\'");
+    return `<span class="word-span" ${idAttr} onclick="speakSingleWord(event, '${safeWord}', this)">${w}</span>`;
+  }).join(' ');
+}
+
+function createCellHTML(item, idPrefix) {
+  const wordsHTML = wrapClickableWords(item.en, idPrefix);
+  const safeText = item.en.replace(/'/g, "\\'");
+
+  return `
+    <span class="en-text" id="${idPrefix}-line">${wordsHTML}</span>
+    <span class="ar-text">${item.ar}</span>
+    <div class="controls">
+      <button class="btn btn-full" onclick="speakFull('${safeText}', '${idPrefix}')">🔊 قراءة كاملة</button>
+      <button class="btn btn-word" onclick="speakWordByWord('${safeText}', '${idPrefix}')">🐢 كلمة كلمة</button>
+    </div>
+  `;
+}
+
+function renderPage() {
+  // Render Intro
+  const introEl = document.getElementById('introSection');
+  introEl.innerHTML = `
+    <div class="intro-title">مقدمة الطالب (Student Introduction):</div>
+    ${createCellHTML(introData, 'intro')}
+  `;
+
+  // Render Main Table
+  const tbody = document.getElementById('tableBody');
+  interviewData.forEach((row, rIdx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${createCellHTML(row.q, `r${rIdx}-q`)}</td>
+      <td>${createCellHTML(row.c1, `r${rIdx}-c1`)}</td>
+      <td>${createCellHTML(row.c2, `r${rIdx}-c2`)}</td>
+      <td>${createCellHTML(row.c3, `r${rIdx}-c3`)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Make static English headers clickable word by word
+  document.querySelectorAll('.speakable-text').forEach(el => {
+    el.innerHTML = wrapClickableWords(el.textContent.trim());
+  });
+}
+
+let wordTimer = null;
+let selectedVoice = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  selectedVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Male') || v.name.includes('David') || v.name.includes('Google US English')))
+               || voices.find(v => v.lang.startsWith('en-US'))
+               || voices.find(v => v.lang.startsWith('en'));
+}
+
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function clearHighlights() {
+  document.querySelectorAll('.active-word').forEach(el => el.classList.remove('active-word'));
+  document.querySelectorAll('.active-line').forEach(el => el.classList.remove('active-line'));
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  if (wordTimer) {
+    clearTimeout(wordTimer);
+    wordTimer = null;
+  }
+  clearHighlights();
+}
+
+function speakSingleWord(event, word, element) {
+  event.stopPropagation();
+  stopSpeech();
+
+  if (element) {
+    element.classList.add('active-word');
+  }
+
+  let cleanWord = word.replace(/^[^\w]+|[^\w]+$/g, '');
+  if (!cleanWord) cleanWord = word;
+  if (!/[a-zA-Z0-9]/.test(cleanWord)) {
+    clearHighlights();
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(cleanWord);
+  if (selectedVoice) utterance.voice = selectedVoice;
+  utterance.lang = 'en-US';
+  utterance.rate = 0.85;
+
+  utterance.onend = () => {
+    clearHighlights();
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function speakFull(text, idPrefix) {
+  stopSpeech();
+  const lineEl = document.getElementById(`${idPrefix}-line`);
+  if (lineEl) lineEl.classList.add('active-line');
+
+  const cleanText = text.replace(/^\d+\.\s*/, '');
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  if (selectedVoice) utterance.voice = selectedVoice;
+  utterance.lang = 'en-US';
+  utterance.rate = 0.95;
+
+  utterance.onend = () => {
+    clearHighlights();
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function speakWordByWord(text, idPrefix) {
+  stopSpeech();
+  const words = text.split(/\s+/);
+  let index = 0;
+
+  function nextWord() {
+    if (index >= words.length) {
+      clearHighlights();
+      return;
+    }
+
+    clearHighlights();
+    const wordEl = document.getElementById(`${idPrefix}-w-${index}`);
+    if (wordEl) wordEl.classList.add('active-word');
+
+    let spokenWord = words[index].replace(/^[^\w]+|[^\w]+$/g, '');
+    if (!spokenWord) spokenWord = words[index];
+
+    const utterance = new SpeechSynthesisUtterance(spokenWord);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-US';
+    utterance.rate = 0.85;
+
+    utterance.onend = () => {
+      index++;
+      wordTimer = setTimeout(nextWord, 250);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  nextWord();
+}
+
+renderPage();
+</script>
+
+</body>
+</html>
