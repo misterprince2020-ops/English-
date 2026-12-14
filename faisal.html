@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح القواعد التفاعلي الشامل - أستاذ حمادة الديب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e40af;
+    --secondary: #0f766e;
+    --accent-red: #dc2626;
+    --bg-main: #f0f7ff;
+    --card-bg: #ffffff;
+    --text-dark: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
+    color: var(--text-dark);
+    padding: 20px;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  /* ترويسة الصفحة */
+  .header-banner {
+    background: linear-gradient(120deg, #1d4ed8, #0284c7, #0d9488);
+    color: #ffffff;
+    padding: 28px 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(2, 132, 199, 0.25);
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .header-banner p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    font-weight: 700;
+  }
+
+  .tip-bar {
+    background: #fffbeb;
+    border: 2px dashed #f59e0b;
+    color: #92400e;
+    padding: 12px 20px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.1);
+  }
+
+  /* بطاقة كل قاعدة رئيسية */
+  .grammar-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border-top: 8px solid var(--card-color, #2563eb);
+    page-break-inside: avoid;
+  }
+
+  .rule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--header-bg, #eff6ff);
+    padding: 15px 22px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border-right: 6px solid var(--card-color, #2563eb);
+  }
+
+  .rule-number {
+    background: var(--card-color, #2563eb);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .rule-title-en {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    direction: ltr;
+  }
+
+  /* جزئية القاعدة باللون الأحمر */
+  .sub-rule-box {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+  }
+
+  .sub-rule-red-title {
+    color: #dc2626 !important;
+    font-size: 1.35rem;
+    font-weight: 900;
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    padding: 10px 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sub-rule-red-title .en-part {
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    color: #dc2626;
+  }
+
+  /* صندوق الشرح العربي المبسط */
+  .arabic-explanation {
+    background: linear-gradient(to left, #f0fdf4, #ecfeff);
+    border-right: 5px solid #10b981;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    color: #064e3b;
+    font-weight: 700;
+  }
+
+  .arabic-explanation strong {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 1px 7px;
+    border-radius: 6px;
+  }
+
+  /* حاوية الأمثلة */
+  .examples-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .example-item {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+
+  .example-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: ltr;
+    gap: 10px;
+  }
+
+  .en-sentence {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0f172a;
+    direction: ltr;
+    text-align: left;
+    line-height: 1.9;
+  }
+
+  .ar-translation {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  /* الكلمات التفاعلية القابلة للضغط */
+  .word-btn {
+    display: inline-block;
+    cursor: pointer;
+    padding: 1px 5px;
+    margin: 0 1px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    border-bottom: 2px dotted #94a3b8;
+  }
+
+  .word-btn:hover {
+    background-color: #fef08a;
+    color: #000;
+    transform: translateY(-2px);
+    border-bottom-color: #eab308;
+  }
+
+  .word-btn.highlight-red {
+    color: #dc2626;
+    font-weight: 700;
+    background: #fee2e2;
+    border-bottom: 2px solid #dc2626;
+  }
+
+  .word-btn.active-word {
+    background-color: #fde047 !important;
+    color: #000 !important;
+    box-shadow: 0 0 0 3px #facc15;
+  }
+
+  /* زر نطق الجملة كاملة */
+  .speak-sentence-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+  }
+
+  .speak-sentence-btn:hover {
+    background: #0369a1;
+  }
+
+  /* نافذة معنى ونطق الكلمة المنبثقة (Popup) */
+  #word-popup {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(150%);
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: #ffffff;
+    padding: 16px 28px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    border: 3px solid #facc15;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 300px;
+    max-width: 92vw;
+  }
+
+  #word-popup.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .popup-en {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #facc15;
+    direction: ltr;
+  }
+
+  .popup-ar {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #4ade80;
+  }
+
+  .popup-replay {
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  /* تنسيق الطباعة والتحويل إلى PDF */
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0;
+    }
+    .tip-bar, .speak-sentence-btn, #word-popup, .no-print {
+      display: none !important;
+    }
+    .grammar-card {
+      box-shadow: none !important;
+      border: 2px solid #cbd5e1;
+      border-top-width: 8px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+    .sub-rule-box {
+      page-break-inside: avoid;
+    }
+    .word-btn {
+      border-bottom: none;
+      padding: 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- الترويسة -->
+  <div class="header-banner">
+    <h1>🌟 الدليل التفاعلي الشامل لقواعد اللغة الإنجليزية 🌟</h1>
+    <p>شرح مبسط ومفصل خطوة بخطوة مع النطق الفوري والترجمة لكل كلمة</p>
+  </div>
+
+  <div class="tip-bar no-print">
+    💡 طريقة الاستخدام: اضغط على <strong>أي كلمة إنجليزية</strong> في القاعدة أو الأمثلة لتسمع نطقها الصحيح ويظهر معناها بالعربي فوراً!
+  </div>
+
+  <div id="rules-container"></div>
+</div>
+
+<!-- نافذة عرض نطق ومعنى الكلمة -->
+<div id="word-popup" class="no-print">
+  <div>
+    <div class="popup-en" id="popup-en-word">Word</div>
+    <div class="popup-ar" id="popup-ar-meaning">المعنى</div>
+  </div>
+  <button class="popup-replay" onclick="replayCurrentWord()">🔊 اسمع مرة أخرى</button>
+</div>
+
+<script>
+// قاموس شامل لكل كلمة واردة في القواعد والأمثلة لضمان ظهور المعنى الدقيق فور الضغط
+const dictionary = {
+  // كلمات عامة وأدوات
+  "the": "الـ (للتعريف)", "a": "أداة نكرة (للمفرد)", "an": "أداة نكرة (قبل حرف متحرك)",
+  "is": "يكون / تكون", "are": "يكونوا / تكونوا", "it": "هو / هي (لغير العاقل)",
+  "it's": "إنه / إنها", "they": "هم / هن", "they're": "هم يكونون",
+  "of": "من / لـ", "all": "الكل / الجميع", "than": "مِن (في المقارنة)",
+  "for": "لـ / من أجل", "me": "لي / أنا", "and": "و", "not": "ليس / لا",
+  "to": "لـ / إلى", "in": "في", "on": "على", "with": "مع / بـ",
+  "this": "هذا / هذه (للقريب)", "these": "هؤلاء (للجمع القريب)",
+  "that": "ذلك / تلك (للبعيد)", "those": "أولئك (للجمع البعيد)",
+  "my": "ملكي / ـي", "your": "ملكك / ـك", "his": "ملكه / ـه",
+  "her": "ملكها / ـها", "our": "ملكنا / ـنا", "their": "ملكهم / ـهم",
+  "mine": "ملكي أنا", "yours": "ملكك أنت", "hers": "ملكها هي",
+  "ours": "ملكنا نحن", "theirs": "ملكهم هم",
+  "whose": "لمن (للسؤال عن الملكية)", "which": "أيّ (للاختيار)",
+  "one": "واحد (بديل للاسم المفرد)", "ones": "واحدات / أشياء (بديل للاسم الجمع)",
+  "too": "جداً (أكثر من اللازم)", "enough": "كافٍ / بدرجة كافية",
+  "as": "مثل / بنفس درجة", "like": "يشبه / مثل",
+
+  // القاعدة 1: المقارنة والتفضيل
+  "comparatives": "صيغ المقارنة (بين اثنين)", "superlatives": "صيغ التفضيل (واحد على الكل)",
+  "adjective": "الصفة", "comparative": "المقارنة", "superlative": "التفضيل", "form": "صيغة / شكل",
+  "hydrogen": "هيدروجين", "car": "سيارة", "clean": "نظيفة",
+  "cleaner": "أنظف من", "other": "أخرى", "models": "موديلات / نماذج",
+  "cleanest": "الأنظف", "bag": "حقيبة", "expensive": "غالية الثمن",
+  "more": "أكثر", "others": "الآخرين", "most": "الأكثر",
+  "cat": "قطة", "fast": "سريعة", "faster": "أسرع من", "dog": "كلب",
+  "cheetah": "الفهد", "fastest": "الأسرع", "animal": "حيوان",
+  "phone": "هاتف", "phones": "هواتف", "gold": "ذهب", "watch": "ساعة يد",
+  "boy": "ولد", "tall": "طويل", "taller": "أطول من", "brother": "أخ",
+  "tallest": "الأطول", "class": "فصل", "book": "كتاب", "useful": "مفيد",
+  "toy": "لعبة", "game": "لعبة",
+
+  // القاعدة 2: As ... As
+  "special": "مميزة / خاصة", "suitcase": "حقيبة سفر",
+  "fold-up": "قابلة للطي", "bicycle": "دراجة", "bulky": "ضخمة / ثقيلة الحجم", "regular": "عادية",
+  "ali": "علي", "sami": "سامي", "box": "صندوق", "heavy": "ثقيل",
+  "pen": "قلم جاف", "red": "أحمر", "blue": "أزرق",
+  "lion": "أسد", "big": "كبير", "elephant": "فيل",
+  "tea": "شاي", "hot": "ساخن", "coffee": "قهوة",
+  "room": "غرفة", "large": "واسعة", "hall": "صالة",
+
+  // القاعدة 3: أفعال الحواس مع Like
+  "verbs": "أفعال", "look": "يبدو (بالنظر)", "looks": "يبدو",
+  "smell": "رائحته (بالشم)", "smells": "رائحته",
+  "sound": "يبدو صوته (بالسمع)", "sounds": "يبدو",
+  "taste": "طعمه (بالتذوق)", "tastes": "طعمه",
+  "noun": "اسم", "new": "جديدة", "compact": "صغيرة الحجم", "bug": "خنفساء / حشرة",
+  "good": "جيدة", "idea": "فكرة",
+  "cloud": "سحابة", "sheep": "خروف", "bird": "طائر", "plane": "طائرة",
+  "flower": "زهرة", "perfume": "عطر", "cake": "كعكة", "vanilla": "فانيليا",
+  "soup": "شوربة", "lemon": "ليمون", "song": "أغنية", "story": "قصة",
+  "juice": "عصير", "honey": "عسل", "apple": "تفاحة", "sugar": "سكر",
+
+  // القاعدة 4: أسماء الإشارة
+  "demonstrative": "إشارة", "pronouns": "ضمائر",
+  "singular": "مفرد", "plural": "جمع",
+  "headphones": "سماعات الرأس", "market": "السوق", "buy": "اشترِ",
+  "apple": "تفاحة", "here": "هنا", "pen": "قلم", "desk": "مكتب",
+  "books": "كتب", "pens": "أقلام", "shoes": "أحذية",
+  "star": "نجمة", "sky": "السماء", "tree": "شجرة", "there": "هناك", "house": "منزل",
+  "birds": "طيور", "cars": "سيارات", "trees": "أشجار",
+
+  // القاعدة 5: صيغة الأمر
+  "imperatives": "صيغة الأمر", "affirmative": "إثبات (افعل)", "negative": "نفي (لا تفعل)",
+  "sit": "اجلس", "down": "لأسفل", "please": "من فضلك",
+  "don't": "لا (للنهي)", "posters": "ملصقات", "nice": "جميلة",
+  "painting": "لوحة فنية", "strange": "غريبة",
+  "open": "افتح", "door": "الباب", "read": "اقرأ", "lesson": "الدرس",
+  "drink": "اشرب", "water": "ماء", "run": "تجري / تركض",
+  "touch": "تلمس", "fire": "النار", "eat": "تأكل", "candy": "حلوى",
+  "study": "ذاكر", "hard": "بجد", "help": "ساعد", "friend": "صديقك",
+  "sleep": "تنم", "late": "متأخراً", "waste": "تضيع", "time": "الوقت",
+
+  // القاعدة 6: أدوات النكرة a / an
+  "indefinite": "نكرة", "articles": "أدوات",
+  "radio": "راديو / مذياع", "calculator": "آلة حاسبة",
+  "airplane": "طائرة", "english": "إنجليزي",
+  "pen": "قلم", "fish": "سمكة", "ball": "كرة",
+  "egg": "بيضة", "orange": "برتقالة", "umbrella": "مظلة",
+
+  // القاعدة 7: صفات الملكية وضمائر الملكية
+  "possessive": "ملكية", "adjectives": "صفات",
+  "cell": "خلوي / محمول", "shirt": "قميص", "dress": "فستان", "school": "مدرسة",
+  "ball": "كرة", "cap": "قبعة", "bag": "حقيبة",
+
+  // القاعدة 8: السؤال بـ Whose
+  "question": "سؤال", "word": "كلمة",
+  "credit": "ائتمان", "card": "بطاقة", "belongs": "تخص / تنتمي",
+  "shopping": "تسوق", "bags": "حقائب", "lady": "سيدة",
+  "pen": "قلم", "hat": "قبعة", "books": "كتب", "ali's": "ملك علي",
+
+  // القاعدة 9: One / Ones
+  "pronoun": "ضمير", "coat": "معطف", "green": "أخضر",
+  "boots": "أحذية طويلة", "prefer": "تفضل", "leather": "جلدي",
+  "small": "صغير", "black": "أسود", "white": "أبيض", "new": "جديدة",
+
+  // القاعدة 10: Too و Enough
+  "quantitative": "كمية / درجة", "jacket": "جاكيت", "cold": "بارد",
+  "short": "قصير", "slow": "بطيء", "strong": "قوي", "smart": "ذكي"
+};
+
+// بيانات القواعد مرتبة ومشروحة بالتفصيل الممل وبأسلوب سهل جداً للطالب
+const grammarRules = [
+  {
+    number: "القاعدة 1",
+    titleEn: "Comparatives and Superlatives",
+    color: "#16a34a",
+    headerBg: "#f0fdf4",
+    subRules: [
+      {
+        redTitleEn: "1. Short Adjective + -er + than (المقارنة بين اثنين - صفة قصيرة)",
+        redTitleAr: "المقارنة بين شيئين (الصفة القصيرة)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نيجي نقارن بين <strong>حاجتين اتنين بس</strong> (زي ولد وولد، أو عربية وعربية) وتكون الصفة قصيرة وصغيرة (حروفها قليلة)، بنحط في آخر الصفة حرفين <strong>(-er)</strong> وبعدها كلمة <strong>(than)</strong> يعني "مِن".<br>
+          • مثال: كلمة <strong>clean</strong> (نظيف) تصبح <strong>cleaner than</strong> (أنظف من).
+        `,
+        examples: [
+          { en: "The hydrogen car is cleaner than other models.", ar: "سيارة الهيدروجين أنظف من الموديلات الأخرى." },
+          { en: "The cat is faster than the dog.", ar: "القطة أسرع من الكلب." },
+          { en: "Ali is taller than Sami.", ar: "علي أطول من سامي." }
+        ]
+      },
+      {
+        redTitleEn: "2. The + Short Adjective + -est (التفضيل على الكل - صفة قصيرة)",
+        redTitleAr: "تفضيل واحد على الجميع (الصفة القصيرة)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نيجي نفضل <strong>حاجة واحدة على مجموعة كبيرة</strong> (الأسرع في الغابة، الأطول في الفصل)، بنحط قبل الصفة القصيرة كلمة <strong>(the)</strong> وفي آخر الصفة 3 حروف <strong>(-est)</strong>.<br>
+          • مثال: كلمة <strong>clean</strong> (نظيف) تصبح <strong>the cleanest</strong> (الأنظف على الإطلاق).
+        `,
+        examples: [
+          { en: "It's the cleanest car of all.", ar: "إنها السيارة الأنظف على الإطلاق." },
+          { en: "The cheetah is the fastest animal.", ar: "الفهد هو أسرع حيوان." },
+          { en: "Sami is the tallest boy in class.", ar: "سامي هو أطول ولد في الفصل." }
+        ]
+      },
+      {
+        redTitleEn: "3. more + Long Adjective + than / the most + Long Adjective (الصفات الطويلة)",
+        redTitleAr: "المقارنة والتفضيل في الصفات الطويلة",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لو الصفة <strong>طويلة وكبيرة</strong> (زي كلمة <strong>expensive</strong> غالي أو <strong>useful</strong> مفيد) مينفعش نزود لها حروف في الآخر!<br>
+          • لو بنقارن بين <strong>اتنين</strong>: نحط قبلها كلمة <strong>(more)</strong> يعني "أكثر"، وبعدها <strong>(than)</strong>.<br>
+          • لو بنفضل <strong>واحد على الكل</strong>: نحط قبلها <strong>(the most)</strong> يعني "الأكثر".
+        `,
+        examples: [
+          { en: "It's more expensive than others.", ar: "إنها أغلى من الحقائب الأخرى." },
+          { en: "It's the most expensive bag.", ar: "إنها الحقيبة الأغلى على الإطلاق." },
+          { en: "This book is more useful than that game.", ar: "هذا الكتاب أكثر فائدة من تلك اللعبة." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 2",
+    titleEn: "As ... As / Not As ... As",
+    color: "#0284c7",
+    headerBg: "#f0f9ff",
+    subRules: [
+      {
+        redTitleEn: "1. as + Adjective + as (التساوي بين شيئين)",
+        redTitleAr: "لما يكونوا حاجتين زي بعض بالظبط",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما يكون عندي <strong>حاجتين متساويين</strong> في نفس الصفة (نفس السعر، نفس الطول، نفس الثقل)، بنحط الصفة في النص بين كلمتين <strong>(as ... as)</strong>، والصفة بتفضل سادة بدون أي إضافات!
+        `,
+        examples: [
+          { en: "The special suitcase is as expensive as a car.", ar: "حقيبة السفر المميزة غالية مثل السيارة تماماً." },
+          { en: "Ali is as tall as Sami.", ar: "علي طويل مثل سامي (نفس الطول)." },
+          { en: "The red pen is as good as the blue pen.", ar: "القلم الأحمر جيد مثل القلم الأزرق." }
+        ]
+      },
+      {
+        redTitleEn: "2. not as + Adjective + as (عدم التساوي بين شيئين)",
+        redTitleAr: "لما يكونوا مش زي بعض (النفي)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لو الحاجتين <strong>مش متساويين</strong> (واحدة أقل من التانية)، بنزود كلمة <strong>(not)</strong> قبل <strong>(as ... as)</strong> فتصبح <strong>(not as + الصفة + as)</strong>، ومعناها "ليس بنفس درجة...".
+        `,
+        examples: [
+          { en: "The fold-up bicycle is not as bulky as a regular bicycle.", ar: "الدراجة القابلة للطي ليست ضخمة مثل الدراجة العادية." },
+          { en: "The lion is not as big as the elephant.", ar: "الأسد ليس كبيراً مثل الفيل." },
+          { en: "The tea is not as hot as the coffee.", ar: "الشاي ليس ساخناً مثل القهوة." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 3",
+    titleEn: "Verbs: Look, Smell, Sound, Taste + Like + Noun",
+    color: "#7c3aed",
+    headerBg: "#f5f3ff",
+    subRules: [
+      {
+        redTitleEn: "1. look like / sound like (يبدو شكله مثل / يبدو صوته أو كلامه مثل)",
+        redTitleAr: "وصف الشكل والصوت بكلمة (like)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نشوف حاجة بعينينا أو نسمع فكرة بوداننا ونحب نشبهها بحاجة تانية، بنستخدم:<br>
+          • <strong>look like</strong> = شكله يشبه كذا.<br>
+          • <strong>sound like</strong> = صوته أو فكرته تبدو مثل كذا.<br>
+          ولازم ييجي بعد كلمة <strong>(like)</strong> <strong>اسم (Noun)</strong>.
+        `,
+        examples: [
+          { en: "The new compact car looks like a bug.", ar: "السيارة الصغيرة الجديدة تبدو مثل الخنفساء." },
+          { en: "That sounds like a good idea.", ar: "هذه تبدو فكرة جيدة." },
+          { en: "The white cloud looks like a sheep.", ar: "السحابة البيضاء تبدو مثل الخروف." }
+        ]
+      },
+      {
+        redTitleEn: "2. smell like / taste like (رائحته مثل / طعمه مثل)",
+        redTitleAr: "وصف الرائحة والطعم بكلمة (like)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نشم ريحة أو ندوق أكل ونحب نشبهه بحاجة نعرفها، بنستخدم:<br>
+          • <strong>smell like</strong> = رائحته تشبه كذا.<br>
+          • <strong>taste like</strong> = طعمه يشبه كذا.<br>
+          ولو الفاعل مفرد (زي car أو cake) بنحط <strong>(s)</strong> في آخر الفعل!
+        `,
+        examples: [
+          { en: "This flower smells like perfume.", ar: "هذه الزهرة رائحتها تشبه العطر." },
+          { en: "The cake tastes like vanilla.", ar: "الكعكة طعمها مثل الفانيليا." },
+          { en: "This juice tastes like honey.", ar: "هذا العصير طعمه مثل العسل." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 4",
+    titleEn: "Demonstrative Pronouns (أسماء الإشارة)",
+    color: "#db2777",
+    headerBg: "#fdf2f8",
+    subRules: [
+      {
+        redTitleEn: "1. this / these (للقريب - المفرد والجمع)",
+        redTitleAr: "الإشارة لحاجة قريبة من إيدك",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما تشاور على حاجة <strong>قريبة منك</strong> (تقدر تلمسها):<br>
+          • لو هي <strong>حاجة واحدة بس (مفرد)</strong> نستخدم: <strong>this</strong> (هذا / هذه).<br>
+          • لو هم <strong>حاجات كتير (جمع)</strong> نستخدم: <strong>these</strong> (هؤلاء).
+        `,
+        examples: [
+          { en: "These are the best headphones on the market.", ar: "هذه أفضل سماعات رأس في السوق." },
+          { en: "This is a red apple.", ar: "هذه تفاحة حمراء (قريبة مني)." },
+          { en: "These are my new books.", ar: "هذه كتبي الجديدة (قريبة مني)." }
+        ]
+      },
+      {
+        redTitleEn: "2. that / those (للبعيد - المفرد والجمع)",
+        redTitleAr: "الإشارة لحاجة بعيدة عنك",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما تشاور على حاجة <strong>بعيدة عنك</strong> (في السماء أو آخر الشارع):<br>
+          • لو هي <strong>حاجة واحدة بس (مفرد)</strong> نستخدم: <strong>that</strong> (ذلك / تلك).<br>
+          • لو هم <strong>حاجات كتير (جمع)</strong> نستخدم: <strong>those</strong> (أولئك).
+        `,
+        examples: [
+          { en: "That is a big star in the sky.", ar: "تلك نجمة كبيرة في السماء (بعيدة)." },
+          { en: "Those are nice birds on the tree.", ar: "تلك طيور جميلة على الشجرة (بعيدة)." },
+          { en: "That car over there is fast.", ar: "تلك السيارة هناك سريعة." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 5",
+    titleEn: "Imperatives (صيغة الأمر والنهي)",
+    color: "#ea580c",
+    headerBg: "#fff7ed",
+    subRules: [
+      {
+        redTitleEn: "1. Affirmative Imperative: Base Verb (الأمر المثبت - افعل)",
+        redTitleAr: "لما تطلب من حد يعمل حاجة (أمر أو نصيحة)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نأمر حد أو ننصحه يعمل حاجة، بنبدأ الجملة <strong>بالفعل الأساسي مباشرة</strong> بدون أي إضافات! وعشان نكون مؤدبين بنحط كلمة <strong>(Please)</strong> يعني "من فضلك" في الأول.
+        `,
+        examples: [
+          { en: "Sit down. / Please sit down.", ar: "اجلس. / من فضلك اجلس." },
+          { en: "Buy those posters. They're nice.", ar: "اشترِ تلك الملصقات. إنها جميلة." },
+          { en: "Open the door, please.", ar: "افتح الباب من فضلك." }
+        ]
+      },
+      {
+        redTitleEn: "2. Negative Imperative: Don't + Base Verb (النهي - لا تفعل)",
+        redTitleAr: "لما تمنع حد إنه يعمل حاجة",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نحب نقول لحد <strong>"لا تفعل كذا"</strong>، بنحط في أول الجملة كلمة <strong>(Don't)</strong> وبعدها الفعل السادة بدون إضافات.
+        `,
+        examples: [
+          { en: "Don't sit down. / Please don't sit down.", ar: "لا تجلس. / من فضلك لا تجلس." },
+          { en: "Don't buy that painting. It's strange.", ar: "لا تشترِ تلك اللوحة. إنها غريبة." },
+          { en: "Don't touch the fire.", ar: "لا تلمس النار." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 6",
+    titleEn: "Indefinite Articles: a / an (أدوات النكرة)",
+    color: "#0d9488",
+    headerBg: "#f0fdfa",
+    subRules: [
+      {
+        redTitleEn: "1. Use (a) before consonant sounds (قبل الحروف الساكنة)",
+        redTitleAr: "نستخدم (a) قبل الاسم المفرد اللي بيبدأ بصوت ساكن",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          أي اسم مفرد يعد لازم نحط قبله <strong>(a)</strong> أو <strong>(an)</strong>.<br>
+          نحط <strong>(a)</strong> لو الكلمة بتبدأ بأي حرف عادي (ساكن) غير الحروف الخمسة المتحركة.
+        `,
+        examples: [
+          { en: "This is a radio and a calculator.", ar: "هذا مذياع وآلة حاسبة." },
+          { en: "I have a blue pen.", ar: "لدي قلم أزرق." },
+          { en: "It is a small ball.", ar: "إنها كرة صغيرة." }
+        ]
+      },
+      {
+        redTitleEn: "2. Use (an) before vowel sounds: a, e, i, o, u (قبل الحروف المتحركة)",
+        redTitleAr: "نستخدم (an) قبل الاسم المفرد اللي بيبدأ بصوت متحرك",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لو الكلمة المفردة بتبدأ بصوت من أصوات الحروف المتحركة الخمسة الشقية <strong>(a - e - i - o - u)</strong>، بنحط قبلها <strong>(an)</strong> عشان النطق يكون سهل وجميل!
+        `,
+        examples: [
+          { en: "It is an airplane.", ar: "إنها طائرة." },
+          { en: "This is an English class.", ar: "هذا فصل لغة إنجليزية." },
+          { en: "I eat an apple and an egg.", ar: "أنا آكل تفاحة وبيضة." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 7",
+    titleEn: "Possessive Adjectives & Pronouns (الملكية)",
+    color: "#4f46e5",
+    headerBg: "#eef2ff",
+    subRules: [
+      {
+        redTitleEn: "1. Possessive Adjectives: my, your, his, her, our, their + Noun",
+        redTitleAr: "صفات الملكية (لازم ييجي بعدها اسم الشيء)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          عشان تقول إن الحاجة دي ملكي أو ملكك، بتستخدم صفة الملكية <strong>ولازم تكتب بعدها اسم الحاجة</strong>:<br>
+          • <strong>my</strong> (ملكي) / <strong>your</strong> (ملكك) / <strong>his</strong> (ملكه) / <strong>her</strong> (ملكها) / <strong>our</strong> (ملكنا) / <strong>their</strong> (ملكهم).
+        `,
+        examples: [
+          { en: "It's my cell phone.", ar: "إنه هاتفي المحمول (ملكي)." },
+          { en: "This is his green shirt.", ar: "هذا قميصه الأخضر." },
+          { en: "That is their big house.", ar: "ذلك منزلهم الكبير." }
+        ]
+      },
+      {
+        redTitleEn: "2. Possessive Pronouns: mine, yours, his, hers, ours, theirs (بدون اسم)",
+        redTitleAr: "ضمائر الملكية (بتيجي في آخر الجملة لوحدها من غير اسم)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          ضمائر الملكية قوية وتقف لوحدها في آخر الجملة <strong>ومينفعش ييجي بعدها اسم أبداً</strong>!<br>
+          • <strong>mine</strong> (ملكي) / <strong>yours</strong> (ملكك) / <strong>his</strong> (ملكه) / <strong>hers</strong> (ملكها) / <strong>ours</strong> (ملكنا) / <strong>theirs</strong> (ملكهم).
+        `,
+        examples: [
+          { en: "It's mine.", ar: "إنه ملكي أنا." },
+          { en: "The red bag is hers.", ar: "الحقيبة الحمراء ملكها هي." },
+          { en: "These new books are ours.", ar: "هذه الكتب الجديدة ملكنا نحن." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 8",
+    titleEn: "Question Word: Whose (للسؤال عن الملكية)",
+    color: "#b91c1c",
+    headerBg: "#fef2f2",
+    subRules: [
+      {
+        redTitleEn: "Whose + Noun + is/are ...? (لمن هذا الشيء؟)",
+        redTitleAr: "السؤال: بتاع مين الحاجة دي؟",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          لما نلاقي حاجة وعايزين نسأل <strong>"بتاعة مين؟ / لمن هذه؟"</strong>، بنبدأ السؤال بكلمة <strong>(Whose)</strong> وبعدها اسم الحاجة، ولما نجاوب بنستخدم ضمير ملكية زي <strong>(mine / hers)</strong> أو اسم الشخص ومعاه <strong>('s)</strong>.
+        `,
+        examples: [
+          { en: "Whose credit card is this? It's mine.", ar: "لمن بطاقة الائتمان هذه؟ إنها ملكي." },
+          { en: "Whose shopping bags are these? They're hers.", ar: "لمن حقائب التسوق هذه؟ إنها ملكها." },
+          { en: "Whose pen is that? It is Ali's.", ar: "لمن ذلك القلم؟ إنه ملك علي." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 9",
+    titleEn: "Pronoun: One / Ones (الضمير البديل)",
+    color: "#0369a1",
+    headerBg: "#e0f2fe",
+    subRules: [
+      {
+        redTitleEn: "One (للمفرد) / Ones (للجمع)",
+        redTitleAr: "عشان منكررش نفس الاسم مرتين في الكلام",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          بدل ما نعيد الكلمة مرتين في السؤال والإجابة (زي: أي معطف تحب؟ المعطف الأخضر)، بنشيل الكلمة في الإجابة ونحط مكانها:<br>
+          • <strong>one</strong> لو بنتكلم عن <strong>حاجة واحدة (مفرد)</strong>.<br>
+          • <strong>ones</strong> لو بنتكلم عن <strong>حاجات كتير (جمع)</strong>.
+        `,
+        examples: [
+          { en: "Which coat do you like? The green one.", ar: "أي معطف تحب؟ المعطف الأخضر." },
+          { en: "Which boots do you prefer? The leather ones.", ar: "أي أحذية تفضل؟ الأحذية الجلدية." },
+          { en: "I like the small black bag, not the big white one.", ar: "أحب الحقيبة السوداء الصغيرة، وليس الكبيرة البيضاء." }
+        ]
+      }
+    ]
+  },
+
+  {
+    number: "القاعدة 10",
+    titleEn: "Quantitative: Too / Enough (الدرجة والكمية)",
+    color: "#9333ea",
+    headerBg: "#faf5ff",
+    subRules: [
+      {
+        redTitleEn: "1. too + Adjective (جداً - أكثر من اللازم)",
+        redTitleAr: "تأتي قبل الصفة ومعناها: زيادة عن اللزوم (مشكلة)",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          كلمة <strong>(too)</strong> بتيجي <strong>قبل الصفة</strong>، ومعناها إن الحاجة دي زادت عن الحد لدرجة عملت مشكلة (زي جاكيت ضيق جداً مش عارف ألبسه).
+        `,
+        examples: [
+          { en: "This jacket is too small for me.", ar: "هذا الجاكيت صغير جداً عليّ (أضيق من اللازم)." },
+          { en: "The shoes are too big.", ar: "الحذاء كبير جداً (أوسع من اللازم)." },
+          { en: "The tea is too hot to drink.", ar: "الشاي ساخن جداً لدرجة لا أستطيع شربه." }
+        ]
+      },
+      {
+        redTitleEn: "2. not + Adjective + enough (غير كافٍ)",
+        redTitleAr: "تأتي بعد الصفة ومعناها: مش كفاية",
+        explanation: `
+          <strong>بتعمل إيه القاعدة دي؟</strong><br>
+          خلي بالك! كلمة <strong>(enough)</strong> عكس (too)، بتيجي <strong>بعد الصفة</strong> مش قبلها! ومعناها "بدرجة كافية"، ولما ننفيها بـ <strong>(not)</strong> بيكون معناها "مش كفاية".
+        `,
+        examples: [
+          { en: "The jacket is not big enough for me.", ar: "الجاكيت ليس كبيراً بما يكفي لي." },
+          { en: "The shoes are not small enough.", ar: "الحذاء ليس صغيراً بما يكفي." },
+          { en: "The room is not large enough for all.", ar: "الغرفة ليست واسعة بما يكفي للجميع." }
+        ]
+      }
+    ]
+  }
+];
+
+let currentWordToSpeak = "";
+let popupTimeout;
+
+// دالة تنظيف الكلمة للبحث في القاموس
+function cleanWordForLookup(word) {
+  return word.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9']+$/gi, '');
+}
+
+// دالة تحويل النص الإنجليزي إلى كلمات قابلة للضغط
+function makeWordsInteractive(text, highlightRed = false) {
+  return text.split(' ').map(token => {
+    const clean = cleanWordForLookup(token);
+    if (!clean) return token;
+    const redClass = highlightRed ? 'highlight-red' : '';
+    return `<span class="word-btn ${redClass}" onclick="handleWordClick(this, '${token.replace(/'/g, "\\'")}')">${token}</span>`;
+  }).join(' ');
+}
+
+// دالة نطق الكلمة أو الجملة بصوت رجالي واضح
+function speakText(text, rate = 0.88) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = rate;
+  
+  const voices = window.speechSynthesis.getVoices();
+  const maleVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Male') || v.name.includes('David') || v.name.includes('Mark') || v.name.includes('Google US English'))) || voices.find(v => v.lang.includes('en'));
+  if (maleVoice) utterance.voice = maleVoice;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+// عند الضغط على أي كلمة
+function handleWordClick(element, rawWord) {
+  document.querySelectorAll('.word-btn.active-word').forEach(el => el.classList.remove('active-word'));
+  element.classList.add('active-word');
+
+  const clean = cleanWordForLookup(rawWord);
+  currentWordToSpeak = clean || rawWord;
+
+  // نطق الكلمة بوضوح
+  speakText(currentWordToSpeak, 0.8);
+
+  // إظهار المعنى في النافذة المنبثقة
+  const meaning = dictionary[clean] || dictionary[clean.replace(/s$/, '')] || "كلمة إنجليزية (اضغط على الجملة لسماع السياق)";
+  document.getElementById('popup-en-word').textContent = rawWord.replace(/[.,!?]/g, '');
+  document.getElementById('popup-ar-meaning').textContent = meaning;
+
+  const popup = document.getElementById('word-popup');
+  popup.classList.add('show');
+
+  clearTimeout(popupTimeout);
+  popupTimeout = setTimeout(() => {
+    popup.classList.remove('show');
+    element.classList.remove('active-word');
+  }, 4500);
+}
+
+function replayCurrentWord() {
+  if (currentWordToSpeak) {
+    speakText(currentWordToSpeak, 0.75);
+  }
+}
+
+// بناء الصفحة بالكامل
+function renderRules() {
+  const container = document.getElementById('rules-container');
+  let html = '';
+
+  grammarRules.forEach(rule => {
+    html += `
+      <div class="grammar-card" style="--card-color: ${rule.color}; --header-bg: ${rule.headerBg};">
+        <div class="rule-header">
+          <span class="rule-number">${rule.number}</span>
+          <div class="rule-title-en">${makeWordsInteractive(rule.titleEn)}</div>
+        </div>
+    `;
+
+    rule.subRules.forEach(sub => {
+      html += `
+        <div class="sub-rule-box">
+          <div class="sub-rule-red-title">
+            <span>📌 ${sub.redTitleAr}</span>
+            <span class="en-part">${makeWordsInteractive(sub.redTitleEn, true)}</span>
+          </div>
+
+          <div class="arabic-explanation">
+            ${sub.explanation}
+          </div>
+
+          <div class="examples-grid">
+      `;
+
+      sub.examples.forEach((ex, idx) => {
+        html += `
+          <div class="example-item">
+            <div class="example-top">
+              <div class="en-sentence">
+                <strong style="color:${rule.color}; margin-right:6px;">${idx + 1}.</strong>
+                ${makeWordsInteractive(ex.en)}
+              </div>
+              <button class="speak-sentence-btn no-print" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', 0.85)">
+                🔊 استمع للجملة
+              </button>
+            </div>
+            <div class="ar-translation">الترجمة: ${ex.ar}</div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+// تحميل الأصوات عند فتح الصفحة
+window.speechSynthesis.onvoiceschanged = () => {};
+renderRules();
+</script>
+
+</body>
+</html>
