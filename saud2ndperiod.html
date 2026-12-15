@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Team Together 5 - Unit 2: Technology Revision</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .page {
+            max-width: 1340px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 4px solid #facc15;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2.05em;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #475569;
+            font-size: 1.18em;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .creator-info {
+            text-align: center;
+            color: #facc15;
+            background-color: #1e3a8a;
+            font-size: 1.15em;
+            font-weight: 900;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .nav-tab {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-color: #1e3a8a;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .control-bar {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-mode-train { background: #3b82f6; }
+        .btn-mode-exam { background: #64748b; }
+        .active-outline { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-show-hide { background: #16a34a; }
+        .btn-play-voice { background: #0ea5e9; }
+        .btn-play-voice.is-playing { background: #dc2626; }
+        .btn-play-voice.is-paused { background: #f59e0b; }
+        .btn-shuffle-bank { background: #8b5cf6; }
+        .btn-score { background: #f59e0b; display: none; }
+
+        .section-panel.exam-mode .btn-score { display: inline-block; }
+        .section-panel.exam-mode .btn-show-hide { display: none; }
+
+        .score-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            color: #1e3a8a;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.25em;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .q-card.solved-drop {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .q-header-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .q-line {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            direction: ltr;
+            text-align: left;
+            flex-wrap: wrap;
+            line-height: 2.7;
+            font-size: 1.3em;
+            font-weight: 800;
+            width: 100%;
+        }
+
+        .q-num {
+            color: #dc2626;
+            font-weight: 900;
+            margin-right: 6px;
+        }
+
+        .full-ar-second-line {
+            display: block;
+            width: 100%;
+            color: #dc2626;
+            font-size: 1.12em;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 7px 14px;
+            border-radius: 8px;
+            margin-top: 2px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            direction: ltr;
+            margin-top: 14px;
+        }
+
+        .opt-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 62px;
+        }
+
+        .opt-letter {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            padding: 12px 14px;
+            border-right: 2px solid #cbd5e1;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .opt-val {
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .opt-box.selected-exam {
+            border-color: #3b82f6 !important;
+            background: #eff6ff !important;
+        }
+
+        .opt-box.selected-exam .opt-letter {
+            background: #3b82f6 !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+        }
+
+        .opt-box.correct .opt-letter {
+            background: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct .word-unit .en { color: #ffffff !important; }
+        .opt-box.correct .word-unit .ar { color: #fef08a !important; }
+
+        .opt-box.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+        }
+
+        .opt-box.wrong .opt-letter {
+            background: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.wrong .word-unit .en { color: #ffffff !important; }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            margin: 0 3px;
+            vertical-align: bottom;
+        }
+
+        .word-unit .ar {
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .word-unit .en {
+            color: #0f172a;
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 5px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .ar,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .ar {
+            color: #16a34a !important;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en {
+            background: #dcfce7 !important;
+            border-radius: 6px;
+        }
+
+        .word-unit.speaking .en {
+            background: #fde047 !important;
+            color: #000000 !important;
+            border-radius: 6px;
+        }
+
+        .explain-btn {
+            margin-top: 12px;
+            background: #8b5cf6;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .explain-box {
+            display: none;
+            margin-top: 10px;
+            background: #fefce8;
+            border-right: 5px solid #eab308;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .q-card.revealed .explain-box { display: block; }
+
+        .section-panel.exam-mode .explain-btn,
+        .section-panel.exam-mode .explain-box,
+        .section-panel.exam-mode .word-unit .ar,
+        .section-panel.exam-mode .full-ar-second-line,
+        .section-panel.exam-mode .chip-ar {
+            display: none !important;
+        }
+
+        .static-bank-box {
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+            direction: ltr;
+        }
+
+        .static-bank-title {
+            direction: rtl;
+            text-align: right;
+            font-weight: 900;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+
+        .static-bank-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .bank-chip {
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: transform 0.22s ease, background-color 0.2s, border-color 0.2s;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bank-chip:hover,
+        .bank-chip.selected-chip {
+            background: #dbeafe;
+            border-color: #1d4ed8;
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        .bank-chip .chip-ar {
+            font-size: 12px;
+            color: #dc2626;
+            font-weight: 900;
+            direction: rtl;
+            margin-top: 2px;
+        }
+
+        .order-slots-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            direction: ltr;
+            min-height: 54px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .order-slot-box {
+            min-width: 90px;
+            min-height: 40px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 900;
+            font-size: 1.05em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .order-slot-box.ok-slot {
+            background: #22c55e;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        .order-slot-box.err-slot {
+            background: #ef4444;
+            border-color: #b91c1c;
+            color: #ffffff;
+        }
+
+        .drop-zone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 145px;
+            min-height: 44px;
+            padding: 4px 12px;
+            border: 2.5px dashed #2563eb;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .drop-zone.filled-correct {
+            border-style: solid;
+            border-color: #15803d;
+            background: #22c55e;
+            color: #ffffff;
+        }
+
+        .drop-zone.filled-wrong {
+            border-style: solid;
+            border-color: #b91c1c;
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .drop-zone.filled-exam {
+            border-style: solid;
+            border-color: #2563eb;
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .match-group-card {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .match-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .match-group-title {
+            color: #1e3a8a;
+            font-size: 1.2em;
+            font-weight: 900;
+        }
+
+        .btn-re-shuffle-group {
+            background: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.98em;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .match-rows-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .match-grid-row {
+            display: grid;
+            grid-template-columns: 1.4fr 86px 1.4fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .m-q-row {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            min-height: 82px;
+            height: 100%;
+        }
+
+        .m-q-top {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 4px;
+            line-height: 2.2;
+        }
+
+        .m-q-ar-red {
+            color: #dc2626;
+            font-size: 13.5px;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 4px;
+        }
+
+        .section-panel.exam-mode .m-q-ar-red {
+            display: none !important;
+        }
+
+        .m-q-row.matched-ok {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+
+        .m-mid-slot {
+            background: #eff6ff;
+            border: 2.5px dashed #2563eb;
+            border-radius: 10px;
+            min-height: 82px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 900;
+            color: #1e3a8a;
+            cursor: pointer;
+        }
+
+        .m-mid-slot.active-slot {
+            background: #dbeafe;
+            border-style: solid;
+            border-color: #1d4ed8;
+        }
+
+        .m-mid-slot.filled-ok {
+            background: #22c55e !important;
+            border-style: solid;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .m-mid-slot.shake-err {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+
+        .m-ans-pill {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 800;
+            min-height: 82px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .m-ans-top {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 6px;
+            line-height: 2.2;
+        }
+
+        .m-ans-pill.selected-pill {
+            background: #fef9c3;
+            border-color: #eab308;
+        }
+
+        .m-ans-pill.wrong-pill {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+
+        .m-ans-pill.used-ok {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+
+        .ans-tag {
+            background: #1e3a8a;
+            color: #facc15;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 900;
+            flex-shrink: 0;
+            align-self: center;
+        }
+
+        .photo-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            direction: ltr;
+        }
+
+        .photo-item-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .photo-item-card.matched-photo {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .photo-item-card.wrong-photo {
+            background: #fee2e2;
+            border-color: #dc2626;
+        }
+
+        .photo-badge-num {
+            background: #1e3a8a;
+            color: #facc15;
+            font-weight: 900;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.95em;
+        }
+
+        .photo-svg-wrap {
+            width: 110px;
+            height: 86px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-drop-label {
+            min-height: 38px;
+            width: 100%;
+            border: 2px dashed #2563eb;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1em;
+            padding: 4px 8px;
+        }
+
+        .photo-item-card.matched-photo .photo-drop-label {
+            background: #16a34a;
+            border-style: solid;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">Team Together 5 - Unit 2: Technology Revision</div>
+    <div class="sub-title">Vocabulary • Grammar • Order • Matching • Complete from List • Word &amp; Photo</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('vocab-sec', this)">1. المفردات (Vocabulary - 20)</button>
+        <button class="nav-tab" onclick="switchTab('grammar-sec', this)">2. القواعد (Grammar - 20)</button>
+        <button class="nav-tab" onclick="switchTab('order-sec', this)">3. الترتيب (Order - 5)</button>
+        <button class="nav-tab" onclick="switchTab('match-sec', this)">4. التوصيل (Matching - 5)</button>
+        <button class="nav-tab" onclick="switchTab('complete-sec', this)">5. إكمال من القائمة (8)</button>
+        <button class="nav-tab" onclick="switchTab('photo-sec', this)">6. الكلمة والصورة (10)</button>
+    </div>
+
+    <div id="vocab-sec" class="section-panel active train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('vocab-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('vocab-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('vocab-sec', 'vocab-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-vocab-list" onclick="toggleSequenceVoice('vocab-sec', 'vocab-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('vocab-sec', 'vocab-list', 'score-vocab-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-vocab-sec" class="score-box"></div>
+        </div>
+        <div id="vocab-list"></div>
+    </div>
+
+    <div id="grammar-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('grammar-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('grammar-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('grammar-sec', 'grammar-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-grammar-list" onclick="toggleSequenceVoice('grammar-sec', 'grammar-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('grammar-sec', 'grammar-list', 'score-grammar-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-grammar-sec" class="score-box"></div>
+        </div>
+        <div id="grammar-list"></div>
+    </div>
+
+    <div id="order-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setOrderMode('train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setOrderMode('exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="autoSolveOrder()">✅ إظهار الحلول</button>
+                <button class="ctrl-btn btn-score" onclick="showOrderExamScore()">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-order-sec" class="score-box"></div>
+        </div>
+        <div id="order-list"></div>
+    </div>
+
+    <div id="match-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setMatchMode('train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setMatchMode('exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="autoSolveMatch()">✅ إظهار الحلول</button>
+                <button class="ctrl-btn btn-score" onclick="calculateMatchScore()">📋 إظهار النتيجة</button>
+            </div>
+            <div id="match-score-box" class="score-box"></div>
+        </div>
+        <div id="match-groups-host"></div>
+    </div>
+
+    <div id="complete-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setCompleteMode('train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setCompleteMode('exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-shuffle-bank" onclick="shuffleCompleteList()">🔀 إعادة اللخبطة</button>
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllCompleteAnswers()">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-score" onclick="showCompleteExamScore()">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-complete-sec" class="score-box"></div>
+        </div>
+        <div class="static-bank-box">
+            <div class="static-bank-title">📌 قائمة الاختيارات: (could / couldn't / had to / didn't have to) — اضغط على العبارة ثم اضغط على الفراغ:</div>
+            <div class="static-bank-list" id="complete-bank-chips"></div>
+        </div>
+        <div id="complete-list"></div>
+    </div>
+
+    <div id="photo-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPhotoMode('train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPhotoMode('exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-shuffle-bank" onclick="shufflePhotoBank()">🔀 إعادة لخبطة الكلمات</button>
+                <button class="ctrl-btn btn-show-hide" onclick="autoSolvePhotos()">✅ إظهار الحلول</button>
+                <button class="ctrl-btn btn-score" onclick="showPhotoExamScore()">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-photo-sec" class="score-box"></div>
+        </div>
+        <div class="static-bank-box">
+            <div class="static-bank-title">📌 اضغط على الكلمة لتقفز إلى الصورة الموافقة (أخضر إذا صحيحة، وتعود إذا خاطئة):</div>
+            <div class="static-bank-list" id="photo-word-bank"></div>
+        </div>
+        <div class="photo-cards-grid" id="photo-cards-host"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arMap = {
+        "a": "ـ", "takes": "تلتقط", "photos": "صوراً", "it": "هي", "is": "تكون",
+        "smaller": "أصغر", "than": "من", "camera": "كاميرا", "speaker": "مكبر_صوت",
+        "printer": "طابعة", "smartphone": "هاتف_ذكي", "we": "نحن", "listened": "استمعنا",
+        "to": "إلى", "the": "الـ", "video": "الفيديو", "with": "بـ", "because": "لأن",
+        "library": "المكتبة", "was": "كانت", "quiet": "هادئة", "mouse": "فأرة",
+        "charger": "شاحن", "earphones": "سماعات_أذن", "press": "اضغط", "button": "زر",
+        "start": "بدء", "screen": "شاشة", "keyboard": "لوحة_مفاتيح", "has": "لها",
+        "big": "كبيرة", "and": "و", "you": "أنت", "can": "يمكنك", "play": "تلعب",
+        "games": "ألعاباً", "on": "عليها", "plug": "قابس", "tablet": "جهاز_لوحي",
+        "use": "استخدم", "type": "لكتابة", "your": "ـك", "name": "اسمك",
+        "very": "جداً", "loud": "عالٍ", "everyone": "الجميع", "hear": "يسمع",
+        "song": "الأغنية", "my": "ـي", "phone": "هاتفي", "battery": "بطارية",
+        "low": "منخفضة", "i": "أنا", "need": "أحتاج", "uploaded": "رفعنا",
+        "our": "ـنا", "class": "الصف", "website": "موقع", "now": "الآن",
+        "watch": "يشاهد", "printed": "طبعت", "typed": "كتبنا", "download": "تحمّل",
+        "worksheet": "ورقة_العمل", "read": "تقرأها", "break": "تكسر",
+        "don't": "لا", "tell": "تخبر", "anyone": "أحداً", "password": "كلمة_المرور",
+        "keeps": "تحفظ", "safe": "آمناً", "message": "رسالة", "heavy": "ثقيلة",
+        "digital": "رقمية", "slow": "بطيئة", "doesn't": "لا_تحتاج", "film": "فيلماً",
+        "see": "ترى", "its": "ـها", "computer": "الحاسوب", "broken": "مكسورة",
+        "picture": "الصورة", "black": "سوداء", "click": "للنقر", "photo": "الصورة",
+        "miss": "الأستاذة", "rania": "رانيا", "story": "قصتنا",
+        "new": "الجديدة", "projects": "مشاريعنا", "firas": "فراس", "sent": "أرسل",
+        "me": "ـي", "text": "نصية", "file": "ملف", "small": "صغير",
+        "carry": "تحمله", "school": "المدرسة", "laptop": "حاسوب_محمول",
+        "save": "احفظ", "internet": "الإنترنت", "find": "لإيجاد", "information": "معلومات",
+        "project": "مشروعنا", "saud": "سعود", "made": "صنع", "short": "قصيراً",
+        "about": "عن", "garden": "الحديقة", "when": "عندما", "five": "خمس_سنوات",
+        "ride": "أقود", "bike": "دراجة", "couldn't": "لم_أستطع", "wasn't": "لم_أكن",
+        "faisal": "فيصل", "swim": "يسبح", "four": "أربع_سنوات", "he": "هو",
+        "good": "جيداً", "could": "استطاع", "raining": "تمطر", "so": "لذلك",
+        "work": "نعمل", "have": "يجب", "had": "كان_علينا", "print": "نطبع",
+        "anything": "أي_شيء", "put": "وضعنا", "didn't": "لم_نضطر", "mustn't": "ممنوع",
+        "old": "القديم", "one": "الجديد", "works": "يعمل", "faster": "أسرع",
+        "more": "أكثر", "fast": "سريعاً", "fastest": "الأسرع", "please": "من_فضلك",
+        "speak": "تحدث", "quietly": "بهدوء", "baby": "الرضيع", "sleeping": "نائم",
+        "rakan": "راكان", "types": "يكتب", "finishes": "ينهي", "first": "أولاً",
+        "every": "كل", "time": "مرة", "quickly": "بسرعة", "yesterday": "أمس",
+        "did": "هل", "six": "ست_سنوات", "mohammed": "محمد", "because": "لأنها",
+        "sultan": "سلطان", "drives": "يقود", "his": "ـه", "brother": "أخيه",
+        "carefully": "بحذر", "bring": "نحضر", "tablets": "أجهزتنا_اللوحية",
+        "teacher": "المعلم", "gave": "أعطانا", "plane": "الطائرة", "travels": "تسافر",
+        "car": "السيارة", "morning": "الصباح", "listened": "استمعت", "without": "بدون",
+        "them": "ـها", "sings": "يغني", "beautiful": "جميل", "better": "أفضل",
+        "last": "الماضي", "week": "الأسبوع", "omar": "عمر", "pressed": "ضغط",
+        "started": "بدأ", "grandma": "الجدة", "young": "صغيرة", "weren't": "لم_تكن",
+        "any": "أي_منها", "finish": "ننهي", "homework": "واجبنا", "before": "قبل",
+        "lots": "الكثير", "clearly": "بوضوح"
+    };
+
+    const vocabData = [
+        { q: "A ________ takes photos. It is smaller than a camera.", fullAr: "________ يلتقط صوراً. إنه أصغر من الكاميرا.", o: ["speaker", "printer", "smartphone"], c: 2, clues: ["photos", "smaller", "camera"], e: "اخترنا (c. smartphone) عشان الدليل takes photos وأصغر من الكاميرا." },
+        { q: "We listened to the video with ________ because the library was quiet.", fullAr: "استمعنا إلى الفيديو بـ ________ لأن المكتبة كانت هادئة.", o: ["a mouse", "a charger", "earphones"], c: 2, clues: ["listened", "video", "quiet"], e: "اخترنا (c. earphones) عشان الدليل listened to the video في مكان هادئ." },
+        { q: "Press the ________ to start the video.", fullAr: "اضغط على ________ لبدء الفيديو.", o: ["screen", "button", "keyboard"], c: 1, clues: ["press", "start", "video"], e: "اخترنا (b. button) لأن الدليل press ... to start." },
+        { q: "A ________ has a big screen and you can play games on it.", fullAr: "________ له شاشة كبيرة ويمكنك لعب الألعاب عليه.", o: ["charger", "plug", "tablet"], c: 2, clues: ["big", "screen", "games"], e: "اخترنا (c. tablet) عشان الدليل big screen و play games." },
+        { q: "Use the ________ to type your name.", fullAr: "استخدم ________ لكتابة اسمك.", o: ["screen", "keyboard", "speaker"], c: 1, clues: ["use", "type", "name"], e: "اخترنا (b. keyboard) عشان الدليل type your name." },
+        { q: "The ________ is very loud. Everyone can hear the song.", fullAr: "________ مرتفع الصوت جداً. يمكن للجميع سماع الأغنية.", o: ["speaker", "plug", "mouse"], c: 0, clues: ["loud", "hear", "song"], e: "اخترنا (a. speaker) عشان الدليل very loud و hear the song." },
+        { q: "My phone battery is low. I need a ________.", fullAr: "بطارية هاتفي منخفضة. أحتاج إلى ________.", o: ["charger", "camera", "mouse"], c: 0, clues: ["battery", "low", "need"], e: "اخترنا (a. charger) عشان الدليل phone battery is low." },
+        { q: "We ________ our video to the class website. Now everyone can watch it.", fullAr: "________ الفيديو الخاص بنا إلى موقع الصف. الآن يمكن للجميع مشاهدته.", o: ["printed", "typed", "uploaded"], c: 2, clues: ["video", "class", "website", "watch"], e: "اخترنا (c. uploaded) عشان رفع الفيديو على موقع الصف ليراه الجميع." },
+        { q: "You can ________ the worksheet and read it on your tablet.", fullAr: "يمكنك ________ ورقة العمل وقراءتها على جهازك اللوحي.", o: ["download", "break", "press"], c: 0, clues: ["worksheet", "read", "tablet"], e: "اخترنا (a. download) عشان تنزيل ورقة العمل وقراءتها على الجهاز اللوحي." },
+        { q: "Don't tell anyone your ________. It keeps your tablet safe.", fullAr: "لا تخبر أحداً بـ ________. إنها تحفظ جهازك اللوحي آمناً.", o: ["message", "password", "screen"], c: 1, clues: ["tell", "anyone", "keeps", "safe"], e: "اخترنا (b. password) لأن كلمة المرور تحفظ الجهاز آمناً." },
+        { q: "A ________ camera doesn't need film. You can see the photos on its screen.", fullAr: "كاميرا ________ لا تحتاج إلى فيلم. يمكنك رؤية الصور على شاشتها.", o: ["heavy", "digital", "slow"], c: 1, clues: ["camera", "doesn't", "need", "film"], e: "اخترنا (b. digital) لأن الكاميرا الرقمية لا تحتاج إلى فيلم." },
+        { q: "The computer ________ is broken. The picture is black.", fullAr: "________ الحاسوب مكسورة. الصورة سوداء.", o: ["screen", "printer", "mouse"], c: 0, clues: ["computer", "broken", "picture", "black"], e: "اخترنا (a. screen) لأن الصورة تظهر على الشاشة." },
+        { q: "Use the ________ to click on the photo.", fullAr: "استخدم ________ للنقر على الصورة.", o: ["mouse", "speaker", "button"], c: 0, clues: ["click", "photo"], e: "اخترنا (a. mouse) لأن الفأرة تُستخدم للنقر." },
+        { q: "Miss Rania printed our story with the new ________.", fullAr: "طبعت الأستاذة رانيا قصتنا باستخدام ________ الجديدة.", o: ["tablet", "printer", "camera"], c: 1, clues: ["printed", "story"], e: "اخترنا (b. printer) لأن الطباعة تتم بالطابعة." },
+        { q: "Our class ________ has photos and videos of our projects.", fullAr: "________ صفنا يحتوي على صور وفيديوهات لمشاريعنا.", o: ["earphones", "website", "screen"], c: 1, clues: ["class", "photos", "videos", "projects"], e: "اخترنا (b. website) لأن موقع الصف يعرض الصور والفيديوهات." },
+        { q: "Firas sent me a text ________ on my phone.", fullAr: "أرسل لي فراس ________ نصية على هاتفي.", o: ["file", "button", "message"], c: 2, clues: ["sent", "text", "phone"], e: "اخترنا (c. message) لأن الدليل text ... on my phone." },
+        { q: "A ________ is a small computer you can carry to school.", fullAr: "________ هو حاسوب صغير يمكنك حمله إلى المدرسة.", o: ["speaker", "printer", "laptop"], c: 2, clues: ["small", "computer", "carry", "school"], e: "اخترنا (c. laptop) لأنه حاسوب محمول صغير يُحمل للمدرسة." },
+        { q: "Save your story in a ________ on the computer.", fullAr: "احفظ قصتك في ________ على الحاسوب.", o: ["file", "plug", "button"], c: 0, clues: ["save", "story", "computer"], e: "اخترنا (a. file) لأن العمل يُحفظ داخل ملف." },
+        { q: "We use the ________ to find information for our project.", fullAr: "نستخدم ________ لإيجاد معلومات لمشروعنا.", o: ["internet", "earphones", "speaker"], c: 0, clues: ["find", "information", "project"], e: "اخترنا (a. internet) للبحث وإيجاد المعلومات." },
+        { q: "Saud made a short ________ about the school garden.", fullAr: "صنع سعود ________ قصيراً عن حديقة المدرسة.", o: ["password", "screen", "video"], c: 2, clues: ["made", "short", "school", "garden"], e: "اخترنا (c. video) لأنه يُصنع عن حديقة المدرسة." }
+    ];
+
+    const grammarData = [
+        { q: "When I was five, I ________ ride a bike. Now I can.", fullAr: "عندما كنت في الخامسة، ________ أقود دراجة. الآن أستطيع.", o: ["can't", "couldn't", "wasn't"], c: 1, clues: ["when", "was", "five", "now", "can"], e: "اخترنا (b. couldn't) لأن الحديث عن عدم القدرة في الماضي مع المصدر ride." },
+        { q: "Faisal ________ swim when he was four. He was very good!", fullAr: "فيصل ________ يسبح عندما كان في الرابعة. كان جيداً جداً!", o: ["is", "could", "can"], c: 1, clues: ["swim", "when", "was", "four"], e: "اخترنا (b. could) للقدرة في الماضي مع المصدر swim." },
+        { q: "It was raining, so we ________ work in the library.", fullAr: "كانت تمطر، لذلك ________ نعمل في المكتبة.", o: ["have to", "has to", "had to"], c: 2, clues: ["was", "raining", "so"], e: "اخترنا (c. had to) للإلزام في الماضي بعد الدليل was raining." },
+        { q: "We ________ print anything. We put the video on the website.", fullAr: "نحن ________ نطبع أي شيء. وضعنا الفيديو على الموقع.", o: ["don't have to", "mustn't", "didn't have to"], c: 2, clues: ["print", "anything", "put", "video"], e: "اخترنا (c. didn't have to) لعدم الحاجة للطباعة في الماضي." },
+        { q: "My old tablet was slow. My new one works ________.", fullAr: "جهازي اللوحي القديم كان بطيئاً. الجديد يعمل ________.", o: ["more fast", "faster", "fastest than"], c: 1, clues: ["slow", "new", "one", "works"], e: "اخترنا (b. faster) لأن ظرف المقارنة من fast هو faster." },
+        { q: "Please speak ________ than Omar. The baby is sleeping.", fullAr: "من فضلك تحدث ________ من عمر. الرضيع نائم.", o: ["quietlier", "more quietly", "quiet"], c: 1, clues: ["speak", "than", "sleeping"], e: "اخترنا (b. more quietly) للمقارنة بالظرف الطويل مع than." },
+        { q: "Rakan types ________ than me. He finishes first every time.", fullAr: "راكان يكتب ________ مني. ينهي أولاً في كل مرة.", o: ["quick", "quicklier", "more quickly"], c: 2, clues: ["types", "than", "finishes", "first"], e: "اخترنا (c. more quickly) لصياغة مقارنة الظرف quickly مع than." },
+        { q: "Yesterday we ________ a video about the school garden.", fullAr: "أمس ________ فيديو عن حديقة المدرسة.", o: ["make", "made", "makes"], c: 1, clues: ["yesterday", "video"], e: "اخترنا (b. made) لأن الكلمة الدالة Yesterday ماضٍ بسيط." },
+        { q: "________ you use a computer when you were six?", fullAr: "________ تستخدم حاسوباً عندما كنت في السادسة؟", o: ["Do", "Can", "Could"], c: 2, clues: ["use", "computer", "when", "were", "six"], e: "اخترنا (c. Could) للسؤال عن القدرة في الماضي." },
+        { q: "Mohammed ________ to carry the laptop because it was heavy.", fullAr: "محمد ________ أن يحمل الحاسوب المحمول لأنه كان ثقيلاً.", o: ["had", "has", "have"], c: 0, clues: ["carry", "because", "was", "heavy"], e: "اخترنا (a. had) لأن الجملة في الماضي (was heavy) قبل to carry." },
+        { q: "The library was quiet, so we ________ use the speaker.", fullAr: "كانت المكتبة هادئة، لذلك ________ نستخدم مكبر الصوت.", o: ["could", "can't", "couldn't"], c: 2, clues: ["quiet", "so", "use", "speaker"], e: "اخترنا (c. couldn't) لأن المكتبة هادئة فلم يكن بالإمكان استخدام مكبر الصوت." },
+        { q: "Sultan drives ________ than his brother. He is very careful.", fullAr: "سلطان يقود ________ من أخيه. إنه حذر جداً.", o: ["careful", "more carefully", "carefulier"], c: 1, clues: ["drives", "than", "careful"], e: "اخترنا (b. more carefully) لمقارنة القيادة مع than." },
+        { q: "We ________ bring our tablets yesterday. The teacher gave us laptops.", fullAr: "نحن ________ نحضر أجهزتنا اللوحية أمس. أعطانا المعلم حواسيب محمولة.", o: ["didn't have to", "mustn't", "don't have to"], c: 0, clues: ["bring", "tablets", "yesterday", "gave"], e: "اخترنا (a. didn't have to) لعدم الحاجة لإحضار الأجهزة اللوحية أمس." },
+        { q: "A plane travels ________ than a car.", fullAr: "الطائرة تسافر ________ من السيارة.", o: ["fastest", "faster", "more fast"], c: 1, clues: ["plane", "travels", "than", "car"], e: "اخترنا (b. faster) لأن المقارنة مع than لصفة/ظرف fast هي faster." },
+        { q: "I ________ find my earphones this morning, so I listened without them.", fullAr: "أنا ________ أجد سماعاتي هذا الصباح، لذلك استمعت بدونها.", o: ["couldn't", "can't", "could"], c: 0, clues: ["find", "earphones", "morning", "without"], e: "اخترنا (a. couldn't) لأنه لم يستطع إيجادها في الصباح." },
+        { q: "Firas sings ________ than Saud. His voice is beautiful.", fullAr: "فراس يغني ________ من سعود. صوته جميل.", o: ["better", "best", "gooder"], c: 0, clues: ["sings", "than", "voice"], e: "اخترنا (a. better) لأن مقارنة well / good مع than هي better." },
+        { q: "Last week, Omar ________ a button and started the video.", fullAr: "الأسبوع الماضي، عمر ________ زراً وشغّل الفيديو.", o: ["presses", "press", "pressed"], c: 2, clues: ["last", "week", "started"], e: "اخترنا (c. pressed) لأن الدليل Last week ماضٍ بسيط." },
+        { q: "Grandma ________ use a smartphone when she was young. There weren't any!", fullAr: "الجدة ________ تستخدم هاتفاً ذكياً عندما كانت صغيرة. لم يكن هناك أي منها!", o: ["couldn't", "can't", "doesn't"], c: 0, clues: ["when", "was", "young", "weren't"], e: "اخترنا (a. couldn't) لعدم توفر الهواتف الذكية في الماضي." },
+        { q: "We ________ finish our homework before the film started. We had lots of time.", fullAr: "نحن ________ ننهي واجبنا قبل بدء الفيلم. كان لدينا الكثير من الوقت.", o: ["didn't have to", "must", "had to"], c: 0, clues: ["before", "film", "started", "lots", "of", "time"], e: "اخترنا (a. didn't have to) لوجود وقت كافٍ فلم يكن هناك اضطرار." },
+        { q: "My new phone takes photos ________ than my old one.", fullAr: "هاتفي الجديد يلتقط صوراً ________ من القديم.", o: ["clear", "clearlier", "more clearly"], c: 2, clues: ["takes", "photos", "than", "old"], e: "اخترنا (c. more clearly) لمقارنة الظرف clearly مع than." }
+    ];
+
+    const orderData = [
+        {
+            num: 1,
+            words: ["raining", "because", "library", "we", "in", "it", "worked", "the", "was"],
+            answer: ["We", "worked", "in", "the", "library", "because", "it", "was", "raining"],
+            fullAr: "عملنا في المكتبة لأن الجو كان ممطراً.",
+            e: "الترتيب الصحيح: We worked in the library because it was raining."
+        },
+        {
+            num: 2,
+            words: ["couldn't", "speaker", "we", "library", "the", "use", "in", "the"],
+            answer: ["We", "couldn't", "use", "the", "speaker", "in", "the", "library"],
+            fullAr: "لم نتمكن من استخدام مكبر الصوت في المكتبة.",
+            e: "الترتيب الصحيح: We couldn't use the speaker in the library."
+        },
+        {
+            num: 3,
+            words: ["faster", "my", "than", "new", "old", "tablet", "my", "is", "one"],
+            answer: ["My", "new", "tablet", "is", "faster", "than", "my", "old", "one"],
+            fullAr: "جهازي اللوحي الجديد أسرع من جهازي القديم.",
+            e: "الترتيب الصحيح: My new tablet is faster than my old one."
+        },
+        {
+            num: 4,
+            words: ["have", "didn't", "to", "we", "print", "anything"],
+            answer: ["We", "didn't", "have", "to", "print", "anything"],
+            fullAr: "لم نكن مضطرين لطباعة أي شيء.",
+            e: "الترتيب الصحيح: We didn't have to print anything."
+        },
+        {
+            num: 5,
+            words: ["the", "uploaded", "video", "website", "we", "to", "our", "class"],
+            answer: ["We", "uploaded", "the", "video", "to", "our", "class", "website"],
+            fullAr: "رفعنا الفيديو إلى موقع صفنا.",
+            e: "الترتيب الصحيح: We uploaded the video to our class website."
+        }
+    ];
+
+    const matchGroupData = {
+        title: "D. Match the sentence halves (5 Questions: A–E)",
+        pairs: [
+            { num: 1, q: "It was raining, so we had to", qAr: "كانت تمطر، لذلك اضطررنا إلى", ansLetter: "A", ansText: "work in the library.", ansAr: "العمل في المكتبة." },
+            { num: 2, q: "We couldn't use the speaker, so we listened", qAr: "لم نتمكن من استخدام مكبر الصوت، لذلك استمعنا", ansLetter: "B", ansText: "with earphones.", ansAr: "بسماعات الأذن." },
+            { num: 3, q: "Faisal took", qAr: "التقط فيصل", ansLetter: "C", ansText: "three photos of the plants.", ansAr: "ثلاث صور للنباتات." },
+            { num: 4, q: "Omar pressed a button", qAr: "ضغط عمر على زر", ansLetter: "D", ansText: "to start the video.", ansAr: "لبدء الفيديو." },
+            { num: 5, q: "At the end, we uploaded", qAr: "في النهاية، رفعنا", ansLetter: "E", ansText: "the video to the class website.", ansAr: "الفيديو إلى موقع الصف." }
+        ]
+    };
+
+    const completeListBank = ["could", "couldn't", "had to", "didn't have to"];
+    const completeQuestions = [
+        { q: "The library was quiet, so we ________ use the speaker.", fullAr: "كانت المكتبة هادئة، لذلك ________ نستخدم مكبر الصوت.", ans: "couldn't", clues: ["quiet", "so", "speaker"], e: "الإجابة الصحيحة من القائمة: couldn't." },
+        { q: "It was raining, so we ________ work inside.", fullAr: "كانت تمطر، لذلك ________ نعمل بالداخل.", ans: "had to", clues: ["raining", "so", "inside"], e: "الإجابة الصحيحة من القائمة: had to." },
+        { q: "The smartphone was easy to carry, so we ________ take the big camera.", fullAr: "كان الهاتف الذكي سهل الحمل، لذلك ________ نأخذ الكاميرا الكبيرة.", ans: "didn't have to", clues: ["easy", "carry", "big", "camera"], e: "الإجابة الصحيحة من القائمة: didn't have to." },
+        { q: "When Rakan was six, he ________ read English words.", fullAr: "عندما كان راكان في السادسة، ________ يقرأ كلمات إنجليزية.", ans: "could", clues: ["when", "was", "six", "read"], e: "الإجابة الصحيحة من القائمة: could." },
+        { q: "Mohammed ________ find the button, so his friend helped him.", fullAr: "محمد ________ يجد الزر، لذلك ساعده صديقه.", ans: "couldn't", clues: ["find", "button", "helped"], e: "الإجابة الصحيحة من القائمة: couldn't." },
+        { q: "We finished early, so we ________ hurry.", fullAr: "أنهينا مبكراً، لذلك ________ نسرع.", ans: "didn't have to", clues: ["finished", "early", "hurry"], e: "الإجابة الصحيحة من القائمة: didn't have to." },
+        { q: "Sultan ________ use a computer when he was three. He was too young.", fullAr: "سلطان ________ يستخدم حاسوباً عندما كان في الثالثة. كان صغيراً جداً.", ans: "couldn't", clues: ["when", "was", "three", "young"], e: "الإجابة الصحيحة من القائمة: couldn't." },
+        { q: "The lesson was difficult, so we ________ listen very carefully.", fullAr: "كان الدرس صعباً، لذلك ________ نستمع بانتباه شديد.", ans: "had to", clues: ["difficult", "listen", "carefully"], e: "الإجابة الصحيحة من القائمة: had to." }
+    ];
+
+    const photoItems = [
+        { num: 1, word: "printer", ar: "طابعة" },
+        { num: 2, word: "earphones", ar: "سماعات أذن" },
+        { num: 3, word: "digital camera", ar: "كاميرا رقمية" },
+        { num: 4, word: "smartphone", ar: "هاتف ذكي" },
+        { num: 5, word: "speaker", ar: "مكبر صوت" },
+        { num: 6, word: "laptop", ar: "حاسوب محمول" },
+        { num: 7, word: "tablet", ar: "جهاز لوحي" },
+        { num: 8, word: "e-reader", ar: "قارئ إلكتروني" },
+        { num: 9, word: "keyboard", ar: "لوحة مفاتيح" },
+        { num: 10, word: "screen", ar: "شاشة" }
+    ];
+
+    function getPhotoSvg(num) {
+        const svgs = {
+            1: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="20" y="28" width="60" height="32" rx="6" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/><rect x="30" y="10" width="40" height="18" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2.5"/><rect x="28" y="50" width="44" height="18" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.5"/></svg>`,
+            2: `<svg viewBox="0 0 100 80" width="95" height="75"><path d="M22 45 A28 28 0 0 1 78 45" fill="none" stroke="#1e3a8a" stroke-width="5"/><rect x="14" y="42" width="14" height="22" rx="5" fill="#0ea5e9"/><rect x="72" y="42" width="14" height="22" rx="5" fill="#0ea5e9"/></svg>`,
+            3: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="16" y="22" width="68" height="42" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="50" cy="43" r="14" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/><rect x="34" y="14" width="20" height="8" rx="2" fill="#facc15"/></svg>`,
+            4: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="30" y="8" width="40" height="64" rx="7" fill="#0f172a" stroke="#334155" stroke-width="3"/><rect x="35" y="15" width="30" height="44" fill="#60a5fa"/><circle cx="50" cy="65" r="3" fill="#ffffff"/></svg>`,
+            5: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="26" y="10" width="48" height="60" rx="8" fill="#1e3a8a"/><circle cx="50" cy="28" r="8" fill="#94a3b8"/><circle cx="50" cy="52" r="14" fill="#475569" stroke="#facc15" stroke-width="2.5"/></svg>`,
+            6: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="22" y="16" width="56" height="36" rx="4" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/><rect x="27" y="21" width="46" height="26" fill="#93c5fd"/><polygon points="12,56 88,56 96,66 4,66" fill="#cbd5e1"/></svg>`,
+            7: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="18" y="14" width="64" height="52" rx="6" fill="#1e293b" stroke="#2563eb" stroke-width="3"/><rect x="24" y="20" width="52" height="40" fill="#bae6fd"/></svg>`,
+            8: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="24" y="10" width="52" height="60" rx="5" fill="#f1f5f9" stroke="#1e3a8a" stroke-width="3"/><line x1="32" y1="24" x2="68" y2="24" stroke="#475569" stroke-width="3"/><line x1="32" y1="36" x2="68" y2="36" stroke="#475569" stroke-width="3"/><line x1="32" y1="48" x2="58" y2="48" stroke="#475569" stroke-width="3"/></svg>`,
+            9: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="12" y="24" width="76" height="34" rx="5" fill="#334155" stroke="#0f172a" stroke-width="3"/><rect x="18" y="30" width="10" height="8" fill="#f8fafc"/><rect x="32" y="30" width="10" height="8" fill="#f8fafc"/><rect x="46" y="30" width="10" height="8" fill="#f8fafc"/><rect x="60" y="30" width="10" height="8" fill="#f8fafc"/><rect x="74" y="30" width="8" height="8" fill="#f8fafc"/><rect x="26" y="44" width="48" height="8" fill="#facc15"/></svg>`,
+            10: `<svg viewBox="0 0 100 80" width="95" height="75"><rect x="16" y="12" width="68" height="44" rx="5" fill="#0f172a" stroke="#0284c7" stroke-width="3"/><rect x="22" y="18" width="56" height="32" fill="#7dd3fc"/><rect x="44" y="56" width="12" height="10" fill="#64748b"/><rect x="32" y="66" width="36" height="5" rx="2" fill="#334155"/></svg>`
+        };
+        return svgs[num] || "";
+    }
+
+    let voicePlayState = "idle";
+    let pausedVoiceCheckpoint = null;
+    let selectedRightPill = null;
+    let activeSlotEl = null;
+    let selectedCompleteChip = null;
+    let selectedPhotoChip = null;
+
+    function speak(text, onDone = null) {
+        try {
+            if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+                if (onDone) onDone();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const clean = (text || "").replace(/[^a-zA-Z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+            if (!clean) {
+                if (onDone) onDone();
+                return;
+            }
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "en-US";
+            u.rate = 0.88;
+            u.onend = function () { if (onDone) onDone(); };
+            u.onerror = function () { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (err) {
+            if (onDone) onDone();
+        }
+    }
+
+    function updateVoiceButtonUI(listId, state) {
+        const btn = document.getElementById(`play-btn-${listId}`);
+        if (!btn) return;
+        btn.classList.remove("is-playing", "is-paused");
+        if (state === "playing") {
+            btn.classList.add("is-playing");
+            btn.textContent = "⏸ إيقاف مؤقت";
+        } else if (state === "paused") {
+            btn.classList.add("is-paused");
+            btn.textContent = "▶ استئناف من حيث توقف";
+        } else {
+            btn.textContent = "🔊 تشغيل جميع الأسئلة صوت";
+        }
+    }
+
+    function resetVoiceCompletely(clearCheckpoint = true) {
+        const prevList = pausedVoiceCheckpoint ? pausedVoiceCheckpoint.listId : null;
+        voicePlayState = "idle";
+        if (clearCheckpoint) pausedVoiceCheckpoint = null;
+        try {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        document.querySelectorAll(".btn-play-voice").forEach(btn => {
+            btn.classList.remove("is-playing", "is-paused");
+            btn.textContent = "🔊 تشغيل جميع الأسئلة صوت";
+        });
+        if (!clearCheckpoint && prevList) updateVoiceButtonUI(prevList, "paused");
+    }
+
+    function renderWordUnit(token, isClue = false) {
+        const clean = token.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+        const ar = arMap[clean] || "";
+        const clueCls = isClue ? " clue-word" : "";
+        return `<span class="word-unit${clueCls}" onclick="onWordTap(event, this, '${clean}')"><span class="ar">${ar.replace(/_/g, " ")}</span><span class="en">${token}</span></span>`;
+    }
+
+    function renderSentenceWithClues(sentence, clues = []) {
+        const clueSet = new Set(clues.map(c => c.toLowerCase()));
+        return sentence.split(/\s+/).filter(Boolean).map(tok => {
+            if (tok.includes("____")) {
+                return `<span class="word-unit is-blank-unit"><span class="ar">&nbsp;</span><span class="en">________</span></span>`;
+            }
+            const clean = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            return renderWordUnit(tok, clueSet.has(clean));
+        }).join(" ");
+    }
+
+    window.onWordTap = function (ev, el, word) {
+        ev.stopPropagation();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(word);
+        setTimeout(() => el.classList.remove("speaking"), 1200);
+    };
+
+    function renderMCList(containerId, items, mode = "train") {
+        const host = document.getElementById(containerId);
+        if (!host) return;
+        host.innerHTML = "";
+        const letters = ["a", "b", "c"];
+        const list = mode === "exam" ? [...items].sort(() => Math.random() - 0.5) : [...items];
+
+        list.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "q-card";
+            card.dataset.correctAns = item.o[item.c];
+
+            const opts = mode === "exam"
+                ? item.o.map((val, i) => ({ val, isRight: i === item.c })).sort(() => Math.random() - 0.5)
+                : item.o.map((val, i) => ({ val, isRight: i === item.c }));
+
+            const optsHtml = opts.map((op, i) => {
+                const words = op.val.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ");
+                return `<div class="opt-box" data-right="${op.isRight}" data-val="${op.val}" onclick="chooseOption(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${words}</div></div>`;
+            }).join("");
+
+            const fullArHtml = item.fullAr ? `<div class="full-ar-second-line">${item.fullAr}</div>` : "";
+
+            card.innerHTML = `
+                <div class="q-header-flex">
+                    <div class="q-line">
+                        <span class="q-num">${idx + 1}.</span>
+                        ${renderSentenceWithClues(item.q, item.clues || [])}
+                    </div>
+                    ${fullArHtml}
+                </div>
+                <div class="opts-grid">${optsHtml}</div>
+                <button class="explain-btn" onclick="toggleSingleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+                <div class="explain-box">${item.e}</div>
+            `;
+            host.appendChild(card);
+        });
+    }
+
+    window.chooseOption = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        if (!card) return;
+        const panel = card.closest(".section-panel");
+        const isExam = panel && panel.classList.contains("exam-mode");
+
+        if (isExam) {
+            card.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected-exam"));
+            optBox.classList.add("selected-exam");
+            return;
+        }
+
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+
+        card.querySelectorAll(".opt-box").forEach(box => {
+            if (box.dataset.right === "true") box.classList.add("correct");
+        });
+        if (optBox.dataset.right !== "true") optBox.classList.add("wrong");
+    };
+
+    window.showExamScore = function (panelId, listId, scoreBoxId) {
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        let score = 0;
+        cards.forEach(card => {
+            const chosen = card.querySelector(".opt-box.selected-exam");
+            if (chosen && chosen.dataset.right === "true") {
+                score++;
+                chosen.classList.add("correct");
+            } else if (chosen) {
+                chosen.classList.add("wrong");
+                const rightOpt = card.querySelector('.opt-box[data-right="true"]');
+                if (rightOpt) rightOpt.classList.add("correct");
+            }
+        });
+        const box = document.getElementById(scoreBoxId);
+        if (box) {
+            box.style.display = "block";
+            box.textContent = `النتيجة النهائية: ${score} / ${cards.length}`;
+        }
+    };
+
+    window.toggleSingleExplain = function (btn) {
+        btn.closest(".q-card").classList.toggle("revealed");
+    };
+
+    window.toggleAllAnswers = function (panelId, listId) {
+        resetVoiceCompletely(true);
+        const panel = document.getElementById(panelId);
+        const cards = document.querySelectorAll(`#${listId} .q-card`);
+        const shouldShow = panel.dataset.allShown !== "true";
+        panel.dataset.allShown = shouldShow ? "true" : "false";
+
+        cards.forEach(card => {
+            card.querySelectorAll(".opt-box").forEach(box => {
+                box.classList.remove("correct", "wrong", "selected-exam");
+                if (shouldShow && box.dataset.right === "true") box.classList.add("correct");
+            });
+            card.classList.toggle("answered", shouldShow);
+            card.classList.toggle("revealed", shouldShow);
+        });
+    };
+
+    const panelMcqMap = {
+        "vocab-sec": { listId: "vocab-list", scoreId: "score-vocab-sec", items: vocabData },
+        "grammar-sec": { listId: "grammar-list", scoreId: "score-grammar-sec", items: grammarData }
+    };
+
+    window.setPanelMode = function (panelId, mode, btn) {
+        resetVoiceCompletely(true);
+        const panel = document.getElementById(panelId);
+        const info = panelMcqMap[panelId];
+        panel.classList.toggle("exam-mode", mode === "exam");
+        panel.classList.toggle("train-mode", mode !== "exam");
+        panel.dataset.allShown = "false";
+        document.getElementById(info.scoreId).style.display = "none";
+        panel.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderMCList(info.listId, info.items, mode);
+    };
+
+    function renderOrderSection(mode = "train") {
+        const host = document.getElementById("order-list");
+        if (!host) return;
+        host.innerHTML = "";
+        const items = mode === "exam" ? [...orderData].sort(() => Math.random() - 0.5) : [...orderData];
+
+        items.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "q-card";
+            card.dataset.answer = JSON.stringify(item.answer);
+
+            const scrambled = [...item.words].sort(() => Math.random() - 0.5);
+            const chipsHtml = scrambled.map(w => {
+                const ar = (arMap[w.toLowerCase()] || "").replace(/_/g, " ");
+                return `<button class="bank-chip order-src-chip" data-word="${w}" onclick="onOrderChipJump(this)"><span>${w}</span><span class="chip-ar">${ar}</span></button>`;
+            }).join("");
+
+            const slotsHtml = item.answer.map((ansWord, sIdx) =>
+                `<span class="order-slot-box" data-idx="${sIdx}" data-expected="${ansWord}" onclick="onOrderSlotReset(this)">—</span>`
+            ).join("");
+
+            card.innerHTML = `
+                <div class="q-header-flex">
+                    <div class="q-line"><span class="q-num">${idx + 1}.</span><span>Put the words in the correct order:</span></div>
+                    <div class="full-ar-second-line">${item.fullAr}</div>
+                </div>
+                <div class="static-bank-list" style="margin-top:12px;">${chipsHtml}</div>
+                <div class="order-slots-row">${slotsHtml}</div>
+                <button class="explain-btn" onclick="toggleSingleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+                <div class="explain-box">${item.e}</div>
+            `;
+            host.appendChild(card);
+        });
+    }
+
+    window.onOrderChipJump = function (chipEl) {
+        if (chipEl.style.visibility === "hidden") return;
+        const card = chipEl.closest(".q-card");
+        const isExam = document.getElementById("order-sec").classList.contains("exam-mode");
+        const slots = Array.from(card.querySelectorAll(".order-slot-box"));
+        const nextSlot = slots.find(s => !s.dataset.placedWord);
+        if (!nextSlot) return;
+
+        const word = chipEl.dataset.word;
+        speak(word);
+        nextSlot.textContent = word;
+        nextSlot.dataset.placedWord = word;
+        nextSlot.dataset.chipWord = word;
+        chipEl.style.visibility = "hidden";
+
+        if (!isExam) {
+            const expected = nextSlot.dataset.expected;
+            if (word.toLowerCase() === expected.toLowerCase()) {
+                nextSlot.classList.remove("err-slot");
+                nextSlot.classList.add("ok-slot");
+            } else {
+                nextSlot.classList.remove("ok-slot");
+                nextSlot.classList.add("err-slot");
+                setTimeout(() => {
+                    nextSlot.textContent = "—";
+                    delete nextSlot.dataset.placedWord;
+                    delete nextSlot.dataset.chipWord;
+                    nextSlot.classList.remove("err-slot");
+                    chipEl.style.visibility = "visible";
+                }, 600);
+            }
+        }
+    };
+
+    window.onOrderSlotReset = function (slotEl) {
+        if (!slotEl.dataset.placedWord || slotEl.classList.contains("ok-slot")) return;
+        const card = slotEl.closest(".q-card");
+        const w = slotEl.dataset.chipWord;
+        const chip = Array.from(card.querySelectorAll(".order-src-chip")).find(c => c.dataset.word === w && c.style.visibility === "hidden");
+        if (chip) chip.style.visibility = "visible";
+        slotEl.textContent = "—";
+        delete slotEl.dataset.placedWord;
+        delete slotEl.dataset.chipWord;
+        slotEl.classList.remove("err-slot", "ok-slot");
+    };
+
+    window.autoSolveOrder = function () {
+        document.querySelectorAll("#order-list .q-card").forEach(card => {
+            const slots = Array.from(card.querySelectorAll(".order-slot-box"));
+            slots.forEach(s => {
+                s.textContent = s.dataset.expected;
+                s.dataset.placedWord = s.dataset.expected;
+                s.classList.remove("err-slot");
+                s.classList.add("ok-slot");
+            });
+            card.querySelectorAll(".order-src-chip").forEach(c => c.style.visibility = "hidden");
+            card.classList.add("revealed");
+        });
+    };
+
+    window.showOrderExamScore = function () {
+        let total = 0;
+        let ok = 0;
+        document.querySelectorAll("#order-list .q-card").forEach(card => {
+            total++;
+            const slots = Array.from(card.querySelectorAll(".order-slot-box"));
+            const allMatch = slots.every(s => (s.dataset.placedWord || "").toLowerCase() === s.dataset.expected.toLowerCase());
+            slots.forEach(s => {
+                const match = (s.dataset.placedWord || "").toLowerCase() === s.dataset.expected.toLowerCase();
+                s.classList.toggle("ok-slot", match);
+                s.classList.toggle("err-slot", !match);
+                if (!match) s.textContent = s.dataset.expected;
+            });
+            if (allMatch) ok++;
+        });
+        const box = document.getElementById("score-order-sec");
+        box.style.display = "block";
+        box.textContent = `النتيجة النهائية في الترتيب: ${ok} / ${total}`;
+    };
+
+    window.setOrderMode = function (mode, btn) {
+        const sec = document.getElementById("order-sec");
+        sec.classList.toggle("exam-mode", mode === "exam");
+        sec.classList.toggle("train-mode", mode !== "exam");
+        document.getElementById("score-order-sec").style.display = "none";
+        sec.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderOrderSection(mode);
+    };
+
+    function renderAlignedMatchRows(rowsContainer) {
+        rowsContainer.innerHTML = "";
+        const shuffledAnswers = [...matchGroupData.pairs].sort(() => Math.random() - 0.5);
+        const displayLetters = ["A", "B", "C", "D", "E"];
+
+        matchGroupData.pairs.forEach((p, i) => {
+            const ansItem = shuffledAnswers[i];
+            const displayLetter = displayLetters[i] || ansItem.ansLetter;
+            const rowId = `mboard-main-q-${p.num}`;
+
+            const gridRow = document.createElement("div");
+            gridRow.className = "match-grid-row";
+
+            const qRow = document.createElement("div");
+            qRow.className = "m-q-row";
+            qRow.dataset.expected = p.ansLetter;
+            qRow.id = rowId;
+            const qWordsHtml = p.q.split(/\s+/).filter(Boolean).map(tok => renderWordUnit(tok, false)).join(" ");
+            qRow.innerHTML = `
+                <div class="m-q-top"><span class="q-num">${p.num}.</span><span>${qWordsHtml}</span></div>
+                <div class="m-q-ar-red">${p.qAr}</div>
+            `;
+
+            const slot = document.createElement("div");
+            slot.className = "m-mid-slot";
+            slot.dataset.expected = p.ansLetter;
+            slot.dataset.qRowId = rowId;
+            slot.textContent = "—";
+            slot.onclick = function () {
+                onMidSlotClick(slot, qRow);
+            };
+
+            const pill = document.createElement("div");
+            pill.className = "m-ans-pill";
+            pill.dataset.trueCode = ansItem.ansLetter;
+            pill.dataset.displayLetter = displayLetter;
+            pill.dataset.text = ansItem.ansText;
+            const ansWordsHtml = ansItem.ansText.split(/\s+/).filter(Boolean).map(tok => renderWordUnit(tok, false)).join(" ");
+            pill.innerHTML = `
+                <div class="m-ans-top"><span class="ans-tag">${displayLetter}</span><span>${ansWordsHtml}</span></div>
+                <div class="m-q-ar-red">${ansItem.ansAr}</div>
+            `;
+            pill.onclick = function (ev) {
+                if (ev.target.closest(".word-unit")) return;
+                onRightPillClick(pill);
+            };
+
+            gridRow.appendChild(qRow);
+            gridRow.appendChild(slot);
+            gridRow.appendChild(pill);
+            rowsContainer.appendChild(gridRow);
+        });
+    }
+
+    function renderMatchSection() {
+        const host = document.getElementById("match-groups-host");
+        if (!host) return;
+        host.innerHTML = "";
+        selectedRightPill = null;
+        activeSlotEl = null;
+
+        const box = document.createElement("div");
+        box.className = "match-group-card";
+        box.innerHTML = `
+            <div class="match-group-header">
+                <span class="match-group-title">${matchGroupData.title}</span>
+                <button class="btn-re-shuffle-group" onclick="shuffleMatchAnswersOnly()">🔀 إعادة لخبطة الإجابات (A – E)</button>
+            </div>
+            <div class="match-rows-container" id="mboard-main"></div>
+        `;
+        host.appendChild(box);
+        renderAlignedMatchRows(document.getElementById("mboard-main"));
+    }
+
+    window.shuffleMatchAnswersOnly = function () {
+        selectedRightPill = null;
+        activeSlotEl = null;
+        renderAlignedMatchRows(document.getElementById("mboard-main"));
+    };
+
+    function tryMatchAssignment(slotEl, qRowEl, pillEl) {
+        if (!slotEl || !qRowEl || !pillEl || slotEl.classList.contains("filled-ok")) return;
+        const expectedCode = slotEl.dataset.expected;
+        const chosenTrueCode = pillEl.dataset.trueCode;
+        const shownLetter = pillEl.dataset.displayLetter;
+        const isExam = document.getElementById("match-sec").classList.contains("exam-mode");
+
+        slotEl.textContent = shownLetter;
+
+        if (chosenTrueCode === expectedCode) {
+            slotEl.classList.remove("active-slot", "shake-err");
+            slotEl.classList.add("filled-ok");
+            qRowEl.classList.add("matched-ok");
+            pillEl.classList.remove("selected-pill", "wrong-pill");
+            pillEl.classList.add("used-ok");
+            if (!isExam) speak(pillEl.dataset.text);
+            selectedRightPill = null;
+            activeSlotEl = null;
+        } else {
+            slotEl.classList.remove("active-slot");
+            slotEl.classList.add("shake-err");
+            pillEl.classList.add("wrong-pill");
+            setTimeout(() => {
+                slotEl.textContent = "—";
+                slotEl.classList.remove("shake-err");
+                pillEl.classList.remove("wrong-pill", "selected-pill");
+            }, 600);
+            selectedRightPill = null;
+        }
+    }
+
+    window.onRightPillClick = function (pillEl) {
+        if (pillEl.classList.contains("used-ok")) return;
+        if (!document.getElementById("match-sec").classList.contains("exam-mode")) {
+            speak(pillEl.dataset.text);
+        }
+        document.querySelectorAll("#mboard-main .m-ans-pill").forEach(x => x.classList.remove("selected-pill"));
+        pillEl.classList.add("selected-pill");
+        selectedRightPill = pillEl;
+
+        if (activeSlotEl) {
+            const qRow = document.getElementById(activeSlotEl.dataset.qRowId);
+            tryMatchAssignment(activeSlotEl, qRow, pillEl);
+        }
+    };
+
+    function onMidSlotClick(slotEl, qRowEl) {
+        if (slotEl.classList.contains("filled-ok")) return;
+        document.querySelectorAll("#mboard-main .m-mid-slot").forEach(x => x.classList.remove("active-slot"));
+        slotEl.classList.add("active-slot");
+        activeSlotEl = slotEl;
+
+        if (selectedRightPill) {
+            tryMatchAssignment(slotEl, qRowEl, selectedRightPill);
+        }
+    }
+
+    window.setMatchMode = function (mode, btn) {
+        const sec = document.getElementById("match-sec");
+        sec.classList.toggle("exam-mode", mode === "exam");
+        sec.classList.toggle("train-mode", mode !== "exam");
+        document.getElementById("match-score-box").style.display = "none";
+        sec.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderMatchSection();
+    };
+
+    window.autoSolveMatch = function () {
+        const board = document.getElementById("mboard-main");
+        if (!board) return;
+        board.querySelectorAll(".m-mid-slot").forEach(slot => {
+            const letCode = slot.dataset.expected;
+            const qRow = document.getElementById(slot.dataset.qRowId);
+            const pill = board.querySelector(`.m-ans-pill[data-true-code="${letCode}"]`);
+            slot.textContent = pill ? pill.dataset.displayLetter : letCode;
+            slot.classList.remove("active-slot", "shake-err");
+            slot.classList.add("filled-ok");
+            if (qRow) qRow.classList.add("matched-ok");
+            if (pill) pill.classList.add("used-ok");
+        });
+    };
+
+    window.calculateMatchScore = function () {
+        const allSlots = Array.from(document.querySelectorAll("#mboard-main .m-mid-slot"));
+        const okCount = allSlots.filter(s => s.classList.contains("filled-ok")).length;
+        const box = document.getElementById("match-score-box");
+        box.style.display = "block";
+        box.textContent = `النتيجة النهائية في التوصيل: ${okCount} / ${allSlots.length}`;
+    };
+
+    function buildCompleteView(bankArr, qsArr) {
+        selectedCompleteChip = null;
+        const chipHost = document.getElementById("complete-bank-chips");
+        if (!chipHost) return;
+        chipHost.innerHTML = bankArr.map(w => {
+            const key = w.toLowerCase().split(" ")[0];
+            const ar = (arMap[key] || "").replace(/_/g, " ");
+            return `<button class="bank-chip" data-word="${w}" onclick="onCompleteChipClick(this, '${w.replace(/'/g, "\\'")}')"><span>${w}</span><span class="chip-ar">${ar}</span></button>`;
+        }).join("");
+
+        const host = document.getElementById("complete-list");
+        host.innerHTML = "";
+        qsArr.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "q-card";
+            card.dataset.correctAns = item.ans;
+
+            const clueSet = new Set((item.clues || []).map(c => c.toLowerCase()));
+            const lineHtml = item.q.split(/\s+/).filter(Boolean).map(tok => {
+                if (tok.includes("____")) {
+                    return `<span class="drop-zone" onclick="onCompleteBlankClick(this)">________</span>`;
+                }
+                const clean = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+                return renderWordUnit(tok, clueSet.has(clean));
+            }).join(" ");
+
+            card.innerHTML = `
+                <div class="q-header-flex">
+                    <div class="q-line"><span class="q-num">${idx + 1}.</span>${lineHtml}</div>
+                    <div class="full-ar-second-line">${item.fullAr}</div>
+                </div>
+                <button class="explain-btn" onclick="toggleSingleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+                <div class="explain-box">${item.e}</div>
+            `;
+            host.appendChild(card);
+        });
+    }
+
+    window.renderCompleteSection = function (mode = "train") {
+        document.getElementById("score-complete-sec").style.display = "none";
+        const qs = mode === "exam" ? [...completeQuestions].sort(() => Math.random() - 0.5) : [...completeQuestions];
+        const bank = mode === "exam" ? [...completeListBank].sort(() => Math.random() - 0.5) : [...completeListBank];
+        buildCompleteView(bank, qs);
+    };
+
+    window.shuffleCompleteList = function () {
+        buildCompleteView([...completeListBank].sort(() => Math.random() - 0.5), [...completeQuestions].sort(() => Math.random() - 0.5));
+        document.getElementById("score-complete-sec").style.display = "none";
+    };
+
+    window.onCompleteChipClick = function (chipEl, word) {
+        document.querySelectorAll("#complete-bank-chips .bank-chip").forEach(c => c.classList.remove("selected-chip"));
+        chipEl.classList.add("selected-chip");
+        selectedCompleteChip = word;
+        speak(word);
+    };
+
+    window.onCompleteBlankClick = function (zoneEl) {
+        if (zoneEl.classList.contains("filled-correct") || !selectedCompleteChip) return;
+        const word = selectedCompleteChip;
+        const isExam = document.getElementById("complete-sec").classList.contains("exam-mode");
+        const card = zoneEl.closest(".q-card");
+        const expected = (card.dataset.correctAns || "").toLowerCase();
+
+        if (isExam) {
+            zoneEl.textContent = word;
+            zoneEl.dataset.userWord = word;
+            zoneEl.classList.add("filled-exam");
+            selectedCompleteChip = null;
+            document.querySelectorAll("#complete-bank-chips .bank-chip").forEach(c => c.classList.remove("selected-chip"));
+            return;
+        }
+
+        if (word.toLowerCase() === expected) {
+            zoneEl.textContent = word;
+            zoneEl.classList.remove("filled-wrong");
+            zoneEl.classList.add("filled-correct");
+            card.classList.add("solved-drop", "answered", "revealed");
+            selectedCompleteChip = null;
+            document.querySelectorAll("#complete-bank-chips .bank-chip").forEach(c => c.classList.remove("selected-chip"));
+        } else {
+            zoneEl.textContent = word;
+            zoneEl.classList.add("filled-wrong");
+            setTimeout(() => {
+                zoneEl.textContent = "________";
+                zoneEl.classList.remove("filled-wrong");
+            }, 600);
+            selectedCompleteChip = null;
+        }
+    };
+
+    window.toggleAllCompleteAnswers = function () {
+        const sec = document.getElementById("complete-sec");
+        const shouldShow = sec.dataset.allShown !== "true";
+        sec.dataset.allShown = shouldShow ? "true" : "false";
+        document.querySelectorAll("#complete-list .q-card").forEach(card => {
+            const zone = card.querySelector(".drop-zone");
+            if (shouldShow) {
+                zone.textContent = card.dataset.correctAns;
+                zone.classList.remove("filled-wrong", "filled-exam");
+                zone.classList.add("filled-correct");
+                card.classList.add("solved-drop", "answered", "revealed");
+            } else {
+                zone.textContent = "________";
+                zone.classList.remove("filled-correct", "filled-wrong", "filled-exam");
+                card.classList.remove("solved-drop", "answered", "revealed");
+            }
+        });
+    };
+
+    window.showCompleteExamScore = function () {
+        const cards = Array.from(document.querySelectorAll("#complete-list .q-card"));
+        let score = 0;
+        cards.forEach(card => {
+            const zone = card.querySelector(".drop-zone");
+            const expected = (card.dataset.correctAns || "").toLowerCase();
+            const given = (zone?.dataset.userWord || "").toLowerCase();
+            if (given === expected) {
+                score++;
+                zone.classList.remove("filled-exam", "filled-wrong");
+                zone.classList.add("filled-correct");
+            } else if (zone) {
+                zone.classList.remove("filled-exam");
+                zone.classList.add("filled-wrong");
+                zone.textContent = `${zone.dataset.userWord || "—"} (${card.dataset.correctAns})`;
+            }
+        });
+        const box = document.getElementById("score-complete-sec");
+        box.style.display = "block";
+        box.textContent = `النتيجة النهائية: ${score} / ${cards.length}`;
+    };
+
+    window.setCompleteMode = function (mode, btn) {
+        const sec = document.getElementById("complete-sec");
+        sec.classList.toggle("exam-mode", mode === "exam");
+        sec.classList.toggle("train-mode", mode !== "exam");
+        sec.dataset.allShown = "false";
+        sec.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderCompleteSection(mode);
+    };
+
+    function renderPhotoSection(bankOrder = null) {
+        selectedPhotoChip = null;
+        const words = bankOrder || photoItems.map(p => p.word);
+        const bankHost = document.getElementById("photo-word-bank");
+        if (!bankHost) return;
+        bankHost.innerHTML = words.map(w => {
+            const item = photoItems.find(p => p.word === w);
+            const ar = item ? item.ar : "";
+            return `<button class="bank-chip" data-word="${w}" onclick="onPhotoChipJump(this, '${w}')"><span>${w}</span><span class="chip-ar">${ar}</span></button>`;
+        }).join("");
+
+        const host = document.getElementById("photo-cards-host");
+        host.innerHTML = photoItems.map(p => `
+            <div class="photo-item-card" id="photo-card-${p.num}" data-expected="${p.word}" onclick="onPhotoCardTarget(this)">
+                <span class="photo-badge-num">#${p.num}</span>
+                <div class="photo-svg-wrap">${getPhotoSvg(p.num)}</div>
+                <div class="photo-drop-label" id="photo-label-${p.num}">—</div>
+            </div>
+        `).join("");
+    }
+
+    window.onPhotoChipJump = function (chipEl, word) {
+        if (chipEl.style.visibility === "hidden") return;
+        document.querySelectorAll("#photo-word-bank .bank-chip").forEach(c => c.classList.remove("selected-chip"));
+        chipEl.classList.add("selected-chip");
+        selectedPhotoChip = { el: chipEl, word };
+        speak(word);
+    };
+
+    window.onPhotoCardTarget = function (cardEl) {
+        if (!selectedPhotoChip || cardEl.classList.contains("matched-photo")) return;
+        const expected = (cardEl.dataset.expected || "").toLowerCase();
+        const chosen = selectedPhotoChip.word;
+        const chipEl = selectedPhotoChip.el;
+        const isExam = document.getElementById("photo-sec").classList.contains("exam-mode");
+        const labelEl = cardEl.querySelector(".photo-drop-label");
+
+        if (isExam) {
+            labelEl.textContent = chosen;
+            cardEl.dataset.userWord = chosen;
+            cardEl.classList.add("matched-photo");
+            chipEl.style.visibility = "hidden";
+            selectedPhotoChip = null;
+            return;
+        }
+
+        if (chosen.toLowerCase() === expected) {
+            labelEl.textContent = chosen;
+            cardEl.classList.remove("wrong-photo");
+            cardEl.classList.add("matched-photo");
+            chipEl.style.visibility = "hidden";
+            selectedPhotoChip = null;
+        } else {
+            labelEl.textContent = chosen;
+            cardEl.classList.add("wrong-photo");
+            setTimeout(() => {
+                labelEl.textContent = "—";
+                cardEl.classList.remove("wrong-photo");
+                chipEl.classList.remove("selected-chip");
+            }, 600);
+            selectedPhotoChip = null;
+        }
+    };
+
+    window.shufflePhotoBank = function () {
+        renderPhotoSection(photoItems.map(p => p.word).sort(() => Math.random() - 0.5));
+        document.getElementById("score-photo-sec").style.display = "none";
+    };
+
+    window.autoSolvePhotos = function () {
+        photoItems.forEach(p => {
+            const card = document.getElementById(`photo-card-${p.num}`);
+            const label = document.getElementById(`photo-label-${p.num}`);
+            if (card && label) {
+                label.textContent = p.word;
+                card.classList.remove("wrong-photo");
+                card.classList.add("matched-photo");
+            }
+        });
+        document.querySelectorAll("#photo-word-bank .bank-chip").forEach(c => c.style.visibility = "hidden");
+    };
+
+    window.showPhotoExamScore = function () {
+        let score = 0;
+        photoItems.forEach(p => {
+            const card = document.getElementById(`photo-card-${p.num}`);
+            const label = document.getElementById(`photo-label-${p.num}`);
+            const given = (card?.dataset.userWord || "").toLowerCase();
+            if (given === p.word.toLowerCase()) {
+                score++;
+                card.classList.remove("wrong-photo");
+                card.classList.add("matched-photo");
+            } else if (card && label) {
+                card.classList.remove("matched-photo");
+                card.classList.add("wrong-photo");
+                label.textContent = p.word;
+            }
+        });
+        const box = document.getElementById("score-photo-sec");
+        box.style.display = "block";
+        box.textContent = `النتيجة النهائية: ${score} / ${photoItems.length}`;
+    };
+
+    window.setPhotoMode = function (mode, btn) {
+        const sec = document.getElementById("photo-sec");
+        sec.classList.toggle("exam-mode", mode === "exam");
+        sec.classList.toggle("train-mode", mode !== "exam");
+        document.getElementById("score-photo-sec").style.display = "none";
+        sec.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderPhotoSection(photoItems.map(p => p.word).sort(() => Math.random() - 0.5));
+    };
+
+    window.toggleSequenceVoice = function (panelId, listId, btn) {
+        if (!("speechSynthesis" in window)) return;
+
+        if (voicePlayState === "playing") {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            voicePlayState = "paused";
+            updateVoiceButtonUI(listId, "paused");
+            return;
+        }
+
+        const panel = document.getElementById(panelId);
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        if (cards.length === 0) return;
+
+        let startQIdx = 0;
+        let startPhase = "question";
+        let startUnitIdx = 0;
+
+        if (voicePlayState === "paused" && pausedVoiceCheckpoint && pausedVoiceCheckpoint.listId === listId) {
+            startQIdx = pausedVoiceCheckpoint.qIdx;
+            startPhase = pausedVoiceCheckpoint.phase;
+            startUnitIdx = pausedVoiceCheckpoint.unitIdx;
+        } else {
+            pausedVoiceCheckpoint = { panelId, listId, qIdx: 0, phase: "question", unitIdx: 0 };
+        }
+
+        voicePlayState = "playing";
+        updateVoiceButtonUI(listId, "playing");
+
+        let qIdx = startQIdx;
+
+        function speakOneByOne(units, phaseName, initialIdx, onDone) {
+            let uIdx = initialIdx;
+            function nextUnit() {
+                if (voicePlayState !== "playing") {
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = phaseName;
+                        pausedVoiceCheckpoint.unitIdx = uIdx;
+                    }
+                    return;
+                }
+                if (uIdx >= units.length) {
+                    onDone();
+                    return;
+                }
+                if (pausedVoiceCheckpoint) {
+                    pausedVoiceCheckpoint.qIdx = qIdx;
+                    pausedVoiceCheckpoint.phase = phaseName;
+                    pausedVoiceCheckpoint.unitIdx = uIdx;
+                }
+
+                const current = units[uIdx];
+                document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+                if (current.el) current.el.classList.add("speaking");
+
+                const u = new SpeechSynthesisUtterance(current.text);
+                u.lang = "en-US";
+                u.rate = 0.88;
+                u.onend = function () {
+                    if (current.el) current.el.classList.remove("speaking");
+                    if (voicePlayState !== "playing") {
+                        if (pausedVoiceCheckpoint) {
+                            pausedVoiceCheckpoint.qIdx = qIdx;
+                            pausedVoiceCheckpoint.phase = phaseName;
+                            pausedVoiceCheckpoint.unitIdx = Math.min(uIdx + 1, units.length);
+                        }
+                        return;
+                    }
+                    uIdx++;
+                    nextUnit();
+                };
+                u.onerror = function () {
+                    if (current.el) current.el.classList.remove("speaking");
+                    uIdx++;
+                    nextUnit();
+                };
+                window.speechSynthesis.speak(u);
+            }
+            nextUnit();
+        }
+
+        function runNextQuestion() {
+            if (voicePlayState !== "playing") return;
+            if (qIdx >= cards.length) {
+                resetVoiceCompletely(true);
+                return;
+            }
+
+            const card = cards[qIdx];
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            const qWordEls = Array.from(card.querySelectorAll(".q-line .word-unit:not(.is-blank-unit)"));
+            const questionUnits = qWordEls.map(wg => {
+                const enTxt = wg.querySelector(".en")?.textContent || "";
+                const spoken = enTxt.replace(/[^a-zA-Z0-9'-]/g, "");
+                return { text: spoken, el: wg };
+            }).filter(x => x.text.trim() !== "");
+
+            const optWordEls = Array.from(card.querySelectorAll(".opts-grid .opt-box .word-unit"));
+            const optionUnits = optWordEls.map(wg => {
+                const enTxt = wg.querySelector(".en")?.textContent || "";
+                return { text: enTxt.replace(/[^a-zA-Z0-9'-]/g, " ").trim(), el: wg };
+            }).filter(x => x.text.trim() !== "");
+
+            const rightBox = card.querySelector('.opt-box[data-right="true"]');
+            const ansText = rightBox ? rightBox.dataset.val : (card.dataset.correctAns || "");
+
+            const runAnswerPhase = function () {
+                if (voicePlayState !== "playing") {
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = "answer";
+                        pausedVoiceCheckpoint.unitIdx = 0;
+                    }
+                    return;
+                }
+                if (pausedVoiceCheckpoint) {
+                    pausedVoiceCheckpoint.qIdx = qIdx;
+                    pausedVoiceCheckpoint.phase = "answer";
+                    pausedVoiceCheckpoint.unitIdx = 0;
+                }
+                if (rightBox) {
+                    card.classList.add("answered");
+                    if (panel && !panel.classList.contains("exam-mode")) {
+                        card.classList.add("revealed");
+                    }
+                    rightBox.classList.add("correct");
+                }
+                const uAns = new SpeechSynthesisUtterance(`The correct answer is ${ansText}`);
+                uAns.lang = "en-US";
+                uAns.rate = 0.9;
+                uAns.onend = function () {
+                    if (voicePlayState !== "playing") {
+                        if (pausedVoiceCheckpoint) {
+                            pausedVoiceCheckpoint.qIdx = qIdx + 1;
+                            pausedVoiceCheckpoint.phase = "question";
+                            pausedVoiceCheckpoint.unitIdx = 0;
+                        }
+                        return;
+                    }
+                    qIdx++;
+                    if (pausedVoiceCheckpoint) {
+                        pausedVoiceCheckpoint.qIdx = qIdx;
+                        pausedVoiceCheckpoint.phase = "question";
+                        pausedVoiceCheckpoint.unitIdx = 0;
+                    }
+                    setTimeout(() => {
+                        if (voicePlayState === "playing") runNextQuestion();
+                    }, 700);
+                };
+                uAns.onerror = function () {
+                    qIdx++;
+                    if (voicePlayState === "playing") runNextQuestion();
+                };
+                window.speechSynthesis.speak(uAns);
+            };
+
+            const runOptionsPhase = function (optStartIdx) {
+                speakOneByOne(optionUnits, "options", optStartIdx, runAnswerPhase);
+            };
+
+            if (qIdx === startQIdx && startPhase === "options") {
+                runOptionsPhase(startUnitIdx);
+            } else if (qIdx === startQIdx && startPhase === "answer") {
+                runAnswerPhase();
+            } else {
+                const qStartIdx = (qIdx === startQIdx && startPhase === "question") ? startUnitIdx : 0;
+                speakOneByOne(questionUnits, "question", qStartIdx, function () {
+                    runOptionsPhase(0);
+                });
+            }
+        }
+
+        runNextQuestion();
+    };
+
+    window.switchTab = function (secId, btn) {
+        resetVoiceCompletely(true);
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.getElementById(secId).classList.add("active");
+        if (btn) btn.classList.add("active");
+    };
+
+    renderMCList("vocab-list", vocabData, "train");
+    renderMCList("grammar-list", grammarData, "train");
+    renderOrderSection("train");
+    renderMatchSection();
+    renderCompleteSection("train");
+    renderPhotoSection();
+})();
+</script>
+</body>
+</html>
