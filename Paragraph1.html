@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعبير الصف الأول المتوسط - الفصل الدراسي الأول</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0284c7;
+    --red-trans: #dc2626;
+    --yellow-highlight: #fde047;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: white;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  header p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+
+  /* شريط اختيار الموضوعات */
+  .tabs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-bottom: 2px solid var(--border);
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .tab-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    padding: 7px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    direction: ltr;
+  }
+
+  .tab-btn:hover {
+    background: #e0f2fe;
+    border-color: var(--accent);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
+  }
+
+  /* شريط إشعار الكلمة المضغوطة */
+  #word-banner {
+    max-width: 920px;
+    margin: 12px auto 0;
+    padding: 10px 18px;
+    background: #fefce8;
+    border: 2px solid #facc15;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+  }
+
+  #word-banner .en-word {
+    color: var(--primary);
+    font-size: 1.3rem;
+    direction: ltr;
+  }
+
+  #word-banner .ar-word {
+    color: var(--red-trans);
+    font-size: 1.25rem;
+  }
+
+  /* حاوية المحتوى */
+  .container {
+    max-width: 920px;
+    margin: 14px auto 40px;
+    padding: 0 14px;
+  }
+
+  /* ترويسة الموضوع مع زر قراءة الموضوع بالكامل */
+  .topic-header {
+    background: var(--primary-light);
+    border: 2px solid #bfdbfe;
+    border-right: 6px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+  }
+
+  .topic-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .topic-title-en {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+    direction: ltr;
+    text-align: right;
+  }
+
+  .topic-title-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--red-trans);
+  }
+
+  /* زر قراءة الموضوع الكامل */
+  .topic-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+    transition: transform 0.15s, background-color 0.2s;
+    min-width: 215px;
+  }
+
+  .topic-ctrl-btn:active {
+    transform: scale(0.96);
+  }
+
+  .topic-ctrl-btn.state-idle {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+  }
+
+  .topic-ctrl-btn.state-playing {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    animation: pulse 1.4s infinite;
+  }
+
+  .topic-ctrl-btn.state-paused {
+    background: linear-gradient(135deg, #d97706, #b45309);
+  }
+
+  /* بطاقة الجملة */
+  .sentence-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    direction: ltr;
+  }
+
+  .sentence-card.playing-card {
+    border-color: #eab308;
+    background: #fffbeb;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.22);
+  }
+
+  /* زر التشغيل الثلاثي في يسار الجملة */
+  .ctrl-btn {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: transform 0.15s, background-color 0.2s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  }
+
+  .ctrl-btn:active {
+    transform: scale(0.94);
+  }
+
+  .ctrl-btn.state-idle {
+    background: #16a34a;
+    color: white;
+  }
+
+  .ctrl-btn.state-playing {
+    background: #dc2626;
+    color: white;
+    animation: pulse 1.4s infinite;
+  }
+
+  .ctrl-btn.state-paused {
+    background: #d97706;
+    color: white;
+  }
+
+  .ctrl-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .ctrl-label {
+    font-size: 0.65rem;
+    margin-top: 2px;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  }
+
+  /* محتوى الجملة والكلمات */
+  .sentence-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .words-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: flex-start;
+  }
+
+  .word-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .word-box:hover {
+    background: #e0f2fe;
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+  }
+
+  .word-box.active-word {
+    background-color: var(--yellow-highlight) !important;
+    border-color: #ca8a04 !important;
+    transform: scale(1.06);
+    box-shadow: 0 2px 6px rgba(202, 138, 4, 0.3);
+  }
+
+  .w-en {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    direction: ltr;
+  }
+
+  .w-ar {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--red-trans);
+    direction: rtl;
+    margin-top: 2px;
+  }
+
+  .full-ar-sentence {
+    direction: rtl;
+    text-align: right;
+    font-size: 0.95rem;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 5px;
+    font-weight: 600;
+  }
+
+  .num-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .w-en { font-size: 1.05rem; }
+    .w-ar { font-size: 0.85rem; }
+    .ctrl-btn { width: 48px; height: 48px; }
+    .topic-ctrl-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>تعبير الصف الأول المتوسط — الفصل الدراسي الأول</h1>
+  <p>اضغط على أي كلمة لسماع نطقها ومعناها • زر قراءة الموضوع أو الجملة: تشغيل ⬅ إيقاف ⬅ استئناف (بتكرار مستمر لا يتوقف)</p>
+</header>
+
+<div class="tabs-container" id="tabs"></div>
+
+<div id="word-banner">
+  <span style="color:#64748b; font-size:1rem;">👆 اضغط على أي كلمة إنجليزية لسماع نطقها ورؤية معناها هنا</span>
+</div>
+
+<div class="container" id="content"></div>
+
+<script>
+// بيانات جميع موضوعات التعبير الـ 14 مع ترجمة كل كلمة باللون الأحمر
+const topicsData = [
+  {
+    id: 1,
+    titleEn: "1. Myself",
+    titleAr: "نفسي",
+    sentences: [
+      {
+        arFull: "مرحباً، دعني أتحدث (عن نفسي).",
+        words: [
+          { en: "Hi,", ar: "مرحباً" },
+          { en: "let", ar: "دع" },
+          { en: "me", ar: "ني" },
+          { en: "talk.", ar: "أتحدث" }
+        ]
+      },
+      {
+        arFull: "اسمي هو [اكتب اسمك].",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "name", ar: "اسم" },
+          { en: "is", ar: "يكون" },
+          { en: "[Name].", ar: "[اسمك]" }
+        ]
+      },
+      {
+        arFull: "عمري 13 سنة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "am", ar: "أكون" },
+          { en: "13", ar: "13" },
+          { en: "years", ar: "سنوات" },
+          { en: "old.", ar: "العمر" }
+        ]
+      },
+      {
+        arFull: "أنا ولد جيد (طالب مجتهد).",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "am", ar: "أكون" },
+          { en: "a", ar: "أداة نكرة" },
+          { en: "good", ar: "جيد" },
+          { en: "boy.", ar: "ولد" }
+        ]
+      },
+      {
+        arFull: "أنا أعيش في جدة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "live", ar: "أعيش" },
+          { en: "in", ar: "في" },
+          { en: "Jeddah.", ar: "جدة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب القراءة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "like", ar: "أحب" },
+          { en: "to", ar: "أن" },
+          { en: "read.", ar: "أقرأ" }
+        ]
+      },
+      {
+        arFull: "لوني المفضل هو الأزرق.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "best", ar: "أفضل" },
+          { en: "color", ar: "لون" },
+          { en: "is", ar: "يكون" },
+          { en: "blue.", ar: "أزرق" }
+        ]
+      },
+      {
+        arFull: "أنا سعيد جداً.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "am", ar: "أكون" },
+          { en: "very", ar: "جداً" },
+          { en: "happy.", ar: "سعيد" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    titleEn: "2. My Family",
+    titleAr: "عائلتي",
+    sentences: [
+      {
+        arFull: "لدي عائلة لطيفة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "have", ar: "لدي" },
+          { en: "a", ar: "أداة" },
+          { en: "nice", ar: "لطيفة" },
+          { en: "family.", ar: "عائلة" }
+        ]
+      },
+      {
+        arFull: "أبي طيب القلب.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "dad", ar: "أب" },
+          { en: "is", ar: "يكون" },
+          { en: "kind.", ar: "طيب" }
+        ]
+      },
+      {
+        arFull: "أمي رائعة.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "mom", ar: "أم" },
+          { en: "is", ar: "تكون" },
+          { en: "great.", ar: "رائعة" }
+        ]
+      },
+      {
+        arFull: "أخي طويل.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "brother", ar: "أخ" },
+          { en: "is", ar: "يكون" },
+          { en: "tall.", ar: "طويل" }
+        ]
+      },
+      {
+        arFull: "أختي لطيفة.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "sister", ar: "أخت" },
+          { en: "is", ar: "تكون" },
+          { en: "cute.", ar: "لطيفة" }
+        ]
+      },
+      {
+        arFull: "نحن نساعد بعضنا البعض.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "help", ar: "نساعد" },
+          { en: "each", ar: "كل" },
+          { en: "other.", ar: "آخر" }
+        ]
+      },
+      {
+        arFull: "نحن نأكل معاً يومياً.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "eat", ar: "نأكل" },
+          { en: "together", ar: "معاً" },
+          { en: "daily.", ar: "يومياً" }
+        ]
+      },
+      {
+        arFull: "أنا أحب عائلتي!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "family!", ar: "عائلة" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    titleEn: "3. My Best Friend",
+    titleAr: "صديقي المفضل",
+    sentences: [
+      {
+        arFull: "لدي صديق جيد.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "have", ar: "لدي" },
+          { en: "a", ar: "أداة" },
+          { en: "good", ar: "جيد" },
+          { en: "friend.", ar: "صديق" }
+        ]
+      },
+      {
+        arFull: "اسمه علي.",
+        words: [
+          { en: "His", ar: "خاصته" },
+          { en: "name", ar: "اسم" },
+          { en: "is", ar: "يكون" },
+          { en: "Ali.", ar: "علي" }
+        ]
+      },
+      {
+        arFull: "عمره 13 سنة.",
+        words: [
+          { en: "He", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "13", ar: "13" },
+          { en: "years", ar: "سنوات" },
+          { en: "old.", ar: "العمر" }
+        ]
+      },
+      {
+        arFull: "هو ذكي ولطيف.",
+        words: [
+          { en: "He", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "smart", ar: "ذكي" },
+          { en: "and", ar: "و" },
+          { en: "kind.", ar: "لطيف" }
+        ]
+      },
+      {
+        arFull: "هو معي في نفس الفصل.",
+        words: [
+          { en: "He", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "in", ar: "في" },
+          { en: "my", ar: "خاصتي" },
+          { en: "class.", ar: "فصل" }
+        ]
+      },
+      {
+        arFull: "نحن نذاكر معاً يومياً.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "study", ar: "نذاكر" },
+          { en: "together", ar: "معاً" },
+          { en: "daily.", ar: "يومياً" }
+        ]
+      },
+      {
+        arFull: "نحن نلعب ألعاباً ممتعة.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "play", ar: "نلعب" },
+          { en: "fun", ar: "ممتعة" },
+          { en: "games.", ar: "ألعاب" }
+        ]
+      },
+      {
+        arFull: "هو صديقي المفضل!",
+        words: [
+          { en: "He", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "best", ar: "أفضل" },
+          { en: "friend!", ar: "صديق" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    titleEn: "4. My Favorite Day",
+    titleAr: "يومي المفضل",
+    sentences: [
+      {
+        arFull: "يومي المفضل هو الجمعة.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "best", ar: "أفضل" },
+          { en: "day", ar: "يوم" },
+          { en: "is", ar: "يكون" },
+          { en: "Friday.", ar: "الجمعة" }
+        ]
+      },
+      {
+        arFull: "إنه يوم مبارك.",
+        words: [
+          { en: "It", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "a", ar: "أداة" },
+          { en: "holy", ar: "مقدس/مبارك" },
+          { en: "day.", ar: "يوم" }
+        ]
+      },
+      {
+        arFull: "أنا أستيقظ متأخراً (مرتاحاً).",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "wake", ar: "أستيقظ" },
+          { en: "up", ar: "ـ" },
+          { en: "late.", ar: "متأخراً" }
+        ]
+      },
+      {
+        arFull: "أنا أصلي في المسجد.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "pray", ar: "أصلي" },
+          { en: "in", ar: "في" },
+          { en: "mosque.", ar: "مسجد" }
+        ]
+      },
+      {
+        arFull: "أنا آكل مع العائلة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "eat", ar: "آكل" },
+          { en: "with", ar: "مع" },
+          { en: "family.", ar: "عائلة" }
+        ]
+      },
+      {
+        arFull: "أنا ألعب مع الأصدقاء.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "play", ar: "ألعب" },
+          { en: "with", ar: "مع" },
+          { en: "friends.", ar: "أصدقاء" }
+        ]
+      },
+      {
+        arFull: "أنا أشعر بسعادة كبيرة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "feel", ar: "أشعر" },
+          { en: "very", ar: "جداً" },
+          { en: "happy.", ar: "سعيد" }
+        ]
+      },
+      {
+        arFull: "يوم الجمعة هو الأفضل!",
+        words: [
+          { en: "Friday", ar: "الجمعة" },
+          { en: "is", ar: "يكون" },
+          { en: "the", ar: "الـ" },
+          { en: "best!", ar: "الأفضل" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    titleEn: "5. My Favorite Things",
+    titleAr: "أشيائي المفضلة",
+    sentences: [
+      {
+        arFull: "لدي أشياء جميلة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "have", ar: "لدي" },
+          { en: "nice", ar: "جميلة" },
+          { en: "things.", ar: "أشياء" }
+        ]
+      },
+      {
+        arFull: "هذا هو هاتفي الذكي.",
+        words: [
+          { en: "This", ar: "هذا" },
+          { en: "is", ar: "يكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "smart", ar: "ذكي" },
+          { en: "phone.", ar: "هاتف" }
+        ]
+      },
+      {
+        arFull: "هذه هي ساعتي الجديدة.",
+        words: [
+          { en: "This", ar: "هذه" },
+          { en: "is", ar: "تكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "new", ar: "جديدة" },
+          { en: "watch.", ar: "ساعة" }
+        ]
+      },
+      {
+        arFull: "تلك هي دراجتي السريعة.",
+        words: [
+          { en: "That", ar: "تلك" },
+          { en: "is", ar: "تكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "fast", ar: "سريعة" },
+          { en: "bike.", ar: "دراجة" }
+        ]
+      },
+      {
+        arFull: "هذه هي كتبي المفيدة.",
+        words: [
+          { en: "These", ar: "هذه" },
+          { en: "are", ar: "تكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "good", ar: "جيدة" },
+          { en: "books.", ar: "كتب" }
+        ]
+      },
+      {
+        arFull: "أنا أستخدمها يومياً.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "use", ar: "أستخدم" },
+          { en: "them", ar: "هم/ها" },
+          { en: "daily.", ar: "يومياً" }
+        ]
+      },
+      {
+        arFull: "أنا أحافظ عليها آمنة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "keep", ar: "أحافظ" },
+          { en: "them", ar: "عليها" },
+          { en: "safe.", ar: "آمنة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب أشيائي!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "things!", ar: "أشياء" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    titleEn: "6. My School Bag",
+    titleAr: "حقيبتي المدرسية",
+    sentences: [
+      {
+        arFull: "هذه هي حقيبتي المدرسية.",
+        words: [
+          { en: "This", ar: "هذه" },
+          { en: "is", ar: "تكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "school", ar: "مدرسة" },
+          { en: "bag.", ar: "حقيبة" }
+        ]
+      },
+      {
+        arFull: "إنها كبيرة وزرقاء.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "big", ar: "كبيرة" },
+          { en: "and", ar: "و" },
+          { en: "blue.", ar: "زرقاء" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها كتب جميلة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "لديها/فيها" },
+          { en: "nice", ar: "جميلة" },
+          { en: "books.", ar: "كتب" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها قلم أحمر.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "a", ar: "أداة" },
+          { en: "red", ar: "أحمر" },
+          { en: "pen.", ar: "قلم" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها مسطرة طويلة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "a", ar: "أداة" },
+          { en: "long", ar: "طويلة" },
+          { en: "ruler.", ar: "مسطرة" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها ممحاة صغيرة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "a", ar: "أداة" },
+          { en: "small", ar: "صغيرة" },
+          { en: "eraser.", ar: "ممحاة" }
+        ]
+      },
+      {
+        arFull: "أنا أحافظ عليها نظيفة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "keep", ar: "أحافظ" },
+          { en: "it", ar: "عليها" },
+          { en: "clean.", ar: "نظيفة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب حقيبتي المدرسية!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "school", ar: "مدرسة" },
+          { en: "bag!", ar: "حقيبة" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    titleEn: "7. My Activities",
+    titleAr: "أنشطتي",
+    sentences: [
+      {
+        arFull: "أنا أحب عطلة نهاية الأسبوع!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "the", ar: "الـ" },
+          { en: "weekend!", ar: "نهاية الأسبوع" }
+        ]
+      },
+      {
+        arFull: "أنا أصلي يوم الجمعة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "pray", ar: "أصلي" },
+          { en: "on", ar: "في" },
+          { en: "Friday.", ar: "الجمعة" }
+        ]
+      },
+      {
+        arFull: "أنا أزور جدتي.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "visit", ar: "أزور" },
+          { en: "my", ar: "خاصتي" },
+          { en: "grandma.", ar: "جدة" }
+        ]
+      },
+      {
+        arFull: "أنا ألعب ألعاباً ممتعة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "play", ar: "ألعب" },
+          { en: "fun", ar: "ممتعة" },
+          { en: "games.", ar: "ألعاب" }
+        ]
+      },
+      {
+        arFull: "أنا أشاهد التلفاز الجميل.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "watch", ar: "أشاهد" },
+          { en: "nice", ar: "جميل" },
+          { en: "TV.", ar: "تلفاز" }
+        ]
+      },
+      {
+        arFull: "أنا أذهب إلى المجمعات التجارية.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "go", ar: "أذهب" },
+          { en: "to", ar: "إلى" },
+          { en: "malls.", ar: "مجمعات" }
+        ]
+      },
+      {
+        arFull: "نحن نقضي وقتاً طيباً.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "have", ar: "نقضي" },
+          { en: "good", ar: "طيب" },
+          { en: "time.", ar: "وقت" }
+        ]
+      },
+      {
+        arFull: "إنها ممتعة للغاية!",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "so", ar: "جداً" },
+          { en: "fun!", ar: "ممتعة" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    titleEn: "8. My Family Activities",
+    titleAr: "أنشطة عائلتي",
+    sentences: [
+      {
+        arFull: "نحن في المنزل.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "are", ar: "نكون" },
+          { en: "at", ar: "في" },
+          { en: "home.", ar: "المنزل" }
+        ]
+      },
+      {
+        arFull: "أبي يقرأ الكتب.",
+        words: [
+          { en: "Dad", ar: "أبي" },
+          { en: "is", ar: "يكون" },
+          { en: "reading", ar: "يقرأ" },
+          { en: "books.", ar: "كتباً" }
+        ]
+      },
+      {
+        arFull: "أمي تطبخ الطعام.",
+        words: [
+          { en: "Mom", ar: "أمي" },
+          { en: "is", ar: "تكون" },
+          { en: "cooking", ar: "تطبخ" },
+          { en: "food.", ar: "طعاماً" }
+        ]
+      },
+      {
+        arFull: "أخي يشاهد التلفاز.",
+        words: [
+          { en: "Brother", ar: "أخي" },
+          { en: "is", ar: "يكون" },
+          { en: "watching", ar: "يشاهد" },
+          { en: "TV.", ar: "التلفاز" }
+        ]
+      },
+      {
+        arFull: "أختي ترسم لوحة فنية.",
+        words: [
+          { en: "Sister", ar: "أختي" },
+          { en: "is", ar: "تكون" },
+          { en: "drawing", ar: "ترسم" },
+          { en: "art.", ar: "فناً/لوحة" }
+        ]
+      },
+      {
+        arFull: "أنا ألعب الألعاب.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "am", ar: "أكون" },
+          { en: "playing", ar: "ألعب" },
+          { en: "games.", ar: "ألعاباً" }
+        ]
+      },
+      {
+        arFull: "نحن نتناول العشاء معاً.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "eat", ar: "نتناول" },
+          { en: "dinner", ar: "العشاء" },
+          { en: "together.", ar: "معاً" }
+        ]
+      },
+      {
+        arFull: "نحن سعداء جداً!",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "are", ar: "نكون" },
+          { en: "very", ar: "جداً" },
+          { en: "happy!", ar: "سعداء" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    titleEn: "9. My Bedroom",
+    titleAr: "غرفة نومي",
+    sentences: [
+      {
+        arFull: "هذه هي غرفتي الجميلة.",
+        words: [
+          { en: "This", ar: "هذه" },
+          { en: "is", ar: "تكون" },
+          { en: "my", ar: "خاصتي" },
+          { en: "nice", ar: "جميلة" },
+          { en: "room.", ar: "غرفة" }
+        ]
+      },
+      {
+        arFull: "الجدران لونها أبيض.",
+        words: [
+          { en: "The", ar: "الـ" },
+          { en: "walls", ar: "جدران" },
+          { en: "are", ar: "تكون" },
+          { en: "white.", ar: "بيضاء" }
+        ]
+      },
+      {
+        arFull: "يوجد سرير مريح.",
+        words: [
+          { en: "There", ar: "هناك" },
+          { en: "is", ar: "يوجد" },
+          { en: "a", ar: "أداة" },
+          { en: "soft", ar: "ناعم/مريح" },
+          { en: "bed.", ar: "سرير" }
+        ]
+      },
+      {
+        arFull: "يوجد مكتب للمذاكرة.",
+        words: [
+          { en: "There", ar: "هناك" },
+          { en: "is", ar: "يوجد" },
+          { en: "a", ar: "أداة" },
+          { en: "study", ar: "مذاكرة" },
+          { en: "desk.", ar: "مكتب" }
+        ]
+      },
+      {
+        arFull: "توجد خزانة ملابس كبيرة.",
+        words: [
+          { en: "There", ar: "هناك" },
+          { en: "is", ar: "توجد" },
+          { en: "a", ar: "أداة" },
+          { en: "big", ar: "كبيرة" },
+          { en: "closet.", ar: "خزانة" }
+        ]
+      },
+      {
+        arFull: "توجد كتب كثيرة.",
+        words: [
+          { en: "There", ar: "هناك" },
+          { en: "are", ar: "توجد" },
+          { en: "many", ar: "كثيرة" },
+          { en: "books.", ar: "كتب" }
+        ]
+      },
+      {
+        arFull: "أنا أحافظ عليها مرتبة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "keep", ar: "أحافظ" },
+          { en: "it", ar: "عليها" },
+          { en: "tidy.", ar: "مرتبة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب غرفة نومي!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "bedroom!", ar: "غرفة نوم" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    titleEn: "10. My House",
+    titleAr: "منزلي",
+    sentences: [
+      {
+        arFull: "أنا أعيش في فيلا.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "live", ar: "أعيش" },
+          { en: "in", ar: "في" },
+          { en: "a", ar: "أداة" },
+          { en: "villa.", ar: "فيلا" }
+        ]
+      },
+      {
+        arFull: "منزلي كبير.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "house", ar: "منزل" },
+          { en: "is", ar: "يكون" },
+          { en: "big.", ar: "كبير" }
+        ]
+      },
+      {
+        arFull: "إنه نظيف جداً.",
+        words: [
+          { en: "It", ar: "هو" },
+          { en: "is", ar: "يكون" },
+          { en: "very", ar: "جداً" },
+          { en: "clean.", ar: "نظيف" }
+        ]
+      },
+      {
+        arFull: "يوجد فيه خمس غرف.",
+        words: [
+          { en: "It", ar: "هو" },
+          { en: "has", ar: "فيه" },
+          { en: "five", ar: "خمس" },
+          { en: "rooms.", ar: "غرف" }
+        ]
+      },
+      {
+        arFull: "يوجد فيه مطبخ.",
+        words: [
+          { en: "It", ar: "هو" },
+          { en: "has", ar: "فيه" },
+          { en: "a", ar: "أداة" },
+          { en: "kitchen.", ar: "مطبخ" }
+        ]
+      },
+      {
+        arFull: "يوجد فيه حديقة.",
+        words: [
+          { en: "It", ar: "هو" },
+          { en: "has", ar: "فيه" },
+          { en: "a", ar: "أداة" },
+          { en: "garden.", ar: "حديقة" }
+        ]
+      },
+      {
+        arFull: "غرفتي جميلة.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "room", ar: "غرفة" },
+          { en: "is", ar: "تكون" },
+          { en: "nice.", ar: "جميلة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب بيتي!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "home!", ar: "بيت" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 11,
+    titleEn: "11. My Apartment",
+    titleAr: "شقتي",
+    sentences: [
+      {
+        arFull: "أنا أعيش في شقة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "live", ar: "أعيش" },
+          { en: "in", ar: "في" },
+          { en: "a", ar: "أداة" },
+          { en: "flat.", ar: "شقة" }
+        ]
+      },
+      {
+        arFull: "إنها جميلة وجديدة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "nice", ar: "جميلة" },
+          { en: "and", ar: "و" },
+          { en: "new.", ar: "جديدة" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها ثلاث غرف.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "three", ar: "ثلاث" },
+          { en: "rooms.", ar: "غرف" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها دورتا مياه.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "two", ar: "اثنين" },
+          { en: "baths.", ar: "حمامات" }
+        ]
+      },
+      {
+        arFull: "لديها إطلالة رائعة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "لديها" },
+          { en: "a", ar: "أداة" },
+          { en: "great", ar: "رائعة" },
+          { en: "view.", ar: "إطلالة" }
+        ]
+      },
+      {
+        arFull: "توجد أريكة كبيرة.",
+        words: [
+          { en: "There", ar: "هناك" },
+          { en: "is", ar: "توجد" },
+          { en: "a", ar: "أداة" },
+          { en: "big", ar: "كبيرة" },
+          { en: "sofa.", ar: "أريكة" }
+        ]
+      },
+      {
+        arFull: "إنها مريحة جداً.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "very", ar: "جداً" },
+          { en: "cozy.", ar: "مريحة" }
+        ]
+      },
+      {
+        arFull: "أنا أحب شقتي!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "love", ar: "أحب" },
+          { en: "my", ar: "خاصتي" },
+          { en: "flat!", ar: "شقة" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 12,
+    titleEn: "12. My City (Jeddah)",
+    titleAr: "مدينتي (جدة)",
+    sentences: [
+      {
+        arFull: "أنا أعيش في جدة.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "live", ar: "أعيش" },
+          { en: "in", ar: "في" },
+          { en: "Jeddah.", ar: "جدة" }
+        ]
+      },
+      {
+        arFull: "إنها مدينة كبيرة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "a", ar: "أداة" },
+          { en: "big", ar: "كبيرة" },
+          { en: "city.", ar: "مدينة" }
+        ]
+      },
+      {
+        arFull: "تقع بجانب البحر.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "by", ar: "بجانب" },
+          { en: "the", ar: "الـ" },
+          { en: "sea.", ar: "بحر" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها شواطئ جميلة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "nice", ar: "جميلة" },
+          { en: "beaches.", ar: "شواطئ" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها مجمعات كبيرة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "big", ar: "كبيرة" },
+          { en: "malls.", ar: "مجمعات" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها البلد (المنطقة التاريخية).",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "Old", ar: "القديمة" },
+          { en: "Town.", ar: "البلدة" }
+        ]
+      },
+      {
+        arFull: "الطقس دافئ.",
+        words: [
+          { en: "The", ar: "الـ" },
+          { en: "weather", ar: "طقس" },
+          { en: "is", ar: "يكون" },
+          { en: "warm.", ar: "دافئ" }
+        ]
+      },
+      {
+        arFull: "جدة هي الأفضل!",
+        words: [
+          { en: "Jeddah", ar: "جدة" },
+          { en: "is", ar: "تكون" },
+          { en: "the", ar: "الـ" },
+          { en: "best!", ar: "الأفضل" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 13,
+    titleEn: "13. My Country (Saudi Arabia)",
+    titleAr: "وطني (المملكة العربية السعودية)",
+    sentences: [
+      {
+        arFull: "وطني هو السعودية.",
+        words: [
+          { en: "My", ar: "خاصتي" },
+          { en: "country", ar: "وطن" },
+          { en: "is", ar: "يكون" },
+          { en: "Saudi.", ar: "السعودية" }
+        ]
+      },
+      {
+        arFull: "إنها أرض عظيمة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "a", ar: "أداة" },
+          { en: "great", ar: "عظيمة" },
+          { en: "land.", ar: "أرض" }
+        ]
+      },
+      {
+        arFull: "الرياض هي العاصمة.",
+        words: [
+          { en: "Riyadh", ar: "الرياض" },
+          { en: "is", ar: "تكون" },
+          { en: "the", ar: "الـ" },
+          { en: "capital.", ar: "عاصمة" }
+        ]
+      },
+      {
+        arFull: "تضم مدينة مكة المكرمة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "تضم" },
+          { en: "Makkah", ar: "مكة" },
+          { en: "City.", ar: "مدينة" }
+        ]
+      },
+      {
+        arFull: "تضم المدينة المنورة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "تضم" },
+          { en: "Madinah", ar: "المدينة" },
+          { en: "City.", ar: "مدينة" }
+        ]
+      },
+      {
+        arFull: "علمنا لونه أخضر.",
+        words: [
+          { en: "Our", ar: "خاصتنا" },
+          { en: "flag", ar: "علم" },
+          { en: "is", ar: "يكون" },
+          { en: "green.", ar: "أخضر" }
+        ]
+      },
+      {
+        arFull: "نحن نعيش في سلام وأمان.",
+        words: [
+          { en: "We", ar: "نحن" },
+          { en: "live", ar: "نعيش" },
+          { en: "in", ar: "في" },
+          { en: "peace.", ar: "سلام" }
+        ]
+      },
+      {
+        arFull: "حفظ الله بلادنا!",
+        words: [
+          { en: "God", ar: "الله" },
+          { en: "bless", ar: "يبارك/يحفظ" },
+          { en: "our", ar: "خاصتنا" },
+          { en: "land!", ar: "بلاد" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 14,
+    titleEn: "14. A Country I Want to Visit",
+    titleAr: "دولة أريد زيارتها",
+    sentences: [
+      {
+        arFull: "أريد أن أزور اليابان.",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "want", ar: "أريد" },
+          { en: "to", ar: "أن" },
+          { en: "visit", ar: "أزور" },
+          { en: "Japan.", ar: "اليابان" }
+        ]
+      },
+      {
+        arFull: "إنها دولة جميلة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "is", ar: "تكون" },
+          { en: "a", ar: "أداة" },
+          { en: "nice", ar: "جميلة" },
+          { en: "country.", ar: "دولة" }
+        ]
+      },
+      {
+        arFull: "طوكيو هي العاصمة.",
+        words: [
+          { en: "Tokyo", ar: "طوكيو" },
+          { en: "is", ar: "تكون" },
+          { en: "the", ar: "الـ" },
+          { en: "capital.", ar: "عاصمة" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها قطارات سريعة.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "fast", ar: "سريعة" },
+          { en: "trains.", ar: "قطارات" }
+        ]
+      },
+      {
+        arFull: "يوجد فيها أبراج عالية.",
+        words: [
+          { en: "It", ar: "هي" },
+          { en: "has", ar: "فيها" },
+          { en: "high", ar: "عالية" },
+          { en: "towers.", ar: "أبراج" }
+        ]
+      },
+      {
+        arFull: "الناس هناك لطفاء.",
+        words: [
+          { en: "The", ar: "الـ" },
+          { en: "people", ar: "ناس" },
+          { en: "are", ar: "يكونون" },
+          { en: "kind.", ar: "لطفاء" }
+        ]
+      },
+      {
+        arFull: "الطعام هناك لذيذ.",
+        words: [
+          { en: "The", ar: "الـ" },
+          { en: "food", ar: "طعام" },
+          { en: "is", ar: "يكون" },
+          { en: "tasty.", ar: "لذيذ" }
+        ]
+      },
+      {
+        arFull: "سأذهب قريباً!",
+        words: [
+          { en: "I", ar: "أنا" },
+          { en: "will", ar: "سوف" },
+          { en: "go", ar: "أذهب" },
+          { en: "soon!", ar: "قريباً" }
+        ]
+      }
+    ]
+  }
+];
+
+let currentTopicIndex = 0;
+
+// متغيرات التحكم الموحدة (للجملة المفردة أو للموضوع بالكامل)
+let playMode = 'none';        // 'none' | 'sentence' | 'topic'
+let playbackState = 'idle';   // 'idle' | 'playing' | 'paused'
+let activeSentenceIdx = 0;
+let currentWordIdx = 0;
+let loopTimer = null;
+let selectedMaleVoice = null;
+
+// اختيار صوت رجل أمريكي حصراً
+function loadMaleAmericanVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+
+  const maleKeywords = ['david', 'mark', 'guy', 'christopher', 'eric', 'andrew', 'brian', 'roger', 'steffan', 'matthew', 'justin', 'joey', 'male', 'man', 'alex', 'fred', 'tom', 'aaron'];
+  const femaleKeywords = ['zira', 'aria', 'jenny', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'female', 'woman', 'sara', 'emma', 'ava', 'allison', 'susan', 'hazel'];
+
+  const usVoices = voices.filter(v => v.lang && (v.lang.toLowerCase().includes('en-us') || v.lang.toLowerCase().includes('en_us')));
+
+  selectedMaleVoice = usVoices.find(v => {
+    const n = v.name.toLowerCase();
+    return maleKeywords.some(k => n.includes(k)) && !femaleKeywords.some(f => n.includes(f));
+  });
+
+  if (!selectedMaleVoice) {
+    selectedMaleVoice = usVoices.find(v => !femaleKeywords.some(f => v.name.toLowerCase().includes(f)));
+  }
+
+  if (!selectedMaleVoice && usVoices.length > 0) {
+    selectedMaleVoice = usVoices[0];
+  }
+}
+
+window.speechSynthesis.onvoiceschanged = loadMaleAmericanVoice;
+loadMaleAmericanVoice();
+
+// تنظيف الكلمة للنطق السليم
+function cleanForSpeech(text) {
+  return text.replace(/[\[\]]/g, '').trim();
+}
+
+// نطق كلمة مفردة عند النقر عليها
+function speakSingleWord(sIdx, wIdx) {
+  stopAllPlayback();
+
+  const sentence = topicsData[currentTopicIndex].sentences[sIdx];
+  const wordObj = sentence.words[wIdx];
+
+  const banner = document.getElementById('word-banner');
+  banner.innerHTML = `
+    <span class="en-word">🔊 ${wordObj.en}</span>
+    <span>=</span>
+    <span class="ar-word">${wordObj.ar}</span>
+  `;
+
+  clearHighlights();
+  const el = document.getElementById(`word-${sIdx}-${wIdx}`);
+  if (el) el.classList.add('active-word');
+
+  const utter = new SpeechSynthesisUtterance(cleanForSpeech(wordObj.en));
+  if (!selectedMaleVoice) loadMaleAmericanVoice();
+  if (selectedMaleVoice) utter.voice = selectedMaleVoice;
+  utter.lang = 'en-US';
+  utter.rate = 0.85;
+  utter.pitch = 0.95;
+
+  utter.onend = () => {
+    setTimeout(() => {
+      if (playbackState === 'idle' && el) {
+        el.classList.remove('active-word');
+      }
+    }, 600);
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+// إيقاف شامل وتصفير الحالة
+function stopAllPlayback() {
+  window.speechSynthesis.cancel();
+  if (loopTimer) {
+    clearTimeout(loopTimer);
+    loopTimer = null;
+  }
+  playMode = 'none';
+  playbackState = 'idle';
+  activeSentenceIdx = 0;
+  currentWordIdx = 0;
+  clearHighlights();
+  updateAllButtonsUI();
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.word-box.active-word').forEach(el => el.classList.remove('active-word'));
+  document.querySelectorAll('.sentence-card.playing-card').forEach(el => el.classList.remove('playing-card'));
+}
+
+// 1. زر قراءة الموضوع بالكامل (1- تشغيل، 2- إيقاف مؤقت، 3- استئناف) مع تكرار مستمر لا يتوقف
+function handleTopicButtonClick() {
+  if (playMode !== 'topic') {
+    stopAllPlayback();
+    playMode = 'topic';
+    playbackState = 'playing';
+    activeSentenceIdx = 0;
+    currentWordIdx = 0;
+    updateAllButtonsUI();
+    runPlaybackLoop();
+    return;
+  }
+
+  if (playbackState === 'idle') {
+    playbackState = 'playing';
+    activeSentenceIdx = 0;
+    currentWordIdx = 0;
+    updateAllButtonsUI();
+    runPlaybackLoop();
+  } else if (playbackState === 'playing') {
+    playbackState = 'paused';
+    window.speechSynthesis.cancel();
+    if (loopTimer) {
+      clearTimeout(loopTimer);
+      loopTimer = null;
+    }
+    updateAllButtonsUI();
+  } else if (playbackState === 'paused') {
+    playbackState = 'playing';
+    updateAllButtonsUI();
+    runPlaybackLoop();
+  }
+}
+
+// 2. زر قراءة الجملة المفردة (1- تشغيل، 2- إيقاف مؤقت، 3- استئناف) مع تكرار مستمر
+function handleSentenceButtonClick(sIdx) {
+  if (playMode !== 'sentence' || activeSentenceIdx !== sIdx) {
+    stopAllPlayback();
+    playMode = 'sentence';
+    activeSentenceIdx = sIdx;
+    currentWordIdx = 0;
+    playbackState = 'playing';
+    updateAllButtonsUI();
+    runPlaybackLoop();
+    return;
+  }
+
+  if (playbackState === 'idle') {
+    playbackState = 'playing';
+    currentWordIdx = 0;
+    updateAllButtonsUI();
+    runPlaybackLoop();
+  } else if (playbackState === 'playing') {
+    playbackState = 'paused';
+    window.speechSynthesis.cancel();
+    if (loopTimer) {
+      clearTimeout(loopTimer);
+      loopTimer = null;
+    }
+    updateAllButtonsUI();
+  } else if (playbackState === 'paused') {
+    playbackState = 'playing';
+    updateAllButtonsUI();
+    runPlaybackLoop();
+  }
+}
+
+// حلقة التشغيل والتكرار المستمر (سواء لجملة واحدة أو للموضوع كاملاً)
+function runPlaybackLoop() {
+  if (playbackState !== 'playing' || playMode === 'none') return;
+
+  const sentences = topicsData[currentTopicIndex].sentences;
+  const currentSentence = sentences[activeSentenceIdx];
+  const words = currentSentence.words;
+
+  // التحقق من نهاية الجملة الحالية
+  if (currentWordIdx >= words.length) {
+    currentWordIdx = 0;
+
+    if (playMode === 'topic') {
+      // الانتقال للجملة التالية، وإذا انتهت جميع جمل الموضوع نعود للجملة الأولى فوراً
+      activeSentenceIdx++;
+      if (activeSentenceIdx >= sentences.length) {
+        activeSentenceIdx = 0;
+      }
+    }
+
+    loopTimer = setTimeout(() => {
+      if (playbackState === 'playing') {
+        runPlaybackLoop();
+      }
+    }, 350);
+    return;
+  }
+
+  // تظليل بطاقة الجملة النشطة وتمرير الشاشة بلطف نحوها
+  clearHighlights();
+  const card = document.getElementById(`card-${activeSentenceIdx}`);
+  if (card) {
+    card.classList.add('playing-card');
+    if (playMode === 'topic' && currentWordIdx === 0) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  const wordObj = words[currentWordIdx];
+
+  // تظليل الكلمة الحالية وعرض معناها في الشريط العلوي
+  const wordEl = document.getElementById(`word-${activeSentenceIdx}-${currentWordIdx}`);
+  if (wordEl) wordEl.classList.add('active-word');
+
+  const banner = document.getElementById('word-banner');
+  banner.innerHTML = `
+    <span class="en-word">🔁 ${wordObj.en}</span>
+    <span>=</span>
+    <span class="ar-word">${wordObj.ar}</span>
+  `;
+
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(cleanForSpeech(wordObj.en));
+  if (!selectedMaleVoice) loadMaleAmericanVoice();
+  if (selectedMaleVoice) utter.voice = selectedMaleVoice;
+  utter.lang = 'en-US';
+  utter.rate = 0.85;
+  utter.pitch = 0.95;
+
+  utter.onend = () => {
+    if (playbackState === 'playing') {
+      currentWordIdx++;
+      loopTimer = setTimeout(() => {
+        runPlaybackLoop();
+      }, 140);
+    }
+  };
+
+  utter.onerror = () => {
+    if (playbackState === 'playing') {
+      currentWordIdx++;
+      loopTimer = setTimeout(() => {
+        runPlaybackLoop();
+      }, 200);
+    }
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+// تحديث واجهة زر الموضوع وأزرار الجمل
+function updateAllButtonsUI() {
+  // تحديث زر الموضوع العلوي
+  const topicBtn = document.getElementById('topic-play-btn');
+  if (topicBtn) {
+    topicBtn.classList.remove('state-idle', 'state-playing', 'state-paused');
+    if (playMode === 'topic') {
+      if (playbackState === 'playing') {
+        topicBtn.classList.add('state-playing');
+        topicBtn.innerHTML = `<span>⏸</span><span>إيقاف مؤقت</span>`;
+      } else if (playbackState === 'paused') {
+        topicBtn.classList.add('state-paused');
+        topicBtn.innerHTML = `<span>⏯</span><span>استئناف الموضوع</span>`;
+      } else {
+        topicBtn.classList.add('state-idle');
+        topicBtn.innerHTML = `<span>▶</span><span>قراءة الموضوع بتكرار</span>`;
+      }
+    } else {
+      topicBtn.classList.add('state-idle');
+      topicBtn.innerHTML = `<span>▶</span><span>قراءة الموضوع بتكرار</span>`;
+    }
+  }
+
+  // تحديث أزرار الجمل الفردية
+  const sentences = topicsData[currentTopicIndex].sentences;
+  sentences.forEach((_, idx) => {
+    const btn = document.getElementById(`btn-${idx}`);
+    if (!btn) return;
+
+    btn.classList.remove('state-idle', 'state-playing', 'state-paused');
+
+    if (playMode === 'sentence' && activeSentenceIdx === idx) {
+      if (playbackState === 'playing') {
+        btn.classList.add('state-playing');
+        btn.innerHTML = `<span class="ctrl-icon">⏸</span><span class="ctrl-label">إيقاف</span>`;
+      } else if (playbackState === 'paused') {
+        btn.classList.add('state-paused');
+        btn.innerHTML = `<span class="ctrl-icon">⏯</span><span class="ctrl-label">استئناف</span>`;
+      } else {
+        btn.classList.add('state-idle');
+        btn.innerHTML = `<span class="ctrl-icon">▶</span><span class="ctrl-label">تشغيل</span>`;
+      }
+    } else {
+      btn.classList.add('state-idle');
+      btn.innerHTML = `<span class="ctrl-icon">▶</span><span class="ctrl-label">تشغيل</span>`;
+    }
+  });
+}
+
+// بناء أزرار التبويبات للموضوعات الـ 14
+function renderTabs() {
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = topicsData.map((topic, idx) => `
+    <button class="tab-btn ${idx === currentTopicIndex ? 'active' : ''}" onclick="selectTopic(${idx})">
+      ${topic.titleEn}
+    </button>
+  `).join('');
+}
+
+function selectTopic(idx) {
+  stopAllPlayback();
+  currentTopicIndex = idx;
+  renderTabs();
+  renderTopicContent();
+}
+
+// عرض جمل الموضوع المختار مع زر قراءة الموضوع في البداية
+function renderTopicContent() {
+  const topic = topicsData[currentTopicIndex];
+  const contentEl = document.getElementById('content');
+
+  let html = `
+    <div class="topic-header">
+      <div class="topic-titles">
+        <div class="topic-title-en">${topic.titleEn}</div>
+        <div class="topic-title-ar">موضوع التعبير: ${topic.titleAr}</div>
+      </div>
+      <button class="topic-ctrl-btn state-idle" id="topic-play-btn" onclick="handleTopicButtonClick()" title="1- تشغيل الموضوع بتكرار مستمر | 2- إيقاف مؤقت | 3- استئناف">
+        <span>▶</span>
+        <span>قراءة الموضوع بتكرار</span>
+      </button>
+    </div>
+  `;
+
+  topic.sentences.forEach((sentence, sIdx) => {
+    const wordsHtml = sentence.words.map((w, wIdx) => `
+      <div class="word-box" id="word-${sIdx}-${wIdx}" onclick="speakSingleWord(${sIdx}, ${wIdx})" title="اضغط لسماع النطق والمعنى">
+        <span class="w-en">${w.en}</span>
+        <span class="w-ar">${w.ar}</span>
+      </div>
+    `).join('');
+
+    html += `
+      <div class="sentence-card" id="card-${sIdx}">
+        <button class="ctrl-btn state-idle" id="btn-${sIdx}" onclick="handleSentenceButtonClick(${sIdx})" title="1- تشغيل مستمر | 2- إيقاف مؤقت | 3- استئناف">
+          <span class="ctrl-icon">▶</span>
+          <span class="ctrl-label">تشغيل</span>
+        </button>
+
+        <div class="sentence-content">
+          <div class="words-row">
+            ${wordsHtml}
+          </div>
+          <div class="full-ar-sentence">${sentence.arFull}</div>
+        </div>
+
+        <div class="num-badge">${sIdx + 1}</div>
+      </div>
+    `;
+  });
+
+  contentEl.innerHTML = html;
+}
+
+// التهيئة الأولية
+renderTabs();
+renderTopicContent();
+</script>
+</body>
+</html>
