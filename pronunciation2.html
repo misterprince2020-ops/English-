@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Phonics Studio Pro • Swipe Navigation + Female Clips + Male Blend + British O</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --brand-green: #7CB518;
+      --brand-green-dark: #5c8a0e;
+      --auto-active: #059669;
+      --auto-active-dark: #047857;
+      --repeat-active: #d97706;
+      --repeat-active-dark: #b45309;
+      --navy-blue: #1e3a8a;
+      --translation-red: #dc2626;
+      --text-black: #111827;
+      --muted-gray: #6b7280;
+      --bg-white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background-color: var(--bg-white); font-family: 'Andika', 'Nunito', sans-serif; color: var(--text-black); }
+
+    .top-bar { width: 100%; height: 56px; background: linear-gradient(90deg, #6da312 0%, #7CB518 100%); color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); position: relative; z-index: 30; gap: 8px; }
+    .top-left-actions { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .top-left-actions::-webkit-scrollbar { display: none; }
+
+    .icon-btn { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.4); color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 5px 11px; border-radius: 20px; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 700; gap: 5px; white-space: nowrap; flex-shrink: 0; }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .master-play-stop-btn { padding: 6px 16px; font-size: 14px; font-weight: 900; border-width: 2px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+    .master-play-stop-btn.is-playing { background: #dc2626; border-color: #fecaca; color: #ffffff; }
+    .master-play-stop-btn.is-stopped { background: #0284c7; border-color: #bae6fd; color: #ffffff; }
+
+    .icon-btn.bake-btn { background: #7c3aed; border-color: #ddd6fe; }
+    .icon-btn.bake-btn.baked-ready { background: #14532d; border-color: #86efac; }
+    .icon-btn.pdf-add-btn { background: #1e3a8a; border-color: #93c5fd; }
+    .icon-btn.export-btn { background: #0f766e; border-color: #99f6e4; }
+    .icon-btn.mode-step { background: #1e3a8a; border-color: #93c5fd; }
+    .icon-btn.projector-on { background: #7c2d12; border-color: #fdba74; }
+
+    .voice-select { background: rgba(15, 23, 42, 0.28); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 20px; padding: 4px 10px; font-family: 'Cairo', 'Nunito', sans-serif; font-size: 12px; font-weight: 700; max-width: 155px; outline: none; cursor: pointer; flex-shrink: 0; }
+    .voice-select option { color: #0f172a; background: #ffffff; }
+    .header-title { font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+
+    .groups-bar { width: 100%; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; padding: 6px 12px; display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; position: relative; z-index: 25; }
+    .groups-bar::-webkit-scrollbar { display: none; }
+    .group-chip { border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 18px; padding: 5px 14px; font-family: 'Cairo', 'Nunito', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.15s; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; }
+    .group-chip.add-pdf-chip { background: #1e3a8a; color: #ffffff; border-color: #1e40af; }
+    .group-chip.custom-pdf-chip { border-color: #60a5fa; background: #eff6ff; color: #1e3a8a; }
+    .group-chip.active { background: var(--brand-green); color: #ffffff; border-color: var(--brand-green-dark); box-shadow: 0 2px 6px rgba(124, 181, 24, 0.3); }
+
+    .chip-action { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, 0.14); font-size: 11px; }
+    .chip-action.edit:hover { background: #0284c7; color: #ffffff; }
+    .chip-action.del:hover { background: #dc2626; color: #ffffff; }
+
+    .input-bar { width: 100%; background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 6px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 22; }
+    .word-input { flex: 1; max-width: 520px; height: 36px; border: 2px solid #cbd5e1; border-radius: 20px; padding: 0 16px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: #0f172a; background: #ffffff; outline: none; }
+    .word-input:focus { border-color: var(--brand-green); }
+    .speak-input-btn { height: 36px; padding: 0 16px; border-radius: 20px; border: none; background: var(--brand-green); color: #ffffff; font-family: 'Cairo', sans-serif; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+
+    .toast-banner { position: fixed; top: 106px; left: 50%; transform: translateX(-50%) translateY(-16px); background: #14532d; color: #ffffff; padding: 9px 22px; border-radius: 30px; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 800; z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .stage { width: 100%; height: calc(100% - 144px); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; touch-action: pan-y; padding: 6px 16px; user-select: none; overflow: hidden; cursor: grab; }
+    .stage:active { cursor: grabbing; }
+
+    .zoom-hud { position: absolute; top: 10px; left: 14px; display: inline-flex; align-items: center; gap: 4px; background: rgba(248, 250, 252, 0.95); border: 1.5px solid #cbd5e1; border-radius: 24px; padding: 3px 8px; z-index: 25; }
+    .zoom-hud-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: #e2e8f0; color: #0f172a; font-size: 16px; font-weight: 900; cursor: pointer; }
+    .zoom-level-badge { font-family: 'Nunito', sans-serif; font-size: 12.5px; font-weight: 800; color: #1e3a8a; padding: 0 6px; cursor: pointer; min-width: 46px; text-align: center; }
+
+    .zoomable-board { display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: center center; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; max-width: 100%; }
+    .zoomable-board.interacting { transition: none !important; }
+    .card-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease; max-width: 100%; }
+    .card-wrapper.slide-out-left { transform: translateX(-85px); opacity: 0; }
+    .card-wrapper.slide-out-right { transform: translateX(85px); opacity: 0; }
+    .card-wrapper.slide-in-right { transform: translateX(85px); opacity: 0; transition: none; }
+    .card-wrapper.slide-in-left { transform: translateX(-85px); opacity: 0; transition: none; }
+
+    .group-badge { font-family: 'Cairo', 'Nunito', sans-serif; font-size: 13px; font-weight: 800; color: var(--navy-blue); background: #e0e7ff; padding: 4px 16px; border-radius: 14px; margin-bottom: 4px; }
+    .visual-header-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0 4px; }
+    .media-slot { width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; cursor: pointer; outline: none; }
+
+    .speaker-btn { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 50%; width: 68px; height: 68px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease, border-color 0.2s; }
+    .speaker-btn svg { width: 34px; height: 34px; stroke: #1f2937; stroke-width: 2.1; fill: none; }
+    .speaker-btn.ready-for-word { border-color: var(--brand-green); background: #f7fee7; animation: speakerReadyPulse 1.6s infinite ease-in-out; }
+    .speaker-btn.playing { border-color: var(--brand-green); background: #ecfccb; }
+    .speaker-btn.playing svg { stroke: var(--brand-green); transform: scale(1.08); }
+
+    @keyframes speakerReadyPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .cartoon-art-box { width: 96px; height: 96px; border-radius: 22px; background: #ffffff; border: 3px solid #f59e0b; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cartoon-art-box svg { width: 100%; height: 100%; display: block; }
+
+    .arabic-meaning-above { font-family: 'Cairo', sans-serif; font-size: clamp(34px, 5.8vw, 54px); font-weight: 900; color: var(--translation-red); line-height: 1.2; text-align: center; margin: 2px 0 2px; padding: 2px 16px; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+
+    .word-stage-box { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 22px 16px 8px; margin: 0 0 10px; border-radius: 20px; }
+    .arch-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 36px; pointer-events: none; overflow: visible; }
+    .split-arch-path { fill: none; stroke: #111827; stroke-width: 5; stroke-linecap: round; transition: stroke 0.16s ease, stroke-width 0.16s ease; }
+    .split-arch-path.active { stroke: var(--brand-green); stroke-width: 6.5; }
+
+    .word-row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 1.6vw, 16px); flex-wrap: nowrap; transform-origin: center center; }
+    .letter-unit { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 2px 5px; border-radius: 12px; }
+    .letter-char { font-family: 'Andika', 'Nunito', sans-serif; font-size: var(--word-font-size, clamp(64px, 12vw, 120px)); font-weight: 700; line-height: 1.05; color: var(--text-black); letter-spacing: -1px; transition: color 0.14s ease, transform 0.14s ease; }
+    .sound-dot { width: clamp(14px, 2vw, 19px); height: clamp(14px, 2vw, 19px); border-radius: 50%; background-color: var(--text-black); margin-top: 8px; transition: background-color 0.14s ease, transform 0.14s ease; }
+    .sound-dot.digraph-bar { width: 86%; min-width: 44px; height: clamp(11px, 1.6vw, 15px); border-radius: 999px; }
+    .sound-dot.split-placeholder { background-color: transparent; }
+
+    .letter-unit.active .letter-char { color: var(--brand-green); transform: scale(1.08); }
+    .letter-unit.active .sound-dot:not(.split-placeholder) { background-color: var(--brand-green); transform: scale(1.24); }
+    .word-stage-box.whole-word-active .letter-char { color: var(--brand-green) !important; }
+    .word-stage-box.whole-word-active .sound-dot:not(.split-placeholder) { background-color: var(--brand-green) !important; }
+    .word-stage-box.whole-word-active .split-arch-path { stroke: var(--brand-green) !important; stroke-width: 6.5; }
+    .word-row.whole-word-pop { animation: wholeWordPop 0.44s cubic-bezier(0.22, 1.38, 0.36, 1) forwards; }
+
+    @keyframes wholeWordPop { 0% { transform: scale(1); } 45% { transform: scale(1.15); } 100% { transform: scale(1.06); } }
+
+    .bottom-nav-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 6px; flex-wrap: wrap; }
+    .nav-pill-btn { min-width: 114px; height: 44px; padding: 0 16px; border-radius: 26px; border: 2px solid transparent; font-family: 'Cairo', sans-serif; font-size: 15.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+    .btn-next-main { background-color: var(--brand-green); color: #ffffff; border-color: var(--brand-green-dark); }
+    .btn-prev-main { background-color: #ffffff; color: var(--navy-blue); border-color: #cbd5e1; }
+    .btn-auto-main { background-color: #eff6ff; color: #1d4ed8; border-color: #93c5fd; min-width: 128px; }
+    .btn-auto-main.running { background: linear-gradient(135deg, var(--auto-active) 0%, #10b981 100%); color: #ffffff; border-color: var(--auto-active-dark); }
+    .btn-repeat-main { background-color: #fffbeb; color: #b45309; border-color: #fcd34d; min-width: 128px; }
+    .btn-repeat-main.running { background: linear-gradient(135deg, var(--repeat-active) 0%, #f59e0b 100%); color: #ffffff; border-color: var(--repeat-active-dark); }
+    .btn-step-next { background-color: #1e3a8a; color: #ffffff; border-color: #172554; display: none; }
+    .btn-step-next.visible { display: inline-flex; }
+    .counter-text { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; color: var(--muted-gray); }
+
+    .audio-badge { position: fixed; bottom: 8px; right: 12px; font-size: 11px; color: #374151; font-family: 'Cairo', sans-serif; background: #f1f5f9; padding: 3px 10px; border-radius: 12px; border: 1px solid #cbd5e1; z-index: 20; }
+    .start-overlay { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.98); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 60; gap: 16px; text-align: center; padding: 24px; }
+    .start-overlay.hidden { display: none; }
+    .action-btn { background: var(--brand-green); color: #fff; border: none; padding: 15px 30px; font-size: 18.5px; font-weight: 800; border-radius: 50px; cursor: pointer; font-family: 'Cairo', 'Nunito', sans-serif; }
+    .action-btn.bake-primary { background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%); }
+    .action-btn.outline { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; font-size: 16px; padding: 12px 24px; }
+    .status-note { font-family: 'Cairo', sans-serif; font-size: 15px; color: #374151; max-width: 560px; line-height: 1.85; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { background: #ffffff; width: 100%; max-width: 720px; max-height: 86vh; border-radius: 22px; padding: 22px; overflow-y: auto; }
+    .ipa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-top: 14px; }
+    .ipa-tile { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 9px 6px; text-align: center; cursor: pointer; }
+    .ipa-sym { font-size: 19px; font-weight: 800; color: #0f172a; display: block; }
+    .ipa-ex { font-size: 11px; color: #475569; font-family: 'Nunito', sans-serif; }
+    .pdf-form-group { margin: 14px 0; display: flex; flex-direction: column; gap: 6px; }
+    .pdf-form-group label { font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 800; color: #1e293b; }
+    .pdf-text-input { width: 100%; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-family: 'Cairo', 'Nunito', sans-serif; font-size: 15px; font-weight: 700; }
+    .pdf-words-area { width: 100%; min-height: 130px; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.7; resize: vertical; }
+  </style>
+</head>
+<body>
+  <video id="sourceVideo" preload="auto" playsinline style="display:none;"></video>
+  <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display:none;" />
+  <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" multiple style="display:none;" />
+
+  <div class="toast-banner" id="toastBanner" dir="rtl">✅ تم دمج الأصوات وحفظ الملف بنجاح!</div>
+
+  <div class="start-overlay" id="startOverlay">
+    <div class="cartoon-art-box" style="width:110px;height:110px;">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" rx="22" fill="#fef08a"/>
+        <circle cx="60" cy="60" r="38" fill="#fb923c"/>
+        <circle cx="47" cy="52" r="6" fill="#1e293b"/>
+        <circle cx="73" cy="52" r="6" fill="#1e293b"/>
+        <path d="M 42 70 Q 60 86 78 70" stroke="#1e293b" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1 style="font-size: 24px; color: #111827; font-family: 'Nunito', sans-serif;">Phonics Studio • Swipe + Female Clips + Male Blend</h1>
+    <p class="status-note" id="overlayStatus" dir="rtl">
+      اسحب الشاشة يميناً أو يساراً للتنقل بين الكلمات، مع أصوات الأنثى ثم دمج الرجال ونطق <b>o</b> بريطاني.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px;">
+      <button class="action-btn" id="startBtn" dir="rtl">▶ ابدأ الآن</button>
+      <button class="action-btn bake-primary" id="overlayBakeBtn" dir="rtl">🧬 دمج أصوات الفيديو داخل الـ HTML</button>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="top-left-actions">
+      <button class="icon-btn master-play-stop-btn is-stopped" id="masterPlayStopBtn" dir="rtl">
+        <span id="masterPlayStopIcon">▶</span><span id="masterPlayStopLabel">تشغيل</span>
+      </button>
+      <button class="icon-btn" id="restartBtn" title="العودة لأول كلمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <button class="icon-btn bake-btn" id="topBakeHtmlBtn" dir="rtl"><span>🧬</span><span id="topBakeLabel">دمج الصوت في HTML</span></button>
+      <button class="icon-btn pdf-add-btn" id="importPdfBtn" dir="rtl"><span>📄</span><span>إضافة PDF</span></button>
+      <button class="icon-btn export-btn" id="exportHtmlBtn" dir="rtl"><span>💾</span><span>تصدير HTML</span></button>
+      <button class="icon-btn" id="projectorBtn" dir="rtl"><span>📺</span><span id="projectorLabel">تكبير للبروجيكتور</span></button>
+      <select id="voiceSelect" class="voice-select" title="اختر صوت الرجال الأمريكي من الجهاز"><option value="">🎙️ US Male Voice</option></select>
+      <button class="icon-btn" id="modeToggleBtn" dir="rtl"><span>🎯</span><span id="modeLabel">الوضع: عادي</span></button>
+      <button class="icon-btn" id="paceToggleBtn" dir="rtl"><span>🐢</span><span id="paceLabel">السرعة: هادئة</span></button>
+      <button class="icon-btn" id="openIpaBtn" dir="rtl"><span>🔤</span><span>الأصوات (66)</span></button>
+    </div>
+    <div class="header-title">5 Short Vowels</div>
+  </header>
+
+  <nav class="groups-bar" id="groupsBar" aria-label="Phonics Groups"></nav>
+
+  <div class="input-bar" dir="rtl">
+    <input type="text" id="wordInput" class="word-input" dir="ltr" placeholder="Type any word(s)... e.g. at, dog, stop, cat, hand" />
+    <button class="speak-input-btn" id="addWordBtn">🔊 انطق الكلمة</button>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="zoom-hud">
+      <button type="button" class="zoom-hud-btn" id="zoomOutBtn" aria-label="تصغير">−</button>
+      <span class="zoom-level-badge" id="zoomLevelBadge">100%</span>
+      <button type="button" class="zoom-hud-btn" id="zoomInBtn" aria-label="تكبير">+</button>
+    </div>
+
+    <div class="zoomable-board" id="zoomableBoard">
+      <div class="card-wrapper" id="cardWrapper">
+        <div class="group-badge" id="groupBadge">Short A • Page 1: Short A (VC)</div>
+
+        <div class="visual-header-row">
+          <div class="media-slot" id="mediaSlot" role="button" tabindex="0" aria-label="Speak full word">
+            <button type="button" class="speaker-btn ready-for-word" id="speakerBtn" aria-label="Speak full word">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            </button>
+          </div>
+          <div class="cartoon-art-box" id="cartoonArtBox"></div>
+        </div>
+
+        <div class="arabic-meaning-above" id="arabicMeaning" dir="rtl"></div>
+
+        <div class="word-stage-box" id="wordStageBox">
+          <svg class="arch-overlay" id="archOverlay"></svg>
+          <div class="word-row" id="wordRow"></div>
+        </div>
+
+        <div class="bottom-nav-controls" dir="rtl">
+          <button type="button" class="nav-pill-btn btn-next-main" id="nextBtn"><span>التالي</span><span>➔</span></button>
+          <button type="button" class="nav-pill-btn btn-auto-main" id="autoPlayBtn"><span id="autoIcon">⏭️</span><span id="autoLabel">التلقائي</span></button>
+          <button type="button" class="nav-pill-btn btn-repeat-main" id="repeatBtn"><span id="repeatIcon">🔄</span><span id="repeatLabel">تكرار</span></button>
+          <button type="button" class="nav-pill-btn btn-step-next" id="stepNextBtn"><span>الصوت التالي</span><span>🔊</span></button>
+          <button type="button" class="nav-pill-btn btn-prev-main" id="prevBtn"><span>⬅</span><span>السابق</span></button>
+        </div>
+
+        <div class="counter-text" id="counterText">1 of 120</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audio-badge" id="audioStatus" dir="rtl">اسحب يمين/يسار للتنقل • صوت الأنثى ثم دمج الرجال (O بريطاني)</div>
+
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-sheet" dir="rtl">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:'Cairo',sans-serif; color:#0f172a;">✏️ تعديل القائمة المحفوظة</h3>
+        <button id="closePdfModalBtn" style="border:none; background:#e2e8f0; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div class="pdf-form-group"><label for="pdfListTitleInput">اسم القائمة:</label><input type="text" id="pdfListTitleInput" class="pdf-text-input" /></div>
+      <div class="pdf-form-group"><label for="pdfWordsTextarea">الكلمات داخل القائمة:</label><textarea id="pdfWordsTextarea" class="pdf-words-area" dir="ltr"></textarea></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;"><button type="button" id="savePdfListBtn" class="action-btn" style="font-size:16px; padding:10px 26px;">💾 حفظ التعديلات</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ipaModal">
+    <div class="modal-sheet" dir="rtl">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:'Cairo',sans-serif; color:#0f172a;">لوحة الأصوات الـ 66</h3>
+        <button id="closeIpaBtn" style="border:none; background:#e2e8f0; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div class="ipa-grid" id="ipaGrid" dir="ltr"></div>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const EMBEDDED_66_AUDIO_CLIPS = {};
+    const EMBEDDED_SAVED_PDF_GROUPS = [];
+
+    const DB_NAME = "PhonicsStudio_ShortVowels60_DB";
+    const STORE_VIDEO = "videoStore", STORE_BAKED = "bakedClipsStore", STORE_LISTS = "customPdfListsStore";
+    const VIDEO_KEY = "masterPhonicsVideo", BAKED_KEY = "all66BakedDataUris", LOCAL_LISTS_KEY = "PhonicsStudio_SavedLists_ShortVowels60_v1";
+
+    function openAppDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_VIDEO)) db.createObjectStore(STORE_VIDEO);
+          if (!db.objectStoreNames.contains(STORE_BAKED)) db.createObjectStore(STORE_BAKED);
+          if (!db.objectStoreNames.contains(STORE_LISTS)) db.createObjectStore(STORE_LISTS, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(storeName, value, key = undefined) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readwrite");
+          const store = tx.objectStore(storeName);
+          if (key !== undefined) store.put(value, key); else store.put(value);
+          tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
+    }
+
+    async function dbGet(storeName, key) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result || null); req.onerror = () => resolve(null);
+        });
+      } catch (_) { return null; }
+    }
+
+    async function dbGetAll(storeName) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []); req.onerror = () => resolve([]);
+        });
+      } catch (_) { return []; }
+    }
+
+    async function dbDelete(storeName, key) {
+      try {
+        const db = await openAppDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
+    }
+
+    function mirrorListsToLocalStorage(groupsArray) { try { localStorage.setItem(LOCAL_LISTS_KEY, JSON.stringify(groupsArray)); } catch (_) {} }
+    function readListsFromLocalStorage() { try { const p = JSON.parse(localStorage.getItem(LOCAL_LISTS_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
+
+    const toastBanner = document.getElementById("toastBanner");
+    let toastTimer = null;
+    function showToastMessage(msg, bgColor = "#14532d") {
+      toastBanner.textContent = msg; toastBanner.style.background = bgColor; toastBanner.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 3600);
+    }
+
+    const SINGLE_WORD_TRANSLATIONS_3PLUS = {
+      bat: "خفاش", cat: "قطة", fat: "سمين", hat: "قبعة", mat: "حصيرة", pat: "تربيت", rat: "جرذ", sat: "جلس", vat: "حوض", wat: "معبد",
+      ban: "حظر", can: "علبة", fan: "مروحة", man: "رجل", pan: "مقلاة", ran: "ركض", tan: "أسمر", van: "شاحنة", dan: "دان", yan: "يان",
+      bad: "سيئ", dad: "أبي", had: "ملك", lad: "فتى", mad: "غاضب", pad: "دفتر", sad: "حزين", tad: "تاد", yad: "ياد",
+      bag: "حقيبة", gag: "مزحة", lag: "تأخر", nag: "إلحاح", rag: "خرقة", sag: "هبوط", tag: "بطاقة", wag: "هزّ", mag: "مجلة", zag: "تعرّج",
+      dam: "سدّ", ham: "لحم", jam: "مربى", ram: "كبش", yam: "بطاطا", cap: "قبعة", gap: "فجوة", lap: "حِجر", map: "خريطة", nap: "قيلولة",
+      rap: "طرق", sap: "نسغ", tap: "صنبور", yap: "نباح", zap: "ومضة", cab: "أجرة", dab: "لمسة", gab: "ثرثرة", jab: "لكمة", tab: "لسان",
+      fax: "فاكس", max: "أقصى", tax: "ضريبة", wax: "شمع", gas: "غاز", pal: "صديق", gal: "فتاة", pam: "بام", sam: "سام",
+      flat: "مسطّح", plan: "خطة", glad: "سعيد", drag: "سحب", snap: "طقطقة", clam: "محار", grab: "إمساك", trap: "مصيدة", spat: "شجار", brad: "مسمار",
+      back: "ظهر", sack: "كيس", dash: "اندفاع", mash: "هرس", bass: "قاروص", pass: "مرور", bath: "استحمام", math: "حساب", fact: "حقيقة", tact: "لباقة",
+      hand: "يد", sand: "رمل", fast: "سريع", mast: "سارية", camp: "مخيّم", damp: "رطب", bank: "مصرف", tank: "خزّان", pant: "بنطال", rant: "صخب",
+      bit: "قطعة", fit: "لائق", hit: "ضربة", kit: "عدّة", lit: "مضاء", pit: "حفرة", sit: "جلوس", wit: "ذكاء", tit: "قرقف", nit: "هفوة",
+      bin: "سلة", fin: "زعنفة", kin: "أقارب", pin: "دبّوس", sin: "ذنب", tin: "قصدير", win: "فوز", din: "ضجيج", min: "مين", vin: "ڤين",
+      dip: "غمس", hip: "وِرك", lip: "شفة", nip: "قرصة", rip: "تمزيق", sip: "رشفة", tip: "طرف", zip: "سحّاب", pip: "بذرة", yip: "عواء",
+      big: "كبير", dig: "حفر", fig: "تين", gig: "حفلة", pig: "خنزير", rig: "منصّة", wig: "باروكة", zig: "تعرّج", jig: "رقصة", mig: "ميغ",
+      bid: "عطاء", did: "فعل", hid: "اختبأ", kid: "طفل", lid: "غطاء", rid: "تخلّص", dim: "خافت", him: "إياه", rim: "حافة", tim: "تيم",
+      bib: "مريلة", fib: "كذبة", nib: "سنّ", rib: "ضلع", six: "ستة", mix: "مزج", fix: "إصلاح", his: "خاصته", mis: "مِس", vim: "نشاط",
+      snip: "قصّ", skip: "قفز", flip: "قلب", slip: "انزلاق", drip: "قطرة", trip: "رحلة", grip: "قبضة", twin: "توأم", spin: "دوران", swim: "سباحة",
+      pick: "اختيار", sick: "مريض", kick: "ركلة", tick: "تكتكة", dish: "طبق", fish: "سمكة", wish: "أمنية", rich: "غني", fill: "ملء", pill: "دواء",
+      pink: "وردي", sink: "حوض", wink: "غمزة", ring: "خاتم", sing: "غناء", wing: "جناح", king: "ملك", mint: "نعناع", hint: "تلميح", tint: "صبغة",
+      brink: "حافة", sting: "لسعة", swing: "أرجوحة", thick: "سميك", stick: "عصا", brick: "طوبة", chill: "برودة", spill: "سكب", drill: "مثقاب", grill: "مشواة",
+      cot: "سرير", dot: "نقطة", got: "نال", hot: "حار", lot: "كثير", not: "كلا", pot: "قدر", rot: "تعفّن", tot: "رضيع", jot: "تدوين",
+      cop: "شرطي", hop: "قفز", mop: "ممسحة", pop: "فرقعة", top: "قمّة", bop: "نقر", lop: "قطع", sop: "غمر", fop: "متأنق", yop: "يوب",
+      bog: "مستنقع", cog: "ترس", dog: "كلب", fog: "ضباب", hog: "خنزير", jog: "ركض", log: "جذع", tog: "ثوب", wog: "ووغ", pog: "بوغ",
+      cod: "قدّ", god: "معبود", nod: "إيماء", pod: "قرن", rod: "قضيب", bob: "اهتزاز", cob: "كوز", gob: "كتلة", job: "وظيفة", mob: "حشد",
+      rob: "سرقة", sob: "بكاء", box: "صندوق", fox: "ثعلب", pox: "جدري", mom: "أمي", tom: "توم", pom: "بوم", don: "دون", con: "خدعة",
+      spot: "بقعة", plot: "حبكة", trot: "خبب", slot: "فتحة", prop: "دعامة", drop: "قطرة", crop: "محصول", stop: "توقّف", frog: "ضفدع", clog: "قبقاب",
+      sock: "جورب", rock: "صخرة", mock: "سخرية", dock: "رصيف", lock: "قفل", boss: "مدير", loss: "خسارة", toss: "رمي", moth: "عثّة", goth: "قوطي",
+      pond: "بركة", fond: "مولع", bond: "رابطة", pomp: "أبهة", romp: "مرح", gong: "ناقوس", song: "أغنية", long: "طويل", cost: "تكلفة", lost: "ضائع",
+      block: "مكعّب", clock: "ساعة", flock: "قطيع", shock: "صدمة", smock: "رداء", stock: "مخزون", cross: "صليب", gloss: "لمعان", frost: "صقيع", prong: "شوكة",
+      blob: "قطرة", slob: "مهمِل", snob: "متكبّر", plod: "سير", trod: "دوس", dross: "شوائب", gross: "إجمالي", chop: "تقطيع", shop: "متجر", knob: "مقبض",
+      bug: "حشرة", dug: "حفر", hug: "عناق", jug: "إبريق", lug: "جرّ", mug: "كوب", pug: "كلب", rug: "سجادة", tug: "سحب", vug: "تجويف",
+      bun: "كعكة", fun: "مرح", gun: "بندقية", nun: "راهبة", pun: "تورية", run: "ركض", sun: "شمس", dun: "رمادي", tun: "برميل", yun: "يون",
+      but: "لكن", cut: "قطع", gut: "أمعاء", hut: "كوخ", nut: "جوزة", rut: "أخدود", cub: "شبل", hub: "محور", rub: "فرك", sub: "بديل",
+      tub: "حوض", bum: "كسلان", gum: "علكة", hum: "طنين", mum: "صامت", sum: "مجموع", bud: "برعم", mud: "طين",
+      cup: "كوب", pup: "جراء", sup: "عشاء", bus: "حافلة", gus: "غاس", tux: "بدلة", lux: "فخامة", yup: "أجل", yum: "لذيذ", rum: "رم",
+      plug: "قابس", slug: "بزّاقة", snug: "دافئ", drug: "دواء", grub: "يرقة", stub: "عَقِب", club: "نادٍ", plum: "برقوق", scum: "رغوة", spun: "مغزول",
+      duck: "بطّة", luck: "حظ", suck: "مصّ", tuck: "لفّ", buck: "أيل", puff: "نفخة", huff: "غضب", cuff: "كمّ", muff: "قفّاز", mush: "عصيدة",
+      jump: "قفز", bump: "نتوء", dump: "إلقاء", pump: "مضخّة", lump: "كتلة", hunt: "صيد", runt: "صغير", punt: "ركلة", bunt: "ضربة", fund: "تمويل",
+      truck: "شاحنة", stuck: "عالق", cluck: "قرقرة", chunk: "قطعة", skunk: "ظربان", trunk: "جذع", crust: "قشرة", trust: "ثقة", brush: "فرشاة", crush: "سحق",
+      fluff: "زغب", stuff: "أشياء", slump: "هبوط", plump: "ممتلئ", stump: "جذع", blunt: "صريح", grunt: "شخير", flunk: "رسوب", slung: "معلّق", swung: "تأرجح",
+      bet: "رهان", get: "نال", jet: "طائرة", let: "سماح", met: "التقى", net: "شبكة", pet: "أليف", set: "مجموعة", vet: "بيطري", wet: "مبلّل",
+      den: "عرين", hen: "دجاجة", men: "رجال", pen: "قلم", ten: "عشرة", yen: "ين", ben: "بن", fen: "مستنقع", len: "لين",
+      bed: "سرير", fed: "أطعم", led: "قاد", red: "أحمر", wed: "زواج", ted: "تيد", ned: "نيد", zed: "زد", med: "طبي", ped: "بيد",
+      beg: "توسّل", keg: "برميل", leg: "ساق", peg: "وتد", meg: "ميغ", gem: "جوهرة", hem: "حاشية", web: "شبكة", pep: "نشاط", yep: "نعم",
+      hex: "سداسي", vex: "إزعاج", tex: "تكس", rex: "ركس", dex: "دكس", yes: "نعم",
+      fret: "قلق", step: "خطوة", sled: "زلاجة", bled: "نزف", fled: "هرب", shed: "كوخ", then: "ثمّ", when: "متى", stem: "ساق", prep: "إعداد",
+      neck: "رقبة", deck: "سطح", peck: "نقر", check: "فحص", seck: "سيك", bell: "جرس", fell: "سقط", sell: "بيع", tell: "إخبار", well: "بئر",
+      bent: "منحنٍ", cent: "سنت", dent: "انبعاج", lent: "أقرض", rent: "إيجار", sent: "أرسل", tent: "خيمة", vent: "تهوية", went: "ذهب", mend: "إصلاح",
+      bend: "انحناء", fend: "دفاع", lend: "إقراض", send: "إرسال", tend: "رعاية", nest: "عشّ", pest: "آفة", rest: "راحة", test: "اختبار", vest: "سترة",
+      speck: "ذرة", wreck: "حطام", shell: "صدفة", smell: "رائحة", spell: "تهجئة", blend: "مزج", trend: "اتجاه", chest: "صدر", dress: "فستان", cress: "رشاد"
+    };
+
+    function getArabicTranslationForWord(word, units = []) {
+      const w = (word || "").toLowerCase().trim();
+      const unitCount = Array.isArray(units) ? units.length : w.length;
+      if (unitCount <= 2 || w.length <= 2) return "";
+      return (SINGLE_WORD_TRANSLATIONS_3PLUS[w] || w).split(/\s+/)[0];
+    }
+
+    function buildBrightCartoonSVG(word) {
+      const w = (word || "").toLowerCase();
+      const bgColors = ["#fef08a", "#bae6fd", "#bbf7d0", "#fecdd3", "#e9d5ff", "#fed7aa"];
+      let h = 0; for (let i = 0; i < w.length; i++) h = (h * 37 + w.charCodeAt(i)) | 0;
+      const bg = bgColors[Math.abs(h) % bgColors.length];
+      const scenes = {
+        cat: `<circle cx="60" cy="66" r="28" fill="#fb923c"/><polygon points="36,46 32,20 52,38" fill="#fb923c"/><polygon points="84,46 88,20 68,38" fill="#fb923c"/><circle cx="50" cy="62" r="4" fill="#0f172a"/><circle cx="70" cy="62" r="4" fill="#0f172a"/><polygon points="57,69 63,69 60,74" fill="#f43f5e"/><path d="M 52 78 Q 60 85 68 78" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+        dog: `<ellipse cx="60" cy="68" rx="26" ry="23" fill="#d97706"/><ellipse cx="32" cy="64" rx="9" ry="18" fill="#92400e"/><ellipse cx="88" cy="64" rx="9" ry="18" fill="#92400e"/><circle cx="51" cy="62" r="4" fill="#0f172a"/><circle cx="69" cy="62" r="4" fill="#0f172a"/><ellipse cx="60" cy="71" rx="6" ry="4" fill="#0f172a"/>`,
+        sun: `<circle cx="60" cy="60" r="22" fill="#facc15"/><g stroke="#f97316" stroke-width="5" stroke-linecap="round"><line x1="60" y1="12" x2="60" y2="24"/><line x1="60" y1="96" x2="60" y2="108"/><line x1="12" y1="60" x2="24" y2="60"/><line x1="96" y1="60" x2="108" y2="60"/></g>`
+      };
+      const inner = scenes[w] || `<circle cx="60" cy="54" r="26" fill="#38bdf8"/><circle cx="42" cy="36" r="11" fill="#fb7185"/><circle cx="80" cy="40" r="9" fill="#a855f7"/><path d="M 32 82 Q 60 66 88 82 L 88 94 L 32 94 Z" fill="#22c55e"/><circle cx="52" cy="51" r="3.2" fill="#ffffff"/><circle cx="68" cy="51" r="3.2" fill="#ffffff"/><path d="M 52 60 Q 60 67 68 60" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="22" fill="${bg}"/><circle cx="22" cy="22" r="8" fill="#ffffff" opacity="0.65"/><circle cx="98" cy="24" r="6" fill="#f43f5e" opacity="0.35"/>${inner}</svg>`;
+    }
+
+    const VIDEO_SOUND_CLIPS = {
+      "s": { start: 0.65, end: 1.85, label: "s" }, "a": { start: 2.60, end: 3.70, label: "a" }, "t": { start: 4.55, end: 5.40, label: "t" }, "p": { start: 6.25, end: 7.35, label: "p" },
+      "i": { start: 8.55, end: 9.50, label: "i" }, "n": { start: 10.45, end: 11.50, label: "n" }, "m": { start: 12.45, end: 13.50, label: "m" }, "d": { start: 14.50, end: 15.35, label: "d" },
+      "g": { start: 16.40, end: 17.25, label: "g" }, "o": { start: 19.60, end: 20.60, label: "o" }, "c": { start: 21.65, end: 22.45, label: "c" }, "k": { start: 23.55, end: 24.35, label: "k" },
+      "e": { start: 25.50, end: 26.40, label: "e" }, "u": { start: 27.25, end: 28.15, label: "u" }, "r": { start: 29.05, end: 30.10, label: "r" }, "h": { start: 31.05, end: 31.90, label: "h" },
+      "b": { start: 32.35, end: 33.40, label: "b" }, "f": { start: 34.50, end: 35.50, label: "f" }, "l": { start: 37.25, end: 38.25, label: "l" }, "j": { start: 39.10, end: 40.00, label: "j" },
+      "v": { start: 40.90, end: 41.85, label: "v" }, "w": { start: 42.60, end: 43.50, label: "w" }, "x": { start: 44.05, end: 44.95, label: "x" }, "y": { start: 45.35, end: 46.20, label: "y" },
+      "z": { start: 46.80, end: 47.80, label: "z" }, "qu": { start: 48.75, end: 49.70, label: "qu" }, "bb": { start: 54.35, end: 55.30, label: "bb" }, "dd": { start: 55.85, end: 56.70, label: "dd" },
+      "ff": { start: 57.15, end: 58.20, label: "ff" }, "gg": { start: 58.90, end: 59.75, label: "gg" }, "ll": { start: 60.45, end: 61.45, label: "ll" }, "mm": { start: 61.95, end: 63.00, label: "mm" },
+      "nn": { start: 63.55, end: 64.55, label: "nn" }, "pp": { start: 66.65, end: 67.75, label: "pp" }, "rr": { start: 68.35, end: 69.40, label: "rr" }, "ss": { start: 70.45, end: 71.50, label: "ss" },
+      "tt": { start: 72.50, end: 73.35, label: "tt" }, "zz": { start: 74.35, end: 75.40, label: "zz" }, "ck": { start: 75.75, end: 76.60, label: "ck" }, "ch": { start: 77.65, end: 78.60, label: "ch" },
+      "tch": { start: 77.65, end: 78.60, label: "tch" }, "sh": { start: 79.55, end: 80.60, label: "sh" }, "th_v": { start: 81.30, end: 82.30, label: "th" }, "th": { start: 82.90, end: 83.90, label: "th" },
+      "ng": { start: 84.75, end: 85.80, label: "ng" }, "nk": { start: 86.70, end: 87.70, label: "nk" }, "ai": { start: 90.60, end: 91.65, label: "ai" }, "ee": { start: 92.50, end: 93.50, label: "ee" },
+      "igh": { start: 94.20, end: 95.25, label: "igh" }, "oa": { start: 95.80, end: 96.85, label: "oa" }, "oo": { start: 97.50, end: 98.55, label: "oo" }, "oo_s": { start: 99.05, end: 99.90, label: "oo" },
+      "ow": { start: 100.70, end: 101.70, label: "ow" }, "oi": { start: 102.50, end: 103.50, label: "oi" }, "ar": { start: 106.45, end: 107.50, label: "ar" }, "er": { start: 108.10, end: 109.15, label: "er" },
+      "ir": { start: 109.80, end: 110.85, label: "ir" }, "or": { start: 111.60, end: 112.65, label: "or" }, "ur": { start: 113.50, end: 114.55, label: "ur" }, "air": { start: 115.25, end: 116.30, label: "air" },
+      "ear": { start: 117.15, end: 118.20, label: "ear" }, "a_e": { start: 121.95, end: 123.15, label: "a_e" }, "e_e": { start: 123.95, end: 125.05, label: "e_e" }, "i_e": { start: 125.95, end: 127.05, label: "i_e" },
+      "o_e": { start: 127.75, end: 128.95, label: "o_e" }, "u_e_oo": { start: 129.55, end: 130.75, label: "u_e" }, "u_e_yu": { start: 131.25, end: 132.45, label: "u_e" }, "ay": { start: 134.05, end: 135.10, label: "ay" },
+      "ea": { start: 135.65, end: 136.70, label: "ea" }, "ie": { start: 137.35, end: 138.40, label: "ie" }, "ue_oo": { start: 139.05, end: 140.10, label: "ue" }, "ue_yu": { start: 140.85, end: 141.90, label: "ue" },
+      "aw": { start: 142.55, end: 143.60, label: "aw" }, "ou": { start: 144.15, end: 145.20, label: "ou" }, "oy": { start: 145.85, end: 146.90, label: "oy" }, "ew_oo": { start: 148.85, end: 149.90, label: "ew" },
+      "ew_yu": { start: 150.65, end: 151.70, label: "ew" }, "oe": { start: 152.45, end: 153.50, label: "oe" }, "au": { start: 154.15, end: 155.20, label: "au" }, "wh": { start: 155.85, end: 156.80, label: "wh" },
+      "ph": { start: 157.45, end: 158.50, label: "ph" }
+    };
+
+    const SHORT_VOWELS_60_DATA = [
+      { id: "tab-short-a", label: "1. Short A (120)", title: "Short A • 12 Pages (120 Words)", pages: [
+        { pageTitle: "Page 1: Short A (VC)", words: ["at","an","ad","ag","am","ap","ab","ax","as","al"] },
+        { pageTitle: "Page 2: Short A (CV)", words: ["ba","ca","da","fa","ga","ha","ja","la","ma","na"] },
+        { pageTitle: "Page 3: -at Family", words: ["bat","cat","fat","hat","mat","pat","rat","sat","vat","wat"] },
+        { pageTitle: "Page 4: -an Family", words: ["ban","can","fan","man","pan","ran","tan","van","dan","yan"] },
+        { pageTitle: "Page 5: -ad Family", words: ["bad","dad","fad","had","lad","mad","pad","sad","tad","yad"] },
+        { pageTitle: "Page 6: -ag Family", words: ["bag","gag","lag","nag","rag","sag","tag","wag","mag","zag"] },
+        { pageTitle: "Page 7: -am & -ap", words: ["dam","ham","jam","ram","yam","cap","gap","lap","map","nap"] },
+        { pageTitle: "Page 8: -ap & -ab", words: ["rap","sap","tap","yap","zap","cab","dab","gab","jab","tab"] },
+        { pageTitle: "Page 9: Mixed CVC", words: ["fax","max","tax","wax","gas","pal","gal","vat","pam","sam"] },
+        { pageTitle: "Page 10: Onset Blends", words: ["flat","plan","glad","drag","snap","clam","grab","trap","spat","brad"] },
+        { pageTitle: "Page 11: Complex Endings", words: ["back","sack","dash","mash","bass","pass","bath","math","fact","tact"] },
+        { pageTitle: "Page 12: Mixed Blends", words: ["hand","sand","fast","mast","camp","damp","bank","tank","pant","rant"] }
+      ]},
+      { id: "tab-short-i", label: "2. Short I (120)", title: "Short I • 12 Pages (120 Words)", pages: [
+        { pageTitle: "Page 13: Short I (VC)", words: ["it","in","ip","ig","id","ib","im","ix","is","if"] },
+        { pageTitle: "Page 14: Short I (CV)", words: ["bi","di","fi","hi","ki","li","mi","pi","si","ti"] },
+        { pageTitle: "Page 15: -it Family", words: ["bit","fit","hit","kit","lit","pit","sit","wit","tit","nit"] },
+        { pageTitle: "Page 16: -in Family", words: ["bin","fin","kin","pin","sin","tin","win","din","min","vin"] },
+        { pageTitle: "Page 17: -ip Family", words: ["dip","hip","lip","nip","rip","sip","tip","zip","pip","yip"] },
+        { pageTitle: "Page 18: -ig Family", words: ["big","dig","fig","gig","pig","rig","wig","zig","jig","mig"] },
+        { pageTitle: "Page 19: -id & -im", words: ["bid","did","hid","kid","lid","rid","dim","him","rim","tim"] },
+        { pageTitle: "Page 20: Mixed CVC", words: ["bib","fib","nib","rib","six","mix","fix","his","mis","vim"] },
+        { pageTitle: "Page 21: Onset Blends", words: ["snip","skip","flip","slip","drip","trip","grip","twin","spin","swim"] },
+        { pageTitle: "Page 22: Complex Endings", words: ["pick","sick","kick","tick","dish","fish","wish","rich","fill","pill"] },
+        { pageTitle: "Page 23: Ending Blends", words: ["pink","sink","wink","ring","sing","wing","king","mint","hint","tint"] },
+        { pageTitle: "Page 24: Mixed Blends", words: ["brink","sting","swing","thick","stick","brick","chill","spill","drill","grill"] }
+      ]},
+      { id: "tab-short-o", label: "3. Short O (120)", title: "Short O • 12 Pages (120 Words)", pages: [
+        { pageTitle: "Page 25: Short O (VC)", words: ["ot","op","og","od","ob","ox","om","on","os","of"] },
+        { pageTitle: "Page 26: Short O (CV)", words: ["bo","co","do","fo","go","ho","jo","lo","no","po"] },
+        { pageTitle: "Page 27: -ot Family", words: ["cot","dot","got","hot","lot","not","pot","rot","tot","jot"] },
+        { pageTitle: "Page 28: -op Family", words: ["cop","hop","mop","pop","top","bop","lop","sop","fop","yop"] },
+        { pageTitle: "Page 29: -og Family", words: ["bog","cog","dog","fog","hog","jog","log","tog","wog","pog"] },
+        { pageTitle: "Page 30: -od & -ob", words: ["cod","god","nod","pod","rod","bob","cob","gob","job","mob"] },
+        { pageTitle: "Page 31: Mixed CVC", words: ["rob","sob","box","fox","pox","mom","tom","pom","don","con"] },
+        { pageTitle: "Page 32: Onset Blends", words: ["spot","plot","trot","slot","prop","drop","crop","stop","frog","clog"] },
+        { pageTitle: "Page 33: Complex Endings", words: ["sock","rock","mock","dock","lock","boss","loss","toss","moth","goth"] },
+        { pageTitle: "Page 34: Ending Blends", words: ["pond","fond","bond","pomp","romp","gong","song","long","cost","lost"] },
+        { pageTitle: "Page 35: Mixed Blends 1", words: ["block","clock","flock","shock","smock","stock","cross","gloss","frost","prong"] },
+        { pageTitle: "Page 36: Mixed Blends 2", words: ["blob","slob","snob","plod","trod","dross","gross","chop","shop","knob"] }
+      ]},
+      { id: "tab-short-u", label: "4. Short U (120)", title: "Short U • 12 Pages (120 Words)", pages: [
+        { pageTitle: "Page 37: Short U (VC)", words: ["up","us","ut","ug","un","ud","ub","um","ux","uf"] },
+        { pageTitle: "Page 38: Short U (CV)", words: ["bu","cu","du","fu","gu","hu","ju","lu","mu","nu"] },
+        { pageTitle: "Page 39: -ug Family", words: ["bug","dug","hug","jug","lug","mug","pug","rug","tug","vug"] },
+        { pageTitle: "Page 40: -un Family", words: ["bun","fun","gun","nun","pun","run","sun","dun","tun","yun"] },
+        { pageTitle: "Page 41: -ut & -ub", words: ["but","cut","gut","hut","nut","rut","cub","hub","rub","sub"] },
+        { pageTitle: "Page 42: -um & -ud", words: ["tub","dub","bum","gum","hum","mum","sum","bud","cud","mud"] },
+        { pageTitle: "Page 43: Mixed CVC", words: ["cup","pup","sup","bus","gus","tux","lux","yup","yum","rum"] },
+        { pageTitle: "Page 44: Onset Blends", words: ["plug","slug","snug","drug","grub","stub","club","plum","scum","spun"] },
+        { pageTitle: "Page 45: Complex Endings", words: ["duck","luck","suck","tuck","buck","puff","huff","cuff","muff","mush"] },
+        { pageTitle: "Page 46: Ending Blends", words: ["jump","bump","dump","pump","lump","hunt","runt","punt","bunt","fund"] },
+        { pageTitle: "Page 47: Mixed Blends 1", words: ["truck","stuck","cluck","chunk","skunk","trunk","crust","trust","brush","crush"] },
+        { pageTitle: "Page 48: Mixed Blends 2", words: ["fluff","stuff","slump","plump","stump","blunt","grunt","flunk","slung","swung"] }
+      ]},
+      { id: "tab-short-e", label: "5. Short E (120)", title: "Short E • 12 Pages (120 Words)", pages: [
+        { pageTitle: "Page 49: Short E (VC)", words: ["et","en","ed","eg","em","ex","es","eb","ep","ev"] },
+        { pageTitle: "Page 50: Short E (CV)", words: ["be","de","fe","ge","he","je","le","me","ne","pe"] },
+        { pageTitle: "Page 51: -et Family", words: ["bet","get","jet","let","met","net","pet","set","vet","wet"] },
+        { pageTitle: "Page 52: -en Family", words: ["den","hen","ken","men","pen","ten","yen","ben","fen","len"] },
+        { pageTitle: "Page 53: -ed Family", words: ["bed","fed","led","red","wed","ted","ned","zed","med","ped"] },
+        { pageTitle: "Page 54: Mixed CVC 1", words: ["beg","keg","leg","peg","meg","gem","hem","web","pep","yep"] },
+        { pageTitle: "Page 55: Mixed CVC 2", words: ["hex","vex","tex","rex","dex","yes","men","ten","peg","red"] },
+        { pageTitle: "Page 56: Onset Blends", words: ["fret","step","sled","bled","fled","shed","then","when","stem","prep"] },
+        { pageTitle: "Page 57: Complex Endings", words: ["neck","deck","peck","check","seck","bell","fell","sell","tell","well"] },
+        { pageTitle: "Page 58: Ending Blends 1", words: ["bent","cent","dent","lent","rent","sent","tent","vent","went","mend"] },
+        { pageTitle: "Page 59: Ending Blends 2", words: ["bend","fend","lend","send","tend","nest","pest","rest","test","vest"] },
+        { pageTitle: "Page 60: Mixed Blends", words: ["speck","wreck","shell","smell","spell","blend","trend","chest","dress","cress"] }
+      ]}
+    ];
+
+    function analyzeEnglishWord(rawWord, customGroupTitle = "Custom Word", forceShortVowel = false) {
+      const clean = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+      if (!clean) return null;
+      const units = [], clips = [];
+      let splitPair = null, i = 0;
+      const n = clean.length, isVowel = (ch) => "aeiouy".includes(ch);
+      const hasMagicE = !forceShortVowel && n >= 4 && clean.endsWith("e") && !clean.endsWith("ee") && !clean.endsWith("le") && !clean.endsWith("re") && !isVowel(clean[n - 2]) && "aeiou".includes(clean[n - 3]);
+      while (i < n) {
+        const rest = clean.slice(i);
+        if (rest.startsWith("tch")) { units.push("tch"); clips.push("tch"); i += 3; continue; }
+        if (rest.startsWith("igh")) { units.push("igh"); clips.push("igh"); i += 3; continue; }
+        if (rest.startsWith("air") || rest.startsWith("are")) { units.push(rest.slice(0, 3)); clips.push("air"); i += 3; continue; }
+        if (rest.startsWith("ear") || rest.startsWith("eer")) { units.push(rest.slice(0, 3)); clips.push("ear"); i += 3; continue; }
+        if (rest.startsWith("ch")) { units.push("ch"); clips.push("ch"); i += 2; continue; }
+        if (rest.startsWith("sh")) { units.push("sh"); clips.push("sh"); i += 2; continue; }
+        if (rest.startsWith("th")) { units.push("th"); clips.push(i === 0 && ["the","this","that","them","they","there","their"].includes(clean) ? "th_v" : "th"); i += 2; continue; }
+        if (rest.startsWith("ph")) { units.push("ph"); clips.push("ph"); i += 2; continue; }
+        if (rest.startsWith("wh")) { units.push("wh"); clips.push("wh"); i += 2; continue; }
+        if (rest.startsWith("ck")) { units.push("ck"); clips.push("ck"); i += 2; continue; }
+        if (rest.startsWith("ng")) { units.push("ng"); clips.push("ng"); i += 2; continue; }
+        if (rest.startsWith("nk")) { units.push("nk"); clips.push("nk"); i += 2; continue; }
+        if (rest.startsWith("qu")) { units.push("qu"); clips.push("qu"); i += 2; continue; }
+        if (i === 0 && rest.startsWith("wr")) { units.push("wr"); clips.push("r"); i += 2; continue; }
+        if (rest.startsWith("ai")) { units.push("ai"); clips.push("ai"); i += 2; continue; }
+        if (rest.startsWith("ay")) { units.push("ay"); clips.push("ay"); i += 2; continue; }
+        if (rest.startsWith("ee")) { units.push("ee"); clips.push("ee"); i += 2; continue; }
+        if (rest.startsWith("ea")) { units.push("ea"); clips.push("ea"); i += 2; continue; }
+        if (rest.startsWith("ie")) { units.push("ie"); clips.push("ie"); i += 2; continue; }
+        if (rest.startsWith("oa")) { units.push("oa"); clips.push("oa"); i += 2; continue; }
+        if (rest.startsWith("oe")) { units.push("oe"); clips.push("oe"); i += 2; continue; }
+        if (rest.startsWith("oo")) { units.push("oo"); clips.push("kd".includes(clean[i + 2] || "") ? "oo_s" : "oo"); i += 2; continue; }
+        if (rest.startsWith("ou")) { units.push("ou"); clips.push("ou"); i += 2; continue; }
+        if (rest.startsWith("ow")) { units.push("ow"); clips.push(rest === "ow" || rest === "own" ? "oa" : "ow"); i += 2; continue; }
+        if (rest.startsWith("oi")) { units.push("oi"); clips.push("oi"); i += 2; continue; }
+        if (rest.startsWith("oy")) { units.push("oy"); clips.push("oy"); i += 2; continue; }
+        if (rest.startsWith("au")) { units.push("au"); clips.push("au"); i += 2; continue; }
+        if (rest.startsWith("aw")) { units.push("aw"); clips.push("aw"); i += 2; continue; }
+        if (rest.startsWith("ue")) { units.push("ue"); clips.push("ue_oo"); i += 2; continue; }
+        if (rest.startsWith("ew")) { units.push("ew"); clips.push("ew_oo"); i += 2; continue; }
+        if (rest.startsWith("ar")) { units.push("ar"); clips.push("ar"); i += 2; continue; }
+        if (rest.startsWith("er")) { units.push("er"); clips.push("er"); i += 2; continue; }
+        if (rest.startsWith("ir")) { units.push("ir"); clips.push("ir"); i += 2; continue; }
+        if (rest.startsWith("or")) { units.push("or"); clips.push("or"); i += 2; continue; }
+        if (rest.startsWith("ur")) { units.push("ur"); clips.push("ur"); i += 2; continue; }
+        if (i + 1 < n && clean[i] === clean[i + 1] && VIDEO_SOUND_CLIPS[clean[i] + clean[i]]) { const d = clean[i] + clean[i]; units.push(d); clips.push(d); i += 2; continue; }
+        const ch = clean[i], next = clean[i + 1] || "";
+        if (i === n - 1 && ch === "e" && hasMagicE) { const endIdx = units.length; units.push("e"); clips.push(null); if (splitPair) splitPair[1] = endIdx; i++; continue; }
+        if (hasMagicE && i === n - 3 && "aeiou".includes(ch)) { const uClip = "cmh".includes(clean[i - 1] || "") ? "u_e_yu" : "u_e_oo"; splitPair = [units.length, -1]; units.push(ch); clips.push({ a: "a_e", e: "e_e", i: "i_e", o: "o_e", u: uClip }[ch]); i++; continue; }
+        if (ch === "c" && "eiy".includes(next)) { units.push("c"); clips.push("s"); i++; continue; }
+        if (clean === "gem" && ch === "g") { units.push("g"); clips.push("j"); i++; continue; }
+        units.push(ch); clips.push(VIDEO_SOUND_CLIPS[ch] ? ch : "u"); i++;
+      }
+      return { word: clean, meaning: getArabicTranslationForWord(clean, units), units, clips, splitPair, groupTitle: customGroupTitle };
+    }
+
+    const BASE_GROUPS = SHORT_VOWELS_60_DATA.map((tab) => ({
+      id: tab.id, label: tab.label, title: tab.title,
+      words: tab.pages.flatMap((pg) => pg.words.map((w) => analyzeEnglishWord(w, `${tab.label.replace(/^\d+\.\s*/, "")} • ${pg.pageTitle}`, true)))
+    }));
+    const BASE_ALL_WORDS = BASE_GROUPS.flatMap(g => g.words);
+
+    const voiceSelect = document.getElementById("voiceSelect");
+    let selectedMaleVoiceURI = "";
+
+    function getDeviceVoicesSorted() {
+      if (!("speechSynthesis" in window)) return [];
+      return (window.speechSynthesis.getVoices() || []).filter(v => /^en/i.test(v.lang));
+    }
+
+    function detectBestUSMaleVoice(voices) {
+      if (!voices || !voices.length) return null;
+      const isMale = (n) => /#male|male|guy|david|mark|andrew|christopher|matthew|alex|daniel|aaron|brian|eric|steffan|roger|iom|tpd|tpf/i.test(n) && !/female/i.test(n);
+      return voices.find(v => /en-US/i.test(v.lang) && isMale(v.name)) || voices.find(v => /^en/i.test(v.lang) && isMale(v.name)) || voices.find(v => /en-US/i.test(v.lang)) || voices[0];
+    }
+
+    function getActiveMaleVoice() {
+      const voices = getDeviceVoicesSorted();
+      if (!voices.length) return null;
+      return voices.find(v => v.voiceURI === selectedMaleVoiceURI) || detectBestUSMaleVoice(voices);
+    }
+
+    function hasBritishShortO(word) {
+      const w = (word || "").toLowerCase();
+      return (
+        w === "o" ||
+        (/^[bcdfghjklmnpqrstvwxyz]{0,3}o[bcdfghjklmnpqrstvwxyz]{1,3}$/.test(w) && !/(oa|ow|oi|oy|or|oo)/.test(w))
+      );
+    }
+
+    function detectBestBritishMaleVoice(voices) {
+      if (!voices || !voices.length) return null;
+      const isMale = (n) => /#male|male|daniel|ryan|arthur|oliver|george|harry|thomas/i.test(n) && !/female/i.test(n);
+      return (
+        voices.find(v => /en-GB/i.test(v.lang) && isMale(v.name)) ||
+        voices.find(v => /en-GB/i.test(v.lang)) ||
+        getActiveMaleVoice()
+      );
+    }
+
+    function populateMaleVoiceSelector() {
+      const voices = getDeviceVoicesSorted();
+      if (!voices.length) return;
+      const best = detectBestUSMaleVoice(voices);
+      if (!selectedMaleVoiceURI && best) selectedMaleVoiceURI = best.voiceURI;
+      voiceSelect.innerHTML = "";
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `🎙️ ${v.name.replace(/Microsoft |Google |Android /gi, "")} (${v.lang})`;
+        if (v.voiceURI === selectedMaleVoiceURI) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+
+    voiceSelect.addEventListener("change", () => { selectedMaleVoiceURI = voiceSelect.value; const item = wordList[currentIndex]; if (item) speakBlendedMaleVoice(item.word); });
+    if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = () => populateMaleVoiceSelector(); populateMaleVoiceSelector(); }
+
+    function speakWithVoiceSpec(text, useBritishO = false, rate = 0.82) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) { setTimeout(resolve, 480); return; }
+        const wasSpeaking = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        if (wasSpeaking) window.speechSynthesis.cancel();
+        setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          const voices = getDeviceVoicesSorted();
+          const voice = useBritishO ? detectBestBritishMaleVoice(voices) : getActiveMaleVoice();
+          utter.lang = useBritishO ? "en-GB" : "en-US";
+          utter.volume = 1.0;
+          utter.rate = rate;
+          if (voice) {
+            utter.voice = voice;
+            const looksFemale = /female|samantha|aria|jenny|zira|victoria|libby|sonia/i.test(voice.name);
+            utter.pitch = looksFemale ? 0.78 : (useBritishO ? 0.92 : 0.96);
+          } else {
+            utter.pitch = 0.92;
+          }
+          let settled = false;
+          const done = () => { if (!settled) { settled = true; resolve(); } };
+          utter.onend = done; utter.onerror = done; setTimeout(done, 1900);
+          window.speechSynthesis.speak(utter);
+        }, wasSpeaking ? 30 : 0);
+      });
+    }
+
+    function speakBlendedMaleVoice(word) {
+      const clean = (word || "").toLowerCase();
+      const useGB = hasBritishShortO(clean);
+      const voices = getDeviceVoicesSorted();
+      const gbVoice = detectBestBritishMaleVoice(voices);
+      const hasRealGB = useGB && gbVoice && /en-GB/i.test(gbVoice.lang);
+      const spokenText = (useGB && !hasRealGB) ? clean.replace(/o/g, "oh") : clean;
+      return speakWithVoiceSpec(spokenText, useGB, clean.length === 2 ? 0.8 : 0.84);
+    }
+
+    let audioCtx = null, decodedVideoBuffer = null, videoElementReady = false, interPhonemeGapMs = 520;
+    const activeBufferSources = new Set();
+    let bakedDataUriMap = { ...EMBEDDED_66_AUDIO_CLIPS };
+    const decodedBakedBuffers = new Map();
+
+    const sourceVideo = document.getElementById("sourceVideo"), videoFileInput = document.getElementById("videoFileInput");
+    const startOverlay = document.getElementById("startOverlay"), overlayStatus = document.getElementById("overlayStatus");
+    const overlayBakeBtn = document.getElementById("overlayBakeBtn"), topBakeHtmlBtn = document.getElementById("topBakeHtmlBtn");
+    const topBakeLabel = document.getElementById("topBakeLabel"), startBtn = document.getElementById("startBtn");
+    const audioStatus = document.getElementById("audioStatus");
+
+    function ensureAudioContext() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function stopAllActiveAudioImmediately() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      try { sourceVideo.pause(); } catch (_) {}
+      activeBufferSources.forEach((src) => { try { src.stop(); } catch (_) {} });
+      activeBufferSources.clear();
+    }
+
+    function encodeClipToWavDataURI(audioBuffer, startSec, endSec, boost = 1.8) {
+      const srcRate = audioBuffer.sampleRate, targetRate = 22050;
+      const startSample = Math.max(0, Math.floor(startSec * srcRate));
+      const endSample = Math.min(audioBuffer.length, Math.ceil(endSec * srcRate));
+      const srcLen = Math.max(1, endSample - startSample);
+      const numCh = audioBuffer.numberOfChannels, mono = new Float32Array(srcLen);
+      for (let ch = 0; ch < numCh; ch++) { const chData = audioBuffer.getChannelData(ch); for (let i = 0; i < srcLen; i++) mono[i] += chData[startSample + i] / numCh; }
+      const ratio = srcRate / targetRate, outLen = Math.max(1, Math.floor(srcLen / ratio)), pcm16 = new Int16Array(outLen);
+      const fadeSamples = Math.min(Math.floor(targetRate * 0.006), Math.floor(outLen / 5));
+      for (let i = 0; i < outLen; i++) {
+        const srcPos = i * ratio, idx0 = Math.floor(srcPos), idx1 = Math.min(srcLen - 1, idx0 + 1);
+        let sample = (mono[idx0] * (1 - (srcPos - idx0)) + mono[idx1] * (srcPos - idx0)) * boost;
+        if (i < fadeSamples) sample *= i / fadeSamples;
+        if (i > outLen - fadeSamples) sample *= (outLen - i) / fadeSamples;
+        sample = Math.max(-0.98, Math.min(0.98, sample));
+        pcm16[i] = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+      }
+      const dataBytes = pcm16.length * 2, wavBuffer = new ArrayBuffer(44 + dataBytes), view = new DataView(wavBuffer);
+      const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+      writeStr(0, "RIFF"); view.setUint32(4, 36 + dataBytes, true); writeStr(8, "WAVE"); writeStr(12, "fmt ");
+      view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, targetRate, true); view.setUint32(28, targetRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      writeStr(36, "data"); view.setUint32(40, dataBytes, true);
+      const outBytes = new Uint8Array(wavBuffer); outBytes.set(new Uint8Array(pcm16.buffer), 44);
+      let binary = "";
+      for (let i = 0; i < outBytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, outBytes.subarray(i, i + 0x8000));
+      return "data:audio/wav;base64," + btoa(binary);
+    }
+
+    function bakeAll66ClipsFromBuffer(audioBuffer) {
+      const baked = {};
+      for (const [key, clip] of Object.entries(VIDEO_SOUND_CLIPS)) {
+        const isPlosive = ["b", "bb", "p", "pp", "t", "tt", "k", "c", "ck", "d", "dd", "g", "gg"].includes(key);
+        baked[key] = encodeClipToWavDataURI(audioBuffer, clip.start, clip.end, isPlosive ? 2.45 : 1.85);
+      }
+      return baked;
+    }
+
+    function downloadSelfContainedHtml() {
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      html = html.replace(/const EMBEDDED_66_AUDIO_CLIPS = \{[\s\S]*?\};/, () => `const EMBEDDED_66_AUDIO_CLIPS = ${JSON.stringify(bakedDataUriMap)};`);
+      html = html.replace(/const EMBEDDED_SAVED_PDF_GROUPS = \[[\s\S]*?\];/, () => `const EMBEDDED_SAVED_PDF_GROUPS = ${JSON.stringify(customPdfGroups)};`);
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "index.html"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function markBakedAudioReady(sourceNote = "مدمجة داخل الـ HTML للأبد ✓") {
+      const count = Object.keys(bakedDataUriMap).length;
+      if (!count) return;
+      topBakeHtmlBtn.classList.add("baked-ready");
+      topBakeLabel.textContent = `الصوت مدمج (${count}) ✓`;
+      audioStatus.style.background = "#dcfce7"; audioStatus.style.color = "#14532d";
+      audioStatus.textContent = `✅ صوت الأنثى (${count}) ${sourceNote} + دمج الرجال (O بريطاني)`;
+      overlayStatus.innerHTML = `<span style="color:#15803d;font-weight:bold;">✅ جميع أصوات الفيديو الـ ${count} مدمجة وجاهزة!</span>`;
+    }
+
+    async function getDecodedBakedBuffer(clipKey) {
+      if (decodedBakedBuffers.has(clipKey)) return decodedBakedBuffers.get(clipKey);
+      const dataUri = bakedDataUriMap[clipKey]; if (!dataUri) return null;
+      try {
+        ensureAudioContext();
+        const binStr = atob(dataUri.split(",")[1]), bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const buf = await audioCtx.decodeAudioData(bytes.buffer);
+        decodedBakedBuffers.set(clipKey, buf); return buf;
+      } catch (_) { return null; }
+    }
+
+    function playBufferDirectly(buf, gainVal = 1.3) {
+      return new Promise((resolve) => {
+        ensureAudioContext();
+        const src = audioCtx.createBufferSource(); src.buffer = buf;
+        const gain = audioCtx.createGain(); gain.gain.value = gainVal;
+        src.connect(gain); gain.connect(audioCtx.destination);
+        activeBufferSources.add(src); src.start(0);
+        src.onended = () => { activeBufferSources.delete(src); resolve(); };
+      });
+    }
+
+    function openVideoPickerForBaking() {
+      ensureAudioContext();
+      showToastMessage("📁 اختر ملف الفيديو (MP4) لدمج الأصوات الـ 66...", "#4f46e5");
+      videoFileInput.click();
+    }
+
+    overlayBakeBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openVideoPickerForBaking(); });
+    topBakeHtmlBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openVideoPickerForBaking(); });
+
+    videoFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return; videoFileInput.value = "";
+      showToastMessage("⏳ جاري استخراج الأصوات الـ 66 ودمجها...", "#4f46e5");
+      ensureAudioContext(); sourceVideo.src = URL.createObjectURL(file); sourceVideo.muted = false; sourceVideo.volume = 1.0;
+      await new Promise((res) => { sourceVideo.onloadedmetadata = () => { videoElementReady = true; res(); }; sourceVideo.onerror = () => res(); });
+      try {
+        const arr = await file.arrayBuffer();
+        decodedVideoBuffer = await audioCtx.decodeAudioData(arr);
+        await dbPut(STORE_VIDEO, file, VIDEO_KEY);
+        bakedDataUriMap = bakeAll66ClipsFromBuffer(decodedVideoBuffer);
+        decodedBakedBuffers.clear();
+        await dbPut(STORE_BAKED, bakedDataUriMap, BAKED_KEY);
+        markBakedAudioReady("مدمجة داخل الـ HTML للأبد ✓");
+        downloadSelfContainedHtml();
+        showToastMessage("✅ تم دمج الأصوات الـ 66 وتنزيل index.html بنجاح!");
+      } catch (_) { showToastMessage("⚠️ تعذر فك تشفير الصوت من هذا الملف", "#991b1b"); }
+    });
+
+    async function initAudioSourcesOnBoot() {
+      if (Object.keys(EMBEDDED_66_AUDIO_CLIPS).length > 0) { bakedDataUriMap = { ...EMBEDDED_66_AUDIO_CLIPS }; markBakedAudioReady("مدمجة داخل الـ HTML ✓"); return; }
+      const savedBaked = await dbGet(STORE_BAKED, BAKED_KEY);
+      if (savedBaked && Object.keys(savedBaked).length > 0) { bakedDataUriMap = savedBaked; markBakedAudioReady("محفوظة في المتصفح ✓"); return; }
+      for (const name of ["video_1.mp4", "Screen_Recording_٢٠٢٦١٢٠٣_١٠٥٧١٩_The Phonics App.mp4"]) {
+        try {
+          const resp = await fetch(name);
+          if (resp.ok) {
+            const arr = await resp.arrayBuffer(); ensureAudioContext();
+            decodedVideoBuffer = await audioCtx.decodeAudioData(arr);
+            bakedDataUriMap = bakeAll66ClipsFromBuffer(decodedVideoBuffer);
+            await dbPut(STORE_BAKED, bakedDataUriMap, BAKED_KEY);
+            markBakedAudioReady(`تم دمجها من ${name} ✓`); return;
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function speakFemaleClipKey(clipKey) {
+      if (!clipKey) return;
+      if (bakedDataUriMap[clipKey]) {
+        const buf = await getDecodedBakedBuffer(clipKey);
+        if (buf) { await playBufferDirectly(buf, 1.35); return; }
+        await new Promise((resolve) => { const a = new Audio(bakedDataUriMap[clipKey]); a.onended = resolve; a.onerror = resolve; a.play().catch(resolve); });
+        return;
+      }
+      if (decodedVideoBuffer && VIDEO_SOUND_CLIPS[clipKey]) {
+        const clip = VIDEO_SOUND_CLIPS[clipKey], dur = Math.max(0.28, clip.end - clip.start);
+        await new Promise((resolve) => {
+          ensureAudioContext();
+          const src = audioCtx.createBufferSource(); src.buffer = decodedVideoBuffer;
+          const gain = audioCtx.createGain(); gain.gain.value = 1.8;
+          src.connect(gain); gain.connect(audioCtx.destination);
+          activeBufferSources.add(src); src.start(0, clip.start, dur);
+          src.onended = () => { activeBufferSources.delete(src); resolve(); };
+        });
+        return;
+      }
+      const fallback = { a: "a", e: "e", i: "i", o: "o", u: "u", s: "s", t: "t", p: "p", b: "b", n: "n", m: "m", d: "d", g: "g", c: "k", k: "k", r: "r", h: "h", f: "f", l: "l", j: "j", v: "v", w: "w", x: "x", y: "y", z: "z" };
+      await speakWithVoiceSpec(fallback[clipKey] || clipKey, clipKey === "o", 0.72);
+    }
+
+    const masterPlayStopBtn = document.getElementById("masterPlayStopBtn"), masterPlayStopIcon = document.getElementById("masterPlayStopIcon"), masterPlayStopLabel = document.getElementById("masterPlayStopLabel");
+    let isSystemPlaying = false;
+    function updateMasterPlayStopUI(playing) { isSystemPlaying = playing; masterPlayStopBtn.classList.toggle("is-playing", playing); masterPlayStopBtn.classList.toggle("is-stopped", !playing); masterPlayStopIcon.textContent = playing ? "⏸" : "▶"; masterPlayStopLabel.textContent = playing ? "إيقاف" : "تشغيل"; }
+    function stopEverythingNow() { sequenceToken++; setAutoAdvance(false); setInfiniteRepeat(false); stopAllActiveAudioImmediately(); clearHighlights(); showSpeakerIcon(false, true); updateMasterPlayStopUI(false); }
+    masterPlayStopBtn.addEventListener("click", (e) => { e.stopPropagation(); if (isSystemPlaying) stopEverythingNow(); else if (isStepMode) advanceOneStep(); else playFullSequence(); });
+
+    const stage = document.getElementById("stage"), zoomableBoard = document.getElementById("zoomableBoard"), wordStageBox = document.getElementById("wordStageBox");
+    const zoomInBtn = document.getElementById("zoomInBtn"), zoomOutBtn = document.getElementById("zoomOutBtn"), zoomLevelBadge = document.getElementById("zoomLevelBadge");
+    const projectorBtn = document.getElementById("projectorBtn"), projectorLabel = document.getElementById("projectorLabel");
+    let currentZoomScale = 1.0, panX = 0, panY = 0;
+
+    function applyBoardTransform(newScale, newPanX = panX, newPanY = panY, isInteractingNow = false) {
+      currentZoomScale = Math.max(0.85, Math.min(3.5, Number(newScale.toFixed(2))));
+      if (Math.abs(currentZoomScale - 1.0) < 0.03 && Math.abs(newPanX) < 12 && Math.abs(newPanY) < 12) { currentZoomScale = 1.0; panX = 0; panY = 0; }
+      else { panX = Math.max(-Math.max(220, window.innerWidth * 0.7), Math.min(Math.max(220, window.innerWidth * 0.7), newPanX)); panY = Math.max(-Math.max(200, window.innerHeight * 0.65), Math.min(Math.max(200, window.innerHeight * 0.65), newPanY)); }
+      zoomableBoard.classList.toggle("interacting", isInteractingNow);
+      zoomableBoard.style.transform = `translate(${panX}px, ${panY}px) scale(${currentZoomScale})`;
+      const pct = Math.round(currentZoomScale * 100); zoomLevelBadge.textContent = `${pct}%`;
+      const zoomed = currentZoomScale > 1.05 || Math.abs(panX) > 4 || Math.abs(panY) > 4;
+      projectorBtn.classList.toggle("projector-on", zoomed); projectorLabel.textContent = zoomed ? `إعادة الحجم (${pct}%)` : "تكبير للبروجيكتور";
+    }
+    function resetBoardZoomAndPan() { applyBoardTransform(1.0, 0, 0, false); }
+    projectorBtn.addEventListener("click", () => { if (currentZoomScale > 1.12 || Math.abs(panX) > 10 || Math.abs(panY) > 10) resetBoardZoomAndPan(); else applyBoardTransform(Math.max(1.38, Math.min(2.15, Number(((window.innerWidth * 0.88) / (zoomableBoard.offsetWidth || 420)).toFixed(2)))), 0, 0, false); });
+    zoomInBtn.addEventListener("click", (e) => { e.stopPropagation(); applyBoardTransform(currentZoomScale + 0.25); });
+    zoomOutBtn.addEventListener("click", (e) => { e.stopPropagation(); applyBoardTransform(currentZoomScale - 0.25); });
+    zoomLevelBadge.addEventListener("click", (e) => { e.stopPropagation(); resetBoardZoomAndPan(); });
+
+    let initialPinchDist = null, initialPinchScale = 1.0, lastPinchMidX = 0, lastPinchMidY = 0, isPinchGestureActive = false;
+    let singleTouchStartX = 0, singleTouchStartY = 0, singleTouchStartPanX = 0, singleTouchStartPanY = 0, isSingleTouchPanning = false, wasDraggedRecently = false;
+    const getTouchDistance = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    const getTouchMidpoint = (t1, t2) => ({ x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 });
+
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) { isPinchGestureActive = true; isSingleTouchPanning = false; initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]); initialPinchScale = currentZoomScale; const mid = getTouchMidpoint(e.touches[0], e.touches[1]); lastPinchMidX = mid.x; lastPinchMidY = mid.y; }
+      else if (e.touches.length === 1 && !e.target.closest("button") && !e.target.closest(".zoom-hud")) { isSingleTouchPanning = true; singleTouchStartX = e.touches[0].clientX; singleTouchStartY = e.touches[0].clientY; singleTouchStartPanX = panX; singleTouchStartPanY = panY; }
+    }, { passive: true });
+    stage.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && initialPinchDist) { e.preventDefault(); const ratio = getTouchDistance(e.touches[0], e.touches[1]) / initialPinchDist; const mid = getTouchMidpoint(e.touches[0], e.touches[1]); const dx = mid.x - lastPinchMidX, dy = mid.y - lastPinchMidY; lastPinchMidX = mid.x; lastPinchMidY = mid.y; applyBoardTransform(initialPinchScale * ratio, panX + dx, panY + dy, true); }
+      else if (e.touches.length === 1 && isSingleTouchPanning && currentZoomScale > 1.05) { const dx = e.touches[0].clientX - singleTouchStartX, dy = e.touches[0].clientY - singleTouchStartY; if (Math.hypot(dx, dy) > 8) { e.preventDefault(); wasDraggedRecently = true; applyBoardTransform(currentZoomScale, singleTouchStartPanX + dx, singleTouchStartPanY + dy, true); } }
+    }, { passive: false });
+    stage.addEventListener("touchend", (e) => {
+      if (e.touches.length < 2 && isPinchGestureActive) { initialPinchDist = null; zoomableBoard.classList.remove("interacting"); setTimeout(() => { isPinchGestureActive = false; }, 140); }
+      if (e.touches.length === 0 && isSingleTouchPanning) {
+        const changed = e.changedTouches && e.changedTouches[0];
+        if (changed && currentZoomScale <= 1.05 && !isPinchGestureActive) {
+          const dx = changed.clientX - singleTouchStartX;
+          const dy = changed.clientY - singleTouchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            wasDraggedRecently = true;
+            if (dx < 0) goToWord(currentIndex + 1, "next");
+            else goToWord(currentIndex - 1, "prev");
+          }
+        }
+        isSingleTouchPanning = false; zoomableBoard.classList.remove("interacting"); setTimeout(() => { wasDraggedRecently = false; }, 160);
+      }
+    });
+
+    let pointerStartX = null, pointerStartY = null, pointerStartPanX = 0, pointerStartPanY = 0, isMousePanning = false;
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || isPinchGestureActive || e.target.closest("button") || e.target.closest(".zoom-hud")) return; pointerStartX = e.clientX; pointerStartY = e.clientY; pointerStartPanX = panX; pointerStartPanY = panY; isMousePanning = true; });
+    stage.addEventListener("pointermove", (e) => { if (e.pointerType === "touch" || !isMousePanning || pointerStartX === null) return; const dx = e.clientX - pointerStartX, dy = e.clientY - pointerStartY; if (Math.hypot(dx, dy) > 6 && currentZoomScale > 1.05) { wasDraggedRecently = true; applyBoardTransform(currentZoomScale, pointerStartPanX + dx, pointerStartPanY + dy, true); } });
+    stage.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" || !isMousePanning) return;
+      if (pointerStartX !== null && currentZoomScale <= 1.05) {
+        const dx = e.clientX - pointerStartX, dy = e.clientY - pointerStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          wasDraggedRecently = true;
+          if (dx < 0) goToWord(currentIndex + 1, "next");
+          else goToWord(currentIndex - 1, "prev");
+        }
+      }
+      isMousePanning = false; pointerStartX = null; zoomableBoard.classList.remove("interacting"); setTimeout(() => { wasDraggedRecently = false; }, 160);
+    });
+    stage.addEventListener("wheel", (e) => { e.preventDefault(); applyBoardTransform(currentZoomScale + (e.deltaY < 0 ? 0.2 : -0.2)); }, { passive: false });
+
+    const importPdfBtn = document.getElementById("importPdfBtn"), exportHtmlBtn = document.getElementById("exportHtmlBtn"), pdfFileInput = document.getElementById("pdfFileInput");
+    const pdfModal = document.getElementById("pdfModal"), closePdfModalBtn = document.getElementById("closePdfModalBtn"), pdfListTitleInput = document.getElementById("pdfListTitleInput"), pdfWordsTextarea = document.getElementById("pdfWordsTextarea"), savePdfListBtn = document.getElementById("savePdfListBtn");
+    let customPdfGroups = [], editingGroupId = null;
+
+    function filterExtractedEnglishWords(rawText) {
+      const stopHeaders = new Set(["page","family","short","long","unit","lesson","grade","words","word","phonics","english","read","reading","list"]);
+      const seen = new Set(), out = [];
+      for (const token of (rawText.match(/[A-Za-z]{2,20}/g) || [])) { const lower = token.toLowerCase(); if (!stopHeaders.has(lower) && !seen.has(lower)) { seen.add(lower); out.push(lower); } }
+      return out;
+    }
+
+    async function extractWordsFromPDFFile(file) {
+      const arrayBuffer = await file.arrayBuffer(); let fullText = "";
+      if (window.pdfjsLib) { try { const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise; for (let p = 1; p <= pdfDoc.numPages; p++) { const page = await pdfDoc.getPage(p); const content = await page.getTextContent(); fullText += " " + content.items.map(item => item.str).join(" "); } } catch (_) {} }
+      if (!fullText.trim()) fullText = (new TextDecoder("latin1").decode(new Uint8Array(arrayBuffer)).match(/\(([A-Za-z\s\-]{2,})\)/g) || []).map(s => s.slice(1, -1)).join(" ");
+      return filterExtractedEnglishWords(fullText);
+    }
+
+    async function persistAllCustomGroups() { mirrorListsToLocalStorage(customPdfGroups); for (const grp of customPdfGroups) await dbPut(STORE_LISTS, grp); }
+    importPdfBtn.addEventListener("click", () => pdfFileInput.click());
+    pdfFileInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []); if (!files.length) return; pdfFileInput.value = "";
+      showToastMessage("⏳ جاري استخراج الكلمات وحفظ القائمة...", "#1e3a8a");
+      let lastGroup = null, total = 0;
+      for (const file of files) {
+        const baseName = file.name.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim() || "قائمة PDF";
+        const parsedWords = (await extractWordsFromPDFFile(file)).map(w => analyzeEnglishWord(w, baseName)).filter(Boolean);
+        if (!parsedWords.length) continue;
+        const grp = { id: "pdf_" + Date.now() + "_" + Math.floor(Math.random() * 1000), titleName: baseName, label: `📄 ${baseName} (${parsedWords.length})`, title: `📄 ${baseName} • ${parsedWords.length} Words`, isCustomPdf: true, words: parsedWords };
+        customPdfGroups.push(grp); lastGroup = grp; total += parsedWords.length;
+      }
+      if (!lastGroup) { editingGroupId = null; pdfListTitleInput.value = "قائمة جديدة"; pdfWordsTextarea.value = ""; pdfModal.classList.add("open"); return; }
+      await persistAllCustomGroups(); renderGroupChips(); selectGroup(lastGroup.id, false); showToastMessage(`✅ تم حفظ "${lastGroup.titleName}" (${total} كلمة)!`);
+    });
+
+    function openEditGroupModal(grp) { editingGroupId = grp.id; pdfListTitleInput.value = grp.titleName || grp.label.replace(/^📄\s*/, "").replace(/\s*\(\d+\)$/, ""); pdfWordsTextarea.value = grp.words.map(w => w.word).join(", "); pdfModal.classList.add("open"); }
+    closePdfModalBtn.addEventListener("click", () => pdfModal.classList.remove("open"));
+    pdfModal.addEventListener("click", (e) => { if (e.target === pdfModal) pdfModal.classList.remove("open"); });
+
+    savePdfListBtn.addEventListener("click", async () => {
+      const titleName = pdfListTitleInput.value.trim() || "قائمة محفوظة";
+      const parsedWords = pdfWordsTextarea.value.trim().split(/[\s,،;\n\r]+/).map(w => analyzeEnglishWord(w.trim(), titleName)).filter(Boolean);
+      if (!parsedWords.length) return;
+      if (editingGroupId) {
+        const idx = customPdfGroups.findIndex(g => g.id === editingGroupId);
+        if (idx !== -1) { customPdfGroups[idx] = { ...customPdfGroups[idx], titleName, label: `📄 ${titleName} (${parsedWords.length})`, title: `📄 ${titleName} • ${parsedWords.length} Words`, words: parsedWords }; await persistAllCustomGroups(); pdfModal.classList.remove("open"); selectGroup(editingGroupId, false); return; }
+      }
+      const grp = { id: "pdf_" + Date.now(), titleName, label: `📄 ${titleName} (${parsedWords.length})`, title: `📄 ${titleName} • ${parsedWords.length} Words`, isCustomPdf: true, words: parsedWords };
+      customPdfGroups.push(grp); await persistAllCustomGroups(); pdfModal.classList.remove("open"); selectGroup(grp.id, false);
+    });
+
+    exportHtmlBtn.addEventListener("click", () => { downloadSelfContainedHtml(); showToastMessage("💾 تم تصدير index.html!"); });
+
+    async function loadSavedCustomPdfLists() {
+      const fromDb = await dbGetAll(STORE_LISTS), fromLs = readListsFromLocalStorage(), map = new Map();
+      [...EMBEDDED_SAVED_PDF_GROUPS, ...fromLs, ...fromDb].forEach(g => { if (g && g.id && Array.isArray(g.words) && g.words.length) map.set(g.id, g); });
+      customPdfGroups = Array.from(map.values());
+      if (customPdfGroups.length) await persistAllCustomGroups();
+      renderGroupChips();
+    }
+
+    let activeGroupId = "tab-short-a", wordList = [...BASE_GROUPS[0].words], currentIndex = 0, sequenceToken = 0;
+    let isStepMode = false, isAutoAdvance = false, isInfiniteRepeat = false, currentStepPointer = 0;
+
+    const groupsBar = document.getElementById("groupsBar"), groupBadge = document.getElementById("groupBadge");
+    const arabicMeaning = document.getElementById("arabicMeaning"), cartoonArtBox = document.getElementById("cartoonArtBox");
+    const wordInput = document.getElementById("wordInput"), addWordBtn = document.getElementById("addWordBtn");
+    const cardWrapper = document.getElementById("cardWrapper"), mediaSlot = document.getElementById("mediaSlot");
+    const archOverlay = document.getElementById("archOverlay"), wordRow = document.getElementById("wordRow");
+    const counterText = document.getElementById("counterText"), prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn"), autoPlayBtn = document.getElementById("autoPlayBtn");
+    const autoIcon = document.getElementById("autoIcon"), autoLabel = document.getElementById("autoLabel");
+    const repeatBtn = document.getElementById("repeatBtn"), repeatIcon = document.getElementById("repeatIcon");
+    const repeatLabel = document.getElementById("repeatLabel"), stepNextBtn = document.getElementById("stepNextBtn");
+    const restartBtn = document.getElementById("restartBtn"), ipaModal = document.getElementById("ipaModal");
+    const ipaGrid = document.getElementById("ipaGrid"), paceToggleBtn = document.getElementById("paceToggleBtn");
+    const paceLabel = document.getElementById("paceLabel"), modeToggleBtn = document.getElementById("modeToggleBtn");
+    const modeLabel = document.getElementById("modeLabel");
+
+    function updateAutoPlayButtonUI() { autoPlayBtn.classList.toggle("running", isAutoAdvance); autoIcon.textContent = isAutoAdvance ? "▶" : "⏭️"; autoLabel.textContent = isAutoAdvance ? "التلقائي: شغّال" : "التلقائي"; }
+    function updateRepeatButtonUI() { repeatBtn.classList.toggle("running", isInfiniteRepeat); repeatIcon.textContent = isInfiniteRepeat ? "🔁" : "🔄"; repeatLabel.textContent = isInfiniteRepeat ? "تكرار: شغّال" : "تكرار"; }
+    function setAutoAdvance(v) { isAutoAdvance = v; if (v) { setInfiniteRepeat(false); isStepMode = false; modeToggleBtn.classList.remove("mode-step"); modeLabel.textContent = "الوضع: عادي"; stepNextBtn.classList.remove("visible"); } updateAutoPlayButtonUI(); }
+    function setInfiniteRepeat(v) { isInfiniteRepeat = v; if (v) { isAutoAdvance = false; updateAutoPlayButtonUI(); isStepMode = false; modeToggleBtn.classList.remove("mode-step"); modeLabel.textContent = "الوضع: عادي"; stepNextBtn.classList.remove("visible"); } updateRepeatButtonUI(); }
+
+    autoPlayBtn.addEventListener("click", (e) => { e.stopPropagation(); if (!isAutoAdvance) { setAutoAdvance(true); playFullSequence(); } else stopEverythingNow(); });
+    repeatBtn.addEventListener("click", (e) => { e.stopPropagation(); if (!isInfiniteRepeat) { setInfiniteRepeat(true); playFullSequence(); } else stopEverythingNow(); });
+
+    const getAllCombinedWords = () => [...BASE_ALL_WORDS, ...customPdfGroups.flatMap(g => g.words.map(w => ({ ...w, groupTitle: g.title })))];
+
+    function renderGroupChips() {
+      groupsBar.innerHTML = "";
+      BASE_GROUPS.forEach((grp) => { const chip = document.createElement("button"); chip.className = `group-chip ${activeGroupId === grp.id ? "active" : ""}`; chip.textContent = grp.label; chip.addEventListener("click", () => selectGroup(grp.id)); groupsBar.appendChild(chip); });
+      const allChip = document.createElement("button"); allChip.className = `group-chip ${activeGroupId === "all" ? "active" : ""}`; allChip.textContent = `All (${getAllCombinedWords().length})`; allChip.addEventListener("click", () => selectGroup("all")); groupsBar.appendChild(allChip);
+      customPdfGroups.forEach((grp) => {
+        const chip = document.createElement("button"); chip.className = `group-chip custom-pdf-chip ${activeGroupId === grp.id ? "active" : ""}`;
+        chip.innerHTML = `<span>${grp.label}</span><span class="chip-action edit">✏️</span><span class="chip-action del">×</span>`;
+        chip.querySelector(".chip-action.edit").addEventListener("click", (e) => { e.stopPropagation(); openEditGroupModal(grp); });
+        chip.querySelector(".chip-action.del").addEventListener("click", async (e) => { e.stopPropagation(); await dbDelete(STORE_LISTS, grp.id); customPdfGroups = customPdfGroups.filter(item => item.id !== grp.id); mirrorListsToLocalStorage(customPdfGroups); if (activeGroupId === grp.id) selectGroup("tab-short-a"); else renderGroupChips(); });
+        chip.addEventListener("click", () => selectGroup(grp.id)); groupsBar.appendChild(chip);
+      });
+      const quickAddChip = document.createElement("button"); quickAddChip.className = "group-chip add-pdf-chip"; quickAddChip.innerHTML = "<span>+ PDF</span>"; quickAddChip.addEventListener("click", () => pdfFileInput.click()); groupsBar.appendChild(quickAddChip);
+    }
+
+    function selectGroup(groupId, autoStartReading = false) {
+      activeGroupId = groupId;
+      if (groupId === "all") wordList = getAllCombinedWords();
+      else { const baseGrp = BASE_GROUPS.find(g => g.id === groupId); if (baseGrp) wordList = [...baseGrp.words]; else { const customGrp = customPdfGroups.find(g => g.id === groupId); wordList = customGrp ? customGrp.words.map(w => ({ ...w, groupTitle: customGrp.title })) : [...BASE_GROUPS[0].words]; } }
+      currentIndex = 0; renderGroupChips(); renderCard(0);
+      if (autoStartReading) { setAutoAdvance(true); playFullSequence(); } else if (!isStepMode && (isAutoAdvance || isInfiniteRepeat)) playFullSequence(); else { stopAllActiveAudioImmediately(); updateMasterPlayStopUI(false); }
+    }
+
+    modeToggleBtn.addEventListener("click", () => {
+      isStepMode = !isStepMode; sequenceToken++; clearHighlights();
+      if (isStepMode) { setAutoAdvance(false); setInfiniteRepeat(false); stopAllActiveAudioImmediately(); updateMasterPlayStopUI(false); modeToggleBtn.classList.add("mode-step"); modeLabel.textContent = "الوضع: خطوة بخطوة"; stepNextBtn.classList.add("visible"); currentStepPointer = 0; showSpeakerIcon(false, true); }
+      else { modeToggleBtn.classList.remove("mode-step"); modeLabel.textContent = "الوضع: عادي"; stepNextBtn.classList.remove("visible"); playFullSequence(); }
+    });
+
+    const PACE_MODES = [{ gap: 520, label: "السرعة: هادئة" }, { gap: 820, label: "السرعة: بطيئة جداً" }, { gap: 260, label: "السرعة: عادية" }];
+    let paceIdx = 0;
+    paceToggleBtn.addEventListener("click", () => { paceIdx = (paceIdx + 1) % PACE_MODES.length; interPhonemeGapMs = PACE_MODES[paceIdx].gap; paceLabel.textContent = PACE_MODES[paceIdx].label; if (!isStepMode && (isAutoAdvance || isInfiniteRepeat)) playFullSequence(); });
+
+    function showSpeakerIcon(isPlaying = false, readyForWord = true) {
+      const wordText = wordList[currentIndex] ? wordList[currentIndex].word : "";
+      mediaSlot.setAttribute("aria-label", `Speak full word: ${wordText}`);
+      mediaSlot.innerHTML = `<button type="button" class="speaker-btn ${isPlaying ? "playing" : readyForWord ? "ready-for-word" : ""}" aria-label="Speak full word: ${wordText}"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>`;
+    }
+
+    function drawSplitDigraphArch(splitPair) {
+      archOverlay.innerHTML = "";
+      if (!splitPair || splitPair.length !== 2 || splitPair[1] < 0) return;
+      const units = wordRow.querySelectorAll(".letter-unit"), firstEl = units[splitPair[0]], secondEl = units[splitPair[1]];
+      if (!firstEl || !secondEl) return;
+      const rowOffset = wordRow.offsetLeft, x1 = rowOffset + firstEl.offsetLeft + firstEl.offsetWidth / 2, x2 = rowOffset + secondEl.offsetLeft + secondEl.offsetWidth / 2;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${x1} 26 Q ${(x1 + x2) / 2} 2 ${x2} 26`); path.setAttribute("class", "split-arch-path"); path.setAttribute("id", "splitArchPath");
+      archOverlay.appendChild(path);
+    }
+
+    function highlightUnitIndex(idx) {
+      clearHighlights();
+      const item = wordList[currentIndex], units = wordRow.querySelectorAll(".letter-unit");
+      if (units[idx]) units[idx].classList.add("active");
+      if (item.splitPair && item.splitPair[0] === idx) { if (units[item.splitPair[1]]) units[item.splitPair[1]].classList.add("active"); const arch = document.getElementById("splitArchPath"); if (arch) arch.classList.add("active"); }
+    }
+
+    function activateWholeWordPop(active) { wordStageBox.classList.toggle("whole-word-active", active); wordRow.classList.remove("whole-word-pop"); if (active) { void wordRow.offsetWidth; wordRow.classList.add("whole-word-pop"); } }
+    function clearHighlights() { wordRow.querySelectorAll(".letter-unit").forEach(el => el.classList.remove("active")); const arch = document.getElementById("splitArchPath"); if (arch) arch.classList.remove("active"); activateWholeWordPop(false); }
+
+    function renderCard(index) {
+      const item = wordList[index]; currentStepPointer = 0; groupBadge.textContent = item.groupTitle || "Phonics";
+      const singleWord = getArabicTranslationForWord(item.word, item.units);
+      arabicMeaning.textContent = singleWord; arabicMeaning.style.display = singleWord ? "flex" : "none";
+      cartoonArtBox.innerHTML = buildBrightCartoonSVG(item.word);
+      showSpeakerIcon(false, true);
+      wordRow.innerHTML = ""; wordRow.classList.remove("whole-word-pop"); wordStageBox.classList.remove("whole-word-active"); archOverlay.innerHTML = "";
+      wordRow.style.setProperty("--word-font-size", item.word.length > 9 ? "clamp(42px, 8.5vw, 80px)" : item.word.length > 6 ? "clamp(54px, 10.5vw, 102px)" : "clamp(64px, 12vw, 120px)");
+
+      item.units.forEach((grapheme, idx) => {
+        const isPartnerE = item.splitPair && item.splitPair[1] === idx, effectiveIdx = isPartnerE ? item.splitPair[0] : idx, clipKey = item.clips[effectiveIdx];
+        const unit = document.createElement("div"); unit.className = "letter-unit"; unit.setAttribute("role", "button"); unit.setAttribute("tabindex", "0");
+        unit.innerHTML = `<span class="letter-char">${grapheme}</span><span class="sound-dot ${isPartnerE ? "split-placeholder" : grapheme.length > 1 ? "digraph-bar" : ""}"></span>`;
+        unit.addEventListener("click", async (e) => {
+          e.stopPropagation(); if (isPinchGestureActive || wasDraggedRecently) return;
+          setAutoAdvance(false); setInfiniteRepeat(false); const myTapToken = ++sequenceToken;
+          showSpeakerIcon(false, true); updateMasterPlayStopUI(true); highlightUnitIndex(effectiveIdx);
+          await speakFemaleClipKey(clipKey);
+          if (myTapToken === sequenceToken) setTimeout(() => { if (myTapToken === sequenceToken) { clearHighlights(); updateMasterPlayStopUI(false); } }, 220);
+        });
+        wordRow.appendChild(unit);
+      });
+
+      counterText.textContent = `${index + 1} of ${wordList.length}`;
+      requestAnimationFrame(() => { drawSplitDigraphArch(item.splitPair); applyBoardTransform(currentZoomScale, panX, panY, false); });
+    }
+
+    window.addEventListener("resize", () => { drawSplitDigraphArch(wordList[currentIndex]?.splitPair); applyBoardTransform(currentZoomScale, panX, panY, false); });
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+    async function speakWholeWordOnlyOnSpeakerTap() {
+      const myToken = ++sequenceToken, item = wordList[currentIndex]; if (!item) return;
+      stopAllActiveAudioImmediately(); updateMasterPlayStopUI(true); showSpeakerIcon(true, false); activateWholeWordPop(true);
+      await speakBlendedMaleVoice(item.word);
+      if (myToken !== sequenceToken) return;
+      await sleep(320);
+      if (myToken !== sequenceToken) return;
+      activateWholeWordPop(false); showSpeakerIcon(false, true); updateMasterPlayStopUI(false);
+    }
+
+    async function playFullSequence() {
+      const myToken = ++sequenceToken, item = wordList[currentIndex];
+      updateMasterPlayStopUI(true); clearHighlights(); showSpeakerIcon(true, false);
+      await sleep(180); if (myToken !== sequenceToken) return;
+
+      for (let i = 0; i < item.clips.length; i++) {
+        if (myToken !== sequenceToken) return;
+        const clipKey = item.clips[i]; if (clipKey === null) continue;
+        highlightUnitIndex(i);
+        await speakFemaleClipKey(clipKey);
+        if (myToken !== sequenceToken) return;
+        await sleep((["b","bb","p","pp"].includes(clipKey) || (item.splitPair && item.splitPair[0] === i)) ? interPhonemeGapMs + 160 : interPhonemeGapMs);
+      }
+      if (myToken !== sequenceToken) return;
+
+      if (!isAutoAdvance && !isInfiniteRepeat) { clearHighlights(); showSpeakerIcon(false, true); updateMasterPlayStopUI(false); return; }
+
+      activateWholeWordPop(true);
+      await speakBlendedMaleVoice(item.word);
+      if (myToken !== sequenceToken) return;
+      await sleep(280);
+      if (myToken !== sequenceToken) return;
+      activateWholeWordPop(false); showSpeakerIcon(false, true);
+
+      if (isInfiniteRepeat) { await sleep(750); if (myToken === sequenceToken && isInfiniteRepeat) playFullSequence(); return; }
+      if (isAutoAdvance) { await sleep(850); if (myToken === sequenceToken && isAutoAdvance) goToWord(currentIndex + 1, "next"); return; }
+      updateMasterPlayStopUI(false);
+    }
+
+    async function advanceOneStep() {
+      const myToken = ++sequenceToken, item = wordList[currentIndex];
+      const playableIndices = item.clips.map((c, idx) => (c !== null ? idx : -1)).filter(idx => idx !== -1);
+      updateMasterPlayStopUI(true);
+      if (currentStepPointer < playableIndices.length) {
+        const unitIdx = playableIndices[currentStepPointer++];
+        highlightUnitIndex(unitIdx); await speakFemaleClipKey(item.clips[unitIdx]);
+        if (myToken === sequenceToken) { updateMasterPlayStopUI(false); if (currentStepPointer >= playableIndices.length) showSpeakerIcon(false, true); }
+      } else { await speakWholeWordOnlyOnSpeakerTap(); currentStepPointer = 0; }
+    }
+
+    function goToWord(newIndex, direction = "next") {
+      if (!wordList.length) return;
+      if (wordList.length === 1) { if (isAutoAdvance || isInfiniteRepeat) playFullSequence(); return; }
+      const shouldAutoReadOnArrive = isAutoAdvance || isInfiniteRepeat;
+      const targetIndex = (newIndex + wordList.length) % wordList.length;
+      sequenceToken++; stopAllActiveAudioImmediately(); updateMasterPlayStopUI(false);
+      const outClass = direction === "next" ? "slide-out-left" : "slide-out-right", inClass = direction === "next" ? "slide-in-right" : "slide-in-left";
+      cardWrapper.classList.add(outClass);
+      setTimeout(() => {
+        currentIndex = targetIndex; renderCard(currentIndex);
+        cardWrapper.classList.remove(outClass); cardWrapper.classList.add(inClass);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          cardWrapper.classList.remove(inClass);
+          if (shouldAutoReadOnArrive) playFullSequence(); else { clearHighlights(); showSpeakerIcon(false, true); updateMasterPlayStopUI(false); }
+        }));
+      }, 200);
+    }
+
+    function handleCustomWordsInput() {
+      const raw = wordInput.value.trim(); if (!raw) return;
+      const parsed = raw.split(/[\s,،;]+/).map(w => analyzeEnglishWord(w.trim())).filter(Boolean);
+      if (!parsed.length) return;
+      if (parsed.length === 1) { const idx = wordList.findIndex(item => item.word === parsed[0].word); if (idx !== -1) currentIndex = idx; else { wordList.push(parsed[0]); currentIndex = wordList.length - 1; } }
+      else { wordList = parsed; currentIndex = 0; }
+      wordInput.value = ""; renderCard(currentIndex);
+      if (isAutoAdvance || isInfiniteRepeat) playFullSequence(); else { stopAllActiveAudioImmediately(); updateMasterPlayStopUI(false); }
+    }
+
+    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goToWord(currentIndex + 1, "next"); });
+    prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goToWord(currentIndex - 1, "prev"); });
+    stepNextBtn.addEventListener("click", (e) => { e.stopPropagation(); advanceOneStep(); });
+    mediaSlot.addEventListener("click", (e) => { e.stopPropagation(); if (wasDraggedRecently) return; if (isAutoAdvance || isInfiniteRepeat) { currentStepPointer = 0; playFullSequence(); } else speakWholeWordOnlyOnSpeakerTap(); });
+    mediaSlot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); speakWholeWordOnlyOnSpeakerTap(); } });
+    cartoonArtBox.addEventListener("click", (e) => { e.stopPropagation(); if (!wasDraggedRecently) speakWholeWordOnlyOnSpeakerTap(); });
+    restartBtn.addEventListener("click", () => { if (currentIndex === 0) { if (isAutoAdvance || isInfiniteRepeat) playFullSequence(); else speakWholeWordOnlyOnSpeakerTap(); } else goToWord(0, "prev"); });
+    addWordBtn.addEventListener("click", handleCustomWordsInput);
+    wordInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); handleCustomWordsInput(); } });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === wordInput || pdfModal.classList.contains("open")) return;
+      if (e.key === "ArrowRight") goToWord(currentIndex + 1, "next");
+      if (e.key === "ArrowLeft") goToWord(currentIndex - 1, "prev");
+      if (e.key === "+" || e.key === "=") applyBoardTransform(currentZoomScale + 0.25);
+      if (e.key === "-") applyBoardTransform(currentZoomScale - 0.25);
+      if (e.key === "0") resetBoardZoomAndPan();
+      if (e.key === " ") { e.preventDefault(); if (isSystemPlaying) stopEverythingNow(); else if (!isAutoAdvance && !isInfiniteRepeat) speakWholeWordOnlyOnSpeakerTap(); else if (isStepMode) advanceOneStep(); else playFullSequence(); }
+    });
+
+    Object.entries(VIDEO_SOUND_CLIPS).forEach(([key, info]) => {
+      const tile = document.createElement("button"); tile.className = "ipa-tile";
+      tile.innerHTML = `<span class="ipa-sym">${key.split("_")[0]}</span><span class="ipa-ex">${info.label}</span>`;
+      tile.addEventListener("click", () => speakFemaleClipKey(key)); ipaGrid.appendChild(tile);
+    });
+
+    document.getElementById("openIpaBtn").addEventListener("click", () => ipaModal.classList.add("open"));
+    document.getElementById("closeIpaBtn").addEventListener("click", () => ipaModal.classList.remove("open"));
+    ipaModal.addEventListener("click", (e) => { if (e.target === ipaModal) ipaModal.classList.remove("open"); });
+
+    startBtn.addEventListener("click", () => {
+      ensureAudioContext(); populateMaleVoiceSelector(); startOverlay.classList.add("hidden"); renderCard(0);
+      if (isAutoAdvance || isInfiniteRepeat) playFullSequence(); else updateMasterPlayStopUI(false);
+    });
+
+    (async function bootstrapApp() {
+      await loadSavedCustomPdfLists();
+      activeGroupId = "tab-short-a"; wordList = [...BASE_GROUPS[0].words];
+      renderGroupChips(); renderCard(0); await initAudioSourcesOnBoot();
+    })();
+  </script>
+</body>
+</html>
