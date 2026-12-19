@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الاختبار الثالث - Unlock 3 - ELIS 110 النهائي الشامل</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .page {
+            max-width: 1360px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 4px solid #facc15;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2.05em;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #475569;
+            font-size: 1.12em;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .creator-info {
+            text-align: center;
+            color: #facc15;
+            background-color: #1e3a8a;
+            font-size: 1.12em;
+            font-weight: 900;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .nav-tab {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 1.04em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-color: #1e3a8a;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .control-bar {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 1.02em;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-mode-train { background: #2563eb; }
+        .btn-mode-exam { background: #64748b; }
+        .active-outline { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-show-hide { background: #16a34a; }
+        .btn-play-voice { background: #0284c7; }
+        .btn-play-voice.is-playing { background: #dc2626; }
+        .btn-play-voice.is-paused { background: #f59e0b; }
+        .btn-score { background: #d97706; display: none; }
+
+        .section-panel.exam-mode .btn-score { display: inline-block; }
+        .section-panel.exam-mode .btn-show-hide { display: none; }
+
+        .score-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .passage-box {
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .passage-box-title {
+            color: #1e3a8a;
+            font-weight: 900;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .passage-body {
+            font-size: 1.16em;
+            line-height: 2.55;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .passage-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .passage-token {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 2px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 2px;
+            vertical-align: bottom;
+        }
+
+        .passage-token .p-ar {
+            color: #b91c1c;
+            font-size: 12.5px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .passage-token .p-en {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 4px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .passage-token:hover .p-en { background: #dbeafe; }
+
+        .passage-token.speaking .p-en {
+            background: #fde047 !important;
+            color: #000000 !important;
+            font-weight: 900;
+        }
+
+        .passage-ar {
+            margin-top: 10px;
+            color: #dc2626;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-right: 4px solid #dc2626;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .q-top-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            direction: ltr;
+            width: 100%;
+        }
+
+        .btn-q-toggle-left {
+            flex-shrink: 0;
+            border: none;
+            background: #0284c7;
+            color: #ffffff;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.94em;
+            font-weight: 900;
+            cursor: pointer;
+            align-self: center;
+        }
+
+        .btn-q-toggle-left.is-playing { background: #dc2626; }
+        .btn-q-toggle-left.is-paused { background: #f59e0b; }
+
+        .q-content-col { flex: 1; min-width: 240px; }
+
+        .q-line {
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+            line-height: 2.6;
+            font-size: 1.24em;
+            font-weight: 800;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .q-num { color: #dc2626; font-weight: 900; }
+
+        .pts-tag {
+            background: #fef08a;
+            color: #854d0e;
+            font-size: 0.78em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 900;
+        }
+
+        .full-ar-second-line {
+            display: block;
+            width: 100%;
+            color: #dc2626;
+            font-size: 1.08em;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 7px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            direction: ltr;
+            margin-top: 12px;
+        }
+
+        .opt-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 58px;
+        }
+
+        .opt-letter {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            padding: 11px 13px;
+            border-right: 2px solid #cbd5e1;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .opt-val {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .opt-box.selected-exam {
+            border-color: #2563eb !important;
+            background: #eff6ff !important;
+        }
+
+        .opt-box.selected-exam .opt-letter {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+        }
+
+        .opt-box.correct .opt-letter {
+            background: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct .word-unit .en { color: #ffffff !important; }
+        .opt-box.correct .word-unit .ar { color: #fef08a !important; }
+
+        .opt-box.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+        }
+
+        .opt-box.wrong .opt-letter {
+            background: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.wrong .word-unit .en { color: #ffffff !important; }
+
+        .dd-wrap {
+            margin-top: 12px;
+            direction: ltr;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dd-select {
+            padding: 10px 14px;
+            border: 2px solid #1e3a8a;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 800;
+            background: #ffffff;
+            color: #0f172a;
+            min-width: 280px;
+        }
+
+        .dd-select.ok-dd { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .dd-select.err-dd { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            margin: 0 2px;
+            vertical-align: bottom;
+        }
+
+        .word-unit .ar {
+            color: #b91c1c;
+            font-size: 12.5px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .word-unit .en {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 4px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .ar,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .ar {
+            color: #16a34a !important;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en {
+            background: #dcfce7 !important;
+            border-radius: 6px;
+        }
+
+        .word-unit.speaking .en,
+        .clue-chip.speaking,
+        .explain-en-word.speaking {
+            background: #fde047 !important;
+            color: #000000 !important;
+            border-radius: 6px;
+        }
+
+        .explain-btn {
+            margin-top: 12px;
+            background: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .explain-box {
+            display: none;
+            margin-top: 10px;
+            background: #fefce8;
+            border-right: 5px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.9;
+        }
+
+        .q-card.revealed .explain-box { display: block; }
+
+        .clue-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .clue-label { color: #1e3a8a; font-weight: 900; }
+
+        .clue-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: #14532d;
+            border: 2px solid #16a34a;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-weight: 900;
+            font-size: 1.04em;
+            direction: ltr;
+            cursor: pointer;
+        }
+
+        .explain-detail-heading { color: #854d0e; font-weight: 900; margin-bottom: 4px; }
+        .explain-detail-text { color: #1e293b; font-size: 1.04em; }
+
+        .explain-en-word {
+            display: inline-block;
+            direction: ltr;
+            color: #1e3a8a;
+            background: #e0f2fe;
+            border-bottom: 2px solid #0284c7;
+            padding: 0 5px;
+            border-radius: 5px;
+            font-weight: 900;
+            cursor: pointer;
+            margin: 0 2px;
+        }
+
+        .section-panel.exam-mode .explain-btn,
+        .section-panel.exam-mode .explain-box,
+        .section-panel.exam-mode .word-unit .ar,
+        .section-panel.exam-mode .passage-token .p-ar,
+        .section-panel.exam-mode .full-ar-second-line,
+        .section-panel.exam-mode .passage-ar {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">الاختبار الثالث - Unlock 3 - ELIS 110 النهائي الشامل</div>
+    <div class="sub-title">محتوى جديد بالكامل • 58 سؤالاً • 60 درجة • ترجمة ونطق وعلامات تفاعلية</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('listening-sec', this)">1. الاستماع (Listening - 15)</button>
+        <button class="nav-tab" onclick="switchTab('reading-sec', this)">2. القراءة (Reading - 18)</button>
+        <button class="nav-tab" onclick="switchTab('grammar-sec', this)">3. قواعد (Grammar - 9)</button>
+        <button class="nav-tab" onclick="switchTab('vocab-sec', this)">4. الكلمات (Vocabulary - 10)</button>
+        <button class="nav-tab" onclick="switchTab('writing-sec', this)">5. مهارات الكتابة الأكاديمية (Academic Writing Skills - 6)</button>
+    </div>
+
+    <div id="listening-sec" class="section-panel active train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('listening-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('listening-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('listening-sec', 'listening-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-listening-list" onclick="toggleSequenceVoice('listening-sec', 'listening-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('listening-sec', 'listening-list', 'score-listening-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-listening-sec" class="score-box"></div>
+        </div>
+        <div id="listening-list"></div>
+    </div>
+
+    <div id="reading-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('reading-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('reading-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('reading-sec', 'reading-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-reading-list" onclick="toggleSequenceVoice('reading-sec', 'reading-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('reading-sec', 'reading-list', 'score-reading-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-reading-sec" class="score-box"></div>
+        </div>
+        <div id="reading-list"></div>
+    </div>
+
+    <div id="grammar-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('grammar-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('grammar-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('grammar-sec', 'grammar-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-grammar-list" onclick="toggleSequenceVoice('grammar-sec', 'grammar-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('grammar-sec', 'grammar-list', 'score-grammar-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-grammar-sec" class="score-box"></div>
+        </div>
+        <div id="grammar-list"></div>
+    </div>
+
+    <div id="vocab-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('vocab-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('vocab-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('vocab-sec', 'vocab-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-vocab-list" onclick="toggleSequenceVoice('vocab-sec', 'vocab-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('vocab-sec', 'vocab-list', 'score-vocab-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-vocab-sec" class="score-box"></div>
+        </div>
+        <div id="vocab-list"></div>
+    </div>
+
+    <div id="writing-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('writing-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('writing-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('writing-sec', 'writing-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-writing-list" onclick="toggleSequenceVoice('writing-sec', 'writing-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('writing-sec', 'writing-list', 'score-writing-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-writing-sec" class="score-box"></div>
+        </div>
+        <div id="writing-list"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arMap = {
+        "ferry": "العبارة", "departed": "غادرت", "pier": "الرصيف", "four": "الرابع", "passengers": "المسافرون",
+        "boarded": "صعدوا", "thirty": "ثلاثين", "minutes": "دقيقة", "before": "قبل", "sail": "الإبحار",
+        "innovation": "الابتكار", "hub": "مركز", "hosted": "استضاف", "drone": "الطائرات_المسيرة", "exhibit": "معرض",
+        "engineers": "المهندسون", "tested": "اختبروا", "batteries": "البطاريات", "until": "حتى", "six": "السادسة",
+        "recycling": "التدوير", "drive": "حملة", "collected": "جمعت", "aluminum": "الألمنيوم", "cans": "العلب",
+        "campus": "الحرم", "residents": "السكان", "sorted": "فرزوا", "glass": "الزجاج", "containers": "الحاويات",
+        "vertical": "العمودية", "farming": "الزراعة", "allows": "تتيح", "cities": "المدن", "grow": "زراعة",
+        "crops": "المحاصيل", "indoor": "الداخلية", "towers": "الأبراج", "drip": "التنقيط", "irrigation": "الري",
+        "saves": "يوفر", "water": "المياه", "sensors": "المستشعرات", "adjust": "تضبط", "humidity": "الرطوبة",
+        "automatically": "تلقائياً", "supply": "الإمداد", "chains": "السلاسل", "rely": "تعتمد", "tracking": "التتبع",
+        "warehouses": "المستودعات", "automate": "تؤتمت", "sorting": "الفرز", "orders": "الطلبات", "faster": "أسرع",
+        "historic": "التاريخية", "quarters": "الأحياء", "combine": "تجمع", "conservation": "الحفظ", "modern": "الحديثة",
+        "utilities": "المرافق", "solar": "الشمسية", "lighting": "الإنارة", "reduces": "تقلل", "grid": "الشبكة",
+        "load": "العبء", "during": "أثناء", "peak": "الذروة", "hours": "الساعات", "which": "أي",
+        "sentence": "الجملة", "topic": "رئيسية", "concluding": "ختامية", "is": "تكون", "the": "الـ",
+        "if": "إذا", "unless": "ما_لم", "who": "الذي", "where": "حيث", "had": "قد", "been": "تم",
+        "published": "نُشر", "submitted": "قُدم", "more": "أكثر", "than": "من", "at": "عند", "in": "في", "on": "على",
+        "logistics": "اللوجستيات", "prototype": "نموذج_أولي", "patent": "براءة_اختراع", "funding": "تمويل",
+        "infrastructure": "البنية_التحتية", "sustainable": "مستدام", "allocate": "يخصص", "launch": "إطلاق",
+        "summary": "الملخص", "overall": "عموماً", "conclude": "الختام", "paragraph": "الفقرة"
+    };
+
+    const listeningBlocks = [
+        {
+            title: "Short Listening 1 - Ferry Crossing (Questions 1–3)",
+            text: "The coastal ferry departed from pier four on schedule. Passengers boarded thirty minutes before sail, and crew members checked safety vests.",
+            ar: "غادرت العبارة الساحلية من الرصيف الرابع في موعدها، وصعد المسافرون قبل الإبحار بثلاثين دقيقة.",
+            questions: [
+                { q: "Which pier did the ferry leave from?", fullAr: "من أي رصيف غادرت العبارة؟", o: ["Pier two", "Pier four", "Pier seven"], c: 1, clues: ["pier"], e: "العلامة [[pier]] تحدد موقع الإبحار، وعلاقتها بالاختيار الصحيح [[Pier four]] أنه الرقم المذكور." },
+                { q: "When did passengers board?", fullAr: "متى صعد المسافرون؟", o: ["After sail", "At noon", "Thirty minutes before sail"], c: 2, clues: ["boarded"], e: "العلامة [[boarded]] ترتبط بالتوقيت، وعلاقتها بالاختيار الصحيح [[Thirty minutes before sail]] أنه الموعد المحدد." },
+                { q: "What did the crew check?", fullAr: "ماذا فحص الطاقم؟", o: ["Safety vests", "Cargo invoices", "Fuel tanks"], c: 0, clues: ["crew"], e: "العلامة [[crew]] تحدد مهمة الطاقم، وعلاقتها بالاختيار الصحيح [[Safety vests]] أنها ما تم فحصه." }
+            ]
+        },
+        {
+            title: "Short Listening 2 - Drone Exhibit (Questions 4–6)",
+            text: "The innovation hub hosted a drone exhibit for university teams. Engineers tested batteries until six, and visitors watched flight demos.",
+            ar: "استضاف مركز الابتكار معرضاً للطائرات المسيرة، واختبر المهندسون البطاريات حتى السادسة.",
+            questions: [
+                { q: "Who participated in the exhibit?", fullAr: "من شارك في المعرض؟", o: ["Tour guides", "University teams", "Bank clerks"], c: 1, clues: ["exhibit"], e: "العلامة [[exhibit]] تحدد المشاركين، وعلاقتها بالاختيار الصحيح [[University teams]] أنهم الفئة المذكورة." },
+                { q: "What did engineers test?", fullAr: "ماذا اختبر المهندسون؟", o: ["Seat belts", "Cameras", "Batteries"], c: 2, clues: ["tested"], e: "العلامة [[tested]] تحدد العنصر المفحوص، وعلاقتها بالاختيار الصحيح [[Batteries]] أنها المذكورة في النص." },
+                { q: "Until what time did testing run?", fullAr: "حتى أي ساعة استمر الاختبار؟", o: ["Six", "Three", "Eight"], c: 0, clues: ["until"], e: "العلامة [[until]] تحدد نهاية الفترة، وعلاقتها بالاختيار الصحيح [[Six]] أنها الساعة المحددة." }
+            ]
+        },
+        {
+            title: "Short Listening 3 - Campus Recycling (Questions 7–9)",
+            text: "A campus recycling drive collected aluminum cans all week. Residents sorted glass containers and weighed boxes at the center.",
+            ar: "جمعت حملة تدوير في الحرم الجامعي علب الألمنيوم، وفرز السكان حاويات الزجاج.",
+            questions: [
+                { q: "What did the drive collect?", fullAr: "ماذا جمعت الحملة؟", o: ["Paper flyers", "Aluminum cans", "Wooden pallets"], c: 1, clues: ["collected"], e: "العلامة [[collected]] تحدد المادة المجموعة، وعلاقتها بالاختيار الصحيح [[Aluminum cans]] أنها المذكورة." },
+                { q: "What did residents sort?", fullAr: "ماذا فرز السكان؟", o: ["Tickets", "Tools", "Glass containers"], c: 2, clues: ["sorted"], e: "العلامة [[sorted]] تحدد الفرز، وعلاقتها بالاختيار الصحيح [[Glass containers]] أنها ما تم فرزه." },
+                { q: "Where did they weigh boxes?", fullAr: "أين وزنوا الصناديق؟", o: ["At the center", "On the bridge", "In the garage"], c: 0, clues: ["weigh"], e: "العلامة [[weigh]] ترتبط بالمكان، وعلاقتها بالاختيار الصحيح [[At the center]] أنه موقع الوزن." }
+            ]
+        },
+        {
+            title: "Long Listening Passage - Vertical Farming (Questions 10–15)",
+            text: "Vertical farming allows cities to grow crops inside multi-level towers using far less land than traditional fields. Drip irrigation saves water, while sensors adjust humidity automatically. Operators still track harvest cycles carefully to supply local markets.",
+            ar: "تتيح الزراعة العمودية زراعة المحاصيل داخل أبراج بمساحة أقل، ويوفر الري بالتنقيط المياه مع ضبط الرطوبة تلقائياً.",
+            questions: [
+                { q: "What do vertical towers grow?", fullAr: "ماذا تزرع الأبراج العمودية؟", o: ["Timber", "Crops", "Minerals"], c: 1, clues: ["Vertical farming"], e: "العلامة [[Vertical farming]] تحدد النشاط، وعلاقتها بالاختيار الصحيح [[Crops]] أنها المحاصيل المزروعة." },
+                { q: "Which method saves water?", fullAr: "أي طريقة توفر المياه؟", o: ["Flooding", "Spraying", "Drip irrigation"], c: 2, clues: ["saves water"], e: "العلامة [[saves water]] تحدد الأسلوب، وعلاقتها بالاختيار الصحيح [[Drip irrigation]] أنه الري بالتنقيط." },
+                { q: "What adjusts humidity automatically?", fullAr: "ما الذي يضبط الرطوبة تلقائياً؟", o: ["Sensors", "Fences", "Carts"], c: 0, clues: ["humidity"], e: "العلامة [[humidity]] ترتبط بالتحكم، وعلاقتها بالاختيار الصحيح [[Sensors]] أنها المستشعرات الذكية." },
+                { q: "How do towers compare in land use?", fullAr: "كيف تقارن الأبراج في استخدام الأرض؟", o: ["More land", "Less land", "Equal land"], c: 1, clues: ["less land"], e: "العلامة [[less land]] تحدد المقارنة، وعلاقتها بالاختيار الصحيح [[Less land]] أنها توفر المساحة." },
+                { q: "Who receives the harvest?", fullAr: "من يستقبل المحصول؟", o: ["Ports", "Factories", "Local markets"], c: 2, clues: ["supply"], e: "العلامة [[supply]] تحدد الوجهة، وعلاقتها بالاختيار الصحيح [[Local markets]] أنها الأسواق المحلية." },
+                { q: "How do operators manage cycles?", fullAr: "كيف يدير المشغلون الدورات؟", o: ["Carefully", "Randomly", "Rarely"], c: 0, clues: ["cycles"], e: "العلامة [[cycles]] ترتبط بالمتابعة، وعلاقتها بالاختيار الصحيح [[Carefully]] أنها تصف الدقة." }
+            ]
+        }
+    ];
+
+    const readingBlocks = [
+        {
+            title: "Reading Passage 1 - Supply Chains (Questions 1–9)",
+            text: "Paragraph 1: Modern supply chains rely on digital tracking from factory gates to regional warehouses.\nParagraph 2: Automated sorting lines process orders faster and reduce packing errors.\nParagraph 3: Route planners combine rail and truck legs to cut delivery delays.",
+            ar: "الفقرة 1: سلاسل الإمداد تعتمد على التتبع الرقمي. الفقرة 2: خطوط الفرز تسرّع الطلبات. الفقرة 3: تخطيط المسارات يقلل التأخير.",
+            questions: [
+                { type: "dd", q: "Paragraph 1 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 1:", ddOpts: ["Customs tariffs", "Digital supply tracking", "Store layouts"], c: 1, clues: ["Paragraph 1"], e: "العلامة [[Paragraph 1]] تحيل إلى الفقرة الأولى، وعلاقتها بالاختيار الصحيح أنه يوضح التتبع الرقمي." },
+                { type: "dd", q: "Paragraph 2 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 2:", ddOpts: ["Staff uniforms", "Warehouse leases", "Automated sorting efficiency"], c: 2, clues: ["Paragraph 2"], e: "العلامة [[Paragraph 2]] تحيل إلى الفقرة الثانية، وعلاقتها بالاختيار الصحيح أنه يعكس سرعة الفرز." },
+                { type: "dd", q: "Paragraph 3 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 3:", ddOpts: ["Combined rail-truck routing", "Fuel discounts", "Fleet sales"], c: 0, clues: ["Paragraph 3"], e: "العلامة [[Paragraph 3]] تحيل إلى الفقرة الثالثة، وعلاقتها بالاختيار الصحيح أنه يحدد دمج المسارات." },
+                { type: "mcq", q: "What do automated lines reduce?", fullAr: "ماذا تقلل خطوط الفرز الآلية؟", o: ["Order volume", "Packing errors", "Warehouse space"], c: 1, clues: ["reduce"], e: "العلامة [[reduce]] تحدد الخفض، وعلاقتها بالاختيار الصحيح [[Packing errors]] أنها الأخطاء المذكورة." },
+                { type: "mcq", q: "Which legs do planners combine?", fullAr: "أي مراحل يدمجها المخططون؟", o: ["Air and sea", "Cycle and boat", "Rail and truck"], c: 2, clues: ["combine"], e: "العلامة [[combine]] تحدد الدمج، وعلاقتها بالاختيار الصحيح [[Rail and truck]] أنهما المرحلتان." },
+                { type: "mcq", q: "What do planners cut?", fullAr: "ماذا يقلص المخططون؟", o: ["Delivery delays", "Product quality", "Safety checks"], c: 0, clues: ["cut"], e: "العلامة [[cut]] تحدد التقليل، وعلاقتها بالاختيار الصحيح [[Delivery delays]] أنه التأخير." },
+                { type: "mcq", q: "Where does tracking begin?", fullAr: "من أين يبدأ التتبع؟", o: ["Retail shelves", "Factory gates", "Customer homes"], c: 1, clues: ["tracking"], e: "العلامة [[tracking]] تحدد البداية، وعلاقتها بالاختيار الصحيح [[Factory gates]] أنها نقطة الانطلاق." },
+                { type: "mcq", q: "What speeds up order processing?", fullAr: "ما الذي يسرّع معالجة الطلبات؟", o: ["Manual lists", "Extra stops", "Automated sorting"], c: 2, clues: ["faster"], e: "العلامة [[faster]] ترتبط بالسرعة، وعلاقتها بالاختيار الصحيح [[Automated sorting]] أنه العامل المؤثر." },
+                { type: "multi", pts: 2, q: "Select TWO logistics facilities in the passage (worth 2 points):", fullAr: "اختر مرفقين لوجستيين (درجتان):", o: ["Harbors", "Warehouses", "Sorting lines", "Airports"], c: [1, 2], clues: ["TWO logistics"], e: "العلامة [[TWO logistics]] تطلب مرفقين، وعلاقتها بالاختيارين [[Warehouses]] و[[Sorting lines]] أنهما المذكوران." }
+            ]
+        },
+        {
+            title: "Reading Passage 2 - Historic Quarters (Questions 10–18)",
+            text: "Paragraph 1: Historic quarters combine conservation rules with modern utilities to keep neighborhoods livable.\nParagraph 2: Solar lighting reduces grid load during peak evening hours.\nParagraph 3: Shaded plazas support evening markets and cultural events.",
+            ar: "الفقرة 1: الأحياء التاريخية تجمع الحفظ بالمرافق الحديثة. الفقرة 2: الإنارة الشمسية تقلل الحمل. الفقرة 3: الساحات تدعم الفعاليات.",
+            questions: [
+                { type: "dd", q: "Paragraph 1 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 1:", ddOpts: ["Zoning fines", "Balancing heritage and utilities", "Parking meters"], c: 1, clues: ["Paragraph 1"], e: "العلامة [[Paragraph 1]] تحيل إلى الفقرة الأولى، وعلاقتها بالاختيار الصحيح أنه يجمع الحفظ والخدمات." },
+                { type: "dd", q: "Paragraph 2 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 2:", ddOpts: ["Cable repairs", "Meter audits", "Solar peak relief"], c: 2, clues: ["Paragraph 2"], e: "العلامة [[Paragraph 2]] تحيل إلى الفقرة الثانية، وعلاقتها بالاختيار الصحيح أنه يعكس تخفيف الحمل." },
+                { type: "dd", q: "Paragraph 3 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 3:", ddOpts: ["Plazas for civic events", "Night closures", "Truck routes"], c: 0, clues: ["Paragraph 3"], e: "العلامة [[Paragraph 3]] تحيل إلى الفقرة الثالثة، وعلاقتها بالاختيار الصحيح أنه يحدد الساحات الثقافية." },
+                { type: "mcq", q: "What reduces grid load?", fullAr: "ما الذي يقلل عبء الشبكة؟", o: ["Extra heaters", "Solar lighting", "Neon signs"], c: 1, clues: ["grid load"], e: "العلامة [[grid load]] تحدد التخفيف، وعلاقتها بالاختيار الصحيح [[Solar lighting]] أنها المصدر الشمسي." },
+                { type: "mcq", q: "When is grid load reduced?", fullAr: "متى يقل عبء الشبكة؟", o: ["At midnight", "At dawn", "Peak evening hours"], c: 2, clues: ["peak"], e: "العلامة [[peak]] تحدد التوقيت، وعلاقتها بالاختيار الصحيح [[Peak evening hours]] أنه وقت الذروة." },
+                { type: "mcq", q: "What do plazas support?", fullAr: "ماذا تدعم الساحات؟", o: ["Evening markets", "Freight yards", "Toll booths"], c: 0, clues: ["plazas"], e: "العلامة [[plazas]] تحدد النشاط، وعلاقتها بالاختيار الصحيح [[Evening markets]] أنها الأسواق المسائية." },
+                { type: "mcq", q: "How are plazas described?", fullAr: "كيف وُصفت الساحات؟", o: ["Empty", "Shaded", "Flooded"], c: 1, clues: ["described"], e: "العلامة [[described]] تحدد الصفة، وعلاقتها بالاختيار الصحيح [[Shaded]] أنها المظللة." },
+                { type: "mcq", q: "What stays livable?", fullAr: "ما الذي يبقى قابلاً للحياة؟", o: ["Warehouses", "Garages", "Neighborhoods"], c: 2, clues: ["livable"], e: "العلامة [[livable]] تحدد المكان، وعلاقتها بالاختيار الصحيح [[Neighborhoods]] أنها الأحياء." },
+                { type: "multi", pts: 2, q: "Select TWO activities mentioned in the passage (worth 2 points):", fullAr: "اختر نشاطين مذكورين (درجتان):", o: ["Mining", "Evening markets", "Cultural events", "Shipping"], c: [1, 2], clues: ["TWO activities"], e: "العلامة [[TWO activities]] تطلب نشاطين، وعلاقتها بالاختيارين [[Evening markets]] و[[Cultural events]] أنهما المذكوران." }
+            ]
+        }
+    ];
+
+    const grammarQuestions = [
+        { q: "If the sensor ________ calibrated, it reads accurately.", fullAr: "إذا تمت معايرة المستشعر، يقرأ بدقة.", o: ["is", "was", "were"], c: 0, clues: ["If"], e: "العلامة [[If]] مع حقيقة تشغيلية في الحاضر، وعلاقتها بالاختيار الصحيح [[is]] أنه مبني للمجهول المضارع." },
+        { q: "Unless the prototype ________, we delay launch.", fullAr: "ما لم يُعتمد النموذج الأولي، نؤجل الإطلاق.", o: ["approved", "is approved", "approving"], c: 1, clues: ["Unless"], e: "العلامة [[Unless]] شرط منفي مع فاعل مفعول به، وعلاقتها بالاختيار الصحيح [[is approved]] أنه صيغة المجهول." },
+        { q: "The engineer ________ designed this unit leads the lab.", fullAr: "المهندس الذي صمم هذه الوحدة يقود المختبر.", o: ["which", "where", "who"], c: 2, clues: ["engineer"], e: "العلامة [[engineer]] فاعل عاقل، وعلاقتها بالاختيار الصحيح [[who]] أنه الاسم الموصول للعاقل." },
+        { q: "The data ________ verified before publication.", fullAr: "تم التحقق من البيانات قبل النشر.", o: ["had been", "has", "is"], c: 0, clues: ["before"], e: "العلامة [[before]] تربط حدثين ماضيين، وعلاقتها بالاختيار الصحيح [[had been]] أنه ماضٍ تام مجهول." },
+        { q: "The facility ________ servers are cooled is quiet.", fullAr: "المنشأة التي تُبرّد فيها الخوادم هادئة.", o: ["who", "where", "which"], c: 1, clues: ["facility"], e: "العلامة [[facility]] تدل على مكان وقوع الفعل، وعلاقتها بالاختيار الصحيح [[where]] أنه الموصول المكاني." },
+        { q: "The patent ________ granted last quarter.", fullAr: "مُنحت براءة الاختراع في الربع الماضي.", o: ["are", "was", "is"], c: 1, clues: ["patent"], e: "العلامة [[patent]] مفرد في سياق ماضٍ، وعلاقتها بالاختيار الصحيح [[was]] أنه فعل المجهول الماضي." },
+        { q: "The system ________ links all branches is new.", fullAr: "النظام الذي يربط جميع الفروع جديد.", o: ["who", "where", "which"], c: 2, clues: ["system"], e: "العلامة [[system]] غير عاقل، وعلاقتها بالاختيار الصحيح [[which]] أنه الموصول لغير العاقل." },
+        { q: "If funding ________ approved, expansion begins.", fullAr: "إذا تمت الموافقة على التمويل، يبدأ التوسع.", o: ["is", "was", "were"], c: 0, clues: ["funding"], e: "العلامة [[funding]] مع الشرط الحاضر، وعلاقتها بالاختيار الصحيح [[is]] أنه يطابق الحالة الشرطية." },
+        { q: "The schedule ________ updated by noon.", fullAr: "تم تحديث الجدول بحلول الظهر.", o: ["have", "had been", "are"], c: 1, clues: ["updated"], e: "العلامة [[updated]] اسم مفعول، وعلاقتها بالاختيار الصحيح [[had been]] أنه المجهول التام المناسب." }
+    ];
+
+    const vocabQuestions = [
+        { q: "The team built a working ________ before mass production.", fullAr: "بنى الفريق نموذجاً أولياً عاملاً قبل الإنتاج.", o: ["receipt", "prototype", "coupon"], c: 1, clues: ["mass production"], e: "العلامة [[mass production]] تسبق التصنيع، وعلاقتها بالاختيار الصحيح [[prototype]] أنه النموذج الأولي." },
+        { q: "Company leaders applied for a ________ on the device.", fullAr: "تقدم قادة الشركة بطلب براءة اختراع للجهاز.", o: ["ticket", "shelf", "patent"], c: 2, clues: ["device"], e: "العلامة [[device]] ترتبط بحماية الملكية، وعلاقتها بالاختيار الصحيح [[patent]] أنها براءة الاختراع." },
+        { q: "Investors secured ________ for the clean-tech project.", fullAr: "أمّن المستثمرون تمويلاً لمشروع التقنية النظيفة.", o: ["funding", "dust", "noise"], c: 0, clues: ["Investors"], e: "العلامة [[Investors]] ترتبط برأس المال، وعلاقتها بالاختيار الصحيح [[funding]] أنه التمويل." },
+        { q: "Strong ________ supports electric buses across the city.", fullAr: "تدعم البنية التحتية القوية الحافلات الكهربائية.", o: ["fable", "infrastructure", "carpet"], c: 1, clues: ["electric buses"], e: "العلامة [[electric buses]] تحتاج شبكة داعمة، وعلاقتها بالاختيار الصحيح [[infrastructure]] أنها البنية التحتية." },
+        { q: "The council promotes ________ urban growth.", fullAr: "يشجع المجلس النمو الحضري المستدام.", o: ["fragile", "hollow", "sustainable"], c: 2, clues: ["urban growth"], e: "العلامة [[urban growth]] تقترن بالاستدامة، وعلاقتها بالاختيار الصحيح [[sustainable]] أنه الوصف المناسب." },
+        { q: "Managers ________ funds to each department fairly.", fullAr: "يخصص المدراء الأموال لكل قسم بعدل.", o: ["allocate", "erase", "hide"], c: 0, clues: ["funds"], e: "العلامة [[funds]] تحدد التوزيع، وعلاقتها بالاختيار الصحيح [[allocate]] أنه فعل التخصيص." },
+        { q: "Teams prepared for the product ________ in October.", fullAr: "استعدت الفرق لإطلاق المنتج في أكتوبر.", o: ["fence", "launch", "nap"], c: 1, clues: ["product"], e: "العلامة [[product]] تقترن بالطرح، وعلاقتها بالاختيار الصحيح [[launch]] أنه الإطلاق." },
+        { q: "Cold ________ keep fresh produce safe.", fullAr: "تحافظ المستودعات المبردة على سلامة المنتجات.", o: ["tents", "boats", "warehouses"], c: 2, clues: ["produce"], e: "العلامة [[produce]] تحتاج تخزيناً، وعلاقتها بالاختيار الصحيح [[warehouses]] أنها المنشآت التخزينية." },
+        { q: "The portal provides real-time ________ for shipments.", fullAr: "توفر البوابة تتبعاً فورياً للشحنات.", o: ["tracking", "painting", "baking"], c: 0, clues: ["shipments"], e: "العلامة [[shipments]] ترتبط بالمتابعة، وعلاقتها بالاختيار الصحيح [[tracking]] أنه التتبع." },
+        { q: "Auditors checked ________ across all branches.", fullAr: "راجع المدققون السجلات عبر جميع الفروع.", o: ["toys", "records", "hats"], c: 1, clues: ["Auditors"], e: "العلامة [[Auditors]] تراجع البيانات، وعلاقتها بالاختيار الصحيح [[records]] أنها السجلات." }
+    ];
+
+    const writingQuestions = [
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["Meters read usage hourly.", "Smart grids balance power across districts.", "Finally, gates closed."], c: 1, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Smart grids]] لأنها فكرة عامة، بينما [[Finally]] للختام." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["Labels print in black.", "Rows hold ten crates.", "In summary, drones speed inspections."], c: 2, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[In summary]] في بداية الجملة، لأنها تلخص وتختم." },
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["Modular labs adapt to new research.", "Tables fold against walls.", "Overall, staff praised layout."], c: 0, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Modular labs]] لأنها تعميم شامل، بينما [[Overall]] إشارة ختامية." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["Signs hang near lifts.", "To conclude, clean transit lowers emissions.", "Passes scan quickly."], c: 1, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[To conclude]] في بداية الجملة، لأنها تعلن الخاتمة." },
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["Trams run every ten minutes.", "Apps show arrival times.", "Integrated transit cuts commuter stress."], c: 2, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Integrated transit]] لأنها الفكرة الجامعة." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["All in all, open archives aid scholars.", "Scanners sit on desks.", "Folders save backups."], c: 0, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[All in all]] في بداية الجملة، لأنها تختم المعنى." }
+    ];
+
+    let voicePlayState = "idle", pausedCheckpoint = null, activeSingleVoice = null, activePassageRunner = null;
+
+    function pickMaleEnglishVoice() {
+        try {
+            if (!("speechSynthesis" in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const enVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+            const maleHints = ["male", "david", "daniel", "mark", "guy", "arthur", "george", "ryan", "aaron"];
+            return enVoices.find(v => maleHints.some(h => (v.name || "").toLowerCase().includes(h))) || enVoices[0] || null;
+        } catch (e) { return null; }
+    }
+
+    function speak(text, onDone = null) {
+        try {
+            if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const clean = (text || "").replace(/[^a-zA-Z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+            if (!clean) { if (onDone) onDone(); return; }
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "en-US";
+            const mv = pickMaleEnglishVoice();
+            if (mv) u.voice = mv;
+            u.rate = 0.85;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    window.speakClueChip = function (el, clueText) {
+        document.querySelectorAll(".clue-chip.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(clueText);
+        setTimeout(() => el.classList.remove("speaking"), 1200);
+    };
+
+    window.speakExplainWord = function (el, wordText) {
+        document.querySelectorAll(".explain-en-word.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(wordText);
+        setTimeout(() => el.classList.remove("speaking"), 1100);
+    };
+
+    function formatExplainHtml(rawExplain) {
+        return (rawExplain || "").replace(/\[\[([^\]]+)\]\]/g, (_, w) => `<span class="explain-en-word" onclick="speakExplainWord(this, '${w.replace(/'/g, "\\'")}')">🔊 ${w}</span>`);
+    }
+
+    function syncPassageButtons() {
+        document.querySelectorAll(".btn-passage-dictation").forEach(b => { b.classList.remove("is-playing", "is-paused"); b.textContent = "🔊 تشغيل (كلمة كلمة)"; });
+        if (activePassageRunner) {
+            const btn = document.getElementById(activePassageRunner.boxId)?.querySelector(".btn-passage-dictation");
+            if (btn) {
+                btn.classList.add(activePassageRunner.state === "playing" ? "is-playing" : "is-paused");
+                btn.textContent = activePassageRunner.state === "playing" ? "⏸ إيقاف" : "▶ استئناف";
+            }
+        }
+    }
+
+    function syncSingleButtons() {
+        document.querySelectorAll(".btn-q-toggle-left").forEach(b => { if (b.dataset.passageBtn !== "true") { b.classList.remove("is-playing", "is-paused"); b.textContent = "🔊 تشغيل"; } });
+        if (activeSingleVoice) {
+            const btn = document.getElementById(activeSingleVoice.cardId)?.querySelector(".btn-q-toggle-left");
+            if (btn) {
+                btn.classList.add(activeSingleVoice.state === "playing" ? "is-playing" : "is-paused");
+                btn.textContent = activeSingleVoice.state === "playing" ? "⏸ إيقاف" : "▶ استئناف";
+            }
+        }
+    }
+
+    function resetVoice(clear = true) {
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll(".word-unit.speaking, .passage-token.speaking, .clue-chip.speaking, .explain-en-word.speaking").forEach(x => x.classList.remove("speaking"));
+        if (clear) { activeSingleVoice = null; activePassageRunner = null; pausedCheckpoint = null; }
+        else { if (activeSingleVoice) activeSingleVoice.state = "paused"; if (activePassageRunner) activePassageRunner.state = "paused"; }
+        voicePlayState = "idle";
+        syncSingleButtons(); syncPassageButtons();
+        document.querySelectorAll(".btn-play-voice").forEach(b => { b.classList.remove("is-playing", "is-paused"); b.textContent = "🔊 تشغيل جميع الأسئلة صوت"; });
+    }
+
+    function buildDictationPassageHtml(text) {
+        return text.split(/\n/).map(line => {
+            const tokens = line.split(/\s+/).filter(Boolean).map(tok => {
+                const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+                const ar = (arMap[clean] || "").replace(/_/g, " ");
+                return `<span class="passage-token" data-clean="${clean}" onclick="onPassageTokenClick(this, '${clean}')"><span class="p-ar">${ar}</span><span class="p-en">${tok}</span></span>`;
+            }).join(" ");
+            return `<div class="passage-line">${tokens}</div>`;
+        }).join("");
+    }
+
+    window.onPassageTokenClick = function (el, clean) {
+        document.querySelectorAll(".passage-token.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking"); speak(clean); setTimeout(() => el.classList.remove("speaking"), 1000);
+    };
+
+    window.togglePassageDictation = function (boxId) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        if (activePassageRunner && activePassageRunner.boxId === boxId && activePassageRunner.state === "playing") { resetVoice(false); return; }
+        const startIdx = (activePassageRunner && activePassageRunner.boxId === boxId && activePassageRunner.state === "paused") ? activePassageRunner.idx : 0;
+        resetVoice(true);
+        activePassageRunner = { boxId, state: "playing", idx: startIdx };
+        syncPassageButtons();
+        const tokens = Array.from(box.querySelectorAll(".passage-token"));
+        let i = startIdx;
+        function nextWord() {
+            if (!activePassageRunner || activePassageRunner.boxId !== boxId || activePassageRunner.state !== "playing") { if (activePassageRunner) activePassageRunner.idx = i; return; }
+            if (i >= tokens.length) { resetVoice(true); return; }
+            activePassageRunner.idx = i;
+            const el = tokens[i];
+            document.querySelectorAll(".passage-token.speaking").forEach(x => x.classList.remove("speaking"));
+            el.classList.add("speaking");
+            speak(el.dataset.clean || el.textContent, () => { el.classList.remove("speaking"); i++; nextWord(); });
+        }
+        nextWord();
+    };
+
+    function renderWordUnit(tok, isClue = false) {
+        const clean = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+        const ar = (arMap[clean] || "").replace(/_/g, " ");
+        return `<span class="word-unit${isClue ? " clue-word" : ""}" onclick="onWordTap(event, this, '${clean}')"><span class="ar">${ar}</span><span class="en">${tok}</span></span>`;
+    }
+
+    function renderSentence(sentence, clues = []) {
+        const clueText = (clues || []).join(" ").toLowerCase();
+        return sentence.split(/\s+/).filter(Boolean).map(t => {
+            const clean = t.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            return renderWordUnit(t, Boolean(clean && clueText.includes(clean)));
+        }).join(" ");
+    }
+
+    window.onWordTap = function (ev, el, word) {
+        ev.stopPropagation();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking"); speak(word); setTimeout(() => el.classList.remove("speaking"), 1100);
+    };
+
+    window.toggleSingleCardVoice = function (cardId) {
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        if (activeSingleVoice && activeSingleVoice.cardId === cardId && activeSingleVoice.state === "playing") { resetVoice(false); return; }
+        const startIdx = (activeSingleVoice && activeSingleVoice.cardId === cardId && activeSingleVoice.state === "paused") ? activeSingleVoice.idx : 0;
+        resetVoice(true);
+        activeSingleVoice = { cardId, state: "playing", idx: startIdx };
+        syncSingleButtons();
+        const units = Array.from(card.querySelectorAll(".q-line .word-unit")).map(wg => ({ text: (wg.querySelector(".en")?.textContent || "").replace(/[^a-zA-Z0-9'-]/g, ""), el: wg })).filter(x => x.text.trim() !== "");
+        let i = startIdx;
+        function next() {
+            if (!activeSingleVoice || activeSingleVoice.cardId !== cardId || activeSingleVoice.state !== "playing") { if (activeSingleVoice) activeSingleVoice.idx = i; return; }
+            if (i >= units.length) { resetVoice(true); return; }
+            activeSingleVoice.idx = i;
+            const cur = units[i];
+            document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+            if (cur.el) cur.el.classList.add("speaking");
+            speak(cur.text, () => { if (cur.el) cur.el.classList.remove("speaking"); i++; next(); });
+        }
+        next();
+    };
+
+    function createQuestionCard(item, num, prefix) {
+        const cardId = `${prefix}-q-${num}`;
+        const card = document.createElement("div");
+        card.className = "q-card"; card.id = cardId;
+        card.dataset.qType = item.type || "mcq"; card.dataset.pts = item.pts || 1;
+        const ptsBadge = item.pts === 2 ? ` <span class="pts-tag">2 pts</span>` : "";
+        let bodyHtml = "";
+
+        if (item.type === "dd") {
+            const optsHtml = item.ddOpts.map((op, i) => `<option value="${i}">${op}</option>`).join("");
+            card.dataset.correctDd = String(item.c);
+            bodyHtml = `<div class="dd-wrap"><select class="dd-select" onchange="onDdChange(this)"><option value="">-- Choose an option --</option>${optsHtml}</select></div>`;
+        } else if (item.type === "multi") {
+            const letters = ["A", "B", "C", "D"];
+            const rightSet = new Set(item.c);
+            card.dataset.multiRight = JSON.stringify(item.c);
+            const optsHtml = item.o.map((op, i) => `<div class="opt-box" data-multi="true" data-is-right="${rightSet.has(i)}" onclick="chooseMulti(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${op.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ")}</div></div>`).join("");
+            bodyHtml = `<div class="opts-grid">${optsHtml}</div>`;
+        } else {
+            const letters = ["A", "B", "C", "D", "E"];
+            const optsHtml = item.o.map((op, i) => `<div class="opt-box" data-right="${i === item.c}" onclick="chooseOption(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${op.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ")}</div></div>`).join("");
+            bodyHtml = `<div class="opts-grid">${optsHtml}</div>`;
+        }
+
+        const clueChipsHtml = (item.clues || []).map(cl => `<button type="button" class="clue-chip" onclick="speakClueChip(this, '${cl.replace(/'/g, "\\'")}')">🔊 ${cl}</button>`).join("");
+        card.innerHTML = `
+            <div class="q-top-row">
+                <button class="btn-q-toggle-left" onclick="toggleSingleCardVoice('${cardId}')">🔊 تشغيل</button>
+                <div class="q-content-col">
+                    <div class="q-line"><span class="q-num">${num}.</span>${renderSentence(item.q, item.clues || [])}${ptsBadge}</div>
+                    <div class="full-ar-second-line">${item.fullAr}</div>
+                </div>
+            </div>
+            ${bodyHtml}
+            <button class="explain-btn" onclick="toggleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+            <div class="explain-box">
+                <div class="clue-row"><span class="clue-label">العلامة:</span>${clueChipsHtml}</div>
+                <div class="explain-detail-heading">الشرح التفصيلي:</div>
+                <div class="explain-detail-text">${formatExplainHtml(item.e)}</div>
+            </div>
+        `;
+        return card;
+    }
+
+    function renderBlocks(hostId, blocks, mode, prefix) {
+        const host = document.getElementById(hostId);
+        if (!host) return;
+        host.innerHTML = "";
+        let qNum = 1;
+        blocks.forEach((blk, bIdx) => {
+            const boxId = `${prefix}-box-${bIdx}`;
+            const box = document.createElement("div");
+            box.className = "passage-box"; box.id = boxId;
+            box.innerHTML = `<div class="passage-box-title"><span>${blk.title}</span><button class="btn-q-toggle-left btn-passage-dictation" data-passage-btn="true" onclick="togglePassageDictation('${boxId}')">🔊 تشغيل (كلمة كلمة)</button></div><div class="passage-body">${buildDictationPassageHtml(blk.text)}</div><div class="passage-ar">${blk.ar}</div>`;
+            host.appendChild(box);
+            const qs = mode === "exam" ? [...blk.questions].sort(() => Math.random() - 0.5) : blk.questions;
+            qs.forEach(item => host.appendChild(createQuestionCard(item, qNum++, `${prefix}-${bIdx}`)));
+        });
+    }
+
+    function renderMcqList(listId, items, mode = "train") {
+        const host = document.getElementById(listId);
+        if (!host) return;
+        host.innerHTML = "";
+        const qs = mode === "exam" ? [...items].sort(() => Math.random() - 0.5) : items;
+        qs.forEach((item, i) => host.appendChild(createQuestionCard(item, i + 1, listId)));
+    }
+
+    window.chooseOption = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        const isExam = card.closest(".section-panel")?.classList.contains("exam-mode");
+        if (isExam) { card.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected-exam")); optBox.classList.add("selected-exam"); return; }
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+        card.querySelectorAll(".opt-box").forEach(b => { if (b.dataset.right === "true") b.classList.add("correct"); });
+        if (optBox.dataset.right !== "true") optBox.classList.add("wrong");
+    };
+
+    window.chooseMulti = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        const isExam = card.closest(".section-panel")?.classList.contains("exam-mode");
+        if (isExam) { optBox.classList.toggle("selected-exam"); return; }
+        optBox.classList.toggle("selected-exam");
+        const boxes = Array.from(card.querySelectorAll('.opt-box[data-multi="true"]'));
+        const selected = boxes.map((b, i) => b.classList.contains("selected-exam") ? i : -1).filter(x => x >= 0);
+        const expected = JSON.parse(card.dataset.multiRight || "[]");
+        if (selected.length === expected.length) {
+            card.classList.add("answered", "revealed");
+            boxes.forEach((b, i) => { b.classList.remove("selected-exam"); if (expected.includes(i)) b.classList.add("correct"); else if (selected.includes(i)) b.classList.add("wrong"); });
+        }
+    };
+
+    window.onDdChange = function (sel) {
+        const card = sel.closest(".q-card");
+        const isExam = card.closest(".section-panel")?.classList.contains("exam-mode");
+        sel.classList.remove("ok-dd", "err-dd");
+        if (isExam || !sel.value) return;
+        if (sel.value === card.dataset.correctDd) { sel.classList.add("ok-dd"); card.classList.add("answered", "revealed"); }
+        else sel.classList.add("err-dd");
+    };
+
+    window.toggleExplain = function (btn) { btn.closest(".q-card").classList.toggle("revealed"); };
+
+    window.toggleAllAnswers = function (panelId, listId) {
+        resetVoice(true);
+        const panel = document.getElementById(panelId);
+        const shouldShow = panel.dataset.allShown !== "true";
+        panel.dataset.allShown = shouldShow ? "true" : "false";
+        document.querySelectorAll(`#${listId} .q-card`).forEach(card => {
+            const type = card.dataset.qType;
+            card.classList.toggle("answered", shouldShow); card.classList.toggle("revealed", shouldShow);
+            if (type === "dd") {
+                const sel = card.querySelector(".dd-select");
+                sel.classList.remove("ok-dd", "err-dd");
+                if (shouldShow) { sel.value = card.dataset.correctDd; sel.classList.add("ok-dd"); } else sel.value = "";
+            } else {
+                card.querySelectorAll(".opt-box").forEach(b => {
+                    b.classList.remove("correct", "wrong", "selected-exam");
+                    const isR = type === "multi" ? b.dataset.isRight === "true" : b.dataset.right === "true";
+                    if (shouldShow && isR) b.classList.add("correct");
+                });
+            }
+        });
+    };
+
+    window.showExamScore = function (panelId, listId, scoreBoxId) {
+        let earned = 0, totalPts = 0;
+        document.querySelectorAll(`#${listId} .q-card`).forEach(card => {
+            const pts = parseInt(card.dataset.pts || "1", 10); totalPts += pts;
+            const type = card.dataset.qType;
+            if (type === "dd") {
+                const sel = card.querySelector(".dd-select");
+                if (sel.value === card.dataset.correctDd) { earned += pts; sel.classList.add("ok-dd"); }
+                else { sel.classList.add("err-dd"); sel.value = card.dataset.correctDd; }
+            } else if (type === "multi") {
+                const boxes = Array.from(card.querySelectorAll(".opt-box"));
+                const expected = JSON.parse(card.dataset.multiRight || "[]");
+                const chosen = boxes.map((b, i) => b.classList.contains("selected-exam") ? i : -1).filter(x => x >= 0);
+                if (expected.length === chosen.length && expected.every(x => chosen.includes(x))) earned += pts;
+                boxes.forEach((b, i) => { b.classList.remove("selected-exam"); if (expected.includes(i)) b.classList.add("correct"); else if (chosen.includes(i)) b.classList.add("wrong"); });
+            } else {
+                const chosen = card.querySelector(".opt-box.selected-exam");
+                if (chosen && chosen.dataset.right === "true") { earned += pts; chosen.classList.add("correct"); }
+                else if (chosen) { chosen.classList.add("wrong"); const r = card.querySelector('.opt-box[data-right="true"]'); if (r) r.classList.add("correct"); }
+            }
+        });
+        const box = document.getElementById(scoreBoxId);
+        box.style.display = "block"; box.textContent = `النتيجة النهائية للقسم: ${earned} / ${totalPts} درجة`;
+    };
+
+    const panelConfig = {
+        "listening-sec": { listId: "listening-list", scoreId: "score-listening-sec", render: m => renderBlocks("listening-list", listeningBlocks, m, "lst") },
+        "reading-sec": { listId: "reading-list", scoreId: "score-reading-sec", render: m => renderBlocks("reading-list", readingBlocks, m, "rd") },
+        "grammar-sec": { listId: "grammar-list", scoreId: "score-grammar-sec", render: m => renderMcqList("grammar-list", grammarQuestions, m) },
+        "vocab-sec": { listId: "vocab-list", scoreId: "score-vocab-sec", render: m => renderMcqList("vocab-list", vocabQuestions, m) },
+        "writing-sec": { listId: "writing-list", scoreId: "score-writing-sec", render: m => renderMcqList("writing-list", writingQuestions, m) }
+    };
+
+    window.setPanelMode = function (panelId, mode, btn) {
+        resetVoice(true);
+        const panel = document.getElementById(panelId), cfg = panelConfig[panelId];
+        panel.classList.toggle("exam-mode", mode === "exam"); panel.classList.toggle("train-mode", mode !== "exam");
+        panel.dataset.allShown = "false"; document.getElementById(cfg.scoreId).style.display = "none";
+        panel.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        cfg.render(mode);
+    };
+
+    window.toggleSequenceVoice = function (panelId, listId, btn) {
+        if (voicePlayState === "playing") { resetVoice(false); btn.classList.add("is-paused"); btn.textContent = "▶ استئناف من حيث توقف"; return; }
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        if (!cards.length) return;
+        let idx = (pausedCheckpoint && pausedCheckpoint.listId === listId) ? pausedCheckpoint.idx : 0;
+        resetVoice(true); voicePlayState = "playing"; pausedCheckpoint = { listId, idx };
+        btn.classList.add("is-playing"); btn.textContent = "⏸ إيقاف مؤقت";
+        function step() {
+            if (voicePlayState !== "playing" || idx >= cards.length) { resetVoice(true); return; }
+            pausedCheckpoint.idx = idx;
+            const c = cards[idx]; c.scrollIntoView({ behavior: "smooth", block: "center" });
+            speak(Array.from(c.querySelectorAll(".q-line .word-unit .en")).map(e => e.textContent).join(" "), () => { idx++; step(); });
+        }
+        step();
+    };
+
+    window.switchTab = function (secId, btn) {
+        resetVoice(true);
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.getElementById(secId).classList.add("active"); if (btn) btn.classList.add("active");
+    };
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => pickMaleEnglishVoice();
+    }
+    Object.keys(panelConfig).forEach(pId => { try { panelConfig[pId].render("train"); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
