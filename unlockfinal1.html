@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار ELIS 110 النهائي الشامل - 5 تبويبات</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .page {
+            max-width: 1360px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 4px solid #facc15;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2.05em;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #475569;
+            font-size: 1.12em;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .creator-info {
+            text-align: center;
+            color: #facc15;
+            background-color: #1e3a8a;
+            font-size: 1.12em;
+            font-weight: 900;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .nav-tab {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 1.04em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-color: #1e3a8a;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .control-bar {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 1.02em;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-mode-train { background: #2563eb; }
+        .btn-mode-exam { background: #64748b; }
+        .active-outline { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-show-hide { background: #16a34a; }
+        .btn-play-voice { background: #0284c7; }
+        .btn-play-voice.is-playing { background: #dc2626; }
+        .btn-play-voice.is-paused { background: #f59e0b; }
+        .btn-score { background: #d97706; display: none; }
+
+        .section-panel.exam-mode .btn-score { display: inline-block; }
+        .section-panel.exam-mode .btn-show-hide { display: none; }
+
+        .score-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .passage-box {
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .passage-box-title {
+            color: #1e3a8a;
+            font-weight: 900;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .passage-body {
+            font-size: 1.16em;
+            line-height: 2.55;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .passage-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .passage-token {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 2px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 2px;
+            vertical-align: bottom;
+        }
+
+        .passage-token .p-ar {
+            color: #b91c1c;
+            font-size: 12.5px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .passage-token .p-en {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 4px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .passage-token:hover .p-en { background: #dbeafe; }
+
+        .passage-token.speaking .p-en {
+            background: #fde047 !important;
+            color: #000000 !important;
+            font-weight: 900;
+        }
+
+        .passage-ar {
+            margin-top: 10px;
+            color: #dc2626;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-right: 4px solid #dc2626;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .q-top-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            direction: ltr;
+            width: 100%;
+        }
+
+        .btn-q-toggle-left {
+            flex-shrink: 0;
+            border: none;
+            background: #0284c7;
+            color: #ffffff;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.94em;
+            font-weight: 900;
+            cursor: pointer;
+            align-self: center;
+        }
+
+        .btn-q-toggle-left.is-playing { background: #dc2626; }
+        .btn-q-toggle-left.is-paused { background: #f59e0b; }
+
+        .q-content-col { flex: 1; min-width: 240px; }
+
+        .q-line {
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+            line-height: 2.6;
+            font-size: 1.24em;
+            font-weight: 800;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .q-num { color: #dc2626; font-weight: 900; }
+
+        .pts-tag {
+            background: #fef08a;
+            color: #854d0e;
+            font-size: 0.78em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 900;
+        }
+
+        .full-ar-second-line {
+            display: block;
+            width: 100%;
+            color: #dc2626;
+            font-size: 1.08em;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 7px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            direction: ltr;
+            margin-top: 12px;
+        }
+
+        .opt-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 58px;
+        }
+
+        .opt-letter {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            padding: 11px 13px;
+            border-right: 2px solid #cbd5e1;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .opt-val {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .opt-box.selected-exam {
+            border-color: #2563eb !important;
+            background: #eff6ff !important;
+        }
+
+        .opt-box.selected-exam .opt-letter {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+        }
+
+        .opt-box.correct .opt-letter {
+            background: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.correct .word-unit .en { color: #ffffff !important; }
+        .opt-box.correct .word-unit .ar { color: #fef08a !important; }
+
+        .opt-box.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+        }
+
+        .opt-box.wrong .opt-letter {
+            background: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        .opt-box.wrong .word-unit .en { color: #ffffff !important; }
+
+        .dd-wrap {
+            margin-top: 12px;
+            direction: ltr;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dd-select {
+            padding: 10px 14px;
+            border: 2px solid #1e3a8a;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 800;
+            background: #ffffff;
+            color: #0f172a;
+            min-width: 280px;
+        }
+
+        .dd-select.ok-dd { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .dd-select.err-dd { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            margin: 0 2px;
+            vertical-align: bottom;
+        }
+
+        .word-unit .ar {
+            color: #b91c1c;
+            font-size: 12.5px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .word-unit .en {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 4px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .ar,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .ar {
+            color: #16a34a !important;
+        }
+
+        .section-panel.train-mode .q-card.revealed .word-unit.clue-word .en,
+        .section-panel.train-mode .q-card.answered .word-unit.clue-word .en {
+            background: #dcfce7 !important;
+            border-radius: 6px;
+        }
+
+        .word-unit.speaking .en,
+        .clue-chip.speaking,
+        .explain-en-word.speaking {
+            background: #fde047 !important;
+            color: #000000 !important;
+            border-radius: 6px;
+        }
+
+        .explain-btn {
+            margin-top: 12px;
+            background: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .explain-box {
+            display: none;
+            margin-top: 10px;
+            background: #fefce8;
+            border-right: 5px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.9;
+        }
+
+        .q-card.revealed .explain-box { display: block; }
+
+        .clue-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .clue-label { color: #1e3a8a; font-weight: 900; }
+
+        .clue-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: #14532d;
+            border: 2px solid #16a34a;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-weight: 900;
+            font-size: 1.04em;
+            direction: ltr;
+            cursor: pointer;
+        }
+
+        .explain-detail-heading { color: #854d0e; font-weight: 900; margin-bottom: 4px; }
+        .explain-detail-text { color: #1e293b; font-size: 1.04em; }
+
+        .explain-en-word {
+            display: inline-block;
+            direction: ltr;
+            color: #1e3a8a;
+            background: #e0f2fe;
+            border-bottom: 2px solid #0284c7;
+            padding: 0 5px;
+            border-radius: 5px;
+            font-weight: 900;
+            cursor: pointer;
+            margin: 0 2px;
+        }
+
+        .section-panel.exam-mode .explain-btn,
+        .section-panel.exam-mode .explain-box,
+        .section-panel.exam-mode .word-unit .ar,
+        .section-panel.exam-mode .passage-token .p-ar,
+        .section-panel.exam-mode .full-ar-second-line,
+        .section-panel.exam-mode .passage-ar {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">اختبار ELIS 110 النهائي الشامل</div>
+    <div class="sub-title">Lock-on 1 (الوحدات 1، 3، 4، 5، 6) • Lock-on 2 (الوحدتان 1 و2) • 58 سؤالاً • 60 درجة</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('listening-sec', this)">1. الاستماع (Listening - 15)</button>
+        <button class="nav-tab" onclick="switchTab('reading-sec', this)">2. القراءة (Reading - 18)</button>
+        <button class="nav-tab" onclick="switchTab('grammar-sec', this)">3. قواعد (Grammar - 9)</button>
+        <button class="nav-tab" onclick="switchTab('vocab-sec', this)">4. الكلمات (Vocabulary - 10)</button>
+        <button class="nav-tab" onclick="switchTab('writing-sec', this)">5. مهارات الكتابة الأكاديمية (Academic Writing Skills - 6)</button>
+    </div>
+
+    <div id="listening-sec" class="section-panel active train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('listening-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('listening-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('listening-sec', 'listening-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-listening-list" onclick="toggleSequenceVoice('listening-sec', 'listening-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('listening-sec', 'listening-list', 'score-listening-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-listening-sec" class="score-box"></div>
+        </div>
+        <div id="listening-list"></div>
+    </div>
+
+    <div id="reading-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('reading-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('reading-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('reading-sec', 'reading-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-reading-list" onclick="toggleSequenceVoice('reading-sec', 'reading-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('reading-sec', 'reading-list', 'score-reading-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-reading-sec" class="score-box"></div>
+        </div>
+        <div id="reading-list"></div>
+    </div>
+
+    <div id="grammar-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('grammar-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('grammar-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('grammar-sec', 'grammar-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-grammar-list" onclick="toggleSequenceVoice('grammar-sec', 'grammar-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('grammar-sec', 'grammar-list', 'score-grammar-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-grammar-sec" class="score-box"></div>
+        </div>
+        <div id="grammar-list"></div>
+    </div>
+
+    <div id="vocab-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('vocab-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('vocab-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('vocab-sec', 'vocab-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-vocab-list" onclick="toggleSequenceVoice('vocab-sec', 'vocab-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('vocab-sec', 'vocab-list', 'score-vocab-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-vocab-sec" class="score-box"></div>
+        </div>
+        <div id="vocab-list"></div>
+    </div>
+
+    <div id="writing-sec" class="section-panel train-mode">
+        <div class="control-bar">
+            <div class="control-row">
+                <button class="ctrl-btn btn-mode-train active-outline" onclick="setPanelMode('writing-sec', 'train', this)">🎓 وضع التدريب</button>
+                <button class="ctrl-btn btn-mode-exam" onclick="setPanelMode('writing-sec', 'exam', this)">🔴 وضع الاختبار</button>
+            </div>
+            <div class="control-row">
+                <button class="ctrl-btn btn-show-hide" onclick="toggleAllAnswers('writing-sec', 'writing-list')">✅ إظهار / إخفاء الإجابات</button>
+                <button class="ctrl-btn btn-play-voice" id="play-btn-writing-list" onclick="toggleSequenceVoice('writing-sec', 'writing-list', this)">🔊 تشغيل جميع الأسئلة صوت</button>
+                <button class="ctrl-btn btn-score" onclick="showExamScore('writing-sec', 'writing-list', 'score-writing-sec')">📋 إظهار النتيجة</button>
+            </div>
+            <div id="score-writing-sec" class="score-box"></div>
+        </div>
+        <div id="writing-list"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arMap = {
+        "what": "ماذا", "is": "يكون", "the": "الـ", "speaker": "المتحدث", "talking": "يتحدث",
+        "about": "عن", "a": "ـ", "new": "جديد", "library": "مكتبة", "city": "مدينة",
+        "festival": "مهرجان", "job": "وظيفة", "interview": "مقابلة", "why": "لماذا",
+        "did": "هل", "visitor": "الزائر", "arrive": "وصل", "early": "مبكراً", "to": "إلى",
+        "attend": "يحضر", "workshop": "ورشة_عمل", "get": "يحصل_على", "seat": "مقعد",
+        "meet": "يقابل", "manager": "المدير", "where": "أين", "will": "سوف", "event": "الحدث",
+        "be": "يُقام", "held": "يُقام", "main": "الرئيسية", "hall": "القاعة", "garden": "الحديقة",
+        "roof": "السطح", "how": "كيف", "do": "يفعل", "students": "الطلاب", "travel": "يسافرون",
+        "by": "بـ", "bus": "الحافلة", "train": "القطار", "walk": "المشي", "long": "المدة",
+        "does": "هل", "museum": "المتحف", "stay": "يبقى", "open": "مفتوحاً", "six": "ست",
+        "hours": "ساعات", "eight": "ثماني", "ten": "عشر", "who": "من", "organized": "نظّم",
+        "exhibition": "المعرض", "department": "القسم", "council": "المجلس", "volunteers": "المتطوعون",
+        "remote": "عن_بُعد", "work": "العمل", "changed": "غيّر", "daily": "اليومي", "routines": "الروتين",
+        "commute": "التنقل", "reduced": "قلّل", "office": "المكتب", "increased": "زاد",
+        "paragraph": "الفقرة", "one": "الأولى", "two": "الثانية", "three": "الثالثة", "four": "الرابعة",
+        "which": "أي", "sentence": "الجملة", "topic": "رئيسية", "concluding": "ختامية", "are": "تكون",
+        "more": "أكثر", "than": "من", "most": "الأكثر", "must": "يجب", "have": "يجب",
+        "don't": "لا_يحتاجون", "in": "في", "at": "عند", "on": "على", "an": "ـ",
+        "central": "المركزية", "opened": "افتتحت", "quiet": "هادئاً", "study": "دراسة", "wing": "جناحاً",
+        "last": "الماضي", "month": "الشهر", "after": "بعد", "months": "أشهر", "of": "من",
+        "renovation": "التجديد", "can": "يمكنهم", "now": "الآن", "reserve": "حجز", "private": "خاصة",
+        "rooms": "غرف", "online": "عبر_الإنترنت", "through": "عبر", "university": "الجامعة", "portal": "بوابة",
+        "and": "و", "borrow": "استعارة", "laptops": "حواسيب", "for": "لمدة", "up": "حتى",
+        "four": "أربع", "librarians": "أمناء_المكتبة", "also": "أيضاً", "host": "ينظمون", "brief": "قصيرة",
+        "research": "بحثية", "orientations": "جلسات_توجيه", "every": "كل", "tuesday": "الثلاثاء", "afternoon": "عصراً",
+        "annual": "السنوية", "heritage": "التراث", "festivals": "مهرجانات", "bring": "تجمع", "families": "العائلات",
+        "together": "معاً", "old": "القديمة", "square": "الساحة", "autumn": "الخريف", "visitors": "الزوار",
+        "enjoy": "يستمتعون", "live": "مباشرة", "traditional": "تقليدية", "music": "موسيقى", "handmade": "يدوية",
+        "crafts": "حرف", "regional": "إقليمية", "dishes": "أطباق", "prepared": "مُعدّة", "local": "المحليين",
+        "cooks": "الطهاة", "organizers": "المنظمون", "set": "يجهزون", "shaded": "مظللة", "seating": "جلوس",
+        "areas": "مناطق", "guided": "إرشادية", "walking": "السير", "tours": "جولات", "around": "حول",
+        "historic": "التاريخية", "courtyards": "الأفنية", "during": "أثناء", "orientation": "التوجيه", "morning": "الصباح",
+        "applicants": "المتقدمون", "met": "التقوا", "human": "البشرية", "resources": "الموارد", "team": "بفريق",
+        "nine": "التاسعة", "o'clock": "تماماً", "completed": "أتموا", "short": "قصيرة", "technical": "تقنية",
+        "task": "مهمة", "afterward": "بعد_ذلك", "heads": "رؤساء", "explained": "شرحوا", "onboarding": "التأهيل",
+        "schedules": "الجداول", "training": "التدريب", "mentors": "الموجهين", "workspace": "العمل", "safety": "السلامة",
+        "rules": "القواعد", "before": "قبل", "answering": "الإجابة", "questions": "الأسئلة",
+        "hybrid": "الهجين", "models": "نماذج", "reshaped": "أعادت_تشكيل", "modern": "الحديثة", "careers": "المهن",
+        "across": "عبر", "many": "العديد_من", "industries": "القطاعات", "employees": "الموظفون", "split": "يقسّمون",
+        "their": "ـهم", "week": "الأسبوع", "between": "بين", "home": "المنزل", "save": "يوفّرون",
+        "commuting": "التنقل", "time": "الوقت", "report": "يُظهرون", "better": "أفضل", "focus": "تركيزاً",
+        "complex": "المعقدة", "projects": "المشاريع", "same": "نفسه", "companies": "الشركات", "invest": "تستثمر",
+        "secure": "آمنة", "digital": "رقمية", "tools": "أدوات", "shared": "مشتركة", "calendars": "تقاويم",
+        "flexible": "مرنة", "so": "حتى", "teams": "الفرق", "coordinate": "تتنسق", "zones": "المناطق",
+        "however": "ومع_ذلك", "managers": "المدراء", "still": "ما_زالوا", "schedule": "ينظمون", "structured": "منظمة",
+        "weekly": "أسبوعية", "meetings": "اجتماعات", "maintain": "للحفاظ_على", "teamwork": "العمل_الجماعي", "review": "مراجعة",
+        "milestones": "الإنجازات", "ensure": "ضمان", "member": "عضو", "understands": "يفهم", "clear": "واضحة",
+        "goals": "الأهداف", "urban": "الحضرية", "apartments": "الشقق", "becoming": "أصبحت", "noticeably": "بشكل_ملحوظ",
+        "smaller": "أصغر", "as": "مع", "cities": "المدن", "grow": "تنمو", "land": "الأراضي",
+        "prices": "أسعار", "rise": "ترتفع", "make": "لجعل", "limited": "المحدودة", "floor": "الأرضيات",
+        "plans": "المخططات", "practical": "عملية", "architects": "المعماريون", "design": "يصممون", "modular": "معيارياً",
+        "furniture": "أثاثاً", "folding": "قابلة_للطي", "desks": "مكاتب", "built-in": "مدمجة", "storage": "تخزين",
+        "that": "التي", "adapts": "تتكيف", "smart": "الذكية", "lighting": "الإضاءة", "systems": "أنظمة",
+        "motion": "الحركة", "sensors": "مستشعرات", "energy-saving": "الموفرة_للطاقة", "appliances": "الأجهزة", "lower": "تخفض",
+        "monthly": "الشهرية", "utility": "الخدمات", "bills": "الفواتير", "residents": "السكان", "track": "متابعة",
+        "consumption": "الاستهلاك", "mobile": "الجوال", "apps": "تطبيقات", "adjust": "تعديل", "temperatures": "درجات_الحرارة",
+        "returning": "العودة", "from": "من", "community": "المجتمعية", "gardens": "الحدائق", "rooftops": "الأسطح",
+        "help": "تساعد", "neighbors": "الجيران", "socialize": "للتواصل", "while": "بينما", "reducing": "تقلل",
+        "heat": "الحرارة", "absorption": "امتصاص", "dense": "المزدحمة", "districts": "الأحياء", "plants": "النباتات",
+        "shade": "تظلل", "concrete": "الخرسانية", "surfaces": "الأسطح", "improve": "تحسّن", "air": "الهواء",
+        "quality": "جودة", "provide": "توفر", "fresh": "طازجة", "herbs": "أعشاباً", "participating": "المشاركة", "households": "الأسر",
+        "markets": "الأسواق", "preserve": "تحفظ", "protect": "تحمي", "identity": "الهوية", "support": "تدعم",
+        "small": "الصغيرة", "businesses": "الأعمال", "artisans": "الحرفيون", "display": "يعرضون", "pottery": "الفخار",
+        "textiles": "المنسوجات", "spices": "التوابل", "reflect": "تعكس", "generations": "أجيالاً", "skill": "المهارة",
+        "payment": "الدفع", "terminals": "أجهزة", "wallets": "المحافظ", "buying": "الشراء", "goods": "السلع",
+        "faster": "أسرع", "safer": "وأكثر_أماناً", "both": "كلا", "shoppers": "المتسوقين", "sellers": "والبائعين",
+        "merchants": "التجار", "record": "تسجيل", "sales": "المبيعات", "accurately": "بدقة", "without": "دون",
+        "handling": "تداول", "large": "كبيرة", "amounts": "مبالغ", "cash": "نقدية", "accessible": "ميسّرة",
+        "pathways": "ممرات", "rest": "الراحة", "improve": "تحسّن", "experience": "التجربة", "peak": "الذروة",
+        "stay": "البقاء", "longer": "أطول", "explore": "استكشاف", "stalls": "الأكشاك", "return": "العودة",
+        "seasonal": "الموسمية",
+        // مفردات القواعد والكلمات والكتابة الأكاديمية
+        "hotel": "الفندق", "one": "الذي", "visited": "زرناه", "year": "العام", "comfortable": "مريحاً",
+        "employees": "الموظفون", "wear": "يرتدون", "badges": "بطاقات_التعريف", "inside": "داخل", "building": "المبنى",
+        "buy": "شراء", "tickets": "التذاكر", "seats": "المقاعد", "still": "ما_زالت", "available": "متاحة",
+        "there": "توجد", "chairs": "كراسٍ", "room": "الغرفة", "lab": "المختبر", "fewer": "أقل", "much": "كثيراً",
+        "museum": "المتحف", "days": "أيام", "ago": "مضت", "bought": "اشترت", "umbrella": "مظلة",
+        "rain": "المطر", "started": "بدأ", "zero": "بدون", "article": "أداة", "seminar": "الندوة", "begin": "تبدأ",
+        "look": "انظر", "engineers": "المهندسون", "bridge": "الجسر", "testing": "يختبرون", "conference": "المؤتمر",
+        "monday": "الاثنين", "large": "كبيرة", "reading": "القراءة", "quiet": "هادئة", "desks": "مكاتب",
+        "stadium": "ملعب", "harbor": "ميناء", "neighbor": "الجار", "very": "جداً", "friendly": "ودود",
+        "helps": "يساعد", "everyone": "الجميع", "empty": "فارغ", "narrow": "ضيق", "graphic": "جرافيكي",
+        "creates": "يصمم", "logos": "الشعارات", "posters": "الملصقات", "designer": "مصمم", "farmer": "مزارع",
+        "sailor": "بحار", "wooden": "خشبية", "dining": "الطعام", "table": "طاولة", "tunnel": "نفق",
+        "decorated": "زُينت", "invoice": "فاتورة", "receipt": "إيصال", "tour": "جولة", "science": "العلوم",
+        "center": "المركز", "took": "قام_بـ", "made": "صنع", "please": "من_فضلك", "notes": "ملاحظات",
+        "lecture": "المحاضرة", "take": "تدوين", "go": "يذهبون", "shopping": "التسوق", "thursday": "الخميس",
+        "evening": "المساء", "district": "الحي", "famous": "مشهور", "carpets": "السجاد", "market": "سوق",
+        "clinic": "عيادة", "dock": "رصيف", "bright": "مشرق", "spacious": "واسع", "gallery": "معرض",
+        "engine": "محرك", "cable": "كابل", "below": "أدناه", "renewable": "المتجددة", "energy": "الطاقة",
+        "reduces": "تقلل", "pollution": "التلوث", "cities": "المدن", "solar": "الشمسية", "panels": "الألواح",
+        "installed": "رُكّبت", "example": "مثال", "wind": "الرياح", "farms": "مزارع", "power": "تمد",
+        "thousands": "آلاف", "battery": "البطاريات", "prices": "أسعار", "dropped": "انخفضت", "slightly": "قليلاً",
+        "june": "يونيو", "conclusion": "الختام", "clean": "النظيفة", "protects": "تحمي", "future": "المستقبل",
+        "generations": "الأجيال", "summary": "الملخص", "public": "العام", "transport": "النقل", "eases": "يخفف",
+        "traffic": "المرور", "congestion": "الازدحام", "buses": "الحافلات", "run": "تعمل", "twenty": "عشرين",
+        "minutes": "دقيقة", "some": "بعض", "commuters": "المتنقلين", "prefer": "يفضلون", "bicycles": "الدراجات",
+        "machines": "آلات", "accept": "تقبل", "cards": "البطاقات", "station": "محطة", "downtown": "وسط_المدينة",
+        "learning": "تعلّم", "second": "ثانية", "language": "لغة", "improves": "يحسّن", "memory": "الذاكرة",
+        "focus": "التركيز", "flashcards": "البطاقات", "review": "مراجعة", "verbs": "الأفعال", "audio": "الصوتية",
+        "clips": "المقاطع", "pronunciation": "النطق", "learners": "المتعلمون", "practice": "يتدربون", "overall": "عموماً",
+        "consistent": "المستمر", "brings": "يجلب", "results": "النتائج", "conclude": "الختام", "remain": "تظل",
+        "vital": "حيوية", "hubs": "مراكز", "books": "الكتب", "arranged": "مرتبة", "subject": "الموضوع",
+        "zones": "مناطق", "deep": "العميق", "members": "الأعضاء", "renew": "تجديد", "loans": "الاستعارات",
+        "printers": "طابعات", "sit": "توجد", "near": "قرب", "team": "الجماعية", "projects": "المشاريع",
+        "teach": "تعلّم", "communication": "التواصل", "skills": "المهارات", "member": "عضو", "slides": "يعرض",
+        "presentation": "العرض", "writes": "يكتب", "last": "تستمر", "fifteen": "خمس_عشرة", "short": "باختصار",
+        "collaboration": "التعاون", "strengthens": "يعزز", "outcomes": "المخرجات", "all": "مجمل", "careful": "الدقيق",
+        "planning": "التخطيط", "prevents": "يمنع", "delays": "التأخير", "checklists": "القوائم", "track": "تتابع",
+        "tasks": "المهام", "reminders": "التذكيرات", "appear": "تظهر", "calendar": "التقويم", "files": "الملفات",
+        "backed": "محفوظة", "drafts": "المسودات", "reviewed": "تُراجع", "twice": "مرتين"
+    };
+
+    const listeningBlocks = [
+        {
+            title: "Short Listening 1 (Questions 1–3)",
+            text: "The central library opened a quiet study wing last month after months of renovation. Students can now reserve private rooms online through the university portal and borrow laptops for up to four hours. Librarians also host brief research orientations every Tuesday afternoon.",
+            ar: "افتتح جناح دراسة هادئ في المكتبة المركزية بعد تجديد؛ ويمكن للطلاب حجز الغرف واستعارة الحواسيب وحضور جلسات إرشاد بحثي.",
+            questions: [
+                { q: "What is the speaker talking about?", fullAr: "عما يتحدث المتحدث؟", o: ["A train schedule", "A new study wing", "A city festival"], c: 1, clues: ["speaker talking"], e: "العلامة [[speaker talking]] في السؤال تطلب محور حديث المتحدث، وعلاقتها بالاختيار الصحيح [[A new study wing]] أنه يمثل موضوع الجناح الجديد في المكتبة." },
+                { q: "How can students reserve a study room?", fullAr: "كيف يمكن للطلاب حجز غرفة دراسة؟", o: ["By phone", "At the door", "Online"], c: 2, clues: ["reserve a study room"], e: "العلامة [[reserve a study room]] تسأل عن وسيلة الحجز، وعلاقتها بالاختيار الصحيح [[Online]] أن الحجز يتم إلكترونياً عبر بوابة الجامعة." },
+                { q: "How long can students borrow a laptop?", fullAr: "ما المدة المسموحة لاستعارة الحاسوب المحمول؟", o: ["How long", "Two days", "Four hours"], c: 2, clues: ["How long"], e: "العلامة [[How long]] في بداية السؤال تطلب مدة زمنية، وعلاقتها بالاختيار الصحيح [[Four hours]] أنه الحد الزمني للاستعارة." }
+            ]
+        },
+        {
+            title: "Short Listening 2 (Questions 4–6)",
+            text: "Annual heritage festivals bring families together in the old square every autumn. Visitors enjoy live traditional music, handmade crafts, and regional dishes prepared by local cooks. City organizers also set up shaded seating areas and guided walking tours around historic courtyards.",
+            ar: "تجمع مهرجانات التراث السنوية العائلات في الساحة القديمة للاستمتاع بالموسيقى والحرف والأطعمة والجولات التاريخية.",
+            questions: [
+                { q: "Where does the festival take place?", fullAr: "أين يُقام المهرجان؟", o: ["At the airport", "In the old square", "In a factory"], c: 1, clues: ["Where"], e: "العلامة [[Where]] تسأل عن المكان، وعلاقتها بالاختيار الصحيح [[In the old square]] أنه موقع انعقاد المهرجان." },
+                { q: "What do visitors enjoy most in the text?", fullAr: "بماذا يستمتع الزوار في النص؟", o: ["Car races", "Movie tickets", "Crafts and dishes"], c: 2, clues: ["visitors enjoy"], e: "العلامة [[visitors enjoy]] تحدد ما يفضله الحضور، وعلاقتها بالاختيار الصحيح [[Crafts and dishes]] أنهما من الأنشطة المذكورة في النص." },
+                { q: "How often is this event held?", fullAr: "كم مرة يُقام هذا الحدث؟", o: ["Weekly", "Annually", "Monthly"], c: 1, clues: ["How often"], e: "العلامة [[How often]] تطلب التكرار الزمني، وعلاقتها بالاختيار الصحيح [[Annually]] أنه يصف إقامة الحدث مرة كل عام." }
+            ]
+        },
+        {
+            title: "Short Listening 3 (Questions 7–9)",
+            text: "During the orientation morning, applicants met the human resources team at nine o'clock and completed a short technical task. Afterward, department heads explained onboarding schedules, training mentors, and workspace safety rules before answering questions.",
+            ar: "خلال صباح التوجيه التقى المتقدمون بفريق الموارد البشرية وأنجزوا مهمة تقنية وتعرفوا على جداول التدريب والسلامة.",
+            questions: [
+                { q: "Who did the applicants meet?", fullAr: "بمن التقى المتقدمون؟", o: ["The mayor", "Tour guides", "The HR team"], c: 2, clues: ["applicants meet"], e: "العلامة [[applicants meet]] تحدد الطرف المقابَل، وعلاقتها بالاختيار الصحيح [[The HR team]] أنهم الجهة المستقبِلة للمتقدمين." },
+                { q: "At what time did the meeting start?", fullAr: "في أي ساعة بدأ اللقاء؟", o: ["Nine o'clock", "Two p.m.", "Six p.m."], c: 0, clues: ["what time"], e: "العلامة [[what time]] تطلب الساعة المحددة، وعلاقتها بالاختيار الصحيح [[Nine o'clock]] أنه موعد بدء الجلسة." },
+                { q: "What did they complete?", fullAr: "ماذا أنجزوا؟", o: ["A book review", "A technical task", "A flight booking"], c: 1, clues: ["complete"], e: "العلامة [[complete]] تشير إلى المهمة المنجزة، وعلاقتها بالاختيار الصحيح [[A technical task]] أنه النشاط الذي أنهوه." }
+            ]
+        },
+        {
+            title: "Long Listening Passage (Questions 10–15)",
+            text: "Remote and hybrid work models have reshaped modern careers across many industries. Employees who split their week between home and the office save commuting time and report better focus on complex projects. At the same time, companies invest in secure digital tools, shared calendars, and flexible schedules so teams can coordinate across time zones. However, managers still schedule structured weekly meetings to maintain teamwork, review milestones, and ensure every member understands clear goals.",
+            ar: "أعاد العمل عن بُعد والعمل الهجين تشكيل المهن الحديثة؛ إذ يوفّر وقت التنقل وتستثمر الشركات في الأدوات الرقمية مع إبقاء اجتماعات أسبوعية لتعزيز العمل الجماعي.",
+            questions: [
+                { q: "What is the main topic of the long talk?", fullAr: "ما الموضوع الرئيسي للحديث الطويل؟", o: ["Hotel bookings", "Remote work trends", "Sports rules"], c: 1, clues: ["main topic"], e: "العلامة [[main topic]] تطلب الفكرة الشاملة، وعلاقتها بالاختيار الصحيح [[Remote work trends]] أنه الإطار العام للنص." },
+                { q: "What benefit do many employees gain?", fullAr: "أي فائدة يحصل عليها الموظفون؟", o: ["Free housing", "Longer flights", "Saved commuting time"], c: 2, clues: ["benefit"], e: "العلامة [[benefit]] تبحث عن المكسب، وعلاقتها بالاختيار الصحيح [[Saved commuting time]] أنه أثر مباشر للعمل عن بُعد." },
+                { q: "What do companies invest in?", fullAr: "في ماذا تستثمر الشركات؟", o: ["Digital tools", "Paper maps", "Old buses"], c: 0, clues: ["invest in"], e: "العلامة [[invest in]] تحدد مجال الإنفاق، وعلاقتها بالاختيار الصحيح [[Digital tools]] أنها الوسيلة الداعمة للفرق." },
+                { q: "Why do managers hold weekly meetings?", fullAr: "لماذا يعقد المدراء اجتماعات أسبوعية؟", o: ["To sell furniture", "To maintain teamwork", "To close libraries"], c: 1, clues: ["Why"], e: "العلامة [[Why]] تطلب السبب، وعلاقتها بالاختيار الصحيح [[To maintain teamwork]] أنه الهدف المعلن للاجتماعات." },
+                { q: "What kind of schedules are mentioned?", fullAr: "أي نوع من الجداول ذُكر؟", o: ["Night shifts only", "Holiday rosters", "Flexible schedules"], c: 2, clues: ["schedules"], e: "العلامة [[schedules]] تشير إلى نظام المواعيد، وعلاقتها بالاختيار الصحيح [[Flexible schedules]] أنه الوصف الوارد في النص." },
+                { q: "What is the speaker's overall tone?", fullAr: "ما النبرة العامة للمتحدث؟", o: ["Angry and dismissive", "Informative and balanced", "Humorous only"], c: 1, clues: ["overall tone"], e: "العلامة [[overall tone]] تقيّم أسلوب الطرح، وعلاقتها بالاختيار الصحيح [[Informative and balanced]] أنه يجمع الفوائد والضوابط." }
+            ]
+        }
+    ];
+
+    const readingBlocks = [
+        {
+            title: "Reading Passage 1 (Questions 1–9)",
+            text: "Paragraph 1: Urban apartments are becoming noticeably smaller as cities grow and land prices rise. To make limited floor plans practical, architects design modular furniture, folding desks, and built-in storage that adapts to daily routines.\nParagraph 2: Smart lighting systems, motion sensors, and energy-saving appliances lower monthly utility bills in modern homes. Residents can track consumption on mobile apps and adjust temperatures before returning from work.\nParagraph 3: Community gardens on rooftops help neighbors socialize while reducing heat absorption in dense districts. Plants shade concrete surfaces, improve air quality, and provide fresh herbs for participating households.",
+            ar: "الفقرة 1: تصغر الشقق مع نمو المدن فيصمم المعماريون أثاثاً معيارياً. الفقرة 2: الإضاءة الذكية تقلل الفواتير. الفقرة 3: حدائق الأسطح تجمع الجيران وتخفف الحرارة.",
+            questions: [
+                { type: "dd", q: "Paragraph 1 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 1:", ddOpts: ["Beach resorts in winter", "Modular furniture in small spaces", "Airport security rules"], c: 1, clues: ["Paragraph 1"], e: "العلامة [[Paragraph 1]] تحيل إلى الفقرة الأولى، وعلاقتها بالاختيار الصحيح أنه يلخص تصميم المساحات الضيقة." },
+                { type: "dd", q: "Paragraph 2 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 2:", ddOpts: ["Ancient pottery", "Football leagues", "Energy efficiency at home"], c: 2, clues: ["Paragraph 2"], e: "العلامة [[Paragraph 2]] تحيل إلى الفقرة الثانية، وعلاقتها بالاختيار الصحيح أنه يعكس ترشيد الطاقة المنزلية." },
+                { type: "dd", q: "Paragraph 3 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 3:", ddOpts: ["Rooftop community gardens", "Highway tolls", "Bank loans"], c: 0, clues: ["Paragraph 3"], e: "العلامة [[Paragraph 3]] تحيل إلى الفقرة الثالثة، وعلاقتها بالاختيار الصحيح أنه يحدد حدائق الأسطح." },
+                { type: "mcq", q: "Why are architects designing modular furniture?", fullAr: "لماذا يصمم المعماريون أثاثاً معيارياً؟", o: ["Wood is banned", "Apartments are smaller", "Hotels closed"], c: 1, clues: ["Why"], e: "العلامة [[Why]] تطلب السبب، وعلاقتها بالاختيار الصحيح [[Apartments are smaller]] أنه الدافع لصغر المساحات." },
+                { type: "mcq", q: "What lowers monthly bills in modern homes?", fullAr: "ما الذي يقلل الفواتير الشهرية؟", o: ["Extra printers", "Loud speakers", "Smart lighting"], c: 2, clues: ["lowers monthly bills"], e: "العلامة [[lowers monthly bills]] تحدد عامل التوفير، وعلاقتها بالاختيار الصحيح [[Smart lighting]] أنها وسيلة الخفض المذكورة." },
+                { type: "mcq", q: "Where are community gardens located?", fullAr: "أين تقع حدائق المجتمع؟", o: ["On rooftops", "Under bridges", "In basements"], c: 0, clues: ["Where"], e: "العلامة [[Where]] تسأل عن الموقع، وعلاقتها بالاختيار الصحيح [[On rooftops]] أنه مكان الحدائق." },
+                { type: "mcq", q: "What do gardens do to buildings?", fullAr: "ماذا تفعل الحدائق بالمباني؟", o: ["Demolish them", "Cool them", "Paint them black"], c: 1, clues: ["gardens do"], e: "العلامة [[gardens do]] تطلب الأثر، وعلاقتها بالاختيار الصحيح [[Cool them]] أنها تخفف الحرارة." },
+                { type: "mcq", q: "What is the writer's attitude toward smart homes?", fullAr: "ما موقف الكاتب من المنازل الذكية؟", o: ["Opposed", "Indifferent", "Supportive"], c: 2, clues: ["attitude"], e: "العلامة [[attitude]] تحدد توجه الكاتب، وعلاقتها بالاختيار الصحيح [[Supportive]] أن النص يبرز أثرها الإيجابي." },
+                { type: "multi", pts: 2, q: "Select TWO benefits mentioned in the passage (worth 2 points):", fullAr: "اختر إجابتين صحيحتين من النص (درجتان):", o: ["Lower monthly bills", "Free flights", "Neighbor interaction", "Longer commutes"], c: [0, 2], clues: ["TWO benefits"], e: "العلامة [[TWO benefits]] تطلب ميزتين، وعلاقتها بالاختيارين [[Lower monthly bills]] و[[Neighbor interaction]] أنهما المذكورتان في النص." }
+            ]
+        },
+        {
+            title: "Reading Passage 2 (Questions 10–18)",
+            text: "Paragraph 1: Local markets preserve traditional crafts, protect regional identity, and support small family businesses. Artisans display pottery, textiles, and spices that reflect generations of skill.\nParagraph 2: Digital payment terminals and mobile wallets make buying goods faster and safer for both shoppers and sellers. Merchants can record daily sales accurately without handling large amounts of cash.\nParagraph 3: Clear signage, accessible pathways, and shaded rest areas improve the visitor experience during peak hours. Families can stay longer, explore more stalls, and return for seasonal events.",
+            ar: "الفقرة 1: الأسواق المحلية تحفظ الحرف وتدعم الأسر. الفقرة 2: الدفع الرقمي يسرّع الشراء ويحفظ السجلات. الفقرة 3: اللافتات والاستراحات تحسّن تجربة الزوار.",
+            questions: [
+                { type: "dd", q: "Paragraph 1 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 1:", ddOpts: ["Space missions", "Supporting local crafts", "Medical labs"], c: 1, clues: ["Paragraph 1"], e: "العلامة [[Paragraph 1]] تشير إلى الفقرة الأولى، وعلاقتها بالاختيار الصحيح أنه يلخص حفظ الحرف." },
+                { type: "dd", q: "Paragraph 2 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 2:", ddOpts: ["Desert camping", "Shipbuilding", "Faster digital payments"], c: 2, clues: ["Paragraph 2"], e: "العلامة [[Paragraph 2]] تشير إلى الفقرة الثانية، وعلاقتها بالاختيار الصحيح أنه يعكس سرعة الدفع." },
+                { type: "dd", q: "Paragraph 3 main idea (drop-down):", fullAr: "اختر الفكرة الرئيسية للفقرة 3:", ddOpts: ["Improving visitor comfort", "Stock trading", "Weather forecasting"], c: 0, clues: ["Paragraph 3"], e: "العلامة [[Paragraph 3]] تشير إلى الفقرة الثالثة، وعلاقتها بالاختيار الصحيح أنه يصف راحة الزوار." },
+                { type: "mcq", q: "Who benefits from local markets?", fullAr: "من يستفيد من الأسواق المحلية؟", o: ["Only airlines", "Family businesses", "Factories abroad"], c: 1, clues: ["benefits"], e: "العلامة [[benefits]] تحدد المستفيد، وعلاقتها بالاختيار الصحيح [[Family businesses]] أنها المدعومة في النص." },
+                { type: "mcq", q: "How do digital payments help?", fullAr: "كيف يساعد الدفع الرقمي؟", o: ["Stop all sales", "Remove prices", "Make buying faster"], c: 2, clues: ["digital payments"], e: "العلامة [[digital payments]] تحدد الأثر، وعلاقتها بالاختيار الصحيح [[Make buying faster]] أنه يسرّع الشراء." },
+                { type: "mcq", q: "What improves the visitor experience?", fullAr: "ما الذي يحسّن تجربة الزائر؟", o: ["Clear signage", "Locked gates", "No seating"], c: 0, clues: ["improves"], e: "العلامة [[improves]] تحدد عامل التحسين، وعلاقتها بالاختيار الصحيح [[Clear signage]] أنه يوضح الاتجاهات." },
+                { type: "mcq", q: "Which item is NOT mentioned as a benefit?", fullAr: "أي عنصر لم يُذكر كميزة؟", o: ["Rest areas", "Free flights", "Craft support"], c: 1, clues: ["NOT mentioned"], e: "العلامة [[NOT mentioned]] تطلب المستبعد، وعلاقتها بالاختيار الصحيح [[Free flights]] أنه غير وارد في النص." },
+                { type: "mcq", q: "The passage mainly encourages...", fullAr: "تشجع القطعة بشكل أساسي على...", o: ["Closing markets", "Balanced modernization", "Ignoring visitors"], c: 1, clues: ["encourages"], e: "العلامة [[encourages]] تحدد التوجه، وعلاقتها بالاختيار الصحيح [[Balanced modernization]] أنه يجمع الأصالة والتقنية." },
+                { type: "multi", pts: 2, q: "Select TWO features from the passage (worth 2 points):", fullAr: "اختر ميزتين وردتا في النص (درجتان):", o: ["Subway tunnels", "Family businesses", "Rest areas", "Weather radar"], c: [1, 2], clues: ["TWO features"], e: "العلامة [[TWO features]] تطلب ميزتين، وعلاقتها بالاختيارين [[Family businesses]] و[[Rest areas]] أنهما المذكورتان." }
+            ]
+        }
+    ];
+
+    const grammarQuestions = [
+        { q: "This hotel is ________ than the one we visited last year.", fullAr: "هذا الفندق أكثر راحة من الذي زرناه العام الماضي.", o: ["most comfortable", "more comfortable", "comfortable"], c: 1, clues: ["than"], e: "العلامة [[than]] في الجملة تفيد المقارنة بين طرفين، وعلاقتها بالاختيار الصحيح [[more comfortable]] أنه صيغة المقارنة للصفة الطويلة." },
+        { q: "Employees ________ wear ID badges inside the building.", fullAr: "يجب على الموظفين ارتداء بطاقات التعريف داخل المبنى.", o: ["don't have to", "are", "must"], c: 2, clues: ["wear ID badges"], e: "العلامة [[wear ID badges]] في الجملة تدل على قاعدة إلزامية، وعلاقتها بالاختيار الصحيح [[must]] أنه يعبر عن الوجوب." },
+        { q: "We ________ buy tickets early; seats are still available.", fullAr: "لسنا مضطرين لشراء التذاكر مبكراً؛ المقاعد متاحة.", o: ["don't have to", "must", "were"], c: 0, clues: ["still available"], e: "العلامة [[still available]] في الجملة تنفي الحاجة المسبقة، وعلاقتها بالاختيار الصحيح [[don't have to]] أنه يفيد عدم الإلزام." },
+        { q: "There are ________ chairs in this room than in the lab.", fullAr: "توجد كراسٍ أقل في هذه الغرفة مقارنة بالمختبر.", o: ["less", "fewer", "much"], c: 1, clues: ["chairs"], e: "العلامة [[chairs]] في الجملة اسم جمع معدود، وعلاقتها بالاختيار الصحيح [[fewer]] أنه أداة المقارنة الخاصة بالمعدود." },
+        { q: "They ________ the museum two days ago.", fullAr: "زاروا المتحف قبل يومين.", o: ["visit", "visiting", "visited"], c: 2, clues: ["ago"], e: "العلامة [[ago]] في الجملة مؤشر زمني ماضٍ، وعلاقتها بالاختيار الصحيح [[visited]] أنه فعل ماضٍ بسيط." },
+        { q: "She bought ________ umbrella before the rain started.", fullAr: "اشترت مظلة قبل أن يبدأ المطر.", o: ["an", "a", "zero article"], c: 0, clues: ["umbrella"], e: "العلامة [[umbrella]] في الجملة تبدأ بصوت متحرك، وعلاقتها بالاختيار الصحيح [[an]] أنها الأداة المناسبة قبل الصوت المتحرك." },
+        { q: "________ does the seminar begin?", fullAr: "متى تبدأ الندوة؟", o: ["Are", "When", "Were"], c: 1, clues: ["begin"], e: "العلامة [[begin]] مع الصيغة الفعلية تطلب سؤالاً عن الوقت، وعلاقتها بالاختيار الصحيح [[When]] أنها الأداة المخصصة للزمن." },
+        { q: "Look! The engineers ________ the new bridge.", fullAr: "انظر! المهندسون يختبرون الجسر الجديد.", o: ["test", "tested", "are testing"], c: 2, clues: ["Look!"], e: "العلامة [[Look!]] في بداية الجملة تنبيه فوري، وعلاقتها بالاختيار الصحيح [[are testing]] أنه مضارع مستمر." },
+        { q: "The conference is ________ Monday morning.", fullAr: "المؤتمر يوم الاثنين صباحاً.", o: ["on", "in", "at"], c: 0, clues: ["Monday"], e: "العلامة [[Monday]] في الجملة يوم من أيام الأسبوع، وعلاقتها بالاختيار الصحيح [[on]] أنه حرف الجر الملازم للأيام." }
+    ];
+
+    const vocabQuestions = [
+        { q: "The ________ has a large reading hall and quiet desks.", fullAr: "المكتبة تحتوي على قاعة قراءة كبيرة ومكاتب هادئة.", o: ["stadium", "library", "harbor"], c: 1, clues: ["reading hall"], e: "العلامة [[reading hall]] في الجملة تحدد الوظيفة، وعلاقتها بالاختيار الصحيح [[library]] أنها المكان المخصص للقراءة." },
+        { q: "Our new neighbor is very ________ and helps everyone.", fullAr: "جارنا الجديد ودود جداً ويساعد الجميع.", o: ["empty", "narrow", "friendly"], c: 2, clues: ["helps everyone"], e: "العلامة [[helps everyone]] في الجملة تصف السلوك، وعلاقتها بالاختيار الصحيح [[friendly]] أنه يصف الشخص الودود." },
+        { q: "A graphic ________ creates logos and posters.", fullAr: "المصمم الجرافيكي يصمم الشعارات والملصقات.", o: ["designer", "farmer", "sailor"], c: 0, clues: ["creates logos"], e: "العلامة [[creates logos]] في الجملة تحدد المهنة، وعلاقتها بالاختيار الصحيح [[designer]] أنه صاحب هذا الاختصاص." },
+        { q: "We bought a wooden ________ for the dining room.", fullAr: "اشترينا طاولة خشبية لغرفة الطعام.", o: ["bridge", "table", "tunnel"], c: 1, clues: ["dining room"], e: "العلامة [[dining room]] في الجملة تحدد الغرفة، وعلاقتها بالاختيار الصحيح [[table]] أنها قطعة الأثاث الأساسية فيها." },
+        { q: "The city square was decorated for the ________.", fullAr: "زُينت ساحة المدينة من أجل المهرجان.", o: ["invoice", "receipt", "festival"], c: 2, clues: ["decorated"], e: "العلامة [[decorated]] في الجملة تدل على الزينة، وعلاقتها بالاختيار الصحيح [[festival]] أنه مناسبة احتفالية." },
+        { q: "Students ________ a tour of the science center.", fullAr: "قام الطلاب بجولة في مركز العلوم.", o: ["took", "made", "did"], c: 0, clues: ["a tour"], e: "العلامة [[a tour]] في الجملة تشكل متلازمة، وعلاقتها بالاختيار الصحيح [[took]] أنه الفعل المناسب لها." },
+        { q: "Please ________ notes during the lecture.", fullAr: "يرجى تدوين الملاحظات أثناء المحاضرة.", o: ["go", "take", "fly"], c: 1, clues: ["notes"], e: "العلامة [[notes]] في الجملة مرتبطة بالتدوين، وعلاقتها بالاختيار الصحيح [[take]] أنها المتلازمة الصحيحة." },
+        { q: "They ________ shopping every Thursday evening.", fullAr: "يذهبون للتسوق كل مساء خميس.", o: ["do", "make", "go"], c: 2, clues: ["shopping"], e: "العلامة [[shopping]] في الجملة نشاط حركي، وعلاقتها بالاختيار الصحيح [[go]] أنه الفعل الملازم له." },
+        { q: "The ________ in the old district is famous for carpets.", fullAr: "السوق في الحي القديم مشهور بالسجاد.", o: ["market", "clinic", "dock"], c: 0, clues: ["carpets"], e: "العلامة [[carpets]] في الجملة سلعة تجارية، وعلاقتها بالاختيار الصحيح [[market]] أنه مكان بيعها." },
+        { q: "The museum ________ is bright and spacious.", fullAr: "معرض المتحف مضيء وواسع.", o: ["engine", "gallery", "cable"], c: 1, clues: ["museum"], e: "العلامة [[museum]] في الجملة تحدد المؤسسة، وعلاقتها بالاختيار الصحيح [[gallery]] أنها قاعة العرض بداخلها." }
+    ];
+
+    const writingQuestions = [
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["For example, wind farms power thousands of homes.", "Renewable energy reduces pollution in modern cities.", "In conclusion, clean power protects future generations."], c: 1, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Renewable energy]] لأنها جملة عامة تفتح الفكرة الأساسية للفقرة، بينما [[For example]] مثال و[[In conclusion]] ختام." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["Buses run every twenty minutes.", "Ticket machines accept cards.", "In summary, public transport eases traffic congestion."], c: 2, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[In summary]] في بداية الجملة، لأنها تلخص وتختم المعنى." },
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["Learning a second language improves memory and focus.", "Flashcards help review new verbs.", "Overall, consistent practice brings results."], c: 0, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Learning a second language]] لأنها تعميم شامل يمثل محور الفقرة، بينما [[Overall]] إشارة ختامية." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["Books are arranged by subject.", "To conclude, community libraries remain vital hubs.", "Quiet zones support deep study."], c: 1, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[To conclude]] في بداية الجملة، لأنها تعلن خاتمة الفقرة مباشرة." },
+        { q: "Which sentence below is a topic sentence?", fullAr: "أي جملة مما يلي تُعد جملة رئيسية؟", o: ["One member slides the presentation.", "Meetings last fifteen minutes.", "Team projects teach students clear communication skills."], c: 2, clues: ["topic"], e: "العلامة [[topic]] تتوافر مع بداية الجملة [[Team projects]] لأنها فكرة عامة تؤسس للفقرة، بينما الجملتان الأخريان تفاصيل فرعية." },
+        { q: "Which sentence below is a concluding sentence?", fullAr: "أي جملة مما يلي تُعد جملة ختامية؟", o: ["All in all, careful planning prevents delays.", "Checklists track daily tasks.", "Files stay backed up."], c: 0, clues: ["concluding"], e: "العلامة [[concluding]] مرتبطة بـ [[conclude]] وعلامتها الافتتاحية [[All in all]] في بداية الجملة، لأنها تجمع نتيجة الفقرة في ختامها." }
+    ];
+
+    let voicePlayState = "idle";
+    let pausedCheckpoint = null;
+    let activeSingleVoice = null;
+    let activePassageRunner = null;
+
+    function pickMaleEnglishVoice() {
+        try {
+            if (!("speechSynthesis" in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const enVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+            const maleHints = ["male", "david", "daniel", "mark", "guy", "arthur", "george", "ryan", "aaron"];
+            const maleVoice = enVoices.find(v => maleHints.some(h => (v.name || "").toLowerCase().includes(h)));
+            return maleVoice || enVoices[0] || null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function speak(text, onDone = null) {
+        try {
+            if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const clean = (text || "").replace(/[^a-zA-Z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+            if (!clean) { if (onDone) onDone(); return; }
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "en-US";
+            const mv = pickMaleEnglishVoice();
+            if (mv) u.voice = mv;
+            u.rate = 0.85;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    window.speakClueChip = function (el, clueText) {
+        document.querySelectorAll(".clue-chip.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(clueText);
+        setTimeout(() => el.classList.remove("speaking"), 1200);
+    };
+
+    window.speakExplainWord = function (el, wordText) {
+        document.querySelectorAll(".explain-en-word.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(wordText);
+        setTimeout(() => el.classList.remove("speaking"), 1100);
+    };
+
+    function formatExplainHtml(rawExplain) {
+        return (rawExplain || "").replace(/\[\[([^\]]+)\]\]/g, function (_, w) {
+            const safe = w.replace(/'/g, "\\'");
+            return `<span class="explain-en-word" onclick="speakExplainWord(this, '${safe}')">🔊 ${w}</span>`;
+        });
+    }
+
+    function syncPassageButtons() {
+        document.querySelectorAll(".btn-passage-dictation").forEach(b => {
+            b.classList.remove("is-playing", "is-paused");
+            b.textContent = "🔊 تشغيل (كلمة كلمة)";
+        });
+        if (activePassageRunner) {
+            const box = document.getElementById(activePassageRunner.boxId);
+            const btn = box ? box.querySelector(".btn-passage-dictation") : null;
+            if (btn) {
+                btn.classList.add(activePassageRunner.state === "playing" ? "is-playing" : "is-paused");
+                btn.textContent = activePassageRunner.state === "playing" ? "⏸ إيقاف" : "▶ استئناف";
+            }
+        }
+    }
+
+    function syncSingleButtons() {
+        document.querySelectorAll(".btn-q-toggle-left").forEach(b => {
+            if (b.dataset.passageBtn === "true") return;
+            b.classList.remove("is-playing", "is-paused");
+            b.textContent = "🔊 تشغيل";
+        });
+        if (activeSingleVoice) {
+            const card = document.getElementById(activeSingleVoice.cardId);
+            const btn = card ? card.querySelector(".btn-q-toggle-left") : null;
+            if (btn) {
+                btn.classList.add(activeSingleVoice.state === "playing" ? "is-playing" : "is-paused");
+                btn.textContent = activeSingleVoice.state === "playing" ? "⏸ إيقاف" : "▶ استئناف";
+            }
+        }
+    }
+
+    function resetVoice(clear = true) {
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll(".word-unit.speaking, .passage-token.speaking, .clue-chip.speaking, .explain-en-word.speaking").forEach(x => x.classList.remove("speaking"));
+        if (clear) {
+            activeSingleVoice = null;
+            activePassageRunner = null;
+            pausedCheckpoint = null;
+        } else {
+            if (activeSingleVoice) activeSingleVoice.state = "paused";
+            if (activePassageRunner) activePassageRunner.state = "paused";
+        }
+        voicePlayState = "idle";
+        syncSingleButtons();
+        syncPassageButtons();
+        document.querySelectorAll(".btn-play-voice").forEach(b => {
+            b.classList.remove("is-playing", "is-paused");
+            b.textContent = "🔊 تشغيل جميع الأسئلة صوت";
+        });
+    }
+
+    function buildDictationPassageHtml(text) {
+        return text.split(/\n/).map(line => {
+            const tokens = line.split(/\s+/).filter(Boolean).map(tok => {
+                const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+                const ar = (arMap[clean] || "").replace(/_/g, " ");
+                return `<span class="passage-token" data-clean="${clean}" onclick="onPassageTokenClick(this, '${clean}')"><span class="p-ar">${ar}</span><span class="p-en">${tok}</span></span>`;
+            }).join(" ");
+            return `<div class="passage-line">${tokens}</div>`;
+        }).join("");
+    }
+
+    window.onPassageTokenClick = function (el, clean) {
+        document.querySelectorAll(".passage-token.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(clean);
+        setTimeout(() => el.classList.remove("speaking"), 1000);
+    };
+
+    window.togglePassageDictation = function (boxId) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        if (activePassageRunner && activePassageRunner.boxId === boxId && activePassageRunner.state === "playing") {
+            resetVoice(false);
+            return;
+        }
+        const startIdx = (activePassageRunner && activePassageRunner.boxId === boxId && activePassageRunner.state === "paused") ? activePassageRunner.idx : 0;
+        resetVoice(true);
+        activePassageRunner = { boxId, state: "playing", idx: startIdx };
+        syncPassageButtons();
+
+        const tokens = Array.from(box.querySelectorAll(".passage-token"));
+        let i = startIdx;
+        function nextWord() {
+            if (!activePassageRunner || activePassageRunner.boxId !== boxId || activePassageRunner.state !== "playing") {
+                if (activePassageRunner) activePassageRunner.idx = i;
+                return;
+            }
+            if (i >= tokens.length) { resetVoice(true); return; }
+            activePassageRunner.idx = i;
+            const el = tokens[i];
+            const word = el.dataset.clean || el.textContent.replace(/[^a-zA-Z0-9'-]/g, "");
+            document.querySelectorAll(".passage-token.speaking").forEach(x => x.classList.remove("speaking"));
+            el.classList.add("speaking");
+            speak(word, () => {
+                el.classList.remove("speaking");
+                i++;
+                nextWord();
+            });
+        }
+        nextWord();
+    };
+
+    function renderWordUnit(tok, isClue = false) {
+        const clean = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+        const ar = (arMap[clean] || "").replace(/_/g, " ");
+        return `<span class="word-unit${isClue ? " clue-word" : ""}" onclick="onWordTap(event, this, '${clean}')"><span class="ar">${ar}</span><span class="en">${tok}</span></span>`;
+    }
+
+    function renderSentence(sentence, clues = []) {
+        const clueText = (clues || []).join(" ").toLowerCase();
+        return sentence.split(/\s+/).filter(Boolean).map(t => {
+            const clean = t.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            const isClue = clean && clueText.includes(clean);
+            return renderWordUnit(t, isClue);
+        }).join(" ");
+    }
+
+    window.onWordTap = function (ev, el, word) {
+        ev.stopPropagation();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(word);
+        setTimeout(() => el.classList.remove("speaking"), 1100);
+    };
+
+    window.toggleSingleCardVoice = function (cardId) {
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        if (activeSingleVoice && activeSingleVoice.cardId === cardId && activeSingleVoice.state === "playing") {
+            resetVoice(false);
+            return;
+        }
+        const startIdx = (activeSingleVoice && activeSingleVoice.cardId === cardId && activeSingleVoice.state === "paused") ? activeSingleVoice.idx : 0;
+        resetVoice(true);
+        activeSingleVoice = { cardId, state: "playing", idx: startIdx };
+        syncSingleButtons();
+
+        const units = Array.from(card.querySelectorAll(".q-line .word-unit")).map(wg => ({
+            text: (wg.querySelector(".en")?.textContent || "").replace(/[^a-zA-Z0-9'-]/g, ""),
+            el: wg
+        })).filter(x => x.text.trim() !== "");
+
+        let i = startIdx;
+        function next() {
+            if (!activeSingleVoice || activeSingleVoice.cardId !== cardId || activeSingleVoice.state !== "playing") {
+                if (activeSingleVoice) activeSingleVoice.idx = i;
+                return;
+            }
+            if (i >= units.length) { resetVoice(true); return; }
+            activeSingleVoice.idx = i;
+            const cur = units[i];
+            document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+            if (cur.el) cur.el.classList.add("speaking");
+            speak(cur.text, () => {
+                if (cur.el) cur.el.classList.remove("speaking");
+                i++;
+                next();
+            });
+        }
+        next();
+    };
+
+    function createQuestionCard(item, num, prefix) {
+        const cardId = `${prefix}-q-${num}`;
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = cardId;
+        card.dataset.qType = item.type || "mcq";
+        card.dataset.pts = item.pts || 1;
+
+        const ptsBadge = item.pts === 2 ? ` <span class="pts-tag">2 pts</span>` : "";
+        let bodyHtml = "";
+
+        if (item.type === "dd") {
+            const optsHtml = item.ddOpts.map((op, i) => `<option value="${i}">${op}</option>`).join("");
+            card.dataset.correctDd = String(item.c);
+            bodyHtml = `<div class="dd-wrap"><select class="dd-select" onchange="onDdChange(this)"><option value="">-- Choose an option --</option>${optsHtml}</select></div>`;
+        } else if (item.type === "multi") {
+            const letters = ["A", "B", "C", "D"];
+            const rightSet = new Set(item.c);
+            card.dataset.multiRight = JSON.stringify(item.c);
+            const optsHtml = item.o.map((op, i) => {
+                const words = op.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ");
+                return `<div class="opt-box" data-multi="true" data-is-right="${rightSet.has(i)}" onclick="chooseMulti(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${words}</div></div>`;
+            }).join("");
+            bodyHtml = `<div class="opts-grid">${optsHtml}</div>`;
+        } else {
+            const letters = ["A", "B", "C", "D", "E"];
+            const optsHtml = item.o.map((op, i) => {
+                const words = op.split(/\s+/).filter(Boolean).map(w => renderWordUnit(w, false)).join(" ");
+                return `<div class="opt-box" data-right="${i === item.c}" onclick="chooseOption(this, event)"><div class="opt-letter">${letters[i]}</div><div class="opt-val">${words}</div></div>`;
+            }).join("");
+            bodyHtml = `<div class="opts-grid">${optsHtml}</div>`;
+        }
+
+        const clueChipsHtml = (item.clues || []).map(cl =>
+            `<button type="button" class="clue-chip" onclick="speakClueChip(this, '${cl.replace(/'/g, "\\'")}')">🔊 ${cl}</button>`
+        ).join("");
+
+        card.innerHTML = `
+            <div class="q-top-row">
+                <button class="btn-q-toggle-left" onclick="toggleSingleCardVoice('${cardId}')">🔊 تشغيل</button>
+                <div class="q-content-col">
+                    <div class="q-line"><span class="q-num">${num}.</span>${renderSentence(item.q, item.clues || [])}${ptsBadge}</div>
+                    <div class="full-ar-second-line">${item.fullAr}</div>
+                </div>
+            </div>
+            ${bodyHtml}
+            <button class="explain-btn" onclick="toggleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+            <div class="explain-box">
+                <div class="clue-row"><span class="clue-label">العلامة:</span>${clueChipsHtml}</div>
+                <div class="explain-detail-heading">الشرح التفصيلي:</div>
+                <div class="explain-detail-text">${formatExplainHtml(item.e)}</div>
+            </div>
+        `;
+        return card;
+    }
+
+    function renderListening(mode = "train") {
+        const host = document.getElementById("listening-list");
+        if (!host) return;
+        host.innerHTML = "";
+        let qNum = 1;
+        listeningBlocks.forEach((blk, bIdx) => {
+            const boxId = `lst-box-${bIdx}`;
+            const box = document.createElement("div");
+            box.className = "passage-box";
+            box.id = boxId;
+            box.innerHTML = `
+                <div class="passage-box-title">
+                    <span>${blk.title}</span>
+                    <button class="btn-q-toggle-left btn-passage-dictation" data-passage-btn="true" onclick="togglePassageDictation('${boxId}')">🔊 تشغيل (كلمة كلمة)</button>
+                </div>
+                <div class="passage-body">${buildDictationPassageHtml(blk.text)}</div>
+                <div class="passage-ar">${blk.ar}</div>
+            `;
+            host.appendChild(box);
+            const qs = mode === "exam" ? [...blk.questions].sort(() => Math.random() - 0.5) : blk.questions;
+            qs.forEach(item => host.appendChild(createQuestionCard(item, qNum++, `lst-${bIdx}`)));
+        });
+    }
+
+    function renderReading(mode = "train") {
+        const host = document.getElementById("reading-list");
+        if (!host) return;
+        host.innerHTML = "";
+        let qNum = 1;
+        readingBlocks.forEach((blk, bIdx) => {
+            const boxId = `rd-box-${bIdx}`;
+            const box = document.createElement("div");
+            box.className = "passage-box";
+            box.id = boxId;
+            box.innerHTML = `
+                <div class="passage-box-title">
+                    <span>${blk.title}</span>
+                    <button class="btn-q-toggle-left btn-passage-dictation" data-passage-btn="true" onclick="togglePassageDictation('${boxId}')">🔊 تشغيل (كلمة كلمة)</button>
+                </div>
+                <div class="passage-body">${buildDictationPassageHtml(blk.text)}</div>
+                <div class="passage-ar">${blk.ar}</div>
+            `;
+            host.appendChild(box);
+            const qs = mode === "exam" ? [...blk.questions].sort(() => Math.random() - 0.5) : blk.questions;
+            qs.forEach(item => host.appendChild(createQuestionCard(item, qNum++, `rd-${bIdx}`)));
+        });
+    }
+
+    function renderMcqList(listId, items, mode = "train") {
+        const host = document.getElementById(listId);
+        if (!host) return;
+        host.innerHTML = "";
+        const qs = mode === "exam" ? [...items].sort(() => Math.random() - 0.5) : items;
+        qs.forEach((item, i) => host.appendChild(createQuestionCard(item, i + 1, listId)));
+    }
+
+    window.chooseOption = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        const panel = card.closest(".section-panel");
+        const isExam = panel && panel.classList.contains("exam-mode");
+        if (isExam) {
+            card.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected-exam"));
+            optBox.classList.add("selected-exam");
+            return;
+        }
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+        card.querySelectorAll(".opt-box").forEach(b => { if (b.dataset.right === "true") b.classList.add("correct"); });
+        if (optBox.dataset.right !== "true") optBox.classList.add("wrong");
+    };
+
+    window.chooseMulti = function (optBox, ev) {
+        if (ev && ev.target.closest(".word-unit")) return;
+        const card = optBox.closest(".q-card");
+        const panel = card.closest(".section-panel");
+        const isExam = panel && panel.classList.contains("exam-mode");
+        if (isExam) { optBox.classList.toggle("selected-exam"); return; }
+        optBox.classList.toggle("selected-exam");
+        const boxes = Array.from(card.querySelectorAll('.opt-box[data-multi="true"]'));
+        const selected = boxes.map((b, i) => b.classList.contains("selected-exam") ? i : -1).filter(x => x >= 0);
+        const expected = JSON.parse(card.dataset.multiRight || "[]");
+        if (selected.length === expected.length) {
+            card.classList.add("answered", "revealed");
+            boxes.forEach((b, i) => {
+                b.classList.remove("selected-exam");
+                if (expected.includes(i)) b.classList.add("correct");
+                else if (selected.includes(i)) b.classList.add("wrong");
+            });
+        }
+    };
+
+    window.onDdChange = function (sel) {
+        const card = sel.closest(".q-card");
+        const panel = card.closest(".section-panel");
+        const isExam = panel && panel.classList.contains("exam-mode");
+        sel.classList.remove("ok-dd", "err-dd");
+        if (isExam || !sel.value) return;
+        if (sel.value === card.dataset.correctDd) {
+            sel.classList.add("ok-dd");
+            card.classList.add("answered", "revealed");
+        } else {
+            sel.classList.add("err-dd");
+        }
+    };
+
+    window.toggleExplain = function (btn) {
+        btn.closest(".q-card").classList.toggle("revealed");
+    };
+
+    window.toggleAllAnswers = function (panelId, listId) {
+        resetVoice(true);
+        const panel = document.getElementById(panelId);
+        const shouldShow = panel.dataset.allShown !== "true";
+        panel.dataset.allShown = shouldShow ? "true" : "false";
+        document.querySelectorAll(`#${listId} .q-card`).forEach(card => {
+            const type = card.dataset.qType;
+            card.classList.toggle("answered", shouldShow);
+            card.classList.toggle("revealed", shouldShow);
+            if (type === "dd") {
+                const sel = card.querySelector(".dd-select");
+                sel.classList.remove("ok-dd", "err-dd");
+                if (shouldShow) { sel.value = card.dataset.correctDd; sel.classList.add("ok-dd"); }
+                else sel.value = "";
+            } else if (type === "multi") {
+                card.querySelectorAll(".opt-box").forEach(b => {
+                    b.classList.remove("correct", "wrong", "selected-exam");
+                    if (shouldShow && b.dataset.isRight === "true") b.classList.add("correct");
+                });
+            } else {
+                card.querySelectorAll(".opt-box").forEach(b => {
+                    b.classList.remove("correct", "wrong", "selected-exam");
+                    if (shouldShow && b.dataset.right === "true") b.classList.add("correct");
+                });
+            }
+        });
+    };
+
+    window.showExamScore = function (panelId, listId, scoreBoxId) {
+        let earned = 0;
+        let totalPts = 0;
+        document.querySelectorAll(`#${listId} .q-card`).forEach(card => {
+            const pts = parseInt(card.dataset.pts || "1", 10);
+            totalPts += pts;
+            const type = card.dataset.qType;
+            if (type === "dd") {
+                const sel = card.querySelector(".dd-select");
+                if (sel.value === card.dataset.correctDd) { earned += pts; sel.classList.add("ok-dd"); }
+                else { sel.classList.add("err-dd"); sel.value = card.dataset.correctDd; }
+            } else if (type === "multi") {
+                const boxes = Array.from(card.querySelectorAll(".opt-box"));
+                const expected = JSON.parse(card.dataset.multiRight || "[]");
+                const chosen = boxes.map((b, i) => b.classList.contains("selected-exam") ? i : -1).filter(x => x >= 0);
+                const exact = expected.length === chosen.length && expected.every(x => chosen.includes(x));
+                if (exact) earned += pts;
+                boxes.forEach((b, i) => {
+                    b.classList.remove("selected-exam");
+                    if (expected.includes(i)) b.classList.add("correct");
+                    else if (chosen.includes(i)) b.classList.add("wrong");
+                });
+            } else {
+                const chosen = card.querySelector(".opt-box.selected-exam");
+                if (chosen && chosen.dataset.right === "true") { earned += pts; chosen.classList.add("correct"); }
+                else if (chosen) {
+                    chosen.classList.add("wrong");
+                    const r = card.querySelector('.opt-box[data-right="true"]');
+                    if (r) r.classList.add("correct");
+                }
+            }
+        });
+        const box = document.getElementById(scoreBoxId);
+        box.style.display = "block";
+        box.textContent = `النتيجة النهائية للقسم: ${earned} / ${totalPts} درجة`;
+    };
+
+    const panelConfig = {
+        "listening-sec": { listId: "listening-list", scoreId: "score-listening-sec", render: m => renderListening(m) },
+        "reading-sec": { listId: "reading-list", scoreId: "score-reading-sec", render: m => renderReading(m) },
+        "grammar-sec": { listId: "grammar-list", scoreId: "score-grammar-sec", render: m => renderMcqList("grammar-list", grammarQuestions, m) },
+        "vocab-sec": { listId: "vocab-list", scoreId: "score-vocab-sec", render: m => renderMcqList("vocab-list", vocabQuestions, m) },
+        "writing-sec": { listId: "writing-list", scoreId: "score-writing-sec", render: m => renderMcqList("writing-list", writingQuestions, m) }
+    };
+
+    window.setPanelMode = function (panelId, mode, btn) {
+        resetVoice(true);
+        const panel = document.getElementById(panelId);
+        const cfg = panelConfig[panelId];
+        panel.classList.toggle("exam-mode", mode === "exam");
+        panel.classList.toggle("train-mode", mode !== "exam");
+        panel.dataset.allShown = "false";
+        document.getElementById(cfg.scoreId).style.display = "none";
+        panel.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        cfg.render(mode);
+    };
+
+    window.toggleSequenceVoice = function (panelId, listId, btn) {
+        if (voicePlayState === "playing") {
+            resetVoice(false);
+            btn.classList.add("is-paused");
+            btn.textContent = "▶ استئناف من حيث توقف";
+            return;
+        }
+        const cards = Array.from(document.querySelectorAll(`#${listId} .q-card`));
+        if (!cards.length) return;
+        let idx = (pausedCheckpoint && pausedCheckpoint.listId === listId) ? pausedCheckpoint.idx : 0;
+        resetVoice(true);
+        voicePlayState = "playing";
+        pausedCheckpoint = { listId, idx };
+        btn.classList.add("is-playing");
+        btn.textContent = "⏸ إيقاف مؤقت";
+
+        function step() {
+            if (voicePlayState !== "playing" || idx >= cards.length) { resetVoice(true); return; }
+            pausedCheckpoint.idx = idx;
+            const c = cards[idx];
+            c.scrollIntoView({ behavior: "smooth", block: "center" });
+            const txt = Array.from(c.querySelectorAll(".q-line .word-unit .en")).map(e => e.textContent).join(" ");
+            speak(txt, () => { idx++; step(); });
+        }
+        step();
+    };
+
+    window.switchTab = function (secId, btn) {
+        resetVoice(true);
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.getElementById(secId).classList.add("active");
+        if (btn) btn.classList.add("active");
+    };
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = function () { pickMaleEnglishVoice(); };
+    }
+
+    Object.keys(panelConfig).forEach(pId => {
+        try { panelConfig[pId].render("train"); } catch (e) {}
+    });
+})();
+</script>
+</body>
+</html>
