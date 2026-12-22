@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>الجمل الإنجليزية التفاعلية (100 جملة)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --en: #0f2a5e;
+      --ar: #b91c1c;
+      --primary: #1d4ed8;
+      --amber: #d97706;
+      --green: #15803d;
+      --hl-yellow: #fde047;
+      --hl-card: #eff6ff;
+      --hl-card-border: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 110px 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    /* Ultra-clean Sticky Top Bar: ONLY the single 3-state Play All button */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      padding: 12px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-play-all {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.08rem, 3vw, 1.25rem);
+      font-weight: 800;
+      padding: 12px 34px;
+      min-width: 210px;
+      min-height: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-play-all:active {
+      transform: scale(0.97);
+    }
+
+    .btn-play-all.is-playing {
+      background: var(--amber);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-play-all.is-paused {
+      background: var(--green);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+    }
+
+    /* Warning banner appears ONLY if browser has no TTS support or throws a real error */
+    .audio-banner {
+      display: none;
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 12px 14px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      color: #78350f;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .audio-banner.show {
+      display: block;
+    }
+
+    /* Sentences container */
+    .list {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.active-card {
+      background: var(--hl-card);
+      border-color: var(--hl-card-border);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+    }
+
+    .card.full-flash {
+      background: #fef9c3;
+      border-color: #eab308;
+    }
+
+    .side-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      min-width: 82px;
+    }
+
+    .num-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--en);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speaker-btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      min-width: 78px;
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .speaker-btn:active {
+      transform: scale(0.95);
+    }
+
+    .speaker-btn.is-playing {
+      background: var(--amber);
+    }
+
+    .speaker-btn.is-paused {
+      background: var(--green);
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .en-line {
+      direction: ltr;
+      text-align: left;
+      font-size: clamp(1.22rem, 3.2vw, 1.55rem);
+      font-weight: 800;
+      color: var(--en);
+      line-height: 1.75;
+      word-spacing: 2px;
+    }
+
+    .word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+
+    .word:hover {
+      background: #e0f2fe;
+    }
+
+    .word.active-word {
+      background: var(--hl-yellow) !important;
+      color: #000000 !important;
+      transform: scale(1.08);
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.35);
+    }
+
+    .ar-line {
+      direction: rtl;
+      text-align: right;
+      margin-top: 5px;
+      font-size: clamp(1.04rem, 2.5vw, 1.22rem);
+      font-weight: 700;
+      color: var(--ar);
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+    }
+
+    /* Bottom Floating Word Popup */
+    .word-popup {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      z-index: 200;
+      background: #0f2a5e;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 2px solid #facc15;
+    }
+
+    .word-popup.show {
+      display: flex;
+    }
+
+    .popup-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .popup-en {
+      direction: ltr;
+      text-align: left;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .popup-ar {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .popup-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .popup-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .popup-replay {
+      background: #facc15;
+      color: #0f172a;
+    }
+
+    .popup-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        padding: 11px 10px;
+        gap: 9px;
+      }
+      .side-controls {
+        min-width: 70px;
+      }
+      .speaker-btn {
+        min-width: 68px;
+        font-size: 0.78rem;
+        padding: 7px 6px;
+      }
+      .btn-play-all {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button id="playAllBtn" class="btn-play-all" type="button" onclick="togglePlayAll()">
+      ▶ تشغيل الكل
+    </button>
+  </div>
+</header>
+
+<div id="audioBanner" class="audio-banner">
+  ⚠️ تعذر تشغيل الصوت على هذا العارض. يرجى فتح الملف في متصفح <strong>Google Chrome</strong> أو <strong>Microsoft Edge</strong> أو <strong>Samsung Internet</strong>، والتأكد من رفع مستوى صوت الوسائط.
+</div>
+
+<main id="sentenceList" class="list"></main>
+
+<div id="wordPopup" class="word-popup" role="dialog" aria-live="polite">
+  <div class="popup-info">
+    <div id="popupEn" class="popup-en"></div>
+    <div id="popupAr" class="popup-ar"></div>
+  </div>
+  <div class="popup-actions">
+    <button id="popupReplayBtn" class="popup-btn popup-replay" type="button">🔊 نطق</button>
+    <button id="popupCloseBtn" class="popup-btn popup-close" type="button" onclick="closePopup()">✕</button>
+  </div>
+</div>
+
+<script>
+const SENTENCES = [{"en": "It's a cap.", "ar": "إنها قبعة."}, {"en": "He can swim.", "ar": "هو يستطيع السباحة."}, {"en": "I like golf.", "ar": "أنا أحب الجولف."}, {"en": "It's a coat.", "ar": "إنه معطف."}, {"en": "It's a crab.", "ar": "إنه سرطان البحر (سلطعون)."}, {"en": "I do pottery.", "ar": "أنا أصنع الفخار."}, {"en": "It's a plane.", "ar": "إنها طائرة."}, {"en": "It's a shark.", "ar": "إنه قرش."}, {"en": "He is cooking.", "ar": "هو يطبخ."}, {"en": "I do painting.", "ar": "أنا أرسم (أقوم بالرسم)."}, {"en": "I go shopping.", "ar": "أنا أذهب للتسوق."}, {"en": "I like skiing.", "ar": "أنا أحب التزلج."}, {"en": "I like tennis.", "ar": "أنا أحب التنس."}, {"en": "It's a walrus.", "ar": "إنه حيوان الفظ (عجل البحر)."}, {"en": "It's a dolphin.", "ar": "إنه دولفين."}, {"en": "Whales are big.", "ar": "الحيتان كبيرة."}, {"en": "My name is Ali.", "ar": "اسمي علي."}, {"en": "She is a nurse.", "ar": "هي ممرضة."}, {"en": "He likes tennis.", "ar": "هو يحب التنس."}, {"en": "I like football.", "ar": "أنا أحب كرة القدم."}, {"en": "It's a starfish.", "ar": "إنه نجم البحر."}, {"en": "How old are you?", "ar": "كم عمرك؟"}, {"en": "I set the table.", "ar": "أنا أرتّب الطاولة."}, {"en": "My mom is happy.", "ar": "أمي سعيدة."}, {"en": "What time is it?", "ar": "كم الساعة؟"}, {"en": "He likes bowling.", "ar": "هو يحب البولينج."}, {"en": "It's a jellyfish.", "ar": "إنه قنديل البحر."}, {"en": "They are doctors.", "ar": "هم أطباء."}, {"en": "Ahmed is a pilot.", "ar": "أحمد طيار."}, {"en": "I brush my teeth.", "ar": "أنا أنظّف أسناني بالفرشاة."}, {"en": "I clean the room.", "ar": "أنا أنظف الغرفة."}, {"en": "I live in Jeddah.", "ar": "أنا أعيش في جدة."}, {"en": "I meet my friend.", "ar": "أنا أقابل صديقي."}, {"en": "I'm 12 years old.", "ar": "عمري 12 سنة."}, {"en": "Nice to meet you.", "ar": "سعدت بلقائك."}, {"en": "I am 9 years old.", "ar": "عمري 9 سنوات."}, {"en": "I like basketball.", "ar": "أنا أحب كرة السلة."}, {"en": "They are teachers.", "ar": "هم معلمون."}, {"en": "We are superstars.", "ar": "نحن نجوم خارقون."}, {"en": "He is watching TV.", "ar": "هو يشاهد التلفاز."}, {"en": "I did my homework.", "ar": "أنا أنجزت واجبي المنزلي."}, {"en": "I like sky diving.", "ar": "أنا أحب القفز المظلي."}, {"en": "I wash the dishes.", "ar": "أنا أغسل الأطباق."}, {"en": "It is one o'clock.", "ar": "الساعة الواحدة تماماً."}, {"en": "What do they work?", "ar": "ماذا يعملون؟"}, {"en": "Where do you live?", "ar": "أين تعيش؟"}, {"en": "Where do you work?", "ar": "أين تعمل؟"}, {"en": "He flies airplanes.", "ar": "هو يقود الطائرات."}, {"en": "He is an astronaut.", "ar": "هو رائد فضاء."}, {"en": "He works at school.", "ar": "هو يعمل في المدرسة."}, {"en": "I fold the laundry.", "ar": "أنا أطوي الغسيل."}, {"en": "I vacuum the floor.", "ar": "أنا أكنس الأرضية بالمكنسة الكهربائية."}, {"en": "She feeds the fish.", "ar": "هي تطعم السمك."}, {"en": "They catch the bus.", "ar": "هم يلحقون بالحافلة."}, {"en": "This is a computer.", "ar": "هذا حاسوب."}, {"en": "Where do they work?", "ar": "أين يعملون؟"}, {"en": "As fat as a walrus.", "ar": "سمين مثل الفظ (عجل البحر)."}, {"en": "I think it is cute.", "ar": "أعتقد أنه لطيف."}, {"en": "My dad is a doctor.", "ar": "أبي طبيب."}, {"en": "He is a firefighter.", "ar": "هو رجل إطفاء."}, {"en": "He is playing games.", "ar": "هو يلعب الألعاب."}, {"en": "It is seven o'clock.", "ar": "الساعة السابعة تماماً."}, {"en": "I think it is scary.", "ar": "أعتقد أنه مخيف."}, {"en": "It is half past one.", "ar": "الساعة الواحدة والنصف."}, {"en": "I like rock climbing.", "ar": "أنا أحب تسلق الصخور."}, {"en": "Omar is eating lunch.", "ar": "عمر يتناول الغداء."}, {"en": "They work in airport.", "ar": "هم يعملون في المطار."}, {"en": "He is eating a snack.", "ar": "هو يأكل وجبة خفيفة."}, {"en": "I want to try tennis.", "ar": "أريد أن أجرب التنس."}, {"en": "What is he doing now?", "ar": "ماذا يفعل الآن؟"}, {"en": "They are firefighters.", "ar": "هم رجال إطفاء."}, {"en": "I think they're scary.", "ar": "أعتقد أنها مخيفة."}, {"en": "She washes the dishes.", "ar": "هي تغسل الأطباق."}, {"en": "What chores do you do?", "ar": "ما الأعمال المنزلية التي تقوم بها؟"}, {"en": "I want to be a doctor.", "ar": "أريد أن أصبح طبيباً."}, {"en": "She feeds the chickens.", "ar": "هي تطعم الدجاج."}, {"en": "Yes, she does sometime.", "ar": "نعم، هي تفعل أحياناً."}, {"en": "It is quarter past one.", "ar": "الساعة الواحدة والربع."}, {"en": "What sport do you like?", "ar": "ما الرياضة التي تحبها؟"}, {"en": "He works in the airport.", "ar": "هو يعمل في المطار."}, {"en": "He works in a laboratory.", "ar": "هو يعمل في المختبر."}, {"en": "What sports does he like?", "ar": "ما الرياضات التي يحبها؟"}, {"en": "I usually get up at 5:00.", "ar": "عادةً أستيقظ الساعة 5:00."}, {"en": "Does she vacuum the floor?", "ar": "هل هي تكنس الأرضية بالمكنسة؟"}, {"en": "I sometimes feed the fish.", "ar": "أحياناً أطعم السمك."}, {"en": "I think dolphins are fast.", "ar": "أعتقد أن الدلافين سريعة."}, {"en": "A scientist studies things.", "ar": "العالم يدرس الأشياء."}, {"en": "A seahorse is the smallest.", "ar": "فرس البحر هو الأصغر."}, {"en": "Does he play computer game?", "ar": "هل هو يلعب لعبة حاسوب؟"}, {"en": "Does your brother play golf?", "ar": "هل يلعب أخوك الجولف؟"}, {"en": "I am going to school by bus.", "ar": "أنا ذاهب إلى المدرسة بالحافلة."}, {"en": "A starfish looks like a star.", "ar": "نجم البحر يشبه النجمة."}, {"en": "I usually get up at 6 o'clock.", "ar": "عادةً أستيقظ الساعة 6 تماماً."}, {"en": "What do you think about sharks?", "ar": "ما رأيك في أسماك القرش؟"}, {"en": "Which animal looks like a star?", "ar": "أي حيوان يشبه النجمة؟"}, {"en": "Yesterday, I came home at 1:00.", "ar": "أمس، عدت إلى المنزل الساعة 1:00."}, {"en": "What time do you get up in the morning?", "ar": "في أي وقت تستيقظ في الصباح؟"}, {"en": "When I grow up, I want to be a reporter.", "ar": "عندما أكبر، أريد أن أصبح مراسلاً."}, {"en": "I'd like to try sky diving but I have no plane.", "ar": "أودّ أن أجرب القفز المظلي لكن ليس لدي طائرة."}, {"en": "A doctor helps sick people and works in a hospital.", "ar": "الطبيب يساعد المرضى ويعمل في المستشفى."}];
+const WORD_DICT = {"a": "أداة نكرة (مفرد)", "about": "عن / بخصوص", "ahmed": "أحمد", "airplanes": "طائرات", "airport": "مطار", "ali": "علي", "am": "أكون", "an": "أداة نكرة (مفرد قبل حرف علة)", "and": "و", "animal": "حيوان", "are": "يكونون / تكون / نكون", "as": "مثل / كـ", "astronaut": "رائد فضاء", "at": "في / عند (للوقت)", "basketball": "كرة السلة", "be": "أكون / يصبح", "big": "كبير / كبيرة", "bowling": "البولينج", "brother": "أخ / أخوك", "brush": "ينظّف بالفرشاة", "bus": "حافلة (باص)", "but": "لكن", "by": "بواسطة / بـ", "came": "أتى / عاد (ماضي)", "can": "يستطيع", "cap": "قبعة", "catch": "يلحق بـ / يمسك", "chickens": "دجاج", "chores": "الأعمال المنزلية", "clean": "ينظف", "climbing": "تسلق", "coat": "معطف", "computer": "حاسوب (كمبيوتر)", "cooking": "يطبخ", "crab": "سرطان البحر (سلطعون)", "cute": "لطيف / ظريف", "dad": "أب / أبي", "did": "فعل / أنجز (ماضي)", "dishes": "أطباق", "diving": "القفز / الغوص", "do": "يفعل / أداة سؤال", "doctor": "طبيب", "doctors": "أطباء", "does": "يفعل / هل (مع هي، هو)", "doing": "يفعل الآن", "dolphin": "دولفين", "dolphins": "الدلافين", "eating": "يأكل", "fast": "سريع / سريعة", "fat": "سمين / بدين", "feed": "يُطعم", "feeds": "تُطعم / يُطعم", "firefighter": "رجل إطفاء", "firefighters": "رجال إطفاء", "fish": "سمك", "flies": "يقود طائرة / يطير", "floor": "أرضية", "fold": "يطوي / يرتّب", "football": "كرة القدم", "friend": "صديق", "game": "لعبة", "games": "ألعاب", "get": "يحصل / مع (up) يستيقظ", "go": "يذهب", "going": "ذاهب", "golf": "الجولف", "grow": "يكبر / ينمو", "half": "نصف", "happy": "سعيد / سعيدة", "have": "يملك / لدي", "he": "هو", "helps": "يساعد", "home": "المنزل / البيت", "homework": "الواجب المنزلي", "hospital": "مستشفى", "how": "كيف / كم", "i": "أنا", "i'd": "أودّ / أرغب (I would)", "i'm": "أنا أكون", "in": "في", "is": "يكون / تكون (مفرد)", "it": "هو / هي (لغير العاقل)", "it's": "إنه / إنها (لغير العاقل)", "jeddah": "جدة", "jellyfish": "قنديل البحر", "laboratory": "مختبر (معمل)", "laundry": "الغسيل (الملابس)", "like": "يحب / يشبه", "likes": "يحب", "live": "يعيش / أسكن", "looks": "يشبه / يبدو", "lunch": "الغداء", "meet": "أقابل / لقاء", "mom": "أم / أمي", "morning": "الصباح", "my": "ملكي (ي)", "name": "اسم", "nice": "لطيف / سعيد", "no": "لا / لا يوجد", "now": "الآن", "nurse": "ممرضة", "o'clock": "تماماً (للساعة)", "old": "عمر / قديم", "omar": "عمر", "one": "واحد / الواحدة", "painting": "الرسم / التلوين", "past": "و (بعد الساعة)", "people": "الناس", "pilot": "طيار", "plane": "طائرة", "play": "يلعب", "playing": "يلعب الآن", "pottery": "صناعة الفخار", "quarter": "ربع", "reporter": "مراسل صحفي", "rock": "صخر / صخور", "room": "الغرفة", "scary": "مخيف / مخيفة", "school": "المدرسة", "scientist": "عالم", "seahorse": "فرس البحر", "set": "يرتّب / يُعدّ", "seven": "سبعة / السابعة", "shark": "قرش", "sharks": "أسماك القرش", "she": "هي", "shopping": "التسوق", "sick": "مريض / مرضى", "skiing": "التزلج على الجليد", "sky": "السماء (مع diving القفز المظلي)", "smallest": "الأصغر", "snack": "وجبة خفيفة", "sometime": "أحياناً", "sometimes": "أحياناً", "sport": "رياضة", "sports": "رياضات", "star": "نجمة", "starfish": "نجم البحر", "studies": "يدرس", "superstars": "نجوم خارقون", "swim": "يسبح", "table": "طاولة / مائدة", "teachers": "معلمون", "teeth": "أسنان", "tennis": "كرة التنس", "the": "الـ (للتعريف)", "they": "هم", "they're": "هم / إنها تكون", "things": "أشياء", "think": "أعتقد / يفكر", "this": "هذا / هذه", "time": "وقت / الساعة", "to": "أن / إلى / لـ", "try": "يجرب", "tv": "التلفاز", "up": "أعلى / مع (get) يستيقظ", "usually": "عادةً", "vacuum": "يكنس بالمكنسة الكهربائية", "walrus": "حيوان الفظ (عجل البحر)", "want": "أريد / يريد", "wash": "يغسل", "washes": "تغسل / يغسل", "watching": "يشاهد", "we": "نحن", "whales": "الحيتان", "what": "ما / ماذا", "when": "عندما / متى", "where": "أين", "which": "أيّ", "work": "يعمل / عمل", "works": "يعمل", "years": "سنوات", "yes": "نعم", "yesterday": "أمس", "you": "أنت / أنتم", "your": "ملكك (ك)", "1:00": "الساعة الواحدة (1:00)", "5:00": "الساعة الخامسة (5:00)", "6": "ستة / السادسة", "9": "تسعة", "12": "اثنا عشر"};
+
+const SPOKEN_TOKEN_MAP = {
+  "5:00": "five o'clock",
+  "1:00": "one o'clock",
+  "tv": "T V"
+};
+
+// Fixed dictation pause and natural speech rates (no harsh pitch warping)
+const WORD_PAUSE_MS = 1500;
+const FULL_PAUSE_MS = 1500;
+const WORD_RATE = 0.92;
+const FULL_RATE = 0.95;
+
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let selectedVoice = null;
+let disableVoiceFallback = false;
+window._activeUtterance = null;
+
+// Playback state machine
+let mode = 'idle';          // 'idle' | 'single' | 'all'
+let isPaused = false;
+let activeSentenceIdx = -1;
+let activeWordIdx = 0;
+let phase = 'word';         // 'word' | 'full'
+let runId = 0;
+let stepTimer = null;
+let safetyTimer = null;
+let currentPopupWord = '';
+
+const playAllBtn = document.getElementById('playAllBtn');
+const audioBanner = document.getElementById('audioBanner');
+const sentenceListEl = document.getElementById('sentenceList');
+
+function cleanToken(tok) {
+  return tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+}
+
+function spokenForToken(tok) {
+  const cleaned = cleanToken(tok);
+  const low = cleaned.toLowerCase();
+  if (SPOKEN_TOKEN_MAP[low]) return SPOKEN_TOKEN_MAP[low];
+  return cleaned || tok;
+}
+
+function spokenForSentence(en) {
+  return en.replace(/\b5:00\b/g, "five o'clock").replace(/\b1:00\b/g, "one o'clock");
+}
+
+function getWordMeaning(tok) {
+  const key = cleanToken(tok).toLowerCase();
+  return WORD_DICT[key] || 'معنى الكلمة غير مدرج';
+}
+
+function matchesAnyWord(name, words) {
+  return words.some(w => new RegExp('\\b' + w + '\\b', 'i').test(name));
+}
+
+// Prioritize natural human-like male English voices (Neural / Online Natural / Enhanced / Google UK Male)
+// Always avoid old harsh/robotic local engines and NEVER distort pitch below 1.0
+function pickBestNaturalMaleVoice() {
+  if (!synth) return null;
+  let voices = [];
+  try {
+    voices = synth.getVoices() || [];
+  } catch (e) {
+    return null;
+  }
+  if (!voices.length) return null;
+
+  const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  if (!enVoices.length) return null;
+
+  const maleNames = [
+    'andrew', 'brian', 'guy', 'christopher', 'eric', 'roger', 'steffan', 'ryan',
+    'thomas', 'alex', 'aaron', 'arthur', 'daniel', 'george', 'james', 'william',
+    'adam', 'john', 'paul', 'michael', 'richard', 'tom', 'oliver', 'rishi',
+    'gordon', 'nathan', 'liam', 'noah', 'mark', 'david', 'connor', 'luke',
+    'mitchell', 'sam', 'davis', 'tony', 'jason', 'brandon', 'jacob', 'evan', 'male'
+  ];
+
+  const femaleNames = [
+    'zira', 'aria', 'jenny', 'emma', 'sonia', 'libby', 'michelle', 'sara',
+    'ana', 'clara', 'hazel', 'susan', 'catherine', 'linda', 'heather', 'eva',
+    'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'veena', 'kate',
+    'serena', 'stephanie', 'martha', 'sally', 'ava', 'allison', 'neerja',
+    'natasha', 'clara', 'molly', 'female'
+  ];
+
+  const roboticTokens = [
+    'espeak', 'festival', 'pico', 'rhvoice', 'compact', 'robot', 'fred',
+    'albert', 'ralph', 'bruce', 'junior', 'zarvox', 'trinoids', 'boing',
+    'deranged', 'whisper', 'hysterical', 'novelty', 'cellos', 'bells', 'bahh', 'bad news', 'good news'
+  ];
+
+  let best = null;
+  let bestScore = -99999;
+
+  for (const v of enVoices) {
+    const name = (v.name || '').toLowerCase();
+    const lang = (v.lang || '').toLowerCase();
+
+    const isMale = matchesAnyWord(name, maleNames);
+    const isFemale = matchesAnyWord(name, femaleNames) || name.includes('google us english') || name.includes('google uk english female');
+    const isNatural = /natural|neural|online|enhanced|premium|wavenet|studio/i.test(name);
+    const isGoogleUKMale = name.includes('google uk english male');
+    const isMultilingual = name.includes('multilingual');
+    const isRobotic = roboticTokens.some(t => name.includes(t));
+
+    let score = 0;
+
+    // 1. Highest priority: genuinely natural/neural male voices (e.g. Microsoft Andrew/Brian/Guy Online (Natural))
+    if (isNatural && isMale && !isFemale) score += 500;
+    // 2. Microsoft Multilingual natural male voices
+    if (isMultilingual && isMale && !isFemale) score += 40;
+    // 3. Google UK English Male (smooth human-like cloud voice in Chrome)
+    if (isGoogleUKMale) score += 380;
+    // 4. Other natural voices if no male natural voice exists
+    else if (isNatural && !isFemale) score += 280;
+    // 5. Standard male voices
+    else if (isMale && !isFemale) score += 200;
+
+    // Strong penalty for old robotic/harsh desktop voices (like Windows David Desktop / eSpeak)
+    if (name.includes('desktop')) score -= 90;
+    if (isRobotic) score -= 260;
+
+    // Strong penalty for female voices so male voices win whenever available
+    if (isFemale) score -= 250;
+
+    // Mild preference for crisp American English, then British English
+    if (lang === 'en-us' || lang === 'en_us') score += 30;
+    else if (lang === 'en-gb' || lang === 'en_gb') score += 22;
+    else if (lang.startsWith('en-ca') || lang.startsWith('en-au')) score += 12;
+
+    // Slight preference for smooth flagship Microsoft natural male voices
+    if (isNatural && /(andrew|brian|christopher|guy|ryan)/i.test(name)) score += 35;
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = v;
+    }
+  }
+
+  return best;
+}
+
+function refreshVoice() {
+  if (!synth) {
+    audioBanner.classList.add('show');
+    return;
+  }
+  selectedVoice = pickBestNaturalMaleVoice();
+}
+
+if (synth) {
+  refreshVoice();
+  if ('onvoiceschanged' in synth) {
+    synth.onvoiceschanged = refreshVoice;
+  }
+  setTimeout(refreshVoice, 300);
+  setTimeout(refreshVoice, 1000);
+  setTimeout(refreshVoice, 2500);
+} else {
+  audioBanner.classList.add('show');
+}
+
+function clearTimers() {
+  if (stepTimer) {
+    clearTimeout(stepTimer);
+    stepTimer = null;
+  }
+  if (safetyTimer) {
+    clearTimeout(safetyTimer);
+    safetyTimer = null;
+  }
+}
+
+function cancelSpeechOnly() {
+  if (!synth) return;
+  try {
+    synth.cancel();
+  } catch (e) {}
+  window._activeUtterance = null;
+}
+
+// Always keep pitch = 1.0 (native voice timbre — eliminates hoarse/raspy distortion)
+function speakText(text, opts = {}) {
+  const { onDone, onFail, rate = WORD_RATE, isWord = false, checkRun = false, myRunId = runId } = opts;
+
+  if (!synth) {
+    audioBanner.classList.add('show');
+    if (onFail) onFail();
+    return;
+  }
+
+  clearTimeout(safetyTimer);
+  safetyTimer = null;
+
+  const startSpeaking = (useVoice) => {
+    if (checkRun && (myRunId !== runId || isPaused)) return;
+    try {
+      if (synth.paused) synth.resume();
+    } catch (e) {}
+
+    const u = new SpeechSynthesisUtterance(text);
+    u.volume = 1.0;
+    u.rate = rate;
+    u.pitch = 1.0;
+
+    if (useVoice && selectedVoice && !disableVoiceFallback) {
+      u.voice = selectedVoice;
+      u.lang = selectedVoice.lang || 'en-US';
+    } else {
+      u.lang = 'en-US';
+    }
+
+    let finished = false;
+    const finishOnce = (ok, errEvent) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(safetyTimer);
+      safetyTimer = null;
+      window._activeUtterance = null;
+
+      if (checkRun && (myRunId !== runId || isPaused)) return;
+
+      if (!ok && errEvent) {
+        const errCode = errEvent.error || '';
+        if (errCode === 'canceled' || errCode === 'interrupted') return;
+        // Fallback once without explicit voice if online voice is unreachable offline
+        if (useVoice && selectedVoice && !disableVoiceFallback) {
+          disableVoiceFallback = true;
+          startSpeaking(false);
+          return;
+        }
+        audioBanner.classList.add('show');
+        if (onFail) onFail();
+        return;
+      }
+      if (onDone) onDone();
+    };
+
+    u.onend = () => finishOnce(true);
+    u.onerror = (ev) => finishOnce(false, ev);
+
+    window._activeUtterance = u;
+
+    // Fallback safety timer if browser omits onend
+    const estMs = Math.max(isWord ? 2600 : 4200, Math.round((text.length * 160) / (u.rate || 0.92)) + 1600);
+    safetyTimer = setTimeout(() => finishOnce(true), estMs);
+
+    try {
+      synth.speak(u);
+    } catch (e) {
+      finishOnce(false, { error: 'speak-error' });
+    }
+  };
+
+  if (synth.speaking || synth.pending) {
+    if (stepTimer) {
+      clearTimeout(stepTimer);
+      stepTimer = null;
+    }
+    cancelSpeechOnly();
+    stepTimer = setTimeout(() => startSpeaking(true), 70);
+  } else {
+    startSpeaking(true);
+  }
+}
+
+// Build sentence cards (clean: number badge + single Play/Pause/Resume button + English clickable words + Arabic line)
+const cardEls = [];
+const sentenceTokens = [];
+
+SENTENCES.forEach((item, sIdx) => {
+  const tokens = item.en.split(/\s+/);
+  sentenceTokens.push(tokens);
+
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.id = 'card-' + sIdx;
+
+  const side = document.createElement('div');
+  side.className = 'side-controls';
+
+  const badge = document.createElement('div');
+  badge.className = 'num-badge';
+  badge.textContent = sIdx + 1;
+
+  const spkBtn = document.createElement('button');
+  spkBtn.type = 'button';
+  spkBtn.className = 'speaker-btn';
+  spkBtn.id = 'spk-' + sIdx;
+  spkBtn.innerHTML = '<span>🔊</span><span>تشغيل</span>';
+  spkBtn.onclick = () => toggleSentence(sIdx);
+
+  side.appendChild(badge);
+  side.appendChild(spkBtn);
+
+  const content = document.createElement('div');
+  content.className = 'content';
+
+  const enLine = document.createElement('div');
+  enLine.className = 'en-line';
+
+  tokens.forEach((tok, wIdx) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.id = `w-${sIdx}-${wIdx}`;
+    span.textContent = tok;
+    span.onclick = () => handleWordTap(sIdx, wIdx, tok);
+    enLine.appendChild(span);
+    if (wIdx < tokens.length - 1) {
+      enLine.appendChild(document.createTextNode(' '));
+    }
+  });
+
+  const arLine = document.createElement('div');
+  arLine.className = 'ar-line';
+  arLine.textContent = item.ar;
+
+  content.appendChild(enLine);
+  content.appendChild(arLine);
+
+  card.appendChild(side);
+  card.appendChild(content);
+  sentenceListEl.appendChild(card);
+  cardEls.push(card);
+});
+
+function clearHighlights() {
+  document.querySelectorAll('.word.active-word').forEach(el => el.classList.remove('active-word'));
+  document.querySelectorAll('.card.active-card').forEach(el => el.classList.remove('active-card'));
+  document.querySelectorAll('.card.full-flash').forEach(el => el.classList.remove('full-flash'));
+}
+
+function updateButtonsUI() {
+  for (let i = 0; i < SENTENCES.length; i++) {
+    const btn = document.getElementById('spk-' + i);
+    if (i === activeSentenceIdx && mode !== 'idle') {
+      if (isPaused) {
+        btn.className = 'speaker-btn is-paused';
+        btn.innerHTML = '<span>▶</span><span>استئناف</span>';
+      } else {
+        btn.className = 'speaker-btn is-playing';
+        btn.innerHTML = '<span>⏸</span><span>إيقاف</span>';
+      }
+      cardEls[i].classList.add('active-card');
+    } else {
+      btn.className = 'speaker-btn';
+      btn.innerHTML = '<span>🔊</span><span>تشغيل</span>';
+      cardEls[i].classList.remove('active-card');
+      cardEls[i].classList.remove('full-flash');
+    }
+  }
+
+  // Exact 3-state top button: تشغيل الكل -> إيقاف -> استئناف
+  if (mode === 'all' && !isPaused) {
+    playAllBtn.className = 'btn-play-all is-playing';
+    playAllBtn.textContent = '⏸ إيقاف';
+  } else if (mode === 'all' && isPaused) {
+    playAllBtn.className = 'btn-play-all is-paused';
+    playAllBtn.textContent = '▶ استئناف';
+  } else {
+    playAllBtn.className = 'btn-play-all';
+    playAllBtn.textContent = '▶ تشغيل الكل';
+  }
+}
+
+function highlightWord(sIdx, wIdx) {
+  document.querySelectorAll('.word.active-word').forEach(el => el.classList.remove('active-word'));
+  const el = document.getElementById(`w-${sIdx}-${wIdx}`);
+  if (el) el.classList.add('active-word');
+}
+
+function scrollToCard(sIdx) {
+  const card = cardEls[sIdx];
+  if (!card) return;
+  try {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (e) {
+    card.scrollIntoView();
+  }
+}
+
+function runCurrentStep() {
+  if (mode === 'idle' || isPaused) return;
+  const myRunId = ++runId;
+  const sIdx = activeSentenceIdx;
+  const tokens = sentenceTokens[sIdx];
+
+  updateButtonsUI();
+
+  if (phase === 'word') {
+    if (activeWordIdx < tokens.length) {
+      cardEls[sIdx].classList.remove('full-flash');
+      highlightWord(sIdx, activeWordIdx);
+      const tok = tokens[activeWordIdx];
+      const spoken = spokenForToken(tok);
+
+      speakText(spoken, {
+        isWord: true,
+        rate: WORD_RATE,
+        checkRun: true,
+        myRunId,
+        onDone: () => {
+          if (myRunId !== runId || isPaused || mode === 'idle') return;
+          // Advance pointer immediately so resuming after pausing during silence moves cleanly to the next word
+          activeWordIdx++;
+          if (activeWordIdx >= tokens.length) {
+            phase = 'full';
+          }
+          stepTimer = setTimeout(() => {
+            if (myRunId !== runId || isPaused || mode === 'idle') return;
+            runCurrentStep();
+          }, WORD_PAUSE_MS);
+        },
+        onFail: () => {
+          isPaused = true;
+          updateButtonsUI();
+        }
+      });
+      return;
+    } else {
+      phase = 'full';
+    }
+  }
+
+  if (phase === 'full') {
+    document.querySelectorAll('.word.active-word').forEach(el => el.classList.remove('active-word'));
+    cardEls[sIdx].classList.add('full-flash');
+    const fullText = spokenForSentence(SENTENCES[sIdx].en);
+
+    speakText(fullText, {
+      isWord: false,
+      rate: FULL_RATE,
+      checkRun: true,
+      myRunId,
+      onDone: () => {
+        if (myRunId !== runId || isPaused || mode === 'idle') return;
+        cardEls[sIdx].classList.remove('full-flash');
+        // Advance pointer right before inter-sentence pause for seamless resume
+        if (mode === 'single') {
+          activeWordIdx = 0;
+          phase = 'word';
+        } else if (mode === 'all') {
+          activeSentenceIdx = (activeSentenceIdx + 1) % SENTENCES.length;
+          activeWordIdx = 0;
+          phase = 'word';
+        }
+        stepTimer = setTimeout(() => {
+          if (myRunId !== runId || isPaused || mode === 'idle') return;
+          if (mode === 'all') scrollToCard(activeSentenceIdx);
+          runCurrentStep();
+        }, FULL_PAUSE_MS);
+      },
+      onFail: () => {
+        isPaused = true;
+        updateButtonsUI();
+      }
+    });
+  }
+}
+
+// Single-button Play / Pause / Resume per sentence
+function toggleSentence(sIdx) {
+  refreshVoice();
+  if (mode === 'single' && activeSentenceIdx === sIdx) {
+    if (isPaused) {
+      isPaused = false;
+      if (synth && synth.paused) synth.resume();
+      runCurrentStep();
+    } else {
+      isPaused = true;
+      runId++;
+      clearTimers();
+      cancelSpeechOnly();
+      updateButtonsUI();
+    }
+    return;
+  }
+
+  clearTimers();
+  closePopup();
+  mode = 'single';
+  isPaused = false;
+  activeSentenceIdx = sIdx;
+  activeWordIdx = 0;
+  phase = 'word';
+  scrollToCard(sIdx);
+  runCurrentStep();
+}
+
+// Single top button with 3 states: 1st click = تشغيل الكل, 2nd click = إيقاف, 3rd click = استئناف (from exact position)
+function togglePlayAll() {
+  refreshVoice();
+  if (mode === 'all') {
+    if (isPaused) {
+      isPaused = false;
+      if (synth && synth.paused) synth.resume();
+      scrollToCard(activeSentenceIdx);
+      runCurrentStep();
+    } else {
+      isPaused = true;
+      runId++;
+      clearTimers();
+      cancelSpeechOnly();
+      updateButtonsUI();
+    }
+    return;
+  }
+
+  clearTimers();
+  closePopup();
+  mode = 'all';
+  isPaused = false;
+  activeSentenceIdx = 0;
+  activeWordIdx = 0;
+  phase = 'word';
+  scrollToCard(0);
+  runCurrentStep();
+}
+
+// Tap any English word -> pause active playback at its spot, highlight yellow, pronounce naturally, show Arabic meaning
+function handleWordTap(sIdx, wIdx, tok) {
+  refreshVoice();
+  if (mode !== 'idle' && !isPaused) {
+    isPaused = true;
+    runId++;
+    clearTimers();
+    updateButtonsUI();
+  } else {
+    clearTimers();
+  }
+
+  highlightWord(sIdx, wIdx);
+  const cleaned = cleanToken(tok);
+  const meaning = getWordMeaning(tok);
+  currentPopupWord = spokenForToken(tok);
+
+  document.getElementById('popupEn').textContent = cleaned || tok;
+  document.getElementById('popupAr').textContent = meaning;
+  document.getElementById('wordPopup').classList.add('show');
+
+  speakText(currentPopupWord, {
+    isWord: true,
+    rate: WORD_RATE,
+    checkRun: false
+  });
+}
+
+document.getElementById('popupReplayBtn').onclick = () => {
+  refreshVoice();
+  clearTimers();
+  if (currentPopupWord) {
+    speakText(currentPopupWord, {
+      isWord: true,
+      rate: WORD_RATE,
+      checkRun: false
+    });
+  }
+};
+
+function closePopup() {
+  document.getElementById('wordPopup').classList.remove('show');
+  if (mode === 'idle') {
+    clearHighlights();
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const popup = document.getElementById('wordPopup');
+  if (!popup.classList.contains('show')) return;
+  if (!e.target.closest('.word') && !e.target.closest('.word-popup')) {
+    closePopup();
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  cancelSpeechOnly();
+});
+</script>
+</body>
+</html>
