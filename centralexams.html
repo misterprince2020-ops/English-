@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدارس آفاق الهداية الحديثة للبنين — المراجعة النهائية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Fredoka:wght@600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #0b1938;
+    color: #0f172a;
+  }
+
+  /* الخلفيات */
+  #bg {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    transition: background 0.35s ease;
+  }
+  #bg.cover { background: linear-gradient(135deg, #071535 0%, #0e2a66 55%, #1d4ed8 100%); }
+  #bg.g6    { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #f59e0b 100%); }
+  #bg.g7    { background: linear-gradient(135deg, #5b21b6 0%, #9333ea 55%, #ec4899 100%); }
+  #bg.g9    { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 48%, #f97316 100%); }
+  #bg.q     { background: #ffffff; }
+  #bg.end   { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #047857 100%); }
+
+  /* زر النشيد الصغير — يظهر في الشريحة الأولى والأخيرة فقط */
+  #audioBtn {
+    position: fixed;
+    top: 16px;
+    left: 18px;
+    z-index: 35;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 2px solid rgba(250, 204, 21, 0.75);
+    background: rgba(7, 21, 53, 0.72);
+    color: #fde047;
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  body.on-audio-slide #audioBtn { display: flex; }
+  #audioBtn:hover { background: rgba(15, 23, 42, 0.92); transform: scale(1.03); }
+  #audioBtn.playing {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #0f172a;
+    border-color: #ffffff;
+  }
+
+  /* البالونات خلف السؤال */
+  #balloons {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .balloon {
+    position: absolute;
+    bottom: -260px;
+    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-weight: 700;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    box-shadow: inset -14px -18px 28px rgba(0,0,0,0.2), inset 10px 12px 24px rgba(255,255,255,0.42);
+    animation: rise linear forwards;
+    opacity: 0.92;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 10px;
+    background: inherit;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(-4deg); opacity: 0; }
+    10%  { opacity: 0.92; }
+    85%  { opacity: 0.88; }
+    100% { transform: translateY(-135vh) rotate(6deg); opacity: 0; }
+  }
+
+  /* المسرح الرئيسي */
+  #stage {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 28px;
+    cursor: pointer;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .slide.active { display: flex; }
+
+  /* ===== الشريحة الأولى: الغلاف ===== */
+  .cover-slide {
+    justify-content: space-evenly;
+    gap: 6px;
+    padding: 6px 0;
+  }
+
+  /* شعار المدارس */
+  .school-logo-box {
+    width: clamp(110px, 16vh, 165px);
+    height: clamp(76px, 11.5vh, 118px);
+    background: #ffffff;
+    border-radius: 18px;
+    border: 3px solid #facc15;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4px 8px;
+    flex-shrink: 0;
+  }
+  .school-logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+  }
+  .school-logo-box.has-photo img { display: block; }
+  .school-logo-box .slot-hint {
+    color: #0e2a66;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+  .school-logo-box.has-photo .slot-hint { display: none; }
+
+  /* ترويسة المدرسة والقسم */
+  .school-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .school-name {
+    color: #ffffff;
+    font-size: clamp(20px, 2.5vw, 36px);
+    font-weight: 900;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    line-height: 1.25;
+  }
+  .school-dept {
+    color: #fde047;
+    font-size: clamp(15px, 1.75vw, 24px);
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+
+  /* عنوان المراجعة */
+  .cover-title-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .cover-title {
+    color: #ffffff;
+    font-size: clamp(24px, 3.6vw, 52px);
+    font-weight: 900;
+    line-height: 1.25;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.38);
+  }
+  .cover-sub {
+    display: inline-block;
+    padding: 5px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #0f172a;
+    font-size: clamp(14px, 1.65vw, 22px);
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+  /* بطاقتا المعلمَين */
+  .teachers-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .prep-label {
+    color: #bfdbfe;
+    font-size: clamp(14px, 1.5vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .teachers-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(28px, 7vw, 110px);
+    flex-wrap: wrap;
+  }
+  .teacher-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .teacher-avatar {
+    width: clamp(92px, 14vh, 142px);
+    height: clamp(92px, 14vh, 142px);
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 0 3px #facc15, 0 12px 28px rgba(0,0,0,0.42);
+    overflow: hidden;
+    background: rgba(255,255,255,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .teacher-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: none;
+  }
+  .teacher-avatar.has-photo img { display: block; }
+  .teacher-avatar .slot-hint {
+    color: #fde047;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: 8px;
+  }
+  .teacher-avatar.has-photo .slot-hint { display: none; }
+
+  .teacher-name {
+    color: #fde047;
+    font-size: clamp(17px, 1.9vw, 25px);
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  }
+  .teacher-role {
+    color: #e2e8f0;
+    font-size: clamp(13px, 1.35vw, 18px);
+    font-weight: 700;
+  }
+
+  /* شارات الصفوف */
+  .cover-grades {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .pill {
+    padding: 7px 22px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: clamp(14px, 1.55vw, 21px);
+    font-weight: 800;
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .pill.p6 { background: linear-gradient(135deg, #0284c7, #f59e0b); }
+  .pill.p7 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+  .pill.p9 { background: linear-gradient(135deg, #0d9488, #f97316); }
+
+  /* الفواصل والختام */
+  .divider {
+    color: #fff;
+    font-size: clamp(50px, 8.5vw, 130px);
+    font-weight: 900;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .end-title {
+    color: #fde047;
+    font-size: clamp(58px, 10vw, 148px);
+    font-weight: 900;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  /* شريحة السؤال */
+  .q-wrap {
+    position: relative;
+    direction: ltr;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 94vw;
+    gap: 26px;
+  }
+  .line {
+    white-space: nowrap;
+    font-family: 'Fredoka', 'Segoe UI', Arial, sans-serif;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    text-shadow: 0 0 18px #fff, 0 0 8px #fff;
+  }
+  .opts { font-weight: 600; color: #1e293b; }
+  .ans  { display: inline-block; padding: 0 8px; transition: color 0.2s ease; }
+  .slide.revealed .ans { color: #dc2626; }
+
+  .circle-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .circle-path {
+    fill: none;
+    stroke: #dc2626;
+    stroke-linecap: round;
+    animation: draw 0.4s ease forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* عبارة التشجيع السفلية */
+  #praise {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.7);
+    z-index: 22;
+    pointer-events: none;
+    opacity: 0;
+    padding: 12px 34px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #facc15, #f97316);
+    border: 3px solid #fff;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+    transition: opacity 0.25s ease, transform 0.3s ease;
+  }
+  #praise.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  #praiseEn { font-family: 'Fredoka', sans-serif; font-size: clamp(26px, 3.4vw, 44px); font-weight: 700; color: #fff; direction: ltr; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  #praiseAr { font-size: clamp(22px, 2.6vw, 34px); font-weight: 900; color: #0f172a; }
+
+  /* عداد بسيط وخفيف جداً في الزاوية */
+  #counter {
+    position: fixed;
+    bottom: 14px;
+    left: 18px;
+    z-index: 30;
+    font-size: 14px;
+    font-weight: 800;
+    color: rgba(100,116,139,0.55);
+    direction: ltr;
+    pointer-events: none;
+  }
+  #counter.light { color: rgba(255,255,255,0.55); }
+
+  /* شاشة سوداء بزر B */
+  #blackout {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    display: none;
+  }
+  #blackout.on { display: block; }
+</style>
+</head>
+<body class="on-audio-slide">
+
+<div id="bg" class="cover"></div>
+<div id="balloons"></div>
+
+<!-- مشغّل النشيد للشريحة الأولى والأخيرة -->
+<audio id="introAudio" preload="auto" loop></audio>
+<input type="file" id="audioInput" accept="audio/*" style="display:none">
+<button id="audioBtn" title="انقر للتشغيل أو الإيقاف — وانقر مرتين لتغيير ملف النشيد">🔊 إضافة النشيد</button>
+
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+
+<main id="stage">
+
+  <!-- 1: الغلاف (الشعار + الترويسة + العنوان + صورتا الأستاذين + الصفوف) -->
+  <section class="slide active cover-slide" data-type="cover" data-bg="cover">
+
+    <div class="school-logo-box" id="logoSlot" title="انقر مرتين لتغيير الشعار">
+      <img id="logoImg" alt="شعار مدارس آفاق الهداية الحديثة">
+      <div class="slot-hint">اضغط هنا<br>لإضافة الشعار</div>
+    </div>
+
+    <div class="school-header">
+      <div class="school-name">مدارس آفاق الهداية الحديثة للبنين</div>
+      <div class="school-dept">قسم اللغة الإنجليزية — المرحلة الابتدائية والمتوسطة</div>
+    </div>
+
+    <div class="cover-title-block">
+      <h1 class="cover-title">المراجعة النهائية لأهم أسئلة القواعد</h1>
+      <div class="cover-sub">استعداداً للاختبارات المركزية النهائية — الفصل الدراسي الأول</div>
+    </div>
+
+    <div class="teachers-section">
+      <div class="prep-label">إعداد</div>
+      <div class="teachers-row">
+
+        <!-- على اليمين: الأستاذ محمد صبحي -->
+        <div class="teacher-card">
+          <div class="teacher-avatar" id="mohamedSlot" title="انقر مرتين لتغيير الصورة">
+            <img id="mohamedImg" alt="الأستاذ محمد صبحي">
+            <div class="slot-hint">اضغط لاختيار<br>صورة أ. محمد</div>
+          </div>
+          <div class="teacher-name">الأستاذ محمد صبحي</div>
+          <div class="teacher-role">مدرس المرحلة الابتدائية</div>
+        </div>
+
+        <!-- على اليسار: الأستاذ حمادة الديب -->
+        <div class="teacher-card">
+          <div class="teacher-avatar" id="hamadaSlot" title="انقر مرتين لتغيير الصورة">
+            <img id="hamadaImg" alt="الأستاذ حمادة الديب">
+            <div class="slot-hint">اضغط لاختيار<br>صورة أ. حمادة</div>
+          </div>
+          <div class="teacher-name">الأستاذ حمادة الديب</div>
+          <div class="teacher-role">مدرس المرحلة المتوسطة</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cover-grades">
+      <span class="pill p6">الصف السادس الابتدائي</span>
+      <span class="pill p7">الصف الأول المتوسط</span>
+      <span class="pill p9">الصف الثالث المتوسط</span>
+    </div>
+
+  </section>
+
+  <!-- 2: الصف السادس الابتدائي -->
+  <section class="slide" data-type="divider" data-bg="g6">
+    <div class="divider">الصف السادس الابتدائي</div>
+  </section>
+
+  <!-- 3: سادس - سؤال 1 (جديد) -->
+  <section class="slide" data-type="q" data-bg="q" data-first="1">
+    <div class="q-wrap">
+      <div class="line">1. We need ________ salt for the soup.</div>
+      <div class="line opts">a. a few&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ans">b. a little</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. many</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 4: سادس - سؤال 2 (جديد) -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">2. How long ________ your brother played the oud?</div>
+      <div class="line opts"><span class="ans">a. has</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. have&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. do</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 5: سادس - سؤال 3 (جديد) -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">3. I have collected stamps ________ May.</div>
+      <div class="line opts">a. for&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. at&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ans">c. since</span></div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 6: سادس - سؤال 4 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">4. The zoo ( <span class="ans">is</span> - are - am ) where we can see wild animals.</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 7: سادس - سؤال 5 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">5. We can use "where" to refer to a ( time - person - <span class="ans">place</span> ).</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 8: الصف الأول المتوسط -->
+  <section class="slide" data-type="divider" data-bg="g7">
+    <div class="divider">الصف الأول المتوسط</div>
+  </section>
+
+  <!-- 9: أول متوسط - سؤال 1 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">1- ( <span class="ans">What</span> - How - Where – why ) is your name?</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 10: أول متوسط - سؤال 2 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">2- She is a new student ( his – us – <span class="ans">her</span> - their ) name is Amal.</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 11: أول متوسط - سؤال 3 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">3- Ali lives ( on – <span class="ans">in</span> – the – an ) Jeddah.</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 12: أول متوسط - سؤال 4 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">4- Khalid ( have – <span class="ans">has</span> – is – do ) two sisters.</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 13: أول متوسط - سؤال 5 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">5- Jack and his friends are ( eats - eat - <span class="ans">eating</span> – ate ) pizza at his house.</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 14: الصف الثالث المتوسط -->
+  <section class="slide" data-type="divider" data-bg="g9">
+    <div class="divider">الصف الثالث المتوسط</div>
+  </section>
+
+  <!-- 15: ثالث متوسط - سؤال 1 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">1. My father was born ________ 1975.</div>
+      <div class="line opts">a- on&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ans">b- in</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c- at&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d- from</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 16: ثالث متوسط - سؤال 2 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">2. Nawal cut ________ while she was peeling potatoes.</div>
+      <div class="line opts"><span class="ans">a- herself</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b- himself&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c- themselves&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d- ourselves</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 17: ثالث متوسط - سؤال 3 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">3. I have lived in this city ________ five years.</div>
+      <div class="line opts">a- from&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b- after&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c- since&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ans">d- for</span></div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 18: ثالث متوسط - سؤال 4 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">4. ________ of the ten eggs were fresh so I didn't buy them.</div>
+      <div class="line opts"><span class="ans">a- None</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b- Much&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c- Both&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d- Neither</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 19: ثالث متوسط - سؤال 5 -->
+  <section class="slide" data-type="q" data-bg="q">
+    <div class="q-wrap">
+      <div class="line">5. Look at the sky! It ________ rain soon.</div>
+      <div class="line opts">a- goes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b- is going&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ans">c- is going to</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d- go</div>
+      <svg class="circle-svg"></svg>
+    </div>
+  </section>
+
+  <!-- 20: الختام (مع الأنشودة) -->
+  <section class="slide" data-type="end" data-bg="end">
+    <div class="end-title">شكراً لكم</div>
+  </section>
+
+</main>
+
+<div id="praise">
+  <span id="praiseEn">EXCELLENT!</span>
+  <span id="praiseAr">ممتاز يا بطل!</span>
+</div>
+<div id="counter" class="light">1 / 20</div>
+<div id="blackout"></div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const bg = document.getElementById('bg');
+  const balloons = document.getElementById('balloons');
+  const praiseBox = document.getElementById('praise');
+  const praiseEn = document.getElementById('praiseEn');
+  const praiseAr = document.getElementById('praiseAr');
+  const counter = document.getElementById('counter');
+  const blackout = document.getElementById('blackout');
+  const photoInput = document.getElementById('photoInput');
+  const introAudio = document.getElementById('introAudio');
+  const audioInput = document.getElementById('audioInput');
+  const audioBtn = document.getElementById('audioBtn');
+
+  let index = 0;
+  function isAudioSlide(i = index) {
+    return i === 0 || i === slides.length - 1;
+  }
+
+  /* ===== إدارة النشيد للشريحة الأولى والأخيرة ===== */
+  const AUDIO_FILES = [
+    'ssstik.io_1797962450556.mp3',
+    'intro.mp3', 'nasheed.mp3', 'audio.mp3', 'sound.mp3',
+    'intro.m4a', 'intro.wav', 'intro.ogg'
+  ];
+  let audioReady = false;
+  let audioObjectUrl = null;
+  let fadeTimer = null;
+
+  function openAudioDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(); return; }
+      const req = indexedDB.open('AfaqIntroAudioDB', 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('media')) {
+          req.result.createObjectStore('media');
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject();
+    });
+  }
+
+  async function saveAudioBlob(blob) {
+    try {
+      const db = await openAudioDB();
+      const tx = db.transaction('media', 'readwrite');
+      tx.objectStore('media').put(blob, 'intro_nasheed');
+    } catch (_) {}
+  }
+
+  async function loadSavedAudioBlob() {
+    try {
+      const db = await openAudioDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction('media', 'readonly');
+        const req = tx.objectStore('media').get('intro_nasheed');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function updateAudioBtn() {
+    if (!audioReady) {
+      audioBtn.textContent = '🔊 إضافة النشيد';
+      audioBtn.classList.remove('playing');
+      return;
+    }
+    if (!introAudio.paused) {
+      audioBtn.textContent = '⏸ إيقاف النشيد';
+      audioBtn.classList.add('playing');
+    } else {
+      audioBtn.textContent = '🔊 تشغيل النشيد';
+      audioBtn.classList.remove('playing');
+    }
+  }
+
+  function cancelFade() {
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+    introAudio.volume = 1;
+  }
+
+  function playIntro() {
+    if (!audioReady) return;
+    cancelFade();
+    introAudio.volume = 1;
+    introAudio.play().then(updateAudioBtn).catch(updateAudioBtn);
+  }
+
+  function fadeOutIntro() {
+    if (introAudio.paused) {
+      introAudio.currentTime = 0;
+      updateAudioBtn();
+      return;
+    }
+    cancelFade();
+    fadeTimer = setInterval(() => {
+      if (introAudio.volume > 0.1) {
+        introAudio.volume = Math.max(0, introAudio.volume - 0.12);
+      } else {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        introAudio.pause();
+        introAudio.currentTime = 0;
+        introAudio.volume = 1;
+        updateAudioBtn();
+      }
+    }, 55);
+  }
+
+  function toggleIntro() {
+    if (!audioReady) {
+      audioInput.value = '';
+      audioInput.click();
+      return;
+    }
+    if (introAudio.paused) playIntro();
+    else {
+      cancelFade();
+      introAudio.pause();
+      updateAudioBtn();
+    }
+  }
+
+  function setAudioSource(src, autoTry = true) {
+    introAudio.oncanplay = () => {
+      audioReady = true;
+      updateAudioBtn();
+      if (autoTry && isAudioSlide()) playIntro();
+    };
+    introAudio.onerror = null;
+    introAudio.src = src;
+    introAudio.load();
+  }
+
+  function tryLocalAudio(i = 0) {
+    if (i >= AUDIO_FILES.length) {
+      audioReady = false;
+      updateAudioBtn();
+      return;
+    }
+    introAudio.oncanplay = () => {
+      audioReady = true;
+      updateAudioBtn();
+      if (isAudioSlide()) playIntro();
+    };
+    introAudio.onerror = () => tryLocalAudio(i + 1);
+    introAudio.src = AUDIO_FILES[i];
+    introAudio.load();
+  }
+
+  loadSavedAudioBlob().then((blob) => {
+    if (blob) {
+      audioObjectUrl = URL.createObjectURL(blob);
+      setAudioSource(audioObjectUrl, true);
+    } else {
+      tryLocalAudio(0);
+    }
+  });
+
+  introAudio.addEventListener('play', updateAudioBtn);
+  introAudio.addEventListener('pause', updateAudioBtn);
+
+  audioBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleIntro();
+  });
+  audioBtn.addEventListener('dblclick', (e) => {
+    e.stopPropagation();
+    audioInput.value = '';
+    audioInput.click();
+  });
+
+  audioInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+    audioObjectUrl = URL.createObjectURL(file);
+    saveAudioBlob(file);
+    setAudioSource(audioObjectUrl, true);
+  });
+
+  /* ===== إدارة الشعار وصورتي المعلمَين ===== */
+  const SLOTS = {
+    logo: {
+      box: document.getElementById('logoSlot'),
+      img: document.getElementById('logoImg'),
+      key: 'afaq_school_logo_v1',
+      files: ['1000304816.jpg', '1000304816.png', 'logo.jpg', 'logo.png'],
+      asPng: true
+    },
+    hamada: {
+      box: document.getElementById('hamadaSlot'),
+      img: document.getElementById('hamadaImg'),
+      key: 'hamada_teacher_photo_v1',
+      files: ['1000304813.png', '1000304813.jpg', 'hamada.png', 'hamada.jpg'],
+      asPng: false
+    },
+    mohamed: {
+      box: document.getElementById('mohamedSlot'),
+      img: document.getElementById('mohamedImg'),
+      key: 'mohamed_sobhy_photo_v1',
+      files: ['mohamed.png', 'mohamed.jpg', 'sobhy.png', 'sobhy.jpg'],
+      asPng: false
+    }
+  };
+
+  let activeSlotKey = null;
+
+  function loadSlot(slot) {
+    const apply = (src) => {
+      slot.img.onload = () => slot.box.classList.add('has-photo');
+      slot.img.onerror = null;
+      slot.img.src = src;
+    };
+    const tryLocal = (i = 0) => {
+      if (i >= slot.files.length) return;
+      slot.img.onload = () => slot.box.classList.add('has-photo');
+      slot.img.onerror = () => tryLocal(i + 1);
+      slot.img.src = slot.files[i];
+    };
+    try {
+      const saved = localStorage.getItem(slot.key);
+      if (saved) apply(saved);
+      else tryLocal(0);
+    } catch (_) {
+      tryLocal(0);
+    }
+  }
+
+  Object.entries(SLOTS).forEach(([slotId, slot]) => {
+    loadSlot(slot);
+    slot.box.addEventListener('click', (e) => {
+      if (!slot.box.classList.contains('has-photo')) {
+        e.stopPropagation();
+        activeSlotKey = slotId;
+        photoInput.value = '';
+        photoInput.click();
+      }
+    });
+    slot.box.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      activeSlotKey = slotId;
+      photoInput.value = '';
+      photoInput.click();
+    });
+  });
+
+  photoInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    const slot = activeSlotKey ? SLOTS[activeSlotKey] : null;
+    if (!file || !slot) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 520;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const dataUrl = slot.asPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.88);
+        slot.img.onload = () => slot.box.classList.add('has-photo');
+        slot.img.src = dataUrl;
+        try { localStorage.setItem(slot.key, dataUrl); } catch (_) {}
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  let lastPraise = -1;
+  let timers = [];
+  let activeUtt = null;
+  let unlocked = false;
+
+  const PRAISES = [
+    { en: 'Excellent!',  ar: 'ممتاز يا بطل!' },
+    { en: 'Awesome!',    ar: 'رائع جداً!' },
+    { en: 'Fantastic!',  ar: 'فنان ومبدع!' },
+    { en: 'Well done!',  ar: 'أحسنت يا بطل!' },
+    { en: 'Great job!',  ar: 'عمل رائع!' },
+    { en: 'Brilliant!',  ar: 'ذكي وممتاز!' },
+    { en: 'Champion!',   ar: 'كفو يا بطل!' },
+    { en: 'Bravo!',      ar: 'برافو عليك!' },
+    { en: 'Perfect!',    ar: 'إجابة مثالية!' },
+    { en: 'Amazing!',    ar: 'مدهش يا بطل!' }
+  ];
+
+  const COLORS = [
+    'radial-gradient(circle at 30% 28%, #60a5fa, #2563eb)',
+    'radial-gradient(circle at 30% 28%, #f87171, #dc2626)',
+    'radial-gradient(circle at 30% 28%, #fde047, #f59e0b)',
+    'radial-gradient(circle at 30% 28%, #34d399, #059669)',
+    'radial-gradient(circle at 30% 28%, #c084fc, #7c3aed)',
+    'radial-gradient(circle at 30% 28%, #fb923c, #ea580c)'
+  ];
+
+  /* ===== صوت رجل أمريكي مؤكد فقط (إن لم يوجد يظل صامتاً تماماً بدون أي صوت أنثوي) ===== */
+  const US_FEMALE_RE = /\b(female|woman|girl|zira|aria|jenny|sara|sarah|michelle|emma|ava|olivia|clara|joanna|ivy|kendra|kimberly|salli|samantha|victoria|allison|nicky|kathy|vicki|princess|grandma|shelley|sandy|flo|ana|amber|ashley|cora|elizabeth|monica|nancy|jane|kate|serena|lauren|megan|chloe|nina|zoe|melanie|heather|emily|catherine|eva|molly|rose)\b|google\s+us\s+english(?!.*male)|en-us-x-(sfg|tpc|tpf|iob|iog)/i;
+
+  const US_CONFIRMED_MALE_RE = /\b(male|man|boy|david|mark|guy|christopher|andrew|brian|eric|steffan|roger|davis|tony|jason|brandon|jacob|alex|fred|aaron|reed|ralph|albert|bruce|eddy|evan|nathan|tom)\b|en-us-x-(tpd|iom|iol)/i;
+
+  function getAmericanMaleVoice(localOnly = false) {
+    if (!('speechSynthesis' in window)) return null;
+    const all = window.speechSynthesis.getVoices() || [];
+    const online = navigator.onLine !== false;
+
+    const candidates = all.filter(v => {
+      if (!/^en[-_]us\b/i.test(v.lang || '')) return false;
+      const id = `${v.name || ''} ${v.voiceURI || ''}`;
+      if (US_FEMALE_RE.test(id)) return false;
+      if (!US_CONFIRMED_MALE_RE.test(id)) return false;
+      if (localOnly && !v.localService) return false;
+      if (!online && !v.localService) return false;
+      return true;
+    });
+
+    if (!candidates.length) return null;
+
+    const score = (v) => {
+      const id = `${v.name || ''} ${v.voiceURI || ''}`.toLowerCase();
+      let s = 50;
+      if (/microsoft\s+(guy|christopher|andrew|brian|eric|steffan|roger|davis|tony|jason|brandon).*natural/i.test(id)) s += 160;
+      if (/en-us-x-(tpd|iom|iol)/i.test(id)) s += 130;
+      if (/\b(david|mark|alex|aaron|nathan|tom|evan)\b/i.test(id)) s += 110;
+      if (v.localService) s += 15;
+      return s;
+    };
+
+    candidates.sort((a, b) => score(b) - score(a));
+    return candidates[0];
+  }
+
+  function primeSpeech() {
+    if (unlocked || !('speechSynthesis' in window)) return;
+    const v = getAmericanMaleVoice(false);
+    if (!v) return;
+    try {
+      const p = new SpeechSynthesisUtterance(' ');
+      p.voice = v;
+      p.lang = v.lang;
+      p.volume = 0;
+      p.rate = 10;
+      window.speechSynthesis.speak(p);
+      unlocked = true;
+    } catch (_) {}
+  }
+
+  function speakAmericanMale(text, retried = false) {
+    if (!('speechSynthesis' in window)) return;
+
+    const all = window.speechSynthesis.getVoices() || [];
+    if (!all.length && !retried) {
+      timers.push(setTimeout(() => speakAmericanMale(text, true), 250));
+      return;
+    }
+
+    const primary = getAmericanMaleVoice(false);
+    if (!primary) return;
+
+    const speakWith = (voiceObj, allowLocalFallback) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voiceObj;
+      u.lang = voiceObj.lang;
+      u.volume = 1.0;
+      u.rate = 0.96;
+      u.pitch = 1.0;
+      activeUtt = u;
+
+      let started = false;
+      let watchdog = null;
+
+      const fallbackToLocal = () => {
+        if (!allowLocalFallback) return;
+        const localMale = getAmericanMaleVoice(true);
+        if (localMale && localMale.name !== voiceObj.name) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+          timers.push(setTimeout(() => speakWith(localMale, false), 70));
+        }
+      };
+
+      u.onstart = () => {
+        started = true;
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+      };
+      u.onend = () => {
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+      };
+      u.onerror = (ev) => {
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        if (ev && ev.error !== 'canceled' && ev.error !== 'interrupted') {
+          fallbackToLocal();
+        }
+      };
+
+      if (!voiceObj.localService && allowLocalFallback) {
+        watchdog = setTimeout(() => {
+          if (!started) fallbackToLocal();
+        }, 700);
+        timers.push(watchdog);
+      }
+
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
+    };
+
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+      timers.push(setTimeout(() => speakWith(primary, true), 80));
+    } else {
+      speakWith(primary, true);
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  /* ===== الاحتفال: بالونات + عبارة تشجيع + صوت رجل أمريكي (إن توفر) ===== */
+  function clearFX(stopSpeech = false) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    balloons.innerHTML = '';
+    praiseBox.classList.remove('show');
+    if (stopSpeech && 'speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  function celebrate(forceExcellent = false, skipSpeech = false) {
+    clearFX(false);
+
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const w = 110 + Math.random() * 85;
+      b.style.width = `${w}px`;
+      b.style.height = `${w * 1.22}px`;
+      b.style.left = `${(i / 16) * 94 + Math.random() * 4}vw`;
+      b.style.background = COLORS[i % COLORS.length];
+      b.style.animationDuration = `${4 + Math.random() * 2.5}s`;
+      b.style.animationDelay = `${Math.random() * 0.7}s`;
+      if (w > 140) { b.style.fontSize = '24px'; b.textContent = i % 2 ? 'Excellent!' : 'ممتاز!'; }
+      balloons.appendChild(b);
+    }
+
+    if (!skipSpeech) {
+      let idx = forceExcellent ? 0 : Math.floor(Math.random() * PRAISES.length);
+      if (!forceExcellent && idx === lastPraise) idx = (idx + 1) % PRAISES.length;
+      lastPraise = idx;
+      const item = PRAISES[idx];
+      praiseEn.textContent = item.en.toUpperCase();
+      praiseAr.textContent = item.ar;
+      praiseBox.classList.add('show');
+      timers.push(setTimeout(() => praiseBox.classList.remove('show'), 3200));
+
+      speakAmericanMale(item.en);
+    }
+  }
+
+  /* ===== تكبير الخط لسطر واحد + الدائرة الحمراء ===== */
+  function fitText(slide) {
+    if (!slide || slide.dataset.type !== 'q') return;
+    const lines = slide.querySelectorAll('.line');
+    const maxW = window.innerWidth * 0.90;
+    const maxFont = lines.length > 1 ? 88 : 112;
+    lines.forEach(line => {
+      let lo = 18, hi = maxFont, best = lo;
+      while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        line.style.fontSize = mid + 'px';
+        if (line.scrollWidth <= maxW) { best = mid; lo = mid + 1; }
+        else hi = mid - 1;
+      }
+      line.style.fontSize = best + 'px';
+    });
+  }
+
+  function drawCircle(slide) {
+    const wrap = slide.querySelector('.q-wrap');
+    const ans = slide.querySelector('.ans');
+    const svg = slide.querySelector('.circle-svg');
+    if (!wrap || !ans || !svg) return;
+    svg.innerHTML = '';
+    const wR = wrap.getBoundingClientRect();
+    const aR = ans.getBoundingClientRect();
+    if (!aR.width) return;
+
+    const cx = aR.left - wR.left + aR.width / 2;
+    const cy = aR.top - wR.top + aR.height / 2;
+    const rx = aR.width / 2 + Math.max(18, aR.width * 0.22);
+    const ry = aR.height / 2 + Math.max(10, aR.height * 0.20);
+
+    const pts = [];
+    for (let i = 0; i <= 32; i++) {
+      const a = (i / 32) * Math.PI * 2.08 - 2.4;
+      const x = cx + Math.cos(a) * rx;
+      const y = cy + Math.sin(a) * ry;
+      pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', pts.join(' '));
+    p.setAttribute('class', 'circle-path');
+    p.setAttribute('stroke-width', Math.max(5.5, Math.min(9, aR.height * 0.11)));
+    svg.appendChild(p);
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = len;
+  }
+
+  /* ===== التنقل بين الشرائح ===== */
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    const cur = slides[index];
+    bg.className = cur.dataset.bg;
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    counter.className = cur.dataset.bg === 'q' ? '' : 'light';
+    document.body.classList.toggle('on-audio-slide', isAudioSlide());
+
+    if (isAudioSlide()) {
+      if (index === slides.length - 1) playIntro();
+    } else {
+      fadeOutIntro();
+    }
+
+    if (cur.dataset.type === 'q') {
+      requestAnimationFrame(() => {
+        fitText(cur);
+        if (cur.classList.contains('revealed')) drawCircle(cur);
+      });
+    }
+  }
+
+  function next() {
+    const cur = slides[index];
+    if (cur.dataset.type === 'q' && !cur.classList.contains('revealed')) {
+      cur.classList.add('revealed');
+      fitText(cur);
+      drawCircle(cur);
+      celebrate(cur.dataset.first === '1', false);
+      return;
+    }
+    primeSpeech();
+    if (index < slides.length - 1) {
+      const nxt = slides[index + 1];
+      clearFX(true);
+      index++;
+      nxt.classList.remove('revealed');
+      const svg = nxt.querySelector('.circle-svg');
+      if (svg) svg.innerHTML = '';
+      render();
+      if (nxt.dataset.type === 'end') celebrate(true, true);
+    }
+  }
+
+  function prev() {
+    const cur = slides[index];
+    if (cur.dataset.type === 'q' && cur.classList.contains('revealed')) {
+      cur.classList.remove('revealed');
+      const svg = cur.querySelector('.circle-svg');
+      if (svg) svg.innerHTML = '';
+      clearFX(true);
+      return;
+    }
+    if (index > 0) {
+      clearFX(true);
+      index--;
+      render();
+    }
+  }
+
+  document.getElementById('stage').addEventListener('click', next);
+  blackout.addEventListener('click', () => blackout.classList.remove('on'));
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (k === 'PageDown' || k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'Enter') {
+      e.preventDefault();
+      if (blackout.classList.contains('on')) blackout.classList.remove('on');
+      else next();
+    } else if (k === 'PageUp' || k === 'ArrowLeft' || k === 'ArrowUp' || k === 'Backspace') {
+      e.preventDefault();
+      prev();
+    } else if ((k === 'm' || k === 'M' || k === 'p' || k === 'P') && isAudioSlide()) {
+      e.preventDefault();
+      toggleIntro();
+    } else if (k === 'f' || k === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    } else if (k === 'b' || k === 'B' || k === '.') {
+      blackout.classList.toggle('on');
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    const cur = slides[index];
+    if (cur.dataset.type === 'q') {
+      fitText(cur);
+      if (cur.classList.contains('revealed')) drawCircle(cur);
+    }
+  });
+
+  render();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => fitText(slides[index]));
+  }
+})();
+</script>
+</body>
+</html>
