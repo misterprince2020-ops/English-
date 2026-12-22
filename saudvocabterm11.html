@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قاموس المفردات التفاعلي (20 جزءاً) - إعداد الأستاذ حمادة الديب</title>
+<style>
+:root{
+  --primary:#6366F1;--secondary:#10B981;--danger:#EF4444;
+  --highlight:#FEF08A;--card:#FFFFFF;--text:#1E293B;
+}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#a1c4fd 0%,#c2e9fb 45%,#fbc2eb 100%);
+  color:var(--text);margin:0;padding:10px;
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;
+}
+.app-container{
+  width:100%;max-width:620px;background:var(--card);border-radius:24px;
+  box-shadow:0 15px 35px rgba(99,102,241,0.22);overflow:hidden;
+  border:5px solid #FFFFFF;position:relative;
+}
+.header{
+  background:linear-gradient(135deg,#FF6B6B 0%,#FF8E53 50%,#FFBE0B 100%);
+  color:#fff;padding:14px 15px;text-align:center;position:relative;
+  text-shadow:0 1px 3px rgba(0,0,0,0.18);
+}
+.header h1{margin:0 0 4px;font-size:19px;font-weight:900;}
+.credits{font-size:12.5px;color:#FFFBEB;font-weight:bold;}
+.btn-report{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.28);
+  border:2px solid rgba(255,255,255,0.75);color:#fff;padding:5px 11px;
+  border-radius:12px;font-weight:900;cursor:pointer;font-size:13px;
+  transition:.2s;font-family:inherit;
+}
+.btn-report:hover{background:rgba(255,255,255,0.45);transform:scale(1.05);}
+
+/* قائمة منسدلة مدمجة وصغيرة للأجزاء */
+.parts-bar{
+  background:linear-gradient(180deg,#FFFBEB 0%,#F0F9FF 100%);
+  padding:8px 14px;border-bottom:2px dashed #FDE68A;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.parts-bar label{
+  font-weight:900;color:#4F46E5;font-size:14px;white-space:nowrap;
+}
+.parts-bar select{
+  flex:1;padding:8px 12px;border-radius:12px;
+  border:2px solid #A5B4FC;background:#FFFFFF;color:#1E293B;
+  font-weight:900;font-size:14px;font-family:inherit;cursor:pointer;
+  outline:none;box-shadow:0 2px 6px rgba(99,102,241,0.1);
+}
+.parts-bar select:focus{border-color:#6366F1;}
+
+.mode-banner{
+  text-align:center;padding:7px 14px;font-size:13px;font-weight:900;
+  border-bottom:2px solid #E0E7FF;
+  display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+  transition:.25s;
+}
+.mode-banner.mode-manual{background:#FFF1F2;color:#BE123C;border-color:#FECDD3;}
+.mode-banner.mode-autonext{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE;}
+.mode-banner.mode-fullauto{background:#ECFDF5;color:#065F46;border-color:#A7F3D0;}
+
+.btn-pause{
+  background:#059669;color:#fff;border:none;padding:4px 11px;border-radius:10px;
+  font-size:12.5px;font-weight:900;cursor:pointer;font-family:inherit;display:none;
+}
+.btn-pause.paused{background:#F59E0B;}
+
+.stats-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#F0F9FF;padding:8px 16px;border-bottom:2px solid #E0F2FE;
+  font-size:15px;font-weight:bold;
+}
+.progress-text{
+  color:#7C3AED;background:#EDE9FE;padding:4px 13px;
+  border-radius:14px;direction:ltr;border:2px solid #DDD6FE;font-size:14px;
+}
+.score-board{
+  display:flex;align-items:center;gap:10px;background:#FFFFFF;
+  padding:4px 11px;border-radius:14px;border:2px solid #BAE6FD;
+}
+.score-correct{color:#059669;font-size:14px;font-weight:900;}
+.score-wrong{color:#DC2626;font-size:14px;font-weight:900;}
+.btn-reset{
+  background:#FFE4E6;color:#E11D48;border:1px solid #FDA4AF;
+  padding:3px 8px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;
+}
+.btn-reset:hover{background:#E11D48;color:#fff;}
+
+.game-area{
+  padding:18px 18px 20px;display:flex;flex-direction:column;align-items:center;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDF4FF 100%);
+}
+.cat-badge{
+  background:#FEF3C7;color:#92400E;border:2px solid #FDE68A;
+  padding:4px 14px;border-radius:20px;font-size:13.5px;font-weight:900;
+  margin-bottom:10px;text-align:center;
+}
+.english-word{
+  font-size:33px;font-weight:900;color:#4F46E5;margin-bottom:12px;direction:ltr;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(135deg,#EFF6FF 0%,#F5F3FF 100%);
+  padding:13px 22px;border-radius:18px;border:3px dashed #A5B4FC;
+  cursor:pointer;transition:.25s;width:94%;box-sizing:border-box;text-align:center;
+  box-shadow:0 6px 14px rgba(99,102,241,0.12);
+}
+.english-word:hover{border-color:#6366F1;transform:scale(1.01);}
+.english-word.speaking{
+  background:var(--highlight)!important;border-color:#FACC15!important;transform:scale(1.02);
+}
+.repeat-icon{
+  font-size:22px;background:#E0E7FF;border-radius:50%;
+  width:42px;height:42px;flex-shrink:0;display:flex;
+  justify-content:center;align-items:center;color:#4F46E5;
+}
+
+.example-sentence{
+  font-size:19px;color:#1E293B;margin-bottom:16px;text-align:left;direction:ltr;
+  background:#F0FDF4;padding:13px 16px;border-radius:14px;width:94%;
+  box-sizing:border-box;border:2px solid #BBF7D0;
+  border-left:6px solid #10B981;cursor:pointer;
+  transition:background-color .3s,transform .2s;line-height:1.55;
+}
+.example-sentence:hover{transform:scale(1.01);}
+.highlight-yellow{
+  background-color:var(--highlight)!important;border-color:#FACC15!important;
+  color:#000000!important;box-shadow:0 4px 12px rgba(250,204,21,0.35);
+}
+.highlight-word{color:#DC2626;font-weight:900;text-decoration:underline;}
+.word-token{
+  display:inline-block;padding:2px 4px;margin:1px 1px;border-radius:6px;
+  transition:background-color .15s,transform .15s;
+}
+.word-token.word-active{
+  background-color:#FEF08A!important;color:#000000!important;
+  box-shadow:0 2px 6px rgba(250,204,21,0.55);transform:scale(1.1);
+}
+.word-token.highlight-word.word-active{color:#B91C1C!important;}
+
+.options-container{width:100%;display:flex;flex-direction:column;gap:10px;}
+.option-btn{
+  background:#FFFFFF;border:2px solid #CBD5E1;padding:14px 16px;
+  border-radius:14px;font-size:20px;font-weight:900;color:var(--text);
+  cursor:pointer;font-family:inherit;transition:.2s;
+  box-shadow:0 3px 8px rgba(0,0,0,0.05);
+}
+.option-btn:hover{background:#EFF6FF;border-color:#6366F1;transform:translateY(-2px);}
+.option-correct{
+  background:#D1FAE5!important;border-color:#10B981!important;color:#065F46!important;
+  transform:scale(1.02);box-shadow:0 4px 12px rgba(16,185,129,0.28)!important;
+}
+.option-wrong{background:#FEE2E2!important;border-color:#EF4444!important;color:#991B1B!important;}
+
+/* التالي جهة اليمين — زر الأوضاع الثلاثة وسط — السابق على الشمال */
+.controls{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;background:#F0F9FF;border-top:2px solid #BAE6FD;direction:rtl;gap:8px;
+}
+.btn-nav,.btn-toggle{
+  border:none;padding:11px 15px;border-radius:12px;font-size:14.5px;
+  font-weight:900;cursor:pointer;color:#fff;transition:.2s;font-family:inherit;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+}
+.btn-next{background:linear-gradient(135deg,#10B981,#059669);min-width:95px;}
+.btn-prev{background:linear-gradient(135deg,#38BDF8,#0284C7);min-width:95px;}
+.btn-next:hover,.btn-prev:hover{opacity:.95;transform:translateY(-2px);}
+
+.btn-toggle{flex:1;max-width:240px;}
+.btn-toggle.mode-manual{background:linear-gradient(135deg,#F43F5E,#E11D48);}
+.btn-toggle.mode-autonext{background:linear-gradient(135deg,#8B5CF6,#6366F1);}
+.btn-toggle.mode-fullauto{background:linear-gradient(135deg,#059669,#0D9488);}
+
+.modal-overlay{
+  display:none;position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(30,41,59,0.78);z-index:1000;justify-content:center;
+  align-items:center;backdrop-filter:blur(4px);border-radius:20px;
+}
+.modal-content{
+  background:#FFFFFF;color:var(--text);width:90%;max-height:90%;
+  overflow-y:auto;border-radius:20px;padding:24px;text-align:center;
+  box-sizing:border-box;border:4px solid #A5B4FC;
+}
+.modal-content h2{margin-top:0;color:#4F46E5;font-size:20px;}
+.modal-buttons-group{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.btn-continue{
+  background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;border:none;padding:12px;
+  border-radius:12px;font-size:15.5px;font-weight:bold;cursor:pointer;font-family:inherit;
+}
+.btn-retry-part{
+  background:#FFF1F2;color:#E11D48;border:2px solid #FDA4AF;
+  padding:12px;border-radius:12px;font-size:15.5px;font-weight:bold;cursor:pointer;font-family:inherit;
+}
+.report-summary{
+  background:#F0F9FF;padding:15px;border-radius:14px;
+  border:2px solid #7DD3FC;margin-bottom:15px;
+}
+.report-summary h3{margin:0 0 10px;color:#0284C7;}
+.report-list{display:flex;flex-direction:column;gap:7px;text-align:right;margin-bottom:20px;}
+.report-item{
+  background:#F8FAFC;padding:9px 12px;border-radius:10px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-right:5px solid #10B981;font-size:13.5px;border:1px solid #E2E8F0;
+}
+.close-modal{
+  background:linear-gradient(135deg,#F43F5E,#E11D48);color:#fff;border:none;
+  padding:10px 22px;border-radius:10px;font-weight:bold;cursor:pointer;font-family:inherit;
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div id="partResultModal" class="modal-overlay">
+    <div class="modal-content">
+      <h2 id="partResultTitle">نهاية الجزء</h2>
+      <div style="font-size:38px;font-weight:900;color:var(--secondary);margin:10px 0;direction:ltr;" id="partResultScore">12 / 12</div>
+      <div class="modal-buttons-group">
+        <button class="btn-continue" id="btnNextPart" onclick="startNextPart()">الانتقال إلى الجزء التالي 🚀</button>
+        <button class="btn-retry-part" onclick="retryCurrentPart()">🔄 إعادة الجزء الحالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="finalReportModal" class="modal-overlay">
+    <div class="modal-content">
+      <h2>تقرير النتيجة الشامل 📊</h2>
+      <div class="report-summary">
+        <h3 id="reportTotalHeader">الإجمالي من 230</h3>
+        <div style="font-size:19px;font-weight:bold;">
+          <span style="color:var(--secondary)">✔ إجابات صحيحة: <span id="reportTotalCorrect">0</span></span><br>
+          <span style="color:var(--danger)">✖ إجابات خاطئة: <span id="reportTotalWrong">0</span></span>
+        </div>
+      </div>
+      <div class="report-list" id="reportPartsList"></div>
+      <button class="close-modal" onclick="closeReport()">إغلاق التقرير ✖</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <button class="btn-report" onclick="showFinalReport()">📊 التقرير</button>
+    <h1>قاموس المفردات التفاعلي (20 جزءاً)</h1>
+    <div class="credits">إعداد الأستاذ حمادة الديب | مدارس آفاق الهداية الحديثة للبنين</div>
+  </div>
+
+  <!-- قائمة منسدلة مدمجة للأجزاء -->
+  <div class="parts-bar">
+    <label for="partSelect">📚 اختر الجزء:</label>
+    <select id="partSelect" onchange="selectPart(parseInt(this.value))"></select>
+  </div>
+
+  <div id="modeBanner" class="mode-banner mode-autonext">
+    <span id="modeBannerText">⚡ تلقائي عند الإجابة: الطالب يضغط الإجابة ويروح أوتوماتيك للي بعدها</span>
+    <button id="btnPause" class="btn-pause" onclick="togglePause()">⏸ إيقاف مؤقت</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="score-board">
+      <span class="score-correct" id="correctScore">✔ 0</span>
+      <span style="color:#CBD5E1;">|</span>
+      <span class="score-wrong" id="wrongScore">✖ 0</span>
+      <button class="btn-reset" onclick="resetAllScores()" title="تصفير كل النتائج">🔄 تصفير</button>
+    </div>
+    <span class="progress-text" id="wordCounter">1 / 4</span>
+  </div>
+
+  <div class="game-area">
+    <div class="cat-badge" id="catBadge">الجزء الأول: المظهر الخارجي</div>
+    <div id="wordBox" class="english-word" onclick="speakSequence()" title="اضغط لسماع الكلمة والجملة">
+      <span id="theWordText">handsome</span>
+      <div class="repeat-icon">🔊</div>
+    </div>
+    <div id="exampleSentence" class="example-sentence" onclick="speakSequence()" title="اضغط لسماع الكلمة والجملة">
+      <span id="theSentenceText">Sentence</span>
+    </div>
+    <div id="optionsContainer" class="options-container"></div>
+  </div>
+
+  <!-- التالي جهة اليمين — تبديل الأوضاع الثلاثة في الوسط — السابق على الشمال -->
+  <div class="controls">
+    <button id="btnNext" class="btn-nav btn-next" onclick="nextWord()">التالي &raquo;</button>
+    <button id="btnModeToggle" class="btn-toggle mode-autonext" onclick="cycleMode()">تلقائي عند الإجابة ⚡</button>
+    <button class="btn-nav btn-prev" onclick="prevWord()">&laquo; السابق</button>
+  </div>
+</div>
+
+<script>
+const categories = [{"name": "Physical appearance", "words": [["handsome", "وسيم", "The prince in the movie is very *handsome* and good-looking."], ["medium-height", "متوسط الطول", "Ali is not tall and not short; he is *medium-height*."], ["short", "قصير", "The little boy is too *short* to reach the top shelf."], ["tall", "طويل", "Basketball players are usually very *tall*."]], "partTitle": "الجزء الأول: المظهر الخارجي", "arName": "المظهر الخارجي"}, {"name": "Personality adjectives", "words": [["bossy", "متسلط", "He is very *bossy* and always tells everyone what to do."], ["brave", "شجاع", "The *brave* firefighter saved the child from the fire."], ["chatty", "ثرثار / كثير الكلام", "My friend is very *chatty* and talks non-stop all day."], ["clever", "ذكي", "She is a *clever* student who solves hard math problems easily."], ["creative", "مبدع", "The *creative* artist invents amazing new paintings and ideas."], ["energetic", "نشيط", "The *energetic* boy runs and plays for hours without getting tired."], ["friendly", "ودود", "Our new neighbour is very *friendly* and smiles at everyone."], ["fun", "مرح / ممتع", "Playing games with my cousins is always great *fun*."], ["kind", "لطيف / عطوف", "The *kind* girl helped the old man carry his heavy bags."], ["noisy", "صاخب / مزعج", "The street is too *noisy* because of the loud cars."]], "partTitle": "الجزء الثاني: صفات الشخصية", "arName": "صفات الشخصية"}, {"name": "Sports", "words": [["do athletics", "يمارس ألعاب القوى", "We *do athletics* like running and jumping on the stadium track."], ["do gymnastics", "يمارس الجمباز", "She can *do gymnastics*, flipping and jumping on the mat."], ["go cycling", "يركب الدراجة", "Every Friday, I ride my bike and *go cycling* in the park."], ["go ice skating", "يتزلج على الجليد", "We wear special boots with blades to *go ice skating* on frozen ice."], ["go scooting", "يركب السكوتر", "Kids push with one foot on their scooters to *go scooting*."], ["go skiing", "يتزلج على الثلج", "In winter, people slide down snowy mountains to *go skiing*."], ["go snowboarding", "يتزلج بلوح الثلج", "He stands on one wide board on the snow to *go snowboarding*."], ["play badminton", "يلعب كرة الريشة", "We hit the light shuttlecock over the net to *play badminton*."], ["play hockey", "يلعب الهوكي", "Players use curved sticks to hit the ball and *play hockey*."], ["play table tennis", "يلعب تنس الطاولة", "We use small bats and a tiny ball on a table to *play table tennis*."], ["play volleyball", "يلعب كرة الطائرة", "Two teams hit the ball over a high net with their hands to *play volleyball*."], ["practise archery", "يتدرب على الرماية بالقوس", "He uses a bow and arrow to hit the target and *practise archery*."]], "partTitle": "الجزء الثالث: الرياضات", "arName": "الرياضات"}, {"name": "Hobbies", "words": [["collect cards", "يجمع البطاقات", "I like to *collect cards* of famous football players in an album."], ["do photography", "يمارس التصوير الفوتوغرافي", "She uses her camera to take nature pictures and *do photography*."], ["do puzzles", "يحل الألغاز", "We fit hundreds of small pieces together to *do puzzles*."], ["do the gardening", "يعتني بالحديقة", "My dad plants flowers and waters the trees to *do the gardening*."], ["go to poetry readings", "يذهب لأمسيات الشعر", "People listen to poets reading poems when they *go to poetry readings*."], ["join a club", "ينضم إلى نادٍ", "You can *join a club* at school to meet students with the same hobby."], ["make models", "يصنع مجسمات", "He glues small plastic parts together to *make models* of planes."], ["make videos", "يصنع مقاطع فيديو", "They film short clips with their phone to *make videos* for YouTube."], ["put on shows", "يقدم عروضاً", "The students act on stage in front of parents to *put on shows*."], ["start a blog", "ينشئ مدونة", "She wants to *start a blog* to write weekly posts on the internet."], ["watch cartoons", "يشاهد أفلام الكرتون", "Children love to *watch cartoons* like Tom and Jerry on TV."], ["write a diary", "يكتب يومياته", "Every night before bed, I *write a diary* about what happened today."]], "partTitle": "الجزء الرابع: الهوايات", "arName": "الهوايات"}, {"name": "Devices", "words": [["app", "تطبيق", "I downloaded a useful English learning *app* on my phone."], ["devices", "أجهزة", "Phones, tablets, and laptops are electronic *devices*."], ["digital camera", "كاميرا رقمية", "He took clear holiday photos with his *digital camera*."], ["earphones", "سماعات أذن", "Put the *earphones* in your ears so only you hear the sound."], ["e-reader", "قارئ إلكتروني", "I read hundreds of digital books on my light *e-reader*."], ["laptop", "حاسوب محمول", "My father carries his *laptop* computer in his bag to work."], ["password", "كلمة مرور", "Never share your secret *password* with anyone."], ["printer", "طابعة", "The *printer* puts words and pictures from the computer onto paper."], ["screen", "شاشة", "Do not sit too close to the TV or computer *screen*."], ["smartphone", "هاتف ذكي", "You can call people and use the internet on a *smartphone*."], ["speaker", "مكبر صوت", "The loud sound came out of the classroom *speaker*."], ["website", "موقع إلكتروني", "Visit our school *website* on the internet for homework."]], "partTitle": "الجزء الخامس: الأجهزة", "arName": "الأجهزة"}, {"name": "Using technology", "words": [["click on an icon", "ينقر على أيقونة", "Use the mouse to *click on an icon* and open the program."], ["download an app", "يحمل تطبيقاً", "Go to the Play Store to *download an app* onto your phone."], ["go online", "يتصل بالإنترنت", "Connect to Wi-Fi so you can *go online* and browse."], ["press a button", "يضغط على زر", "Just *press a button* on the remote to start the machine."], ["search the internet", "يبحث في الإنترنت", "I use Google to *search the internet* for new facts."], ["send a message", "يرسل رسالة", "I will *send a message* to my friend on WhatsApp."], ["take a selfie", "يلتقط صورة سيلفي", "Hold up the front camera and smile to *take a selfie*."], ["turn off the TV", "يطفئ التلفاز", "It is bedtime, so please *turn off the TV* now."], ["turn on the computer", "يشغّل الحاسوب", "Press the power switch to *turn on the computer*."], ["type a password", "يكتب كلمة المرور", "Use the keyboard to *type a password* and unlock your account."], ["upload a photo", "يرفع صورة", "You can *upload a photo* from your phone to the website."], ["watch a video", "يشاهد فيديو", "Let's open YouTube and *watch a video* about space."]], "partTitle": "الجزء السادس: استخدام التكنولوجيا", "arName": "استخدام التكنولوجيا"}, {"name": "Places and buildings", "words": [["apartment building", "عمارة سكنية", "Many families live in different flats inside this *apartment building*."], ["castle", "قلعة", "A king lived in that strong stone *castle* hundreds of years ago."], ["factory", "مصنع", "Workers and big machines make cars inside the *factory*."], ["harbour", "ميناء", "Ships and fishing boats stop safely in the sea *harbour*."], ["hospital", "مستشفى", "Sick people go to the *hospital* to see doctors and nurses."], ["office building", "مبنى مكاتب", "Hundreds of workers sit at desks in this tall *office building*."], ["palace", "قصر", "The royal family lives in a huge, beautiful *palace*."], ["skyscraper", "ناطحة سحاب", "A *skyscraper* is a super tall building that seems to touch the clouds."], ["sports centre", "مركز رياضي", "You can swim, run, and play basketball at the *sports centre*."], ["stadium", "ملعب / إستاد", "Thousands of football fans cheered inside the giant *stadium*."], ["swimming pool", "مسبح", "The water in the *swimming pool* is clean and cool in summer."], ["tower", "برج", "You can see the whole city from the top of the tall *tower*."]], "partTitle": "الجزء السابع: الأماكن والمباني", "arName": "الأماكن والمباني"}, {"name": "Parts of buildings", "words": [["ceiling", "سقف داخلي", "Look up! The bright lamp is hanging from the *ceiling*."], ["corner", "زاوية / ركن", "Put the armchair in the *corner* where the two walls meet."], ["corridor", "ممر", "Walk quietly along the school *corridor* to reach your classroom."], ["entrance", "مدخل", "Walk through the main *entrance* to go inside the mall."], ["escalator", "سلم كهربائي", "Stand still on the moving *escalator* to go up to the next floor."], ["exit", "مخرج", "Follow the green *exit* sign when you want to leave the building."], ["floor", "طابق / أرضية", "My classroom is on the second *floor*, and the rug is on the *floor*."], ["lift", "مصعد", "Press the button and take the *lift* up to the tenth floor."], ["roof", "سطح المبنى", "Rain falls on the *roof* at the very top of the house."], ["stairs", "سلالم / درج", "Walk up the *stairs* if the lift is not working."], ["steps", "درجات السلم", "Be careful not to fall on the stone *steps* outside the door."], ["wall", "جدار / حائط", "We hung a big map on the classroom *wall*."]], "partTitle": "الجزء الثامن: أجزاء المباني", "arName": "أجزاء المباني"}, {"name": "Chores", "words": [["clear the table", "ينظف الطاولة بعد الأكل", "After dinner, take the dirty plates away to *clear the table*."], ["cook dinner", "يطبخ العشاء", "My mother is in the kitchen to *cook dinner* for the family."], ["do the washing-up", "يغسل الصحون", "Use soap and warm water in the sink to *do the washing-up*."], ["dust the furniture", "يمسح الغبار عن الأثاث", "Wipe the tables and shelves with a cloth to *dust the furniture*."], ["empty the bin", "يفرغ سلة المهملات", "The rubbish basket is full, so please *empty the bin*."], ["load the dishwasher", "يضع الصحون في الغسالة", "Put the dirty cups and plates inside to *load the dishwasher*."], ["put away the clothes", "يرتب الملابس في مكانها", "Fold your clean shirts and *put away the clothes* in the closet."], ["sweep the floor", "يكنس الأرضية", "Use a broom to *sweep the floor* and remove the dirt."], ["take the cat for a walk", "يأخذ القطة في نزهة", "Put a lead on your pet and *take the cat for a walk* outside."], ["tidy up", "يرتب المكان", "Your bedroom is messy, so please *tidy up* your toys."], ["vacuum the carpet", "يكنس السجاد بالمكنسة الكهربائية", "Turn on the electric cleaner to *vacuum the carpet*."], ["water the plants", "يسقي النباتات", "Pour fresh water on the flowers to *water the plants*."]], "partTitle": "الجزء التاسع: الأعمال المنزلية", "arName": "الأعمال المنزلية"}, {"name": "Food and drink", "words": [["add", "يضيف", "Put in some sugar and *add* a little milk to your tea."], ["bake", "يخبز", "We *bake* bread and cakes inside a hot oven."], ["boil", "يغلي", "Heat the water in the pot until it starts to *boil* with bubbles."], ["chop", "يفرم / يقطع", "Use a sharp knife to *chop* the onions into tiny pieces."], ["chopsticks", "عيدان الأكل", "People in China eat noodles and rice with two thin wooden *chopsticks*."], ["cut", "يقطع / يقص", "Use a knife to *cut* the apple in half."], ["fork", "شوكة", "I pick up pasta and salad with a metal *fork*."], ["knife", "سكين", "Be careful! The *knife* blade is very sharp."], ["mix", "يخلط", "Stir the flour, eggs, and milk together to *mix* the cake batter."], ["pepper", "فلفل", "Sprinkle a little black *pepper* on the soup for a spicy taste."], ["salt", "ملح", "Do not put too much white *salt* on your fries."], ["spoon", "ملعقة", "I eat hot soup and yoghurt with a *spoon*."]], "partTitle": "الجزء العاشر: الطعام والشراب", "arName": "الطعام والشراب"}, {"name": "Describing clothes", "words": [["baggy", "واسع / فضفاض", "These *baggy* trousers are very loose and wide on my legs."], ["casual", "غير رسمي / يومي", "I wear *casual* clothes like a T-shirt and jeans at home."], ["comfortable", "مريح", "These soft shoes feel very *comfortable* when I walk."], ["fashionable", "على الموضة / أنيق", "She wears modern, *fashionable* clothes that everyone likes."], ["patterned", "منقوش / مزخرف", "The *patterned* shirt is covered with colourful shapes and designs."], ["plain", "سادة", "It is a *plain* white shirt with no pictures or patterns on it."], ["smart", "أنيق / مرتب", "My father wears a *smart* suit and tie to his office."], ["spotted", "منقط", "The *spotted* dress is covered with small round dots."], ["striped", "مخطط", "He is wearing a *striped* T-shirt with blue and white lines."], ["tight", "ضيق", "These small shoes are too *tight* and hurt my feet."], ["uncomfortable", "غير مريح", "This hard wooden chair is very *uncomfortable* to sit on."], ["unfashionable", "قديم الطراز / غير مواكب للموضة", "That very old style of jacket looks *unfashionable* today."]], "partTitle": "الجزء الحادي عشر: وصف الملابس", "arName": "وصف الملابس"}, {"name": "Clothes and accessories", "words": [["belt", "حزام", "Wear a leather *belt* around your waist to hold up your trousers."], ["bracelet", "سوار", "She wears a pretty gold *bracelet* around her wrist."], ["crown", "تاج", "The king wears a shiny gold *crown* on his head."], ["earrings", "أقراط / حلق", "My sister wears small silver *earrings* on her ears."], ["glasses", "نظارة", "He wears *glasses* over his eyes to read clearly."], ["gloves", "قفازات", "Wear warm *gloves* on your hands when it snows."], ["sweatshirt", "كنزة قطنية", "I put on a warm cotton *sweatshirt* on cool autumn days."], ["tie", "ربطة عنق", "My dad wears a blue *tie* around his neck with his white shirt."], ["top", "بلوزة / قميص علوي", "She wore a red *top* with her black skirt."], ["tracksuit", "بدلة رياضية", "Athletes wear a comfortable *tracksuit* for running and sports."], ["watch", "ساعة يد", "I look at the *watch* on my wrist to check the time."], ["woolly hat", "قبعة صوفية", "Put a warm *woolly hat* on your head in winter."]], "partTitle": "الجزء الثاني عشر: الملابس والإكسسوارات", "arName": "الملابس والإكسسوارات"}, {"name": "Outdoor equipment", "words": [["bandage", "ضمادة طبية", "The nurse wrapped a white *bandage* around his hurt arm."], ["blanket", "بطانية", "Cover yourself with a warm *blanket* on a cold night."], ["camping stove", "موقد تخييم", "We cooked hot soup in the desert on a small *camping stove*."], ["compass", "بوصلة", "A *compass* always points north so you do not get lost."], ["first-aid kit", "حقيبة إسعافات أولية", "Keep plasters and medicine in the *first-aid kit* for emergencies."], ["matches", "أعواد ثقاب / كبريت", "Use dry *matches* to light the campfire carefully."], ["penknife", "سكين جيب", "A small folding *penknife* fits in your pocket for camping."], ["plaster", "لاصق جروح", "Stick a small *plaster* on the cut on your finger."], ["rope", "حبل", "We used a strong thick *rope* to tie the tent down."], ["rucksack", "حقيبة ظهر", "Carry your food and clothes on your back in a *rucksack*."], ["shelter", "مأوى", "We built a safe *shelter* to protect us from the heavy rain."], ["sleeping mat", "فرشة نوم للتخييم", "Roll out your soft *sleeping mat* on the tent floor before bed."]], "partTitle": "الجزء الثالث عشر: معدات التخييم والرحلات", "arName": "معدات التخييم والرحلات"}, {"name": "Injuries and accidents", "words": [["break your arm", "يكسر ذراعه", "Be careful climbing the tree, or you might fall and *break your arm*."], ["burn your hand", "يحرق يده", "Do not touch the hot stove, or you will *burn your hand*."], ["call an ambulance", "يتصل بالإسعاف", "If someone is badly hurt, *call an ambulance* to take them to hospital."], ["cut your finger", "يجرح إصبعه", "Be careful with that sharp knife so you do not *cut your finger*."], ["fall over", "يسقط أرضاً", "Watch out for the wet floor, or you might slip and *fall over*."], ["have a pain", "يشعر بألم", "I *have a pain* in my stomach and need to see a doctor."], ["have an accident", "يتعرض لحادث", "Drive slowly and carefully so you do not *have an accident*."], ["hurt your ankle", "يؤذي كاحله", "Be careful on the stairs, or you might twist your foot and *hurt your ankle*."], ["keep cool", "يحافظ على برودة جسمه", "Drink cold water and stay in the shade to *keep cool* in summer."], ["keep warm", "يحافظ على دفء جسمه", "Wear a thick coat and drink hot tea to *keep warm* in winter."], ["lie down", "يستلقي", "If you feel dizzy and tired, *lie down* flat on the bed."], ["take medicine", "يتناول الدواء", "The doctor told me to *take medicine* twice a day to get better."]], "partTitle": "الجزء الرابع عشر: الإصابات والحوادث", "arName": "الإصابات والحوادث"}, {"name": "Jobs in entertainment", "words": [["acrobat", "لاعب أكروبات / بهلوان", "The *acrobat* jumped and flipped high in the air at the circus."], ["camera operator", "مصور كاميرا", "The *camera operator* films the actors during the TV show."], ["clown", "مهرج", "The funny *clown* with a red nose made all the children laugh."], ["comedian", "ممثل كوميدي", "A *comedian* tells funny jokes on stage to make people laugh."], ["costume designer", "مصمم أزياء", "The *costume designer* creates special historical clothes for the actors."], ["ice skater", "متزلج على الجليد", "The *ice skater* danced smoothly across the frozen ice rink."], ["light technician", "فني إضاءة", "The *light technician* controls the bright stage lights during the show."], ["make-up artist", "خبير مكياج", "The *make-up artist* paints the actors' faces before filming."], ["performer", "مؤدٍ / فنان استعراضي", "Every *performer* on stage clapped at the end of the show."], ["presenter", "مقدم برامج", "The TV *presenter* welcomed the viewers and introduced the guests."], ["video game developer", "مطور ألعاب فيديو", "A *video game developer* designs and programs computer games."], ["writer", "كاتب", "The *writer* created an exciting story for the new film."]], "partTitle": "الجزء الخامس عشر: وظائف الترفيه", "arName": "وظائف الترفيه"}, {"name": "Places of entertainment", "words": [["3D cinema", "سينما ثلاثية الأبعاد", "Wear special glasses at the *3D cinema* so the film looks real."], ["adventure playground", "ملعب مغامرات", "Kids climb wooden towers and bridges at the *adventure playground*."], ["aquarium", "حوض أسماك / أكواريوم", "We saw sharks and colourful sea fish swimming inside the *aquarium*."], ["art gallery", "معرض فنون", "Visitors look at famous paintings and drawings in an *art gallery*."], ["bowling alley", "صالة بولينج", "Roll the heavy ball to knock down the pins at the *bowling alley*."], ["circus", "سيرك", "We saw clowns and acrobats under the big tent at the *circus*."], ["theatre hall", "قاعة مسرح", "The audience sat in rows inside the *theatre hall* to watch the play."], ["ice rink", "حلبة تزلج على الجليد", "Put on your skates and glide on the ice at the *ice rink*."], ["planetarium", "قبة فلكية", "Look up at the stars and planets on the dome of the *planetarium*."], ["safari park", "حديقة سفاري", "We drove our car past lions and giraffes in the *safari park*."], ["science museum", "متحف العلوم", "We saw robots, rockets, and experiments at the *science museum*."], ["theme park", "مدينة ملاهي", "We rode fast roller coasters all day at the *theme park*."]], "partTitle": "الجزء السادس عشر: أماكن الترفيه", "arName": "أماكن الترفيه"}, {"name": "Animal body parts", "words": [["antennae", "قرون استشعار", "Insects like butterflies have two thin *antennae* on their heads."], ["beak", "منقار", "The bird uses its hard *beak* to pick up seeds."], ["claws", "مخالب", "Lions and eagles have sharp *claws* on their feet."], ["fins", "زعانف", "Fish use their *fins* to balance and swim in the water."], ["flippers", "زعانف للسباحة", "Sea turtles and penguins swim fast using their flat *flippers*."], ["paws", "كفوف الحيوان", "The cat walked softly on its four furry *paws*."], ["pouch", "جراب (مثل الكنغر)", "A mother kangaroo carries her baby safely in her *pouch*."], ["scales", "قشور / حراشف", "Fish and snakes have shiny *scales* covering their skin."], ["spines", "أشواك", "A hedgehog has sharp *spines* on its back to protect itself."], ["tongue", "لسان", "A frog catches flies with its long sticky *tongue*."], ["webbed feet", "أقدام مكففة (للسباحة)", "Ducks have *webbed feet* with skin between their toes for swimming."], ["whiskers", "شوارب الحيوان", "Cats have long thin *whiskers* around their mouths."]], "partTitle": "الجزء السابع عشر: أجزاء جسم الحيوان", "arName": "أجزاء جسم الحيوان"}, {"name": "Animal behaviour verbs", "words": [["bite", "يعض", "Stay away from that angry dog, or it might *bite* you with its teeth."], ["curl up", "يتكور / يلتف حول نفسه", "Hedgehogs *curl up* into a tight round ball when scared."], ["die", "يموت", "Without water and food, plants and animals will *die*."], ["dig", "يحفر", "Rabbits *dig* deep holes under the ground to live in."], ["dive", "يغوص", "Penguins *dive* deep under the sea to catch fish."], ["fight", "يقاتل / يتشاجر", "Two strong lions sometimes *fight* each other for territory."], ["fly away", "يطير بعيداً", "The birds got scared and started to *fly away* into the sky."], ["hide", "يختبئ", "Small mice *hide* behind rocks so cats cannot see them."], ["lay eggs", "يضع البيض", "Hens and sea turtles *lay eggs* that hatch into babies."], ["roar", "يزأر", "You can hear the loud *roar* of a lion from far away."], ["run away", "يهرب", "Deer *run away* very fast when they see a dangerous hunter."], ["sting", "يلسع / يلدغ", "Bees and scorpions can *sting* you if you bother them."]], "partTitle": "الجزء الثامن عشر: أفعال سلوك الحيوانات", "arName": "أفعال سلوك الحيوانات"}, {"name": "Holiday equipment", "words": [["charger", "شاحن", "My phone battery is low, so I need my electric *charger*."], ["flip-flops", "شبشب شاطئ", "I wear open rubber *flip-flops* when walking on the sandy beach."], ["guidebook", "دليل سياحي", "The *guidebook* shows maps and the best places to visit in the city."], ["medicines", "أدوية", "Pack your *medicines* in case you get a headache or fever on holiday."], ["passport", "جواز سفر", "You must show your *passport* at the airport to travel abroad."], ["pillow", "وسادة", "Rest your head on a soft *pillow* to sleep well."], ["raincoat", "معطف مطر", "Wear a waterproof *raincoat* so your clothes stay dry in the rain."], ["soap", "صابون", "Wash your hands with *soap* and water to stay clean."], ["suitcase", "حقيبة سفر", "Put all your clothes inside your big *suitcase* before the trip."], ["toothbrush", "فرشاة أسنان", "Brush your teeth morning and night with your *toothbrush*."], ["umbrella", "مظلة", "Open your *umbrella* over your head when it starts raining."], ["washbag", "حقيبة أدوات النظافة", "Keep your soap, shampoo, and toothbrush together in a *washbag*."]], "partTitle": "الجزء التاسع عشر: معدات العطلة والسفر", "arName": "معدات العطلة والسفر"}, {"name": "Transport verbs", "words": [["arrive", "يصل", "The plane will *arrive* at Jeddah Airport at 6 o'clock."], ["catch a bus", "يلحق بالحافلة", "Run to the bus stop quickly so we can *catch a bus* to school."], ["explore", "يستكشف", "Tourists walk around the new city to *explore* its famous sights."], ["get off", "ينزل من المركبة", "When the bus stops at our school, we *get off* carefully."], ["get on", "يركب المركبة", "Show your ticket to the driver and *get on* the train."], ["go on a journey", "يذهب في رحلة", "We are excited to *go on a journey* to another country this summer."], ["land", "تهبط الطائرة", "The airplane came down from the sky to *land* smoothly on the runway."], ["leave", "يغادر", "Our train will *leave* the station at 8 AM sharp."], ["pack your suitcase", "يحزم حقيبة السفر", "Put your clothes and shoes inside to *pack your suitcase* before travelling."], ["take off", "تقلع الطائرة", "Fasten your seatbelt because the plane is about to *take off* into the sky."], ["take your seat", "يجلس في مقعده", "Find your number on the plane and *take your seat* before takeoff."], ["travel by train", "يسافر بالقطار", "We will *travel by train* on the railway from Makkah to Madinah."]], "partTitle": "الجزء العشرون: أفعال المواصلات والسفر", "arName": "أفعال المواصلات والسفر"}];
+
+function buildSentenceTokens(rawEx) {
+  let htmlOut = '';
+  const segments = rawEx.split(/(\*.*?\*)/g);
+  segments.forEach(seg => {
+    if (!seg) return;
+    const isTarget = seg.startsWith('*') && seg.endsWith('*');
+    const text = isTarget ? seg.slice(1, -1) : seg;
+    const tokens = text.split(/(\s+)/);
+    tokens.forEach(tok => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) {
+        htmlOut += ' ';
+      } else {
+        const cls = isTarget ? 'word-token highlight-word' : 'word-token';
+        htmlOut += `<span class="${cls}">${tok}</span>`;
+      }
+    });
+  });
+  return htmlOut;
+}
+
+categories.forEach(cat => {
+  cat.words = cat.words.map(([e, a, ex]) => [e, a, buildSentenceTokens(ex)]);
+});
+
+const TOTAL_PARTS = categories.length;
+const TOTAL_ALL_WORDS = categories.reduce((s, c) => s + c.words.length, 0);
+
+const MODES = [
+  {
+    key: 'manual',
+    btnText: 'الوضع: يدوي ✋',
+    btnClass: 'mode-manual',
+    bannerText: '✋ الوضع اليدوي: الطالب يختار الإجابة وينتقل بالتالي والسابق بيده'
+  },
+  {
+    key: 'autonext',
+    btnText: 'تلقائي عند الإجابة ⚡',
+    btnClass: 'mode-autonext',
+    bannerText: '⚡ تلقائي عند الإجابة: الطالب يضغط الإجابة ويروح أوتوماتيك للي بعدها'
+  },
+  {
+    key: 'fullauto',
+    btnText: 'أوتوماتيك كامل 🤖',
+    btnClass: 'mode-fullauto',
+    bannerText: '🤖 أوتوماتيك كامل: ينطق الكلمة والجملة ويختار الإجابة الصحيحة ويمشي لوحده'
+  }
+];
+
+let currentModeIdx = 1;
+let currentPart = 0;
+let currentIdx = 0;
+let isPaused = false;
+let hasAnswered = false;
+let synth = window.speechSynthesis;
+let preferredVoice = null;
+let timer1 = null, timer2 = null, wordTimer = null;
+let speechRunId = 0;
+let currentCorrectIdx = 0;
+
+let partScores = Array.from({length: TOTAL_PARTS}, () => ({correct: 0, wrong: 0}));
+
+function getModeKey() { return MODES[currentModeIdx].key; }
+
+function loadVoice() {
+  const voices = synth.getVoices();
+  if (!voices.length) return;
+  preferredVoice =
+    voices.find(v => v.lang.startsWith('en') && /male|david|mark|alex|daniel|google us english/i.test(v.name) && !/female|zira|samantha/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang.startsWith('en')) || null;
+}
+if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoice;
+
+function clearTimers() {
+  speechRunId++;
+  clearTimeout(timer1);
+  clearTimeout(timer2);
+  clearTimeout(wordTimer);
+  synth.cancel();
+  document.getElementById('wordBox').classList.remove('speaking');
+  document.getElementById('exampleSentence').classList.remove('highlight-yellow');
+  document.querySelectorAll('.word-token.word-active').forEach(el => el.classList.remove('word-active'));
+}
+
+function populateDropdown() {
+  const sel = document.getElementById('partSelect');
+  sel.innerHTML = '';
+  categories.forEach((cat, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.innerText = `${cat.partTitle} — ${cat.name} (${cat.words.length})`;
+    sel.appendChild(opt);
+  });
+}
+
+function updateScoreUI() {
+  document.getElementById('correctScore').innerText = `✔ ${partScores[currentPart].correct}`;
+  document.getElementById('wrongScore').innerText = `✖ ${partScores[currentPart].wrong}`;
+}
+
+function updateModeUI() {
+  const m = MODES[currentModeIdx];
+  const btn = document.getElementById('btnModeToggle');
+  const banner = document.getElementById('modeBanner');
+  const text = document.getElementById('modeBannerText');
+  const pauseBtn = document.getElementById('btnPause');
+
+  btn.className = `btn-toggle ${m.btnClass}`;
+  btn.innerText = m.btnText;
+  banner.className = `mode-banner ${m.btnClass}`;
+  text.innerText = m.bannerText;
+  pauseBtn.style.display = (m.key === 'fullauto') ? 'inline-block' : 'none';
+}
+
+function cycleMode() {
+  clearTimers();
+  currentModeIdx = (currentModeIdx + 1) % MODES.length;
+  isPaused = false;
+  const pBtn = document.getElementById('btnPause');
+  pBtn.classList.remove('paused');
+  pBtn.innerText = '⏸ إيقاف مؤقت';
+  updateModeUI();
+  renderWord();
+}
+
+function togglePause() {
+  if (getModeKey() !== 'fullauto') return;
+  isPaused = !isPaused;
+  const pBtn = document.getElementById('btnPause');
+  if (isPaused) {
+    clearTimers();
+    pBtn.classList.add('paused');
+    pBtn.innerText = '▶ استئناف';
+  } else {
+    pBtn.classList.remove('paused');
+    pBtn.innerText = '⏸ إيقاف مؤقت';
+    runFullAutoStep();
+  }
+}
+
+function selectPart(idx) {
+  clearTimers();
+  currentPart = idx;
+  currentIdx = 0;
+  document.getElementById('partSelect').value = idx;
+  updateScoreUI();
+  renderWord();
+}
+
+function resetAllScores() {
+  clearTimers();
+  partScores = Array.from({length: TOTAL_PARTS}, () => ({correct: 0, wrong: 0}));
+  currentPart = 0;
+  currentIdx = 0;
+  document.getElementById('partSelect').value = 0;
+  updateScoreUI();
+  renderWord();
+}
+
+function renderWord() {
+  clearTimers();
+  hasAnswered = false;
+  document.getElementById('partResultModal').style.display = 'none';
+  document.getElementById('finalReportModal').style.display = 'none';
+
+  const cat = categories[currentPart];
+  const item = cat.words[currentIdx];
+
+  document.getElementById('catBadge').innerText = `${cat.partTitle} (${cat.name})`;
+  document.getElementById('wordCounter').innerText = `${currentIdx + 1} / ${cat.words.length}`;
+  document.getElementById('theWordText').innerText = item[0];
+  document.getElementById('theSentenceText').innerHTML = item[2];
+
+  let pool = cat.words.filter(w => w[1] !== item[1]).sort(() => 0.5 - Math.random());
+  let opts = [item[1], pool[0][1], pool[1][1]].sort(() => 0.5 - Math.random());
+  currentCorrectIdx = opts.indexOf(item[1]);
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  opts.forEach((txt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerText = txt;
+    btn.onclick = () => {
+      if (getModeKey() === 'fullauto') return;
+      handleStudentAnswer(btn, idx, currentCorrectIdx);
+    };
+    container.appendChild(btn);
+  });
+
+  if (getModeKey() === 'fullauto') {
+    if (!isPaused) runFullAutoStep();
+  } else {
+    timer1 = setTimeout(() => speakSequence(), 250);
+  }
+}
+
+function speakSequence(onAllEndCb) {
+  const item = categories[currentPart].words[currentIdx];
+  clearTimers();
+  const runId = speechRunId;
+  const box = document.getElementById('wordBox');
+  const tokens = Array.from(document.querySelectorAll('#theSentenceText .word-token'));
+
+  function speakNextWord(idx) {
+    if (runId !== speechRunId) return;
+    tokens.forEach(t => t.classList.remove('word-active'));
+
+    if (idx >= tokens.length) {
+      if (onAllEndCb) onAllEndCb();
+      return;
+    }
+
+    const el = tokens[idx];
+    el.classList.add('word-active');
+    const cleanWord = el.innerText.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+
+    if (!cleanWord) {
+      wordTimer = setTimeout(() => speakNextWord(idx + 1), 150);
+      return;
+    }
+
+    const u = new SpeechSynthesisUtterance(cleanWord);
+    u.lang = 'en-US';
+    u.rate = 0.8;
+    if (preferredVoice) u.voice = preferredVoice;
+    u.onend = () => {
+      if (runId !== speechRunId) return;
+      wordTimer = setTimeout(() => speakNextWord(idx + 1), 280);
+    };
+    u.onerror = () => {
+      if (runId !== speechRunId) return;
+      wordTimer = setTimeout(() => speakNextWord(idx + 1), 280);
+    };
+    synth.speak(u);
+  }
+
+  const wU = new SpeechSynthesisUtterance(item[0]);
+  wU.lang = 'en-US';
+  wU.rate = 0.82;
+  if (preferredVoice) wU.voice = preferredVoice;
+  wU.onstart = () => { if (runId === speechRunId) box.classList.add('speaking'); };
+  wU.onend = () => {
+    if (runId !== speechRunId) return;
+    box.classList.remove('speaking');
+    wordTimer = setTimeout(() => speakNextWord(0), 450);
+  };
+  wU.onerror = () => {
+    if (runId !== speechRunId) return;
+    box.classList.remove('speaking');
+    wordTimer = setTimeout(() => speakNextWord(0), 450);
+  };
+  synth.speak(wU);
+}
+
+function runFullAutoStep() {
+  if (getModeKey() !== 'fullauto' || isPaused) return;
+  speakSequence(() => {
+    if (getModeKey() !== 'fullauto' || isPaused) return;
+    timer1 = setTimeout(() => {
+      if (getModeKey() !== 'fullauto' || isPaused) return;
+      const btns = document.querySelectorAll('.option-btn');
+      if (btns[currentCorrectIdx]) btns[currentCorrectIdx].classList.add('option-correct');
+      timer2 = setTimeout(() => {
+        if (getModeKey() !== 'fullauto' || isPaused) return;
+        advanceToNext();
+      }, 1500);
+    }, 600);
+  });
+}
+
+function handleStudentAnswer(btn, chosenIdx, correctIdx) {
+  if (hasAnswered) return;
+  hasAnswered = true;
+  const btns = document.querySelectorAll('.option-btn');
+  if (chosenIdx === correctIdx) {
+    partScores[currentPart].correct++;
+    btn.classList.add('option-correct');
+  } else {
+    partScores[currentPart].wrong++;
+    btn.classList.add('option-wrong');
+    if (btns[correctIdx]) btns[correctIdx].classList.add('option-correct');
+  }
+  updateScoreUI();
+
+  if (getModeKey() === 'autonext') {
+    clearTimers();
+    timer1 = setTimeout(advanceToNext, 850);
+  }
+}
+
+function advanceToNext() {
+  clearTimers();
+  const len = categories[currentPart].words.length;
+  currentIdx++;
+  if (currentIdx >= len) {
+    showPartResultModal();
+    return;
+  }
+  renderWord();
+}
+
+function nextWord() { advanceToNext(); }
+
+function prevWord() {
+  clearTimers();
+  const len = categories[currentPart].words.length;
+  currentIdx = (currentIdx - 1 + len) % len;
+  renderWord();
+}
+
+function showPartResultModal() {
+  clearTimers();
+  const cat = categories[currentPart];
+  const size = cat.words.length;
+  const cScore = partScores[currentPart].correct;
+  document.getElementById('partResultTitle').innerText = `انتهى ${cat.partTitle} 🏆`;
+  const scoreEl = document.getElementById('partResultScore');
+  if (getModeKey() === 'fullauto') {
+    scoreEl.innerText = `تمت مراجعة ${size} كلمة ✔`;
+    scoreEl.style.color = 'var(--secondary)';
+  } else {
+    scoreEl.innerText = `${cScore} / ${size}`;
+    scoreEl.style.color = (cScore >= size / 2) ? 'var(--secondary)' : 'var(--danger)';
+  }
+  document.getElementById('btnNextPart').innerText = (currentPart >= TOTAL_PARTS - 1)
+    ? 'عرض التقرير النهائي 📊'
+    : `الانتقال إلى ${categories[currentPart + 1].partTitle} 🚀`;
+  document.getElementById('partResultModal').style.display = 'flex';
+}
+
+function startNextPart() {
+  document.getElementById('partResultModal').style.display = 'none';
+  if (currentPart >= TOTAL_PARTS - 1) { showFinalReport(); return; }
+  selectPart(currentPart + 1);
+}
+
+function retryCurrentPart() {
+  document.getElementById('partResultModal').style.display = 'none';
+  partScores[currentPart] = {correct: 0, wrong: 0};
+  currentIdx = 0;
+  updateScoreUI();
+  renderWord();
+}
+
+function showFinalReport() {
+  clearTimers();
+  let totalC = 0, totalW = 0;
+  const list = document.getElementById('reportPartsList');
+  list.innerHTML = '';
+  partScores.forEach((s, i) => {
+    totalC += s.correct;
+    totalW += s.wrong;
+    const cat = categories[i];
+    const row = document.createElement('div');
+    row.className = 'report-item';
+    row.innerHTML = `<span style="font-weight:bold;color:#4F46E5">${cat.partTitle} (${cat.words.length})</span>
+      <span><span style="color:var(--secondary);margin-left:12px;">✔ ${s.correct}</span>
+      <span style="color:var(--danger)">✖ ${s.wrong}</span></span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('reportTotalHeader').innerText = `الإجمالي من ${TOTAL_ALL_WORDS}`;
+  document.getElementById('reportTotalCorrect').innerText = totalC;
+  document.getElementById('reportTotalWrong').innerText = totalW;
+  document.getElementById('finalReportModal').style.display = 'flex';
+}
+
+function closeReport() { document.getElementById('finalReportModal').style.display = 'none'; }
+
+window.onload = () => {
+  loadVoice();
+  populateDropdown();
+  updateModeUI();
+  updateScoreUI();
+  renderWord();
+};
+</script>
+</body>
+</html>
