@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مراجعة Mega Goal 2 - 5 تبويبات تفاعلية</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .page {
+            max-width: 1360px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 4px solid #facc15;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2.05em;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #475569;
+            font-size: 1.12em;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .creator-info {
+            text-align: center;
+            color: #facc15;
+            background-color: #1e3a8a;
+            font-size: 1.12em;
+            font-weight: 900;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .nav-tab {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 1.02em;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-color: #1e3a8a;
+        }
+
+        .control-bar {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-mode-train { background: #2563eb; }
+        .btn-mode-exam { background: #64748b; }
+        .active-outline { outline: 3px solid #facc15; outline-offset: 2px; }
+        .btn-show-hide { background: #16a34a; }
+        .btn-score { background: #d97706; display: none; }
+
+        .panel.exam-mode .btn-score { display: inline-block; }
+        .panel.exam-mode .btn-show-hide { display: none; }
+
+        .score-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1.18em;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .q-top-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .btn-q-speak {
+            flex-shrink: 0;
+            border: none;
+            background: #0284c7;
+            color: #ffffff;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            align-self: center;
+        }
+
+        .q-content { flex: 1; }
+
+        .q-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 5px;
+            font-size: 1.22em;
+            font-weight: 800;
+            direction: ltr;
+            text-align: left;
+            line-height: 2.5;
+        }
+
+        .q-num { color: #dc2626; font-weight: 900; margin-right: 4px; }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            margin: 0 1px;
+        }
+
+        .word-unit .ar {
+            color: #dc2626 !important;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            direction: rtl;
+        }
+
+        .word-unit .en {
+            color: #0f172a;
+            font-size: 17.5px;
+            font-weight: 800;
+            line-height: 1.15;
+            padding: 2px 4px;
+            border-radius: 6px;
+        }
+
+        .word-unit.speaking .en { background: #fde047 !important; color: #000 !important; }
+
+        .full-ar-second-line {
+            display: block;
+            width: 100%;
+            color: #dc2626 !important;
+            font-size: 1.12em;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            direction: ltr;
+            margin-top: 12px;
+        }
+
+        .opt-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 54px;
+        }
+
+        .opt-letter {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            padding: 11px 13px;
+            border-right: 2px solid #cbd5e1;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .opt-val { padding: 8px 12px; font-weight: 800; color: #0f172a; width: 100%; }
+
+        .opt-box.selected-exam { border-color: #2563eb; background: #eff6ff; }
+        .opt-box.selected-exam .opt-letter { background: #2563eb; color: #fff; }
+        .opt-box.correct { background: #22c55e !important; border-color: #15803d !important; color: #fff !important; }
+        .opt-box.correct .opt-letter { background: #15803d !important; color: #fff !important; }
+        .opt-box.correct .opt-val { color: #fff !important; }
+        .opt-box.wrong { background: #ef4444 !important; border-color: #b91c1c !important; color: #fff !important; }
+        .opt-box.wrong .opt-letter { background: #b91c1c !important; color: #fff !important; }
+        .opt-box.wrong .opt-val { color: #fff !important; }
+
+        .match-block {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .match-title {
+            color: #1e3a8a;
+            font-weight: 900;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .match-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            direction: ltr;
+        }
+
+        @media (max-width: 720px) { .match-wrapper { grid-template-columns: 1fr; } }
+
+        .match-col { display: flex; flex-direction: column; gap: 10px; }
+
+        .match-col-head {
+            background: #1e3a8a;
+            color: #facc15;
+            font-weight: 900;
+            text-align: center;
+            padding: 9px;
+            border-radius: 8px;
+        }
+
+        .match-box {
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 76px;
+            justify-content: center;
+        }
+
+        .match-box .m-en { font-weight: 900; color: #0f172a; text-align: left; }
+        .match-box .m-ar { font-weight: 900; color: #dc2626 !important; text-align: right; direction: rtl; font-size: 0.95em; }
+        .match-box.selected-box { background: #fef08a !important; border-color: #eab308 !important; }
+        .match-box.matched-box { background: #dcfce7 !important; border-color: #16a34a !important; }
+        .match-box.matched-box .m-en { color: #14532d !important; }
+        .match-box.wrong-box { background: #fee2e2 !important; border-color: #dc2626 !important; }
+
+        .explain-btn {
+            margin-top: 12px;
+            background: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .explain-box {
+            display: none;
+            margin-top: 10px;
+            background: #fefce8;
+            border-right: 5px solid #eab308;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .q-card.revealed .explain-box { display: block; }
+
+        .panel.exam-mode .explain-btn,
+        .panel.exam-mode .explain-box,
+        .panel.exam-mode .word-unit .ar,
+        .panel.exam-mode .full-ar-second-line,
+        .panel.exam-mode .match-box .m-ar {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="main-title">مراجعة Mega Goal 2 - 5 تبويبات تفاعلية</div>
+    <div class="sub-title">ترجمة كاملة لكل سؤال باللون الأحمر • فصل الصح وخطأ إلى القطعة الأولى والقطعة الثانية</div>
+    <div class="creator-info">إعداد الأستاذ: حمادة الديب</div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('vocab', this)">1. الكلمات (Vocabulary - 30)</button>
+        <button class="nav-tab" onclick="switchTab('grammar', this)">2. القواعد (Grammar - 30)</button>
+        <button class="nav-tab" onclick="switchTab('matching', this)">3. التوصيل (Matching)</button>
+        <button class="nav-tab" onclick="switchTab('tf1', this)">4. صح وخطأ 1 - القطعة الأولى (5)</button>
+        <button class="nav-tab" onclick="switchTab('tf2', this)">5. صح وخطأ 2 - القطعة الثانية (5)</button>
+    </div>
+
+    <div id="panel" class="panel train-mode">
+        <div class="control-bar">
+            <button class="ctrl-btn btn-mode-train active-outline" onclick="setMode('train', this)">🎓 وضع التدريب</button>
+            <button class="ctrl-btn btn-mode-exam" onclick="setMode('exam', this)">🔴 وضع الاختبار</button>
+            <button class="ctrl-btn btn-show-hide" onclick="toggleAll()">✅ إظهار / إخفاء الإجابات</button>
+            <button class="ctrl-btn btn-score" onclick="showScore()">📋 إظهار النتيجة</button>
+        </div>
+        <div id="score-box" class="score-box"></div>
+        <div id="list"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arMap = {
+        "laughter": "الضحك", "is": "يكون", "the": "الـ", "best": "أفضل", "medicine": "دواء",
+        "apple": "التفاحة", "doesn't": "لا", "fall": "تقع", "far": "بعيداً", "from": "عن",
+        "tree": "الشجرة", "expression": "العبارة", "hold": "انتظر", "on": "لحظة", "means": "تعني",
+        "wait": "انتظر", "moment": "لحظة", "how": "كيف", "earth": "الأرض", "hang": "نقضي",
+        "out": "الوقت", "get": "نفهم", "it": "الأمر", "which": "أي", "word": "كلمة",
+        "related": "مرتبطة", "to": "بـ", "computers": "الحواسيب", "cyber": "سيبراني",
+        "news": "الأخبار", "about": "عن", "plane": "الطائرة", "crash": "تحطم", "grim": "قاتمة",
+        "by": "بواسطة", "accident": "الصدفة", "unauthorized": "غير_المصرّح", "misdemeanor": "جنحة",
+        "easy": "السهل", "mark": "الهدف", "hijack": "يختطف", "decline": "يرفض", "abandon": "يتخلى_عن",
+        "surface": "السطح", "lush": "خصب", "conservation": "الحفظ", "deforestation": "إزالة_الغابات",
+        "incentive": "الحافز", "pristine": "بكر", "preserve": "يحفظ", "drag": "إزعاج", "air": "يبث",
+        "prototype": "نموذج_أولي", "milestone": "إنجاز_بارز", "transmit": "يبث", "affluence": "الثراء",
+        "distinct": "مميز", "comparative": "المقارنة", "form": "صيغة", "of": "لـ", "wealthy": "ثري",
+        "superlative": "التفضيل", "risky": "محفوف_بالمخاطر", "tell": "أخبرني", "me": "ـ",
+        "you": "أنت", "coming": "قادم", "party": "الحفلة", "where": "أين", "been": "كانوا",
+        "good": "جيد", "bad": "سيئ", "cell": "الهاتف", "phone": "المحمول", "was": "كان",
+        "burglar": "السارق", "with": "مع", "my": "أخي", "brother": "أخي", "cashier": "المحاسب",
+        "not": "لم", "hurt": "يُصب", "store": "المتجر", "sister": "أختي", "dinner": "العشاء",
+        "we": "نحن", "were": "كنا", "end": "نهاية", "our": "رحلتنا", "trip": "رحلتنا",
+        "famous": "الشهيرة", "buildings": "المباني", "going": "سوف", "stop": "تتوقف", "at": "عند",
+        "will": "هل", "parents": "والداي", "actor": "الممثل", "first": "أولاً", "tested": "اختُبر",
+        "in": "في", "several": "عدة", "classrooms": "فصول", "lights": "الأنوار", "went": "انطفأت",
+        "while": "بينما", "students": "الطلاب", "reading": "يقرؤون", "silently": "بصمت",
+        "teacher": "المعلم", "could": "يمكنه", "use": "استخدام", "switch": "مفتاح",
+        "second": "الثاني", "lasted": "استمر", "for": "لمدة", "two": "أسبوعين", "weeks": "أسبوعين",
+        "group": "المجموعة", "chose": "اختارت", "library": "المكتبة", "next": "التالي", "test": "الاختبار",
+        "rain": "المطر", "changed": "غيّر", "interview": "المقابلة", "plans": "خطط", "recycling": "التدوير",
+        "bins": "حاويات", "near": "قرب", "park": "الحديقة", "entrances": "المداخل", "included": "ضمّنت",
+        "visitor": "الزائر", "who": "الذي", "said": "قال", "no": "لا", "viewers": "المشاهدون",
+        "had": "كان_عليهم", "turn": "تشغيل", "sound": "الصوت", "follow": "لمتابعة", "video": "الفيديو",
+        "other": "الأخرى", "classes": "الفصول", "wanted": "أرادت", "join": "الانضمام", "clean-up": "التنظيف"
+    };
+
+    const vocabData = [
+        { q: "Laughter ______.", ar: "الضحك هو أفضل دواء.", o: ["doesn't fall far from the tree", "is golden", "is the best medicine", "nothing gained"], c: 2, e: "العبارة الثابتة هي Laughter is the best medicine." },
+        { q: "The apple ______.", ar: "التفاحة لا تقع بعيداً عن الشجرة.", o: ["nothing gained", "doesn't fall far from the tree", "is golden", "than never"], c: 1, e: "المثل الإنجليزي الكامل يرتبط بعدم الابتعاد عن الأصل." },
+        { q: 'The expression "Hold on" means ______.', ar: "تعني عبارة «انتظر لحظة» الانتظار لبرهة.", o: ["understand", "spend time together informally", "How is it possible", "Wait a moment"], c: 3, e: "Hold on تعني انتظر لحظة." },
+        { q: 'The expression "How on earth?" means ______.', ar: "تعني عبارة «كيف بحق الأرض؟» كيف يمكن ذلك.", o: ["spend time together informally", "Wait a moment", "How is it possible", "understand"], c: 2, e: "How on earth تعبر عن الدهشة وتسأل كيف أمكن ذلك." },
+        { q: 'The expression "hang out" means ______.', ar: "تعني عبارة «يتسكع / يقضي وقتاً» قضاء الوقت معاً بشكل غير رسمي.", o: ["wait a moment", "understand", "started to understand something", "spend time together informally"], c: 3, e: "hang out تعني قضاء الوقت مع الأصدقاء." },
+        { q: 'The expression "get it" means ______.', ar: "تعني عبارة «يفهمها» الاستيعاب والفهم.", o: ["wait a moment", "understand", "spend time together informally", "how is it possible"], c: 1, e: "get it تعني يفهم." },
+        { q: "Which word is related to computers?", ar: "أي كلمة ترتبط بالحواسيب؟", o: ["extraordinary", "paramedics", "cyber", "unique"], c: 2, e: "cyber مرتبطة بالفضاء السيبراني والحواسيب." },
+        { q: "The news about the plane crash was ______.", ar: "كانت أخبار تحطم الطائرة قاتمة ومأساوية.", o: ["suspect", "grim", "coincidence", "insured"], c: 1, e: "grim تعني قاتم أو محزن." },
+        { q: 'The expression "by accident" means ______.', ar: "تعني عبارة «بالصدفة» دون قصد.", o: ["not be careful enough", "stolen", "likely victim", "not on purpose"], c: 3, e: "by accident تعني بدون قصد." },
+        { q: 'The word "unauthorized" means ______.', ar: "تعني كلمة «غير مصرّح به» بدون إذن.", o: ["to leave or give up something", "to refuse", "without permission", "a prisoner"], c: 2, e: "unauthorized تعني بدون إذن." },
+        { q: 'The word "misdemeanor" means ______.', ar: "تعني كلمة «جنحة» جريمة بسيطة.", o: ["to leave or give up something", "a minor crime", "to take control of a vehicle by force", "a prisoner"], c: 1, e: "misdemeanor تعني مخالفة أو جريمة بسيطة." },
+        { q: 'The expression "easy mark" means ______.', ar: "تعني عبارة «هدف سهل» ضحية محتملة.", o: ["not on purpose", "stolen", "likely victim", "not be careful enough"], c: 2, e: "easy mark تعني هدفاً سهلاً أو ضحية محتملة." },
+        { q: 'The verb "hijack" means ______.', ar: "يعني الفعل «يختطف» الاستيلاء على مركبة بالقوة.", o: ["to take control of a vehicle by force", "to refuse", "to leave or give up something", "to work without permission"], c: 0, e: "hijack يعني اختطاف مركبة بالقوة." },
+        { q: 'The word "decline" means ______.', ar: "تعني كلمة «يرفض» عدم القبول.", o: ["to refuse", "without permission", "a minor crime", "a prisoner"], c: 0, e: "decline تعني يرفض." },
+        { q: 'The verb "to abandon" means ______.', ar: "يعني الفعل «يتخلى عن» ترك الشيء أو الاستغناء عنه.", o: ["to work without permission", "to take control of a vehicle by force", "to leave or give up something", "to refuse"], c: 2, e: "abandon يعني يترك أو يتخلى عن." },
+        { q: 'The word "surface" means ______.', ar: "تعني كلمة «السطح» الجزء الخارجي أو الأعلى من شيء.", o: ["covering a large area", "used for business purposes", "the outside or top of something", "mostly; more or less"], c: 2, e: "surface هو السطح الخارجي." },
+        { q: 'The word "lush" means ______.', ar: "تعني كلمة «غضّ / خصب» أخضر بكثافة وخصب.", o: ["abundantly green, fertile", "distinguishing traits or qualities", "geographically isolated", "lessening, diminishing"], c: 0, e: "lush تعني خصب ومورق." },
+        { q: 'The word "conservation" means ______.', ar: "تعني كلمة «الحفظ» الحماية الدقيقة لشيء.", o: ["important event in development", "something that causes a person to act", "the action of cutting down trees", "careful protection of something"], c: 3, e: "conservation تعني الحفظ والحماية." },
+        { q: 'The word "deforestation" means ______.', ar: "تعني كلمة «إزالة الغابات» قطع الأشجار.", o: ["distinguishing traits or qualities", "geographically isolated", "something that causes a person to act", "the action of cutting down trees"], c: 3, e: "deforestation تعني قطع الأشجار وإزالة الغابات." },
+        { q: 'The word "incentive" means ______.', ar: "تعني كلمة «الحافز» ما يدفع الشخص للتصرف.", o: ["something that causes a person to act", "not spoiled", "lessening, diminishing", "careful protection of something"], c: 0, e: "incentive هو الدافع أو الحافز." },
+        { q: 'The word "pristine" means ______.', ar: "تعني كلمة «بكر» غير تالف أو غير ملوث.", o: ["geographically isolated", "abundantly green, fertile", "not spoiled", "lessening, diminishing"], c: 2, e: "pristine تعني بكر وسليم." },
+        { q: 'The word "preserve" means ______.', ar: "تعني كلمة «يحفظ» إبقاء الشيء آمناً من التلف.", o: ["careful protection of something", "to keep safe from injury or destruction", "distinguishing traits or qualities", "the action of cutting down trees"], c: 1, e: "preserve يعني يحفظ من الضرر." },
+        { q: 'The expression "a drag" means ______.', ar: "تعني عبارة «ممل / مزعج» خيبة أمل أو إزعاج.", o: ["bad", "don't understand", "a disappointment", "overnight"], c: 2, e: "a drag تعني شيئاً مزعجاً أو مخيباً." },
+        { q: 'In a TV schedule, the verb "air" means ______.', ar: "في جدول التلفاز، يعني الفعل «يبث» عرض البرنامج.", o: ["puzzle", "compete", "award", "broadcast"], c: 3, e: "air يعني يبث." },
+        { q: 'A "prototype" is ______.', ar: "النموذج الأولي هو نموذج يُستخدم لاختبار آلة جديدة.", o: ["the right to make an invention", "a show broadcast on television", "a model used to test a new machine", "an important event in development"], c: 2, e: "prototype هو النموذج الاختباري الأول." },
+        { q: 'A "milestone" is ______.', ar: "الإنجاز البارز هو حدث مهم في مسار التطور.", o: ["a model used to test a machine", "an important event in the development of something", "an award for a contestant", "the right to make an invention"], c: 1, e: "milestone هو محطة أو حدث مفصلي." },
+        { q: 'The verb "transmit" means ______.', ar: "يعني الفعل «يبث» إرسال الإشارة.", o: ["give up", "turn down", "send out", "keep safe"], c: 2, e: "transmit يعني يرسل أو يبث." },
+        { q: 'The expression "get a kick out of" means ______.', ar: "تعني عبارة «يستمتع بـ» الاستمتاع بشيء.", o: ["annoy", "broadcast", "transmit", "enjoy"], c: 3, e: "get a kick out of تعني يستمتع." },
+        { q: 'The word "affluence" means ______.', ar: "تعني كلمة «الثراء» امتلاك الكثير من المال والممتلكات.", o: ["being clearly different", "careful protection of something", "the development of an idea", "having plenty of money and possessions"], c: 3, e: "affluence تعني الثراء والوفرة." },
+        { q: 'The word "distinct" means ______.', ar: "تعني كلمة «مميز» مختلف بوضوح.", o: ["clearly different", "very wealthy", "widely used", "abundantly green"], c: 0, e: "distinct تعني واضح ومتميز." }
+    ];
+
+    const grammarData = [
+        { q: 'The comparative form of "wealthy" is ______.', ar: "صيغة المقارنة من كلمة «ثري» هي أغنى.", o: ["more wealthier", "wealthyer", "wealthier", "wealthiest"], c: 2, e: "المقارنة من wealthy هي wealthier." },
+        { q: 'The superlative form of "risky" is ______.', ar: "صيغة التفضيل من كلمة «محفوف بالمخاطر» هي الأكثر خطورة.", o: ["the riskiest", "riskier", "the most riskier", "the riskyest"], c: 0, e: "التفضيل من risky هو the riskiest." },
+        { q: "Tell me, ______ you coming to the party?", ar: "أخبرني، هل أنت قادم إلى الحفلة؟", o: ["does", "do", "have", "are"], c: 3, e: "مع coming نستخدم are." },
+        { q: "Where ______ they been?", ar: "أين كانوا؟", o: ["are", "has", "have", "do"], c: 2, e: "مع التصريف الثالث been نستخدم have." },
+        { q: 'The superlative form of "good" is ______.', ar: "صيغة التفضيل من كلمة «جيد» هي الأفضل.", o: ["the best", "the most better", "the goodest", "the better"], c: 0, e: "التفضيل الشاذ من good هو the best." },
+        { q: 'The comparative form of "bad" is ______.', ar: "صيغة المقارنة من كلمة «سيئ» هي أسوأ.", o: ["badder", "worst", "more worse", "worse"], c: 3, e: "المقارنة الشاذة من bad هي worse." },
+        { q: "The cell phone was ______ (Past participle of break).", ar: "كسر الهاتف المحمول (التصريف الثالث لـ break).", o: ["broke", "break", "broken", "breaks"], c: 2, e: "التصريف الثالث للفعل break هو broken." },
+        { q: "The burglar ______ on videotape. (Simple past passive).", ar: "قُبض على السارق في تسجيل الفيديو (ماضٍ بسيط مجهول).", o: ["has been caught", "were caught", "was catch", "was caught"], c: 3, e: "المفرد المجهول في الماضي البسيط هو was caught." },
+        { q: "I ______ with my brother. (Past progressive of play).", ar: "كنت ألعب مع أخي (ماضٍ مستمر للفعل play).", o: ["am playing", "were playing", "was playing", "played"], c: 2, e: "مع I في الماضي المستمر نستخدم was playing." },
+        { q: "The cashier was not ______ (hurt).", ar: "لم يُصب أمين الصندوق بأذى.", o: ["hurted", "hurt", "hurten", "hurts"], c: 1, e: "التصريف الثالث من hurt هو hurt." },
+        { q: "The burglar ______ by the police. (Present perfect passive).", ar: "تم القبض على السارق من قِبل الشرطة (مضارع تام مجهول).", o: ["has been arrested", "was arrested", "has arrested", "have been arrested"], c: 0, e: "المفرد في المضارع التام المجهول هو has been arrested." },
+        { q: "A lot of money ______ from the cash register. (Simple past passive).", ar: "أُخذ الكثير من المال من الصندوق (ماضٍ بسيط مجهول).", o: ["were taken", "has been taken", "was taken", "was took"], c: 2, e: "money غير معدود فيأخذ was taken." },
+        { q: "The store ______ (Present perfect passive).", ar: "أُعيد افتتاح المتجر (مضارع تام مجهول).", o: ["has been reopened", "has been reopen", "was reopened", "have been reopened"], c: 0, e: "المفرد في المضارع التام المجهول هو has been reopened." },
+        { q: "My sister ______ the piano. (Past progressive of practice).", ar: "كانت أختي تتدرب على البيانو (ماضٍ مستمر).", o: ["practiced", "is practicing", "was practicing", "were practicing"], c: 2, e: "المفرد في الماضي المستمر هو was practicing." },
+        { q: 'She ______ dinner. (Use "be going to")', ar: "هي سوف تُعد العشاء.", o: ["is going to cook", "is going to cooking", "are going to cook", "is going cook"], c: 0, e: "الصيغة الصحيحة هي is going to cook." },
+        { q: "We ______ for the exam. (Present progressive of study).", ar: "نحن نذاكر للاختبار (مضارع مستمر).", o: ["were studying", "is studying", "are study", "are studying"], c: 3, e: "الجمع في المضارع المستمر هو are studying." },
+        { q: 'We ______ anything on the airplane. (Use "hardly")', ar: "بالكاد أكلنا أي شيء على متن الطائرة.", o: ["hardly did ate", "hardly ate", "hardly eating", "ate hardly"], c: 1, e: "الترتيب الصحيح هو hardly ate." },
+        { q: 'You\'ve ______ anything. (Use "barely")', ar: "بالكاد تناولت أي شيء.", o: ["barely eat", "barely eating", "barely eats", "barely eaten"], c: 3, e: "بعد have نستخدم التصريف الثالث barely eaten." },
+        { q: 'Sleeping on the train was ______ (Use "rather")', ar: "كان النوم في القطار غير مريح إلى حدٍ ما.", o: ["rather uncomfortable", "rather an uncomfortable", "rather to uncomfortable", "uncomfortable rather"], c: 0, e: "rather تأتي قبل الصفة مباشرة: rather uncomfortable." },
+        { q: 'Is the light ______? (Use "enough")', ar: "هل الإضاءة ساطعة بما يكفي؟", o: ["brightly enough", "bright enough", "enough bright", "bright too enough"], c: 1, e: "enough تأتي بعد الصفة: bright enough." },
+        { q: 'We were ______ by the end of our trip. (Use "absolutely")', ar: "كنا منهكين تماماً بحلول نهاية رحلتنا.", o: ["absolute exhausted", "absolutely exhausting us", "absoluteness exhausted", "absolutely exhausted"], c: 3, e: "الظرف absolutely يسبق الصفة exhausted." },
+        { q: "______ famous buildings is the bus going to stop at?", ar: "عند أي مباني شهيرة ستتوقف الحافلة؟", o: ["When", "How", "Which", "Who"], c: 2, e: "Which للاختيار المحدد بين المباني." },
+        { q: "Will you ______? (pass / to me / the salt)", ar: "هل ستناولني الملح؟", o: ["pass the salt to me", "to me the salt pass", "pass to me the salt", "the salt pass to me"], c: 0, e: "الترتيب الصحيح هو pass the salt to me." },
+        { q: "My grandfather is the person ______ (who / I admire most).", ar: "جدي هو الشخص الذي أُعجب به أكثر.", o: ["who most I admires", "who I most admires", "who admire me most", "who I admire most"], c: 3, e: "الترتيب والضمير الصحيح هو who I admire most." },
+        { q: "A bullet train can travel at a speed of 300 km ______ hour.", ar: "يمكن للقطار السريع السير بسرعة 300 كم في الساعة.", o: ["no article", "some", "an", "a"], c: 2, e: "hour تبدأ بصوت متحرك فتأخذ an." },
+        { q: "Arabic is a language ______ requires a lot of practice.", ar: "العربية لغة تتطلب الكثير من الممارسة.", o: ["whom", "where", "which", "who"], c: 2, e: "language غير عاقل فتأخذ which." },
+        { q: "English is the language ______ we are studying right now.", ar: "الإنجليزية هي اللغة التي ندرسها الآن.", o: ["who", "where", "whose", "that"], c: 3, e: "that تحل محل which في جملة الوصل." },
+        { q: "My parents ______ (bought / for me / a new TV).", ar: "اشترى والداي تلفازاً جديداً من أجلي.", o: ["bought a new TV for me", "a new TV for me bought", "for me bought a new TV", "bought for me a new TV"], c: 0, e: "الترتيب الصحيح هو bought a new TV for me." },
+        { q: "Can you ______? (translate / for me / the program)", ar: "هل يمكنك ترجمة البرنامج لي؟", o: ["for me the program translate", "translate the program for me", "translate for the program me", "for translate the program me"], c: 1, e: "الترتيب الصحيح هو translate the program for me." },
+        { q: "The actor ______ has won the award is over there.", ar: "الممثل الذي فاز بالجائزة موجود هناك.", o: ["which", "whom", "whose", "who"], c: 3, e: "actor عاقل في محل فاعل فيأخذ who." }
+    ];
+
+    const matchingGroups = [
+        {
+            title: "Matching 1 (61 - Match each word with its meaning)",
+            pairs: [
+                { en: "inmate", ar: "نزيل / سجين", mEn: "a prisoner", mAr: "سجين" },
+                { en: "undisturbed", ar: "غير مُزعج / طبيعي", mEn: "in its natural state; not bothered or touched", mAr: "في حالته الطبيعية دون مساس" },
+                { en: "ecosystem", ar: "نظام بيئي", mEn: "plants and animals that work together", mAr: "نباتات وحيوانات تعمل معاً" },
+                { en: "alternative", ar: "بديل", mEn: "another option or choice", mAr: "خيار آخر" },
+                { en: "evolution", ar: "تطور", mEn: "the development of an idea", mAr: "تطور فكرة" }
+            ]
+        },
+        {
+            title: "Matching 2 (62 - Match each word with its meaning)",
+            pairs: [
+                { en: "distinct", ar: "مميز / واضح", mEn: "clearly different", mAr: "مختلف بوضوح" },
+                { en: "prototype", ar: "نموذج أولي", mEn: "a model used to test a new machine", mAr: "نموذج لاختبار آلة جديدة" },
+                { en: "transmit", ar: "يبث / يرسل", mEn: "send out", mAr: "يرسل أو يبث" },
+                { en: "milestone", ar: "حدث مفصلي", mEn: "important event in development of something", mAr: "حدث مهم في التطور" },
+                { en: "affluence", ar: "ثراء / وفرة", mEn: "having plenty of money and possessions", mAr: "وفرة المال والممتلكات" }
+            ]
+        }
+    ];
+
+    const tf1Data = [
+        { q: "The prototype was first tested in several classrooms.", ar: "اختُبر النموذج الأولي لأول مرة في عدة فصول دراسية.", c: 1, e: "الإجابة الصحيحة وفق نموذج الحل هي False." },
+        { q: "The lights went off while students were reading silently.", ar: "انطفأت الأنوار بينما كان الطلاب يقرؤون بصمت.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." },
+        { q: "The teacher could use a switch to keep the lights on.", ar: "كان بإمكان المعلم استخدام مفتاح لإبقاء الأنوار مضاءة.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." },
+        { q: "The second test lasted for two weeks.", ar: "استمر الاختبار الثاني لمدة أسبوعين.", c: 1, e: "الإجابة الصحيحة وفق نموذج الحل هي False." },
+        { q: "The group chose the library for its next test.", ar: "اختارت المجموعة المكتبة لاختبارها التالي.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." }
+    ];
+
+    const tf2Data = [
+        { q: "The rain changed the group's interview plans.", ar: "غيّر المطر خطط المجموعة للمقابلة.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." },
+        { q: "The recycling bins were near the park entrances.", ar: "كانت حاويات إعادة التدوير قرب مداخل الحديقة.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." },
+        { q: "The group included the interview with the visitor who said no.", ar: "ضمّنت المجموعة المقابلة مع الزائر الذي قال لا.", c: 1, e: "الإجابة الصحيحة وفق نموذج الحل هي False." },
+        { q: "Viewers had to turn on the sound to follow the video.", ar: "كان على المشاهدين تشغيل الصوت لمتابعة الفيديو.", c: 1, e: "الإجابة الصحيحة وفق نموذج الحل هي False." },
+        { q: "Two other classes wanted to join the next clean-up.", ar: "أراد فصولان آخران الانضمام إلى حملة التنظيف التالية.", c: 0, e: "الإجابة الصحيحة وفق نموذج الحل هي True." }
+    ];
+
+    let currentTab = "vocab";
+    let selectedLeftKey = null;
+    let matchedCount = 0;
+    let matchingRevealed = false;
+
+    function speak(text) {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = 0.85;
+            window.speechSynthesis.speak(u);
+        } catch (e) {}
+    }
+
+    function renderWordUnit(tok) {
+        const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+        const ar = (arMap[clean] || "").replace(/_/g, " ");
+        return `<span class="word-unit" onclick="onWordTap(event, this, '${clean}')"><span class="ar">${ar}</span><span class="en">${tok}</span></span>`;
+    }
+
+    window.onWordTap = function (ev, el, word) {
+        ev.stopPropagation();
+        document.querySelectorAll(".word-unit.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(word);
+        setTimeout(() => el.classList.remove("speaking"), 1000);
+    };
+
+    function renderMcqList(items, isTf = false) {
+        const host = document.getElementById("list");
+        const isExam = document.getElementById("panel").classList.contains("exam-mode");
+        const list = isExam ? [...items].sort(() => Math.random() - 0.5) : items;
+        const letters = ["A", "B", "C", "D"];
+        host.innerHTML = "";
+
+        list.forEach((item, idx) => {
+            const opts = isTf ? ["True", "False"] : item.o;
+            const qWords = item.q.split(/\s+/).filter(Boolean).map(renderWordUnit).join(" ");
+            const optsHtml = opts.map((val, i) => `
+                <div class="opt-box" data-right="${i === item.c}" onclick="chooseOpt(this)">
+                    <div class="opt-letter">${letters[i]}</div>
+                    <div class="opt-val">${val}</div>
+                </div>
+            `).join("");
+
+            const card = document.createElement("div");
+            card.className = "q-card";
+            card.innerHTML = `
+                <div class="q-top-row">
+                    <button class="btn-q-speak" onclick="speak('${item.q.replace(/'/g, "\\'")}')">🔊 تشغيل</button>
+                    <div class="q-content">
+                        <div class="q-line"><span class="q-num">${idx + 1}.</span>${qWords}</div>
+                        <div class="full-ar-second-line">${item.ar}</div>
+                    </div>
+                </div>
+                <div class="opts-grid">${optsHtml}</div>
+                <button class="explain-btn" onclick="toggleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+                <div class="explain-box">${item.e}</div>
+            `;
+            host.appendChild(card);
+        });
+    }
+
+    function renderMatching(aligned = false) {
+        selectedLeftKey = null;
+        matchedCount = 0;
+        const host = document.getElementById("list");
+        host.innerHTML = "";
+
+        matchingGroups.forEach((grp, gIdx) => {
+            const leftHtml = grp.pairs.map((p, i) => `
+                <div class="match-box left-box${aligned ? " matched-box" : ""}" data-key="${gIdx}-${i}" onclick="pickLeft(this, '${p.en.replace(/'/g, "\\'")}')">
+                    <div class="m-en">🔊 ${p.en}</div>
+                    <div class="m-ar">${p.ar}</div>
+                </div>
+            `).join("");
+
+            const rightList = grp.pairs.map((p, i) => ({ key: `${gIdx}-${i}`, mEn: p.mEn, mAr: p.mAr }));
+            const rightOrdered = aligned ? rightList : [...rightList].sort(() => Math.random() - 0.5);
+            const rightHtml = rightOrdered.map(r => `
+                <div class="match-box right-box${aligned ? " matched-box" : ""}" data-key="${r.key}" onclick="pickRight(this, '${r.mEn.replace(/'/g, "\\'")}')">
+                    <div class="m-en">🔊 ${r.mEn}</div>
+                    <div class="m-ar">${r.mAr}</div>
+                </div>
+            `).join("");
+
+            const block = document.createElement("div");
+            block.className = "match-block";
+            block.innerHTML = `
+                <div class="match-title">${grp.title}</div>
+                <div class="match-wrapper">
+                    <div class="match-col">
+                        <div class="match-col-head">مربع يسار (الكلمة)</div>
+                        ${leftHtml}
+                    </div>
+                    <div class="match-col">
+                        <div class="match-col-head">مربع يمين (المعنى)</div>
+                        ${rightHtml}
+                    </div>
+                </div>
+            `;
+            host.appendChild(block);
+        });
+    }
+
+    window.pickLeft = function (el, txt) {
+        if (el.classList.contains("matched-box")) return;
+        speak(txt);
+        document.querySelectorAll(".left-box").forEach(b => b.classList.remove("selected-box", "wrong-box"));
+        el.classList.add("selected-box");
+        selectedLeftKey = el.dataset.key;
+    };
+
+    window.pickRight = function (el, txt) {
+        if (el.classList.contains("matched-box")) return;
+        speak(txt);
+        if (!selectedLeftKey) return;
+        const left = document.querySelector(`.left-box[data-key="${selectedLeftKey}"]`);
+        if (!left) return;
+
+        if (el.dataset.key === selectedLeftKey) {
+            left.classList.remove("selected-box");
+            left.classList.add("matched-box");
+            el.classList.add("matched-box");
+            matchedCount++;
+            selectedLeftKey = null;
+        } else {
+            el.classList.add("wrong-box");
+            setTimeout(() => el.classList.remove("wrong-box"), 600);
+        }
+    };
+
+    window.chooseOpt = function (opt) {
+        const card = opt.closest(".q-card");
+        const isExam = document.getElementById("panel").classList.contains("exam-mode");
+        if (isExam) {
+            card.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected-exam"));
+            opt.classList.add("selected-exam");
+            return;
+        }
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+        card.querySelectorAll(".opt-box").forEach(b => { if (b.dataset.right === "true") b.classList.add("correct"); });
+        if (opt.dataset.right !== "true") opt.classList.add("wrong");
+    };
+
+    window.toggleExplain = function (btn) { btn.closest(".q-card").classList.toggle("revealed"); };
+
+    window.toggleAll = function () {
+        const panel = document.getElementById("panel");
+        if (currentTab === "matching") {
+            matchingRevealed = !matchingRevealed;
+            panel.dataset.shown = matchingRevealed ? "true" : "false";
+            renderMatching(matchingRevealed);
+            return;
+        }
+        const show = panel.dataset.shown !== "true";
+        panel.dataset.shown = show ? "true" : "false";
+        document.querySelectorAll("#list .q-card").forEach(card => {
+            card.classList.toggle("answered", show);
+            card.classList.toggle("revealed", show);
+            card.querySelectorAll(".opt-box").forEach(b => {
+                b.classList.remove("correct", "wrong", "selected-exam");
+                if (show && b.dataset.right === "true") b.classList.add("correct");
+            });
+        });
+    };
+
+    window.showScore = function () {
+        const box = document.getElementById("score-box");
+        box.style.display = "block";
+        if (currentTab === "matching") {
+            const total = document.querySelectorAll(".left-box").length;
+            box.textContent = `نتيجة التوصيل: ${matchedCount} / ${total}`;
+            return;
+        }
+        const cards = Array.from(document.querySelectorAll("#list .q-card"));
+        let score = 0;
+        cards.forEach(card => {
+            const chosen = card.querySelector(".opt-box.selected-exam");
+            if (chosen && chosen.dataset.right === "true") { score++; chosen.classList.add("correct"); }
+            else if (chosen) {
+                chosen.classList.add("wrong");
+                const r = card.querySelector('.opt-box[data-right="true"]');
+                if (r) r.classList.add("correct");
+            }
+        });
+        box.textContent = `النتيجة: ${score} / ${cards.length}`;
+    };
+
+    window.setMode = function (mode, btn) {
+        const panel = document.getElementById("panel");
+        panel.classList.toggle("exam-mode", mode === "exam");
+        panel.classList.toggle("train-mode", mode !== "exam");
+        panel.dataset.shown = "false";
+        matchingRevealed = false;
+        document.getElementById("score-box").style.display = "none";
+        panel.querySelectorAll(".btn-mode-train, .btn-mode-exam").forEach(b => b.classList.remove("active-outline"));
+        if (btn) btn.classList.add("active-outline");
+        renderCurrentTab();
+    };
+
+    window.switchTab = function (tab, btn) {
+        currentTab = tab;
+        matchingRevealed = false;
+        document.getElementById("panel").dataset.shown = "false";
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        document.getElementById("score-box").style.display = "none";
+        renderCurrentTab();
+    };
+
+    function renderCurrentTab() {
+        if (currentTab === "vocab") renderMcqList(vocabData, false);
+        else if (currentTab === "grammar") renderMcqList(grammarData, false);
+        else if (currentTab === "matching") renderMatching(matchingRevealed);
+        else if (currentTab === "tf1") renderMcqList(tf1Data, true);
+        else renderMcqList(tf2Data, true);
+    }
+
+    renderCurrentTab();
+})();
+</script>
+</body>
+</html>
