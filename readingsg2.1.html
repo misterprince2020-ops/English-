@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التدريب التفاعلي على قطع الفهم والاستيعاب</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --text: #0f172a;
+      --muted: #475569;
+      --arabic-red: #c62828;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --yellow-word: #fde047;
+      --evidence-bg: #fef08a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      direction: rtl;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      background: #eff6ff;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mode-btn {
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .speed-box select {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    /* تقسيم الشاشة نصين: اليسار للقطعة، واليمين للأسئلة */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 14px 18px;
+      direction: ltr;
+      height: calc(100vh - 76px);
+    }
+
+    .pane {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .pane-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pane-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      scroll-behavior: smooth;
+    }
+
+    /* لوحة القطعة (يسار) */
+    .passage-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+    }
+
+    .passage-subtitle-ar {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--arabic-red);
+      direction: rtl;
+    }
+
+    .play-all-btn {
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .play-all-btn.playing {
+      background: #dc2626;
+    }
+
+    .hint-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .para-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .para-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .para-badge {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .speak-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .speak-btn:hover {
+      background: #1e40af;
+    }
+
+    .speak-btn.playing {
+      background: #dc2626;
+    }
+
+    .para-en {
+      font-size: 21px;
+      line-height: 2.25;
+      color: #0f172a;
+      direction: ltr;
+      text-align: left;
+      font-weight: 500;
+      padding-top: 8px;
+    }
+
+    .para-ar {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #fca5a5;
+      color: var(--arabic-red);
+      font-size: 18px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.75;
+    }
+
+    /* الجمل القابلة للتظليل كدليل إجابة */
+    .evidence-sentence {
+      border-radius: 6px;
+      padding: 2px 3px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .evidence-sentence.evidence-active {
+      background-color: var(--evidence-bg);
+      border-bottom: 4px solid #dc2626;
+      box-shadow: 0 0 0 3px #fef08a;
+    }
+
+    .evidence-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+      direction: rtl;
+    }
+
+    /* الكلمات القابلة للضغط + المعنى الأحمر البسيط فوق الكلمة بدون صندوق */
+    .word-token {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .word-token:hover {
+      color: var(--primary);
+    }
+
+    .word-token.speaking-word {
+      background-color: var(--yellow-word) !important;
+      color: #000000 !important;
+      outline: 2px solid #ca8a04;
+      font-weight: 800;
+    }
+
+    .word-meaning-red {
+      position: absolute;
+      bottom: 88%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--arabic-red);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      direction: rtl;
+      pointer-events: none;
+      z-index: 50;
+      text-shadow: 0 0 3px #ffffff, 0 0 6px #ffffff;
+    }
+
+    /* لوحة الأسئلة (يمين) */
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      direction: rtl;
+    }
+
+    .score-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .pill-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid #86efac;
+    }
+
+    .pill-red {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .pill-gray {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .action-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 2px solid #334155;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .submit-test-btn {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .submit-test-btn:hover {
+      background: #166534;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered-correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .question-card.answered-wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-row-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      direction: ltr;
+      padding-top: 8px;
+    }
+
+    .q-num {
+      background: #0f172a;
+      color: #ffffff;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .q-text-en {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 2.1;
+      flex: 1;
+      text-align: left;
+    }
+
+    .q-speak-btn {
+      padding: 6px 10px;
+      font-size: 18px;
+    }
+
+    .q-text-ar {
+      margin-top: 8px;
+      color: var(--arabic-red);
+      font-size: 18px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .tf-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      direction: rtl;
+    }
+
+    .tf-btn {
+      padding: 11px 14px;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .tf-btn:hover {
+      background: #f1f5f9;
+      border-color: #1d4ed8;
+    }
+
+    .tf-btn.selected-neutral {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+      color: #1e3a8a;
+    }
+
+    .tf-btn.correct-choice {
+      background: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .tf-btn.wrong-choice {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-feedback.show {
+      display: flex;
+    }
+
+    .q-feedback.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .q-feedback.err {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .locate-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* وضع الاختبار: إخفاء الترجمات وأزرار الصوت والتلميحات */
+    body.test-mode .para-ar,
+    body.test-mode .q-text-ar,
+    body.test-mode .speak-btn,
+    body.test-mode .play-all-btn,
+    body.test-mode .hint-banner,
+    body.test-mode .passage-subtitle-ar,
+    body.test-mode .word-meaning-red {
+      display: none !important;
+    }
+
+    body.test-mode .word-token {
+      cursor: default;
+    }
+
+    body.test-mode .word-token:hover {
+      background: transparent;
+      color: inherit;
+    }
+
+    .test-summary {
+      background: #eff6ff;
+      border: 2px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      direction: rtl;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e3a8a;
+      display: none;
+    }
+
+    .test-summary.show {
+      display: block;
+    }
+
+    @media (max-width: 920px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .pane {
+        max-height: 75vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي: تبويبات القطع الثلاث + وضع التدريب/الاختبار + سرعة القراءة -->
+  <header class="top-bar">
+    <div class="tabs" id="tabsContainer"></div>
+
+    <div class="controls-group">
+      <div class="speed-box">
+        <label for="speedSelect">سرعة القراءة:</label>
+        <select id="speedSelect">
+          <option value="slow">بطيء (تعليمي)</option>
+          <option value="normal" selected>طبيعي</option>
+          <option value="fast">سريع</option>
+        </select>
+      </div>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnTrainingMode">وضع التدريب</button>
+        <button class="mode-btn" id="btnTestMode">وضع الاختبار</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- تقسيم الشاشة نصفيًا: اليسار للقطعة واليمين للأسئلة -->
+  <main class="split-layout">
+    <!-- النصف الأيسر: القطعة -->
+    <section class="pane" id="passagePane">
+      <div class="pane-header">
+        <div>
+          <div class="passage-title" id="passageTitleEn"></div>
+          <div class="passage-subtitle-ar" id="passageTitleAr"></div>
+        </div>
+        <button class="play-all-btn" id="playAllBtn">🔊 تشغيل الكل</button>
+      </div>
+      <div class="pane-body" id="passageBody"></div>
+    </section>
+
+    <!-- النصف الأيمن: 10 أسئلة صح وخطأ -->
+    <section class="pane" id="questionsPane">
+      <div class="pane-header">
+        <div class="score-bar">
+          <div class="score-pills">
+            <span class="pill pill-green">✔ صحيح: <span id="correctCount">0</span></span>
+            <span class="pill pill-red">✖ خطأ: <span id="wrongCount">0</span></span>
+            <span class="pill pill-gray">الأسئلة: <span id="answeredCount">0</span> / 10</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="action-btn submit-test-btn" id="submitTestBtn" style="display:none;">تصحيح الاختبار</button>
+            <button class="action-btn" id="resetBtn">🔄 إعادة المحاولة</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane-body" id="questionsBody"></div>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. بيانات القطع الثلاث (10 أسئلة صح وخطأ لكل قطعة)
+       ============================================================ */
+    const PASSAGES = [
+      {
+        id: 0,
+        tabLabel: "القطعة 1: بيوت الشباب",
+        titleEn: "Youth Hostels: A Smart Place to Stay",
+        titleAr: "بيوت الشباب: مكان ذكي للإقامة",
+        paragraphs: [
+          {
+            label: "Paragraph 1",
+            sentences: [
+              { id: "p0-s1", text: "Many young travelers and university students explore the globe on a tight budget." },
+              { id: "p0-s2", text: "Because regular hotels are often too expensive for them, youth hostels offer an ideal choice for visitors with limited money." },
+              { id: "p0-s3", text: "Today, over 4,000 youth hostels operate in more than 80 countries worldwide." },
+              { id: "p0-s4", text: "In Saudi Arabia, the Saudi Arabian Youth Hostels Association (S.A.Y.H.A.) runs stays across 21 cities throughout the Kingdom." }
+            ],
+            ar: "يسافر العديد من الشباب وطلاب الجامعات حول العالم بميزانية محدودة. ولأن الفنادق العادية غالباً ما تكون باهظة الثمن بالنسبة لهم، توفر بيوت الشباب خياراً مثالياً للزوار ذوي المال المحدود. واليوم، يعمل أكثر من 4000 بيت شباب في أكثر من 80 دولة حول العالم. وفي المملكة العربية السعودية، تدير الجمعية العربية السعودية لبيوت الشباب (سايها) أماكن إقامة في 21 مدينة في أنحاء المملكة."
+          },
+          {
+            label: "Paragraph 2",
+            sentences: [
+              { id: "p0-s5", text: "Staying at a youth hostel costs very little because guests normally share bedrooms and bathrooms." },
+              { id: "p0-s6", text: "Most hostels provide a laundry area, telephones, internet access, and a dining place." },
+              { id: "p0-s7", text: "Some hostels also include cooking spaces, like a kitchen equipped with pots and dishes." }
+            ],
+            ar: "تكلف الإقامة في بيت الشباب القليل جداً لأن النزلاء عادةً ما يتشاركون غرف النوم والحمامات. وتوفر معظم بيوت الشباب منطقة غسيل وهواتف واتصالاً بالإنترنت ومكاناً لتناول الطعام. كما تضم بعض بيوت الشباب مساحات للطبخ، مثل مطبخ مجهز بالقدور والأطباق."
+          },
+          {
+            label: "Paragraph 3",
+            sentences: [
+              { id: "p0-s8", text: "Youth hostels are often located in exciting areas where young visitors can discover local landmarks, history, and traditions." },
+              { id: "p0-s9", text: "A few hostels are even set inside historic buildings, old castles, or floating boats." }
+            ],
+            ar: "غالباً ما تقع بيوت الشباب في مناطق شيقة حيث يمكن للزوار الشباب استكشاف المعالم المحلية والتاريخ والتقاليد. بل إن القليل من بيوت الشباب يقع داخل مبانٍ تاريخية أو قلاع قديمة أو قوارب عائمة."
+          },
+          {
+            label: "Paragraph 4",
+            sentences: [
+              { id: "p0-s10", text: "Hostels are truly great places for meeting people from other cities or nations and exchanging life stories." },
+              { id: "p0-s11", text: "Many hostels organize guided trips and enjoyable activities for their guests." },
+              { id: "p0-s12", text: "For instance, S.A.Y.H.A. arranges sports and painting contests, and it also awards prizes for the top community projects." }
+            ],
+            ar: "تُعد بيوت الشباب حقاً أماكن رائعة للتعرف على أشخاص من مدن أو دول أخرى وتبادل قصص الحياة. وتنظم العديد من بيوت الشباب رحلات سياحية وأنشطة ممتعة لنزلائها. فعلى سبيل المثال، تنظم جمعية بيوت الشباب السعودية مسابقات رياضية ومسابقات رسم، كما تمنح جوائز لأفضل المشاريع المجتمعية."
+          }
+        ],
+        questions: [
+          {
+            en: "Young travelers who stay in hostels are usually very rich.",
+            ar: "المسافرون الشباب الذين يقيمون في بيوت الشباب يكونون عادةً أثرياء جداً.",
+            answer: false,
+            evidenceIds: ["p0-s1", "p0-s2"],
+            explainAr: "خطأ؛ لأنهم يسافرون بميزانية محدودة ولا يستطيعون تحمل تكاليف الفنادق العادية."
+          },
+          {
+            en: "Regular hotels are often too expensive for budget students.",
+            ar: "غالباً ما تكون الفنادق العادية باهظة الثمن جداً للطلاب ذوي الميزانية المحدودة.",
+            answer: true,
+            evidenceIds: ["p0-s2"],
+            explainAr: "صح؛ الفنادق العادية غالباً ما تكون غالية الثمن عليهم."
+          },
+          {
+            en: "There are fewer than 1,000 youth hostels around the world today.",
+            ar: "يوجد أقل من 1000 بيت شباب حول العالم اليوم.",
+            answer: false,
+            evidenceIds: ["p0-s3"],
+            explainAr: "خطأ؛ يوجد اليوم أكثر من 4000 بيت شباب في أكثر من 80 دولة."
+          },
+          {
+            en: "S.A.Y.H.A. offers youth hostel stays in 21 Saudi cities.",
+            ar: "تقدم جمعية بيوت الشباب السعودية أماكن إقامة في 21 مدينة سعودية.",
+            answer: true,
+            evidenceIds: ["p0-s4"],
+            explainAr: "صح؛ تدير الجمعية أماكن إقامة في 21 مدينة في أنحاء المملكة."
+          },
+          {
+            en: "Hostel stays are affordable mainly because guests share rooms and bathrooms.",
+            ar: "تُعد الإقامة في بيوت الشباب ميسورة التكلفة بشكل أساسي لأن النزلاء يتشاركون الغرف والحمامات.",
+            answer: true,
+            evidenceIds: ["p0-s5"],
+            explainAr: "صح؛ مشاركة الغرف والحمامات تجعل التكلفة منخفضة."
+          },
+          {
+            en: "Most youth hostels do not have internet access or laundry areas.",
+            ar: "معظم بيوت الشباب لا تحتوي على اتصال بالإنترنت أو مناطق للغسيل.",
+            answer: false,
+            evidenceIds: ["p0-s6"],
+            explainAr: "خطأ؛ معظم بيوت الشباب توفر منطقة غسيل واتصالاً بالإنترنت."
+          },
+          {
+            en: "Guests can cook their own meals in every single youth hostel.",
+            ar: "يمكن للنزلاء طهي وجباتهم الخاصة في كل بيت شباب بلا استثناء.",
+            answer: false,
+            evidenceIds: ["p0-s7"],
+            explainAr: "خطأ؛ بعض بيوت الشباب فقط (وليس جميعها) تضم مرافق للطبخ."
+          },
+          {
+            en: "Some youth hostels are located inside historic castles or on boats.",
+            ar: "تقع بعض بيوت الشباب داخل قلاع تاريخية أو على قوارب.",
+            answer: true,
+            evidenceIds: ["p0-s9"],
+            explainAr: "صح؛ القليل منها يقع داخل مبانٍ تاريخية أو قلاع أو قوارب عائمة."
+          },
+          {
+            en: "Hostels are great places to meet young people from different cities and nations.",
+            ar: "بيوت الشباب أماكن رائعة لمقابلة الشباب من مدن ودول مختلفة.",
+            answer: true,
+            evidenceIds: ["p0-s10"],
+            explainAr: "صح؛ هي أماكن مميزة للتعرف على الآخرين وتبادل الخبرات."
+          },
+          {
+            en: "S.A.Y.H.A. only holds sports contests and never gives prizes for community projects.",
+            ar: "تنظم جمعية بيوت الشباب السعودية مسابقات رياضية فقط ولا تمنح جوائز للمشاريع المجتمعية أبداً.",
+            answer: false,
+            evidenceIds: ["p0-s12"],
+            explainAr: "خطأ؛ فهي تنظم مسابقات رياضية ورسم وتمنح جوائز لأفضل المشاريع المجتمعية."
+          }
+        ]
+      },
+      {
+        id: 1,
+        tabLabel: "القطعة 2: الوظائف ورؤية 2030",
+        titleEn: "Workforce and Economic Vision in Saudi Arabia",
+        titleAr: "القوى العاملة والرؤية الاقتصادية في السعودية",
+        paragraphs: [
+          {
+            label: "Paragraph 1",
+            sentences: [
+              { id: "p1-s1", text: "Saudi Arabia holds many great strengths, including its location, society, economy, and citizens." },
+              { id: "p1-s2", text: "The nation relies on these strengths to build a bright future for everyone." },
+              { id: "p1-s3", text: "The country's vision centers on three main pillars: a good society, a strong economy, and a determined nation." }
+            ],
+            ar: "تمتلك المملكة العربية السعودية العديد من نقاط القوة العظيمة، بما في ذلك موقعها ومجتمعها واقتصادها ومواطنوها. وتعتمد الدولة على هذه الإمكانات لبناء مستقبل مشرق للجميع. وترتكز رؤية المملكة على ثلاث ركائز رئيسية: مجتمع حيوي جيد، واقتصاد قوي، ووطن طموح مثابر."
+          },
+          {
+            label: "Paragraph 2",
+            sentences: [
+              { id: "p1-s4", text: "A strong economy depends on hardworking citizens who have good careers." },
+              { id: "p1-s5", text: "To help citizens find employment, the Kingdom launched a dedicated Job Creation Team." },
+              { id: "p1-s6", text: "It also backs new startups that offer both jobs and practical training." },
+              { id: "p1-s7", text: "In addition, Saudi Arabia upgrades technology and digital tools to help companies grow, while giving training and guidance to job seekers." },
+              { id: "p1-s8", text: "The education system was also updated to match the careers that the modern economy needs." }
+            ],
+            ar: "يعتمد الاقتصاد القوي على مواطنين مجتهدين يمتلكون وظائف جيدة. ولمساعدة المواطنين في العثور على عمل، أطلقت المملكة فريقاً مخصصاً لتوليد الوظائف. كما تدعم الشركات الناشئة الجديدة التي توفر الوظائف والتدريب العملي معاً. وإضافةً إلى ذلك، تطور السعودية التقنية والأدوات الرقمية لمساعدة الشركات على النمو، مع تقديم التدريب والإرشاد للباحثين عن عمل. كما تم تطوير نظام التعليم ليتوافق مع الوظائف التي يحتاجها الاقتصاد الحديث."
+          },
+          {
+            label: "Paragraph 3",
+            sentences: [
+              { id: "p1-s9", text: "Half of the population in Saudi Arabia is under the age of 25, which represents a massive strength for the nation." },
+              { id: "p1-s10", text: "Young citizens receive support to discover enjoyable careers that serve both society and the economy." },
+              { id: "p1-s11", text: "Overall, the Kingdom encourages a culture of determination and reaching big goals." }
+            ],
+            ar: "نصف سكان المملكة العربية السعودية هم دون سن الخامسة والعشرين، وهو ما يمثل قوة هائلة للوطن. ويحصل المواطنون الشباب على الدعم لاكتشاف وظائف ممتعة تخدم المجتمع والاقتصاد معاً. وبشكل عام، تشجع المملكة ثقافة العزيمة وتحقيق الأهداف الكبرى."
+          },
+          {
+            label: "Paragraph 4",
+            sentences: [
+              { id: "p1-s12", text: "Looking ahead to 2030, Saudi Arabia set clear goals for the job market." },
+              { id: "p1-s13", text: "One major target is cutting the unemployment rate from 11.6% down to 7%." },
+              { id: "p1-s14", text: "Another key goal is raising women's participation in the workforce from 22% to 30%." }
+            ],
+            ar: "وبالنظر إلى عام 2030، وضعت المملكة العربية السعودية أهدافاً واضحة لسوق العمل. يتمثل أحد الأهداف الرئيسية في خفض معدل البطالة من 11.6% إلى 7%. وهناك هدف رئيسي آخر يتمثل في رفع مشاركة المرأة في سوق العمل من 22% إلى 30%."
+          }
+        ],
+        questions: [
+          {
+            en: "Saudi Arabia's strengths include its location, society, economy, and citizens.",
+            ar: "تشمل نقاط القوة في المملكة العربية السعودية موقعها ومجتمعها واقتصادها ومواطنيها.",
+            answer: true,
+            evidenceIds: ["p1-s1"],
+            explainAr: "صح؛ هذه العناصر الأربعة هي أبرز نقاط القوة المذكورة في الفقرة الأولى."
+          },
+          {
+            en: "The future vision of Saudi Arabia is built around five main pillars.",
+            ar: "تُبنى الرؤية المستقبلية للمملكة العربية السعودية حول خمس ركائز رئيسية.",
+            answer: false,
+            evidenceIds: ["p1-s3"],
+            explainAr: "خطأ؛ ترتكز الرؤية على ثلاث ركائز رئيسية فقط."
+          },
+          {
+            en: "A strong economy requires hardworking people with good careers.",
+            ar: "يتطلب الاقتصاد القوي أشخاصاً مجتهدين يمتلكون وظائف جيدة.",
+            answer: true,
+            evidenceIds: ["p1-s4"],
+            explainAr: "صح؛ يعتمد الاقتصاد القوي على مواطنين مجتهدين في وظائف جيدة."
+          },
+          {
+            en: "A Job Creation Team was launched to help people find employment.",
+            ar: "تم إطلاق فريق لتوليد الوظائف لمساعدة الناس في العثور على عمل.",
+            answer: true,
+            evidenceIds: ["p1-s5"],
+            explainAr: "صح؛ أطلقت المملكة فريقاً مخصصاً لتوليد الوظائف."
+          },
+          {
+            en: "New startups that offer training do not receive any support.",
+            ar: "لا تتلقى الشركات الناشئة الجديدة التي تقدم التدريب أي دعم.",
+            answer: false,
+            evidenceIds: ["p1-s6"],
+            explainAr: "خطأ؛ المملكة تدعم الشركات الناشئة التي توفر الوظائف والتدريب."
+          },
+          {
+            en: "Technology and digital tools are upgraded to help companies grow.",
+            ar: "يتم تطوير التقنية والأدوات الرقمية لمساعدة الشركات على النمو.",
+            answer: true,
+            evidenceIds: ["p1-s7"],
+            explainAr: "صح؛ يتم تحديث التقنية والأدوات الرقمية لدعم نمو الشركات."
+          },
+          {
+            en: "The education system was left unchanged and ignores economic needs.",
+            ar: "تُرك نظام التعليم دون تغيير وهو يتجاهل احتياجات الاقتصاد.",
+            answer: false,
+            evidenceIds: ["p1-s8"],
+            explainAr: "خطأ؛ تم تطوير نظام التعليم ليتناسب مع احتياجات الاقتصاد الحديث."
+          },
+          {
+            en: "Only 10% of the people in Saudi Arabia are under the age of 25.",
+            ar: "فقط 10% من سكان المملكة العربية السعودية هم دون سن 25 عاماً.",
+            answer: false,
+            evidenceIds: ["p1-s9"],
+            explainAr: "خطأ؛ نصف السكان (50%) هم دون سن الخامسة والعشرين."
+          },
+          {
+            en: "The Kingdom promotes a culture of determination and reaching goals.",
+            ar: "تشجع المملكة ثقافة العزيمة وتحقيق الأهداف.",
+            answer: true,
+            evidenceIds: ["p1-s11"],
+            explainAr: "صح؛ تشجع المملكة ثقافة العزيمة وتحقيق الأهداف الكبرى."
+          },
+          {
+            en: "One 2030 goal is to raise the unemployment rate from 7% to 11.6%.",
+            ar: "أحد أهداف 2030 هو رفع معدل البطالة من 7% إلى 11.6%.",
+            answer: false,
+            evidenceIds: ["p1-s13"],
+            explainAr: "خطأ؛ الهدف هو خفض معدل البطالة من 11.6% إلى 7% وليس رفعه."
+          }
+        ]
+      },
+      {
+        id: 2,
+        tabLabel: "القطعة 3: عولمة الطعام",
+        titleEn: "How Food Travels Around the World",
+        titleAr: "كيف ينتقل الطعام حول العالم (عولمة الأغذية)",
+        paragraphs: [
+          {
+            label: "Paragraph 1",
+            sentences: [
+              { id: "p2-s1", text: "Global fast-food brands are growing more popular across every continent today." },
+              { id: "p2-s2", text: "Diners in the Americas, Europe, and Asia can easily order burgers, sandwiches, pizza, ice cream, coffee, and soft drinks." },
+              { id: "p2-s3", text: "Usually, a pizza served in New York tastes quite similar to one made in Italy or Hong Kong." }
+            ],
+            ar: "تزداد شهرة سلاسل الوجبات السريعة العالمية في كل قارة اليوم. إذ يمكن للزبائن في الأمريكتين وأوروبا وآسيا طلب البرجر والساندويتشات والبيتزا والآيس كريم والقهوة والمشروبات الغازية بسهولة. وعادةً ما يكون طعم البيتزا المقدمة في نيويورك مشابهاً جداً لطعم البيتزا المصنوعة في إيطاليا أو هونغ كونغ."
+          },
+          {
+            label: "Paragraph 2",
+            sentences: [
+              { id: "p2-s4", text: "Still, global chains modify their menus to match the traditions and tastes of each nation." },
+              { id: "p2-s5", text: "In Japan, for example, customers can buy a shrimp burger at McDonald's." },
+              { id: "p2-s6", text: "Meanwhile, in Saudi Arabia, the McArabia sandwich made with chicken or beef is a local favorite." }
+            ],
+            ar: "ومع ذلك، تعدّل السلاسل العالمية قوائم طعامها لتناسب تقاليد وأذواق كل دولة. ففي اليابان، على سبيل المثال، يمكن للعملاء شراء برجر الروبيان من ماكدونالدز. وفي الوقت نفسه، يحظى ساندويتش ماك أرابيا المصنوع من الدجاج أو اللحم البقري بشعبية كبيرة في المملكة العربية السعودية."
+          },
+          {
+            label: "Paragraph 3",
+            sentences: [
+              { id: "p2-s7", text: "Several famous global companies faced tough challenges when entering new markets at first." },
+              { id: "p2-s8", text: "In Peru, the top soft drink was and remains Inca Kola, so Coca-Cola bought the factory and now makes both drinks." },
+              { id: "p2-s9", text: "In China, citizens traditionally prefer drinking tea, yet coffee has become increasingly popular." },
+              { id: "p2-s10", text: "Today, roughly 4,900 Starbucks coffee shops operate across China." }
+            ],
+            ar: "واجهت عدة شركات عالمية شهيرة تحديات صعبة عند دخولها أسواقاً جديدة في البداية. ففي بيرو، كان المشروب الغازي الأول ولا يزال هو إنكا كولا، ولذلك اشترت كوكاكولا المصنع وأصبحت الآن تنتج كلا المشروبين. وفي الصين، يفضل المواطنون تقليدياً شرب الشاي، إلا أن القهوة أصبحت تحظى بشعبية متزايدة. واليوم، يعمل ما يقرب من 4900 مقهى ستاربكس في أنحاء الصين."
+          },
+          {
+            label: "Paragraph 4",
+            sentences: [
+              { id: "p2-s11", text: "Years ago, traditional regional dishes remained strictly local, but globalization has spread ethnic foods worldwide." },
+              { id: "p2-s12", text: "Although pizza started in Italy, the United States now has more than 78,000 pizzerias, and that count keeps rising." },
+              { id: "p2-s13", text: "Asian dishes appear in food courts around the globe, while shawarma, sometimes called doner, is among the best-loved Middle Eastern foods everywhere." }
+            ],
+            ar: "قبل سنوات، ظلت الأطباق الإقليمية التقليدية محلية بحتة، لكن العولمة نشرت الأطعمة الشعبية في جميع أنحاء العالم. ورغم أن البيتزا بدأت في إيطاليا، يوجد الآن في الولايات المتحدة أكثر من 78000 مطعم بيتزا، والعدد في تزايد مستمر. وتظهر الأطباق الآسيوية في ساحات الطعام حول العالم، بينما تُعد الشاورما — التي تُسمى أحياناً دونر — من بين أكثر الأطعمة الشرق أوسطية المحبوبة في كل مكان."
+          }
+        ],
+        questions: [
+          {
+            en: "Burgers, pizza, coffee, and soft drinks are available in restaurants across the Americas, Europe, and Asia.",
+            ar: "يتوفر البرجر والبيتزا والقهوة والمشروبات الغازية في مطاعم الأمريكتين وأوروبا وآسيا.",
+            answer: true,
+            evidenceIds: ["p2-s2"],
+            explainAr: "صح؛ يمكن طلب هذه الأطعمة والمشروبات بسهولة في القارات الثلاث."
+          },
+          {
+            en: "Pizza in New York tastes completely different from pizza in Italy.",
+            ar: "يختلف طعم البيتزا في نيويورك تماماً عن طعم البيتزا في إيطاليا.",
+            answer: false,
+            evidenceIds: ["p2-s3"],
+            explainAr: "خطأ؛ طعمها يكون مشابهاً جداً للبيتزا في إيطاليا أو هونغ كونغ."
+          },
+          {
+            en: "In Japan, customers can buy a shrimp burger at McDonald's.",
+            ar: "في اليابان، يمكن للعملاء شراء برجر الروبيان من ماكدونالدز.",
+            answer: true,
+            evidenceIds: ["p2-s5"],
+            explainAr: "صح؛ يقدم ماكدونالدز في اليابان برجر الروبيان."
+          },
+          {
+            en: "The McArabia sandwich in Saudi Arabia is made only with fish.",
+            ar: "يُصنع ساندويتش ماك أرابيا في المملكة العربية السعودية من السمك فقط.",
+            answer: false,
+            evidenceIds: ["p2-s6"],
+            explainAr: "خطأ؛ يُصنع ماك أرابيا من الدجاج أو اللحم البقري."
+          },
+          {
+            en: "Famous global companies never faced any challenges when entering new markets.",
+            ar: "لم تواجه الشركات العالمية الشهيرة أي تحديات أبداً عند دخول أسواق جديدة.",
+            answer: false,
+            evidenceIds: ["p2-s7"],
+            explainAr: "خطأ؛ واجهت عدة شركات شهيرة تحديات صعبة في البداية."
+          },
+          {
+            en: "Coca-Cola bought the Inca Kola factory in Peru and now makes both drinks.",
+            ar: "اشترت كوكاكولا مصنع إنكا كولا في بيرو وتنتج الآن كلا المشروبين.",
+            answer: true,
+            evidenceIds: ["p2-s8"],
+            explainAr: "صح؛ اشترت كوكاكولا المصنع وأصبحت تصنع المشروبين معاً."
+          },
+          {
+            en: "People in China traditionally prefer tea, while coffee is growing more popular.",
+            ar: "يفضل الناس في الصين تقليدياً الشاي، بينما تزداد شعبية القهوة.",
+            answer: true,
+            evidenceIds: ["p2-s9"],
+            explainAr: "صح؛ الشاي هو المشروب التقليدي والقهوة تزداد انتشاراً."
+          },
+          {
+            en: "There are fewer than 500 Starbucks coffee shops in China today.",
+            ar: "يوجد أقل من 500 مقهى ستاربكس في الصين اليوم.",
+            answer: false,
+            evidenceIds: ["p2-s10"],
+            explainAr: "خطأ؛ يوجد ما يقرب من 4900 مقهى ستاربكس في الصين."
+          },
+          {
+            en: "Today there are more than 78,000 pizzerias in the United States.",
+            ar: "يوجد اليوم أكثر من 78000 مطعم بيتزا في الولايات المتحدة.",
+            answer: true,
+            evidenceIds: ["p2-s12"],
+            explainAr: "صح؛ يوجد في الولايات المتحدة أكثر من 78000 مطعم بيتزا والعدد يزداد."
+          },
+          {
+            en: "Shawarma is a European dish that is never called doner.",
+            ar: "الشاورما طبق أوروبي لا يُسمى دونر أبداً.",
+            answer: false,
+            evidenceIds: ["p2-s13"],
+            explainAr: "خطأ؛ الشاورما من أشهر الأطعمة الشرق أوسطية وتُسمى أحياناً دونر."
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       2. قاموس شامل وفوري لكل كلمة في القطع والأسئلة
+       ============================================================ */
+    const DICT = {
+      "a": "أداة نكرة", "about": "حول", "access": "اتصال", "across": "في أنحاء",
+      "activities": "أنشطة", "addition": "إضافة", "affordable": "ميسور التكلفة", "age": "عمر",
+      "ago": "مضت", "ahead": "مستقبلاً", "also": "أيضاً", "although": "بالرغم من",
+      "americas": "الأمريكتان", "among": "من بين", "an": "أداة نكرة", "and": "و",
+      "another": "آخر", "any": "أي", "appear": "تظهر", "arabia": "العربية",
+      "arabia's": "السعودية", "arabian": "عربية", "are": "تكون",
+      "area": "منطقة", "areas": "مناطق", "around": "حول", "arranges": "ينظم",
+      "asia": "آسيا", "asian": "آسيوي", "association": "جمعية", "at": "في",
+      "available": "متوفر", "awards": "يمنح", "backs": "يدعم", "bathrooms": "حمامات",
+      "because": "لأن", "become": "أصبح", "bedrooms": "غرف نوم", "beef": "لحم بقري",
+      "best-loved": "الأكثر محبة", "big": "كبير", "boats": "قوارب", "both": "كلا",
+      "bought": "اشترت", "brands": "علامات تجارية", "bright": "مشرق", "budget": "ميزانية",
+      "build": "يبني", "buildings": "مبانٍ", "built": "مبنية", "burger": "برجر",
+      "burgers": "برجر", "but": "لكن", "buy": "يشتري", "called": "يُسمى",
+      "can": "يستطيع", "careers": "وظائف", "castles": "قلاع", "centers": "يرتكز",
+      "chains": "سلاسل مطاعم", "challenges": "تحديات", "chicken": "دجاج", "china": "الصين",
+      "choice": "خيار", "cities": "مدن", "citizens": "مواطنون", "clear": "واضحة",
+      "coca-cola": "كوكاكولا", "coffee": "قهوة", "community": "مجتمع", "companies": "شركات",
+      "completely": "تماماً", "contests": "مسابقات", "continent": "قارة", "cook": "يطبخ",
+      "cooking": "الطبخ", "costs": "يكلف", "count": "عدد", "countries": "دول",
+      "country's": "الدولة", "courts": "ساحات", "cream": "كريم",
+      "creation": "توليد", "culture": "ثقافة", "customers": "عملاء", "cutting": "خفض",
+      "dedicated": "مخصص", "depends": "يعتمد", "determination": "عزيمة", "determined": "طموح",
+      "different": "مختلفة", "digital": "رقمي", "diners": "الزبائن",
+      "dining": "تناول الطعام", "discover": "يستكشف", "dish": "طبق", "dishes": "أطباق",
+      "do": "يفعل", "doner": "دونر", "down": "نزولاً", "drink": "مشروب",
+      "drinking": "شرب", "drinks": "مشروبات", "each": "كل", "easily": "بسهولة",
+      "eastern": "أوسطي", "economic": "اقتصادي", "economy": "اقتصاد",
+      "education": "تعليم", "employment": "توظيف", "encourages": "يشجع", "enjoyable": "ممتعة",
+      "entering": "دخول", "equipped": "مجهز", "ethnic": "شعبي", "europe": "أوروبا",
+      "european": "أوروبي", "even": "حتى", "every": "كل", "everyone": "الجميع",
+      "everywhere": "في كل مكان", "example": "مثال", "exchanging": "تبادل", "exciting": "شيقة",
+      "expensive": "غالي الثمن", "explore": "يستكشف", "faced": "واجهت", "factory": "مصنع",
+      "famous": "شهيرة", "fast-food": "وجبات سريعة", "favorite": "مفضل",
+      "few": "قليل من", "fewer": "أقل من", "find": "يجد", "first": "البداية",
+      "fish": "سمك", "five": "خمسة", "floating": "عائمة", "food": "طعام", "foods": "أطعمة",
+      "for": "لـ", "from": "من", "future": "مستقبل", "gives": "يمنح",
+      "giving": "تقديم", "global": "عالمية", "globalization": "العولمة",
+      "globe": "العالم", "goal": "هدف", "goals": "أهداف", "good": "جيد",
+      "great": "رائعة", "grow": "ينمو", "growing": "يزداد", "guidance": "إرشاد",
+      "guided": "سياحية", "half": "نصف", "hardworking": "مجتهدون",
+      "has": "يمتلك", "have": "يمتلك", "help": "يساعد", "historic": "تاريخية",
+      "history": "تاريخ", "holds": "تمتلك", "hong": "هونغ", "hostel": "بيت شباب",
+      "hostels": "بيوت الشباب", "hotels": "فنادق", "ice": "آيس", "ideal": "مثالي",
+      "ignores": "يتجاهل", "in": "في", "inca": "إنكا", "include": "يشمل",
+      "including": "بما في ذلك", "increasingly": "بشكل متزايد", "inside": "داخل", "instance": "مثال",
+      "internet": "الإنترنت", "is": "يكون", "it": "هو", "italy": "إيطاليا",
+      "its": "خاصتها", "japan": "اليابان", "job": "وظيفة", "jobs": "وظائف",
+      "keeps": "يستمر", "key": "رئيسي", "kingdom": "المملكة", "kitchen": "مطبخ",
+      "kola": "كولا", "kong": "كونغ", "landmarks": "معالم", "launched": "أطلقت",
+      "laundry": "غسيل", "left": "تُرك", "life": "حياة", "like": "مثل",
+      "limited": "محدود", "little": "قليل", "local": "محلي", "located": "تقع",
+      "location": "موقع", "looking": "بالنظر", "made": "مصنوع",
+      "main": "رئيسية", "mainly": "أساسياً", "major": "رئيسي", "makes": "ينتج",
+      "many": "العديد", "market": "سوق", "markets": "أسواق", "massive": "هائلة",
+      "match": "يناسب", "mcarabia": "ماك أرابيا", "mcdonald's": "ماكدونالدز",
+      "meals": "وجبات", "meanwhile": "في الوقت نفسه", "meet": "يقابل",
+      "meeting": "مقابلة", "menus": "قوائم الطعام", "middle": "الشرق الأوسط",
+      "modern": "حديث", "modify": "تعدّل", "money": "مال", "more": "أكثر",
+      "most": "معظم", "nation": "وطن", "nations": "دول", "needs": "يحتاج",
+      "never": "أبداً", "new": "جديد", "normally": "عادةً", "not": "لا",
+      "now": "الآن", "of": "من", "offer": "يوفر", "offers": "تقدم",
+      "often": "غالباً", "old": "قديمة", "on": "على", "one": "أحد",
+      "only": "فقط", "operate": "يعمل", "or": "أو", "order": "يطلب",
+      "organize": "تنظم", "other": "أخرى", "over": "أكثر من", "overall": "بشكل عام",
+      "own": "خاصة", "painting": "الرسم", "participation": "مشاركة", "people": "أشخاص",
+      "peru": "بيرو", "pillars": "ركائز", "pizza": "بيتزا", "pizzerias": "مطاعم بيتزا",
+      "place": "مكان", "places": "أماكن", "popular": "مشهور", "population": "السكان",
+      "pots": "قدور", "practical": "عملي", "prefer": "يفضل", "prizes": "جوائز",
+      "projects": "مشاريع", "promotes": "تشجع", "provide": "يوفر", "quite": "جداً",
+      "raise": "يرفع", "raising": "رفع", "rate": "معدل", "reaching": "تحقيق",
+      "receive": "يتلقى", "regional": "إقليمية", "regular": "عادية",
+      "relies": "تعتمد", "remained": "ظلّت", "remains": "لا يزال", "represents": "يمثل",
+      "requires": "يتطلب", "restaurants": "مطاعم", "rich": "أثرياء", "rising": "في ازدياد",
+      "rooms": "غرف", "roughly": "تقريباً", "runs": "تدير",
+      "s.a.y.h.a": "جمعية بيوت الشباب", "s.a.y.h.a.": "جمعية بيوت الشباب",
+      "sandwich": "ساندويتش", "sandwiches": "ساندويتشات", "saudi": "السعودية",
+      "seekers": "باحثين", "serve": "تخدم", "served": "مقدّمة", "set": "تقع",
+      "several": "عدة", "share": "يتشارك", "shawarma": "شاورما", "shops": "مقاهٍ",
+      "shrimp": "روبيان", "similar": "مشابه", "single": "واحد", "so": "لذلك",
+      "society": "مجتمع", "soft": "غازية", "some": "بعض", "sometimes": "أحياناً",
+      "spaces": "مساحات", "sports": "رياضية", "spread": "نشرت",
+      "starbucks": "ستاربكس", "started": "بدأت", "startups": "شركات ناشئة", "states": "الولايات",
+      "stay": "يقيم", "staying": "الإقامة", "stays": "أماكن إقامة", "still": "مع ذلك",
+      "stories": "قصص", "strength": "قوة", "strengths": "نقاط قوة", "strictly": "بحتة",
+      "strong": "قوي", "students": "طلاب", "support": "دعم", "system": "نظام",
+      "target": "هدف", "tastes": "طعم", "tea": "شاي", "team": "فريق",
+      "technology": "تقنية", "telephones": "هواتف", "than": "من",
+      "that": "الذي", "the": "الـ", "their": "خاصتهم", "them": "هم",
+      "there": "يوجد", "these": "هذه", "three": "ثلاث", "throughout": "في أنحاء",
+      "tight": "محدودة", "to": "إلى", "today": "اليوم", "too": "جداً",
+      "tools": "أدوات", "top": "أفضل", "tough": "صعبة", "traditional": "تقليدية",
+      "traditionally": "تقليدياً", "traditions": "تقاليد", "training": "تدريب", "travelers": "مسافرون",
+      "trips": "رحلات", "truly": "حقاً", "unchanged": "دون تغيير", "under": "دون",
+      "unemployment": "البطالة", "united": "المتحدة", "university": "جامعة",
+      "updated": "طُوّر", "upgrades": "تطور", "usually": "عادةً", "very": "جداً",
+      "vision": "رؤية", "visitors": "زوار", "was": "كان", "when": "عندما",
+      "where": "حيث", "which": "الذي", "while": "بينما", "who": "الذين",
+      "with": "مع", "women's": "المرأة", "workforce": "سوق العمل",
+      "world": "العالم", "worldwide": "حول العالم", "years": "سنوات", "yet": "إلا أن",
+      "york": "يورك", "young": "شباب", "youth": "شباب",
+      "1,000": "1000", "4,000": "4000", "4,900": "4900",
+      "78,000": "78000", "80": "80", "21": "21", "25": "25",
+      "2030": "2030", "11.6%": "11.6%", "7%": "7%", "22%": "22%",
+      "30%": "30%", "10%": "10%", "500": "500"
+    };
+
+    /* ============================================================
+       3. محرك الصوت البشري الطبيعي (جمل متصلة + تظليل كلمة بكلمة)
+       ============================================================ */
+    let currentTab = 0;
+    let isTestMode = false;
+    let testSubmitted = false;
+
+    const userAnswers = PASSAGES.map(() => Array(10).fill(null));
+
+    let activeSpeechId = null;
+    let speechCancelled = false;
+    let selectedNaturalVoice = null;
+    let fallbackTimers = [];
+    let sentenceGapTimer = null;
+
+    function scoreVoice(voice) {
+      const name = (voice.name || "").toLowerCase();
+      const lang = (voice.lang || "").toLowerCase();
+      if (!lang.startsWith("en")) return -1000;
+
+      const femaleKeywords = [
+        "zira", "samantha", "victoria", "karen", "tessa", "susan", "aria",
+        "jenny", "michelle", "ana", "emma", "ava", "sonia", "libby", "maisie",
+        "linda", "sara", "heera", "eva", "moira", "nicky", "shelley", "sandy",
+        "kathy", "catherine", "allison", "female", "woman", "sfg", "tpc", "tpf"
+      ];
+      if (femaleKeywords.some(k => name.includes(k))) return -500;
+
+      const roboticKeywords = [
+        "espeak", "compact", "pico", "eloquence", "albert", "bahh", "bells",
+        "boing", "bubbles", "cellos", "fred", "jester", "organ", "superstar",
+        "trinoids", "whisper", "wobble", "zarvox", "bad news", "good news"
+      ];
+      if (roboticKeywords.some(k => name.includes(k))) return -300;
+
+      let score = 0;
+      if (lang === "en-us" || lang === "en_us") score += 60;
+      else if (lang.startsWith("en-us")) score += 50;
+      else score += 15;
+
+      // أولوية قصوى للأصوات البشرية الطبيعية (Neural / Natural / Online / Enhanced)
+      if (name.includes("natural")) score += 120;
+      if (name.includes("neural") || name.includes("wavenet") || name.includes("studio")) score += 110;
+      if (name.includes("online") || name.includes("enhanced") || name.includes("premium") || name.includes("network")) score += 90;
+
+      // أفضل الأصوات الرجالية الأمريكية الطبيعية
+      const topNaturalMale = [
+        "andrew", "brian", "guy", "christopher", "steffan", "eric", "roger",
+        "davis", "tony", "brandon", "aaron", "evan", "nathan", "alex",
+        "matthew", "daniel", "google us english"
+      ];
+      if (topNaturalMale.some(m => name.includes(m))) score += 65;
+
+      const otherMale = ["david", "mark", "male", "iol", "iom", "tpd"];
+      if (otherMale.some(m => name.includes(m))) score += 25;
+
+      return score;
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const ranked = voices
+        .map(v => ({ voice: v, score: scoreVoice(v) }))
+        .filter(item => item.score > -400)
+        .sort((a, b) => b.score - a.score);
+
+      selectedNaturalVoice = ranked.length ? ranked[0].voice : (voices.find(v => (v.lang || "").toLowerCase().startsWith("en")) || null);
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getNaturalRate() {
+      const val = document.getElementById("speedSelect").value;
+      if (val === "slow") return 0.82;
+      if (val === "fast") return 1.08;
+      return 0.95;
+    }
+
+    function clearTimers() {
+      fallbackTimers.forEach(t => clearTimeout(t));
+      fallbackTimers = [];
+      if (sentenceGapTimer) {
+        clearTimeout(sentenceGapTimer);
+        sentenceGapTimer = null;
+      }
+    }
+
+    function clearInlineRedMeanings() {
+      document.querySelectorAll(".word-meaning-red").forEach(el => el.remove());
+    }
+
+    function highlightWordSpan(span) {
+      document.querySelectorAll(".speaking-word").forEach(el => el.classList.remove("speaking-word"));
+      if (span) {
+        span.classList.add("speaking-word");
+        span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function stopAllSpeech() {
+      speechCancelled = true;
+      activeSpeechId = null;
+      clearTimers();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll(".speaking-word").forEach(el => el.classList.remove("speaking-word"));
+      document.querySelectorAll(".speak-btn.playing, .play-all-btn.playing").forEach(btn => {
+        btn.classList.remove("playing");
+        if (btn.id === "playAllBtn") {
+          btn.innerHTML = "🔊 تشغيل الكل";
+        } else if (btn.classList.contains("q-speak-btn")) {
+          btn.innerHTML = "🔊";
+        } else {
+          btn.innerHTML = "🔊 استمع للفقرة";
+        }
+      });
+    }
+
+    function speakSingleWord(word) {
+      if (!("speechSynthesis" in window)) return;
+      stopAllSpeech();
+      if (!selectedNaturalVoice) loadVoices();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      if (selectedNaturalVoice) u.voice = selectedNaturalVoice;
+      u.rate = 0.92;
+      u.pitch = 1.0; // نبرة طبيعية 100% دون حدة
+      u.volume = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* قراءة جملة كاملة بصوت بشري طبيعي متّصل مع تظليل الكلمة المقروءة بالأصفر */
+    function speakContainersNaturally(containers, speechId, btnElement) {
+      if (!("speechSynthesis" in window)) {
+        alert("المتصفح الحالي لا يدعم النطق الصوتي.");
+        return;
+      }
+
+      if (activeSpeechId === speechId) {
+        stopAllSpeech();
+        return;
+      }
+
+      clearInlineRedMeanings();
+      stopAllSpeech();
+      if (!selectedNaturalVoice) loadVoices();
+
+      speechCancelled = false;
+      activeSpeechId = speechId;
+
+      if (btnElement) {
+        btnElement.classList.add("playing");
+        if (btnElement.id === "playAllBtn") {
+          btnElement.innerHTML = "⏹️ إيقاف القراءة";
+        } else if (btnElement.classList.contains("q-speak-btn")) {
+          btnElement.innerHTML = "⏹️";
+        } else {
+          btnElement.innerHTML = "⏹️ إيقاف";
+        }
+      }
+
+      let cIdx = 0;
+
+      function speakNextContainer() {
+        if (speechCancelled || activeSpeechId !== speechId || cIdx >= containers.length) {
+          if (!speechCancelled && activeSpeechId === speechId) {
+            stopAllSpeech();
+          }
+          return;
+        }
+
+        const container = containers[cIdx];
+        const fullText = (container.dataset.fulltext || container.textContent || "").trim();
+        const spans = Array.from(container.querySelectorAll(".word-token"));
+
+        // ربط كل كلمة بموقعها الدقيق في الجملة الكاملة
+        const wordMap = [];
+        let cursor = 0;
+        spans.forEach(span => {
+          const raw = (span.dataset.raw || span.textContent || "").trim();
+          if (!raw) return;
+          const pos = fullText.indexOf(raw, cursor);
+          if (pos !== -1) {
+            wordMap.push({ span, start: pos, end: pos + raw.length, len: raw.length });
+            cursor = pos + raw.length;
+          }
+        });
+
+        const rate = getNaturalRate();
+        const utter = new SpeechSynthesisUtterance(fullText);
+        utter.lang = "en-US";
+        if (selectedNaturalVoice) utter.voice = selectedNaturalVoice;
+        utter.rate = rate;
+        utter.pitch = 1.0; // الحفاظ على النبرة البشرية الطبيعية بدون أي حدة
+        utter.volume = 1.0;
+
+        let boundarySupported = false;
+
+        // تزامن دقيق كلمة بكلمة عبر المتصفح
+        utter.onboundary = (event) => {
+          if (speechCancelled || activeSpeechId !== speechId) return;
+          if (event.name && event.name !== "word") return;
+
+          boundarySupported = true;
+          clearTimers();
+
+          const charIdx = event.charIndex;
+          const matched =
+            wordMap.find(w => charIdx >= w.start && charIdx <= w.end) ||
+            wordMap.find(w => w.start >= charIdx);
+
+          if (matched) {
+            highlightWordSpan(matched.span);
+          }
+        };
+
+        // بديل سلس تلقائي للأجهزة المحمولة التي لا تدعم حدث onboundary
+        utter.onstart = () => {
+          if (speechCancelled || activeSpeechId !== speechId) return;
+          if (wordMap.length) highlightWordSpan(wordMap[0].span);
+
+          let elapsed = 0;
+          const msPerChar = 62 / rate;
+          const baseWordMs = 95 / rate;
+
+          wordMap.forEach((item, i) => {
+            if (i > 0) {
+              const t = setTimeout(() => {
+                if (boundarySupported || speechCancelled || activeSpeechId !== speechId) return;
+                highlightWordSpan(item.span);
+              }, elapsed);
+              fallbackTimers.push(t);
+            }
+            const nextChar = fullText[item.end] || "";
+            const punctPause = (nextChar === "," || nextChar === ";") ? (170 / rate) : (nextChar === "." ? (240 / rate) : 0);
+            elapsed += baseWordMs + (item.len * msPerChar) + punctPause;
+          });
+        };
+
+        utter.onend = () => {
+          clearTimers();
+          if (speechCancelled || activeSpeechId !== speechId) return;
+          cIdx++;
+          sentenceGapTimer = setTimeout(speakNextContainer, 180);
+        };
+
+        utter.onerror = () => {
+          clearTimers();
+          if (speechCancelled || activeSpeechId !== speechId) return;
+          cIdx++;
+          sentenceGapTimer = setTimeout(speakNextContainer, 100);
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNextContainer();
+    }
+
+    /* تنبيه صوتي ناعم وهادئ جدًا بدون أي حدة */
+    function playFeedbackTone(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.045, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+
+        if (isCorrect) {
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(554.37, now + 0.14);
+        } else {
+          osc.frequency.setValueAtTime(293.66, now);
+          osc.frequency.exponentialRampToValueAtTime(233.08, now + 0.16);
+        }
+
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       4. تحويل النص إلى كلمات قابلة للضغط + البحث في القاموس
+       ============================================================ */
+    function escapeAttr(str) {
+      return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function lookupArabicMeaning(rawKey) {
+      const key = rawKey.toLowerCase().trim();
+      if (DICT[key]) return DICT[key];
+      const noDot = key.replace(/\.+$/, "");
+      if (DICT[noDot]) return DICT[noDot];
+      const stripped = noDot.replace(/'s$/, "");
+      if (DICT[stripped]) return DICT[stripped];
+      if (noDot.endsWith("s") && DICT[noDot.slice(0, -1)]) return DICT[noDot.slice(0, -1)];
+      return "";
+    }
+
+    function tokenizeToHtml(text) {
+      const parts = text.split(/\s+/);
+      return parts.map(part => {
+        const match = part.match(/^([^A-Za-z0-9%$]+)?([A-Za-z0-9'%$.,-]+?)([^A-Za-z0-9%$]+)?$/);
+        if (!match) return part;
+        const pre = match[1] || "";
+        const core = match[2] || part;
+        const post = match[3] || "";
+        const cleanKey = core.toLowerCase().replace(/[.,;:!?]+$/, "");
+        const speakText = core.replace(/[()]/g, "");
+        return `${pre}<span class="word-token" data-raw="${escapeAttr(core)}" data-key="${escapeAttr(cleanKey)}" data-speak="${escapeAttr(speakText)}">${core}</span>${post}`;
+      }).join(" ");
+    }
+
+    /* ============================================================
+       5. عرض التبويبات والقطعة والأسئلة
+       ============================================================ */
+    function renderTabs() {
+      const container = document.getElementById("tabsContainer");
+      container.innerHTML = "";
+      PASSAGES.forEach((p, index) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (index === currentTab ? " active" : "");
+        btn.textContent = p.tabLabel;
+        btn.onclick = () => {
+          stopAllSpeech();
+          clearInlineRedMeanings();
+          currentTab = index;
+          testSubmitted = false;
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPassage() {
+      const passage = PASSAGES[currentTab];
+      document.getElementById("passageTitleEn").textContent = passage.titleEn;
+      document.getElementById("passageTitleAr").textContent = passage.titleAr;
+
+      const body = document.getElementById("passageBody");
+      body.innerHTML = `
+        <div class="hint-banner">
+          💡 اضغط على أي كلمة إنجليزية لسماع نطقها وظهور معناها باللون الأحمر فوقها، أو اضغط على 🔊 للاستماع بصوت طبيعي.
+        </div>
+      `;
+
+      passage.paragraphs.forEach((para, pIdx) => {
+        const card = document.createElement("div");
+        card.className = "para-card";
+
+        const sentencesHtml = para.sentences
+          .map(s => `<span class="evidence-sentence" id="${s.id}" data-fulltext="${escapeAttr(s.text)}">${tokenizeToHtml(s.text)}</span>`)
+          .join(" ");
+
+        card.innerHTML = `
+          <div class="para-top">
+            <span class="para-badge">${para.label}</span>
+            <button class="speak-btn" data-para-idx="${pIdx}">🔊 استمع للفقرة</button>
+          </div>
+          <div class="para-en" id="para-en-${pIdx}">${sentencesHtml}</div>
+          <div class="para-ar">${para.ar}</div>
+        `;
+
+        const speakBtn = card.querySelector(".speak-btn");
+        speakBtn.onclick = () => {
+          const sentenceEls = Array.from(card.querySelectorAll(".evidence-sentence"));
+          speakContainersNaturally(sentenceEls, `para-${currentTab}-${pIdx}`, speakBtn);
+        };
+
+        body.appendChild(card);
+      });
+
+      const playAllBtn = document.getElementById("playAllBtn");
+      playAllBtn.onclick = () => {
+        const allSentences = Array.from(body.querySelectorAll(".evidence-sentence"));
+        speakContainersNaturally(allSentences, `all-${currentTab}`, playAllBtn);
+      };
+    }
+
+    function highlightEvidenceForQuestion(qIdx) {
+      const passage = PASSAGES[currentTab];
+      const q = passage.questions[qIdx];
+
+      document.querySelectorAll(".evidence-sentence.evidence-active").forEach(el => {
+        el.classList.remove("evidence-active");
+      });
+      document.querySelectorAll(".evidence-tag").forEach(tag => tag.remove());
+
+      let firstEl = null;
+      q.evidenceIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("evidence-active");
+          if (i === 0) {
+            firstEl = el;
+            const tag = document.createElement("span");
+            tag.className = "evidence-tag";
+            tag.textContent = `📍 دليل س${qIdx + 1}`;
+            el.prepend(tag);
+          }
+        }
+      });
+
+      if (firstEl) {
+        firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function renderQuestions() {
+      const passage = PASSAGES[currentTab];
+      const answers = userAnswers[currentTab];
+      const body = document.getElementById("questionsBody");
+      body.innerHTML = `<div class="test-summary" id="testSummary"></div>`;
+
+      passage.questions.forEach((q, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIdx}`;
+
+        const userVal = answers[qIdx];
+        const showFeedback = (!isTestMode && userVal !== null) || (isTestMode && testSubmitted);
+
+        if (showFeedback && userVal !== null) {
+          card.classList.add(userVal === q.answer ? "answered-correct" : "answered-wrong");
+        }
+
+        const trueBtnClass = getBtnClass(true, userVal, q.answer, showFeedback);
+        const falseBtnClass = getBtnClass(false, userVal, q.answer, showFeedback);
+
+        card.innerHTML = `
+          <div class="q-row-top">
+            <span class="q-num">${qIdx + 1}</span>
+            <div class="q-text-en" id="q-en-${qIdx}" data-fulltext="${escapeAttr(q.en)}">${tokenizeToHtml(q.en)}</div>
+            <button class="speak-btn q-speak-btn" title="قراءة السؤال بصوت طبيعي">🔊</button>
+          </div>
+          <div class="q-text-ar">${q.ar}</div>
+          <div class="tf-buttons">
+            <button class="tf-btn ${trueBtnClass}" data-choice="true">✔ صح (True)</button>
+            <button class="tf-btn ${falseBtnClass}" data-choice="false">✖ خطأ (False)</button>
+          </div>
+          <div class="q-feedback ${showFeedback ? (userVal === q.answer ? "show ok" : "show err") : ""}" id="q-fb-${qIdx}">
+            <span>${getFeedbackText(userVal, q)}</span>
+            <button class="locate-btn" data-qidx="${qIdx}">📍 عرض الدليل في القطعة</button>
+          </div>
+        `;
+
+        const qSpeakBtn = card.querySelector(".q-speak-btn");
+        qSpeakBtn.onclick = () => {
+          const qTextEl = card.querySelector(".q-text-en");
+          speakContainersNaturally([qTextEl], `q-${currentTab}-${qIdx}`, qSpeakBtn);
+        };
+
+        card.querySelectorAll(".tf-btn").forEach(btn => {
+          btn.onclick = () => {
+            if (isTestMode && testSubmitted) return;
+            const chosen = btn.dataset.choice === "true";
+            userAnswers[currentTab][qIdx] = chosen;
+
+            if (!isTestMode) {
+              const isCorrect = chosen === q.answer;
+              playFeedbackTone(isCorrect);
+              highlightEvidenceForQuestion(qIdx);
+            }
+            renderQuestions();
+            updateScoreBar();
+          };
+        });
+
+        const locBtn = card.querySelector(".locate-btn");
+        locBtn.onclick = () => highlightEvidenceForQuestion(qIdx);
+
+        body.appendChild(card);
+      });
+
+      if (isTestMode && testSubmitted) {
+        const { correct } = calculateStats();
+        const summary = document.getElementById("testSummary");
+        summary.classList.add("show");
+        summary.innerHTML = `نتيجتك في الاختبار: ${correct} من 10 — يمكنك الضغط على "📍 عرض الدليل في القطعة" بجانب أي سؤال لمراجعة الإجابة.`;
+      }
+
+      updateScoreBar();
+    }
+
+    function getBtnClass(btnValue, userVal, correctAnswer, showFeedback) {
+      if (userVal === null) return "";
+      if (!showFeedback) {
+        return userVal === btnValue ? "selected-neutral" : "";
+      }
+      if (btnValue === correctAnswer) return "correct-choice";
+      if (userVal === btnValue && userVal !== correctAnswer) return "wrong-choice";
+      return "";
+    }
+
+    function getFeedbackText(userVal, q) {
+      if (userVal === null) return `لم تتم الإجابة — الصحيح: ${q.answer ? "True (صح)" : "False (خطأ)"}`;
+      if (userVal === q.answer) return `✔ إجابة صحيحة! ${q.explainAr}`;
+      return `✖ إجابة خاطئة! ${q.explainAr}`;
+    }
+
+    function calculateStats() {
+      const passage = PASSAGES[currentTab];
+      const answers = userAnswers[currentTab];
+      let correct = 0, wrong = 0, answered = 0;
+
+      answers.forEach((ans, i) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === passage.questions[i].answer) correct++;
+          else wrong++;
+        }
+      });
+      return { correct, wrong, answered };
+    }
+
+    function updateScoreBar() {
+      const { correct, wrong, answered } = calculateStats();
+      const hideLiveScore = isTestMode && !testSubmitted;
+      document.getElementById("correctCount").textContent = hideLiveScore ? "-" : correct;
+      document.getElementById("wrongCount").textContent = hideLiveScore ? "-" : wrong;
+      document.getElementById("answeredCount").textContent = answered;
+
+      const submitBtn = document.getElementById("submitTestBtn");
+      submitBtn.style.display = isTestMode && !testSubmitted ? "inline-block" : "none";
+    }
+
+    /* ============================================================
+       6. الضغط على أي كلمة: نطق طبيعي فوري + المعنى بالأحمر فوقها فقط
+       ============================================================ */
+    function showSimpleRedMeaning(targetEl) {
+      if (isTestMode) return;
+      const key = targetEl.dataset.key || "";
+      const speakText = targetEl.dataset.speak || "";
+      const meaning = lookupArabicMeaning(key);
+
+      clearInlineRedMeanings();
+
+      if (meaning) {
+        const tag = document.createElement("span");
+        tag.className = "word-meaning-red";
+        tag.textContent = meaning;
+        targetEl.appendChild(tag);
+
+        const pane = targetEl.closest(".pane-body");
+        if (pane) {
+          const paneRect = pane.getBoundingClientRect();
+          const tagRect = tag.getBoundingClientRect();
+          if (tagRect.left < paneRect.left + 6) {
+            tag.style.left = "0";
+            tag.style.transform = "none";
+          } else if (tagRect.right > paneRect.right - 6) {
+            tag.style.left = "auto";
+            tag.style.right = "0";
+            tag.style.transform = "none";
+          }
+        }
+      }
+
+      if (speakText) {
+        speakSingleWord(speakText);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const token = e.target.closest(".word-token");
+      if (token && !isTestMode) {
+        e.stopPropagation();
+        showSimpleRedMeaning(token);
+        return;
+      }
+      clearInlineRedMeanings();
+    });
+
+    /* ============================================================
+       7. أزرار وضع التدريب / الاختبار وإعادة المحاولة
+       ============================================================ */
+    document.getElementById("btnTrainingMode").onclick = () => {
+      if (!isTestMode) return;
+      stopAllSpeech();
+      clearInlineRedMeanings();
+      isTestMode = false;
+      testSubmitted = false;
+      document.body.classList.remove("test-mode");
+      document.getElementById("btnTrainingMode").classList.add("active");
+      document.getElementById("btnTestMode").classList.remove("active");
+      renderQuestions();
+    };
+
+    document.getElementById("btnTestMode").onclick = () => {
+      if (isTestMode) return;
+      stopAllSpeech();
+      clearInlineRedMeanings();
+      isTestMode = true;
+      testSubmitted = false;
+      userAnswers[currentTab] = Array(10).fill(null);
+      document.body.classList.add("test-mode");
+      document.getElementById("btnTestMode").classList.add("active");
+      document.getElementById("btnTrainingMode").classList.remove("active");
+      document.querySelectorAll(".evidence-sentence.evidence-active").forEach(el => el.classList.remove("evidence-active"));
+      document.querySelectorAll(".evidence-tag").forEach(t => t.remove());
+      renderQuestions();
+    };
+
+    document.getElementById("submitTestBtn").onclick = () => {
+      testSubmitted = true;
+      renderQuestions();
+      document.getElementById("questionsBody").scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      stopAllSpeech();
+      clearInlineRedMeanings();
+      testSubmitted = false;
+      userAnswers[currentTab] = Array(10).fill(null);
+      document.querySelectorAll(".evidence-sentence.evidence-active").forEach(el => el.classList.remove("evidence-active"));
+      document.querySelectorAll(".evidence-tag").forEach(t => t.remove());
+      renderQuestions();
+    };
+
+    function renderAll() {
+      renderTabs();
+      renderPassage();
+      renderQuestions();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
