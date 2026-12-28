@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مراجعة شاملة - إعداد الأستاذ: حمادة الديب</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; margin: 0; padding: 20px; color: #1e293b; }
+        .page { max-width: 1380px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 28px; border: 4px solid #facc15; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+        .hero { text-align: center; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; padding: 20px; border-radius: 14px; margin-bottom: 20px; border-bottom: 4px solid #facc15; }
+        .hero h1 { margin: 0 0 8px; color: #facc15; font-size: 2em; font-weight: 900; }
+        .hero .badge { display: inline-block; background: #facc15; color: #0f172a; padding: 6px 18px; border-radius: 999px; font-weight: 900; font-size: 1.05em; }
+
+        .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tab { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; padding: 10px 14px; border-radius: 10px; font-weight: 900; cursor: pointer; font-size: 0.96em; }
+        .tab.active { background: #1e3a8a; color: #facc15; border-color: #1e3a8a; }
+
+        .bar { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn { border: none; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+        .btn-train { background: #2563eb; }
+        .btn-exam { background: #64748b; }
+        .btn-play-all { background: #0284c7; }
+        .btn-play-all.playing { background: #dc2626; }
+        .btn-play-all.paused { background: #f59e0b; color: #0f172a; }
+        .btn-show { background: #16a34a; }
+        .btn-score { background: #d97706; display: none; }
+        .panel.exam .btn-score { display: inline-block; }
+        .panel.exam .btn-show { display: none; }
+        .active-out { outline: 3px solid #facc15; outline-offset: 2px; }
+        .score-box { display: none; background: #eff6ff; border: 2px solid #2563eb; color: #1e3a8a; padding: 12px; border-radius: 10px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+
+        .comp-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; direction: ltr; }
+        @media (max-width: 920px) { .comp-split { grid-template-columns: 1fr; } }
+        .comp-left-pane { position: sticky; top: 16px; display: flex; flex-direction: column; border: 3px solid #1e3a8a; border-radius: 16px; overflow: hidden; background: #eff6ff; }
+        .comp-half-en { padding: 18px 20px; background: #eff6ff; direction: ltr; text-align: left; font-size: 1.12em; font-weight: 700; line-height: 2.6; color: #0f172a; border-bottom: 3px solid #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px; }
+        .comp-half-ar { padding: 16px 20px; background: #fef2f2; direction: rtl; text-align: right; color: #dc2626; font-weight: 900; font-size: 1.05em; line-height: 2; }
+        .comp-right-pane { display: flex; flex-direction: column; gap: 12px; }
+
+        .p-sentence { display: inline-flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; padding: 2px 6px; border-radius: 8px; position: relative; transition: background-color 0.25s, box-shadow 0.25s; }
+        .p-sentence.ev-hit { background: #fde047 !important; border-bottom: 3px solid #dc2626; box-shadow: 0 0 0 2px #eab308; }
+        .p-sentence.ev-active { outline: 3px solid #16a34a; outline-offset: 2px; }
+        .q-ar-pin { display: inline-block; background: #dc2626; color: #ffffff; font-size: 12px; font-weight: 900; padding: 1px 8px; border-radius: 999px; margin-right: 5px; direction: rtl; vertical-align: middle; }
+
+        .q-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+        .q-head { display: flex; align-items: center; gap: 10px; direction: ltr; }
+        .btn-spk { background: #0284c7; color: #fff; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 900; cursor: pointer; flex-shrink: 0; min-width: 112px; }
+        .btn-spk.playing { background: #dc2626; }
+        .btn-spk.paused { background: #f59e0b; color: #0f172a; }
+
+        .q-en { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; font-size: 1.18em; font-weight: 800; direction: ltr; text-align: left; color: #0f172a; line-height: 2.5; }
+        .q-num { color: #dc2626; font-weight: 900; margin-right: 6px; }
+        .q-ar { margin-top: 8px; background: #fef2f2; border-right: 4px solid #dc2626; color: #dc2626; font-weight: 900; padding: 8px 14px; border-radius: 8px; direction: rtl; text-align: right; }
+
+        .w-unit { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; margin: 0 1px; vertical-align: bottom; }
+        .w-unit .w-ar { color: #dc2626 !important; font-size: 11px; font-weight: 900; line-height: 1.05; margin-bottom: -2px; white-space: nowrap; direction: rtl; }
+        .w-unit .w-en { color: #0f172a; font-size: 17px; font-weight: 800; line-height: 1.15; padding: 2px 4px; border-radius: 6px; }
+        .panel.train .w-unit.clue-word .w-en { color: #15803d !important; background: #dcfce7; border-bottom: 2px solid #16a34a; font-weight: 900; }
+        .panel.train .w-unit.cue-yellow .w-en { background: #fde047 !important; color: #0f172a !important; border-bottom: 2px solid #ca8a04; font-weight: 900; }
+        .panel.train .w-unit.cue-green .w-en { background: #dcfce7 !important; color: #15803d !important; border-bottom: 2px solid #16a34a; font-weight: 900; }
+        .w-unit.hi .w-en { background: #fef08a !important; color: #000 !important; }
+
+        .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; direction: ltr; margin-top: 12px; }
+        .opt { display: flex; align-items: center; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; cursor: pointer; min-height: 56px; }
+        .opt-l { background: #e2e8f0; color: #0f172a; font-weight: 900; padding: 10px 13px; border-right: 2px solid #cbd5e1; border-radius: 8px 0 0 8px; }
+        .opt-v { padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; font-weight: 800; color: #0f172a; width: 100%; }
+        .opt.reading-opt { background: #fef08a !important; border-color: #eab308 !important; }
+        .opt.reading-opt .opt-l { background: #eab308 !important; color: #0f172a !important; }
+        .opt.sel { border-color: #2563eb; background: #eff6ff; }
+        .opt.ok { background: #22c55e !important; border-color: #15803d !important; color: #fff !important; }
+        .opt.ok .opt-l { background: #15803d !important; color: #fff !important; }
+        .opt.ok .w-en { color: #fff !important; }
+        .opt.ok .w-ar { color: #fef08a !important; }
+        .opt.bad { background: #ef4444 !important; border-color: #b91c1c !important; color: #fff !important; }
+        .opt.bad .opt-l { background: #b91c1c !important; color: #fff !important; }
+        .opt.bad .w-en { color: #fff !important; }
+
+        .explain-btn { margin-top: 12px; background: #7c3aed; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 900; cursor: pointer; }
+        .explain-box { display: none; margin-top: 10px; background: #fefce8; border-right: 5px solid #eab308; padding: 14px 16px; border-radius: 10px; font-weight: 800; direction: rtl; text-align: right; line-height: 2.1; color: #1e293b; }
+        .q-card.revealed .explain-box { display: block; }
+
+        .ex-word { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; direction: ltr; color: #1e3a8a; background: #e0f2fe; border-bottom: 2px solid #0284c7; padding: 1px 7px; border-radius: 6px; font-weight: 900; cursor: pointer; margin: 0 3px; line-height: 1.25; }
+        .ex-word .ex-ar { display: none; font-size: 11.5px; color: #dc2626; direction: rtl; font-weight: 900; margin-top: 1px; }
+        .ex-word.show-ar .ex-ar, .ex-word.hi .ex-ar { display: block; }
+        .ex-word.hi { background: #fde047 !important; color: #000 !important; }
+
+        .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; direction: ltr; margin-bottom: 18px; }
+        @media (max-width: 760px) { .match-wrap { grid-template-columns: 1fr; } }
+        .match-col { display: flex; flex-direction: column; gap: 10px; }
+        .match-head { background: #1e3a8a; color: #facc15; font-weight: 900; text-align: center; padding: 9px; border-radius: 8px; }
+        .m-box { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+        .m-box .en { font-weight: 900; color: #0f172a; text-align: left; }
+        .m-box .ar { font-weight: 900; color: #dc2626; text-align: right; direction: rtl; font-size: 0.94em; margin-top: 4px; }
+        .m-box.sel { background: #fef08a !important; border-color: #eab308 !important; }
+        .m-box.done { background: #dcfce7 !important; border-color: #16a34a !important; }
+
+        .essay-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+        .essay-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+        .essay-title { color: #1e3a8a; font-weight: 900; font-size: 1.25em; }
+        .essay-meta { color: #475569; font-weight: 800; font-size: 0.96em; margin-bottom: 12px; }
+        .btn-essay-spk { border: none; background: #1e3a8a; color: #facc15; padding: 10px 18px; border-radius: 10px; font-weight: 900; cursor: pointer; min-width: 170px; }
+        .btn-essay-spk.playing { background: #dc2626; color: #ffffff; }
+        .btn-essay-spk.paused { background: #f59e0b; color: #0f172a; }
+
+        .essay-line { display: flex; align-items: center; gap: 12px; direction: ltr; background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; transition: border-color 0.2s, background-color 0.2s; }
+        .essay-line.active-line { border-color: #eab308; background: #fefce8; }
+        .btn-line-spk { flex-shrink: 0; border: none; background: #0284c7; color: #ffffff; padding: 8px 12px; border-radius: 8px; font-weight: 900; cursor: pointer; min-width: 112px; }
+        .btn-line-spk.playing { background: #dc2626; }
+        .btn-line-spk.paused { background: #f59e0b; color: #0f172a; }
+        .essay-body { flex: 1; }
+        .essay-line .s-en { direction: ltr; text-align: left; font-weight: 900; font-size: 1.15em; color: #0f172a; }
+        .essay-line .s-ar { direction: rtl; text-align: right; color: #dc2626; font-weight: 900; margin-top: 6px; }
+        .word-tap { padding: 1px 4px; border-radius: 4px; cursor: pointer; }
+        .word-tap.hi { background: #fde047; color: #000; }
+
+        .panel.exam .q-ar, .panel.exam .comp-half-ar, .panel.exam .m-box .ar, .panel.exam .essay-line .s-ar, .panel.exam .explain-btn, .panel.exam .explain-box, .panel.exam .w-ar, .panel.exam .q-ar-pin { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>مراجعة نهائية شاملة</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('vocab', this)">الكلمات مفردات (31)</button>
+        <button class="tab" onclick="switchTab('grammar', this)">جرامر قواعد (33)</button>
+        <button class="tab" onclick="switchTab('spelling', this)">التهجي (18)</button>
+        <button class="tab" onclick="switchTab('matching', this)">ماتشين توصيل (11)</button>
+        <button class="tab" onclick="switchTab('comp1', this)">القطعة 1</button>
+        <button class="tab" onclick="switchTab('comp2', this)">القطعة 2</button>
+        <button class="tab" onclick="switchTab('correct', this)">كوريكت تصحيح (8)</button>
+        <button class="tab" onclick="switchTab('agreement', this)">So / Neither (4)</button>
+        <button class="tab" onclick="switchTab('whowhich', this)">who / which (5)</button>
+        <button class="tab" onclick="switchTab('jobs', this)">الوظائف Jobs (5)</button>
+        <button class="tab" onclick="switchTab('past', this)">الماضي Past Verbs (14)</button>
+        <button class="tab" onclick="switchTab('writing1', this)">موضوع التعبير 1</button>
+        <button class="tab" onclick="switchTab('writing2', this)">موضوع التعبير 2</button>
+    </div>
+
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train', this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam', this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">🔊 تشغيل كل الأسئلة</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار النتيجة</button>
+        </div>
+        <div id="score-box" class="score-box"></div>
+        <div id="host"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arLex = {
+        "i": "أنا", "was": "كنت", "born": "وُلدت", "in": "في", "mumbai": "مومباي", "but": "لكن", "raised": "نشأت", "new": "جديد", "delhi": "دلهي",
+        "please": "من_فضلك", "have": "لدي", "a": "ـ", "reservation": "حجز", "at": "عند", "your": "ـك", "hotel": "فندق", "with": "مع", "name": "اسم", "of": "من",
+        "what": "ما", "is": "يكون", "the": "الـ", "purpose": "الغرض", "to": "إلى", "london": "لندن", "i'm": "أنا", "travelling": "مسافر", "on": "على", "business": "عمل",
+        "youth": "الشباب", "hostels": "بيوت_الشباب", "are": "يكونون", "best": "أفضل", "solution": "حل", "for": "لـ", "travelers": "المسافرين", "without": "بدون", "lot": "كثير", "money": "مال",
+        "many": "عديد", "young": "شباب", "people": "ناس", "around": "حول", "world": "العالم", "backpackers": "رحّالة", "or": "أو", "students": "طلاب", "low": "منخفضة", "budget": "ميزانية",
+        "guests": "نزلاء", "from": "من", "different": "مختلفة", "cities": "مدن", "countries": "دول",
+        "accommodations": "الإقامة", "inexpensive": "غير_مكلفة", "because": "لأن", "usually": "عادةً", "share": "يتشاركون", "rooms": "غرف", "and": "و", "bathrooms": "حمامات",
+        "director": "المخرج", "telling": "يخبر", "actors": "الممثلين", "do": "يفعلوا",
+        "stuntman": "المجازف", "doing": "يؤدي", "dangerous": "خطير", "scene": "مشهد", "film": "الفيلم",
+        "am": "أكون", "watching": "أشاهد", "tv": "تلفاز", "series": "مسلسل", "about": "عن", "detective": "بوليسي", "story": "قصة",
+        "waiter": "النادل", "serving": "يقدم", "coffee": "قهوة", "customers": "الزبائن", "cafe": "المقهى",
+        "shouldn't": "لا_ينبغي", "try": "تجربة", "stunts": "حركات", "proper": "مناسب", "training": "تدريب",
+        "where": "أين", "they": "هم", "filming": "يصورون", "documentary": "وثائقي", "wildlife": "الحياة_البرية",
+        "can": "يمكننا", "learn": "نتعلم", "more": "أكثر", "global": "عالمي", "warming": "احترار", "online": "عبر_النت",
+        "friends": "أصدقاء", "just": "فقط", "meet": "يلتقون", "talk": "يتحدثون",
+        "seventy": "سبعون", "six": "ستة", "percent": "بالمئة", "us": "أمريكا", "teens": "مراهقون", "like": "يحبون", "get": "يحصلون", "information": "معلومات", "news": "أخبار", "current": "جارية", "events": "أحداث",
+        "shrimps": "روبيان", "soup": "حساء", "two": "اثنان", "kinds": "أنواع", "appetizers": "مقبلات",
+        "cheesecake": "تشيز_كيك", "ice": "مثلجات", "cream": "كريم", "desserts": "حلويات",
+        "shrimp": "روبيان", "be": "يُقدّم", "served": "مُقدّم", "grilled": "مشوي", "fried": "مقلي",
+        "mixed": "مشكلة", "salad": "سلطة", "may": "قد", "contain": "تحتوي", "tomatoes": "طماطم", "onions": "بصل", "carrots": "جزر", "cucumbers": "خيار",
+        "tea": "شاي", "fresh": "طازج", "fruit": "فاكهة", "juice": "عصير", "beverages": "مشروبات",
+        "that": "ذلك", "exhibit": "معرض", "shows": "يعرض", "wonderful": "رائع", "modern": "حديث", "art": "فن", "spanish": "إسباني", "artist": "فنان",
+        "she": "هي", "scared": "خائفة", "dogs": "الكلاب", "can't": "لا_تستطيع", "buy": "تشتري", "one": "واحد",
+        "word": "كلمة", "calligraphy": "الخط", "means": "تعني", "choose": "اختر", "odd": "الشاذة",
+        "jen": "جين", "so": "جداً", "sleepy": "نعسانة", "stayed": "سهرت", "up": "ـ", "late": "متأخر", "night": "الليل",
+        "brian": "براين", "his": "أخاه", "accident": "حادث", "this": "هذا", "morning": "الصباح", "worried": "قلق",
+        "dan": "دان", "did": "هل", "see": "رأيت", "jack": "جاك", "yes": "نعم", "witness": "شاهد",
+        "my": "ـي", "head": "رأسي", "hurts": "يؤلمني", "headache": "صداع",
+        "stomach": "معدتي", "stomachache": "ألم_معدة",
+        "dubai": "دبي", "egypt": "مصر", "closing": "إغلاق", "window": "النافذة", "wanting": "أريد", "phone": "هاتف", "goes": "يذهب", "sara": "سارة", "cake": "كعكة", "yesterday": "أمس", "stop": "التوقف", "sign": "اللافتة", "caused": "سبّب", "driving": "يقود", "fast": "سريعاً", "play": "ألعب", "careful": "حذر", "driver": "سائق", "cook": "طاهٍ", "cleaned": "نظّفت", "room": "غرفتي", "neighbor": "الجار", "lives": "يسكن", "downstairs": "بالأسفل", "chef": "طاهٍ", "english": "الإنجليزية", "language": "لغة", "easy": "سهل", "job": "وظيفة", "large": "كبير", "salary": "راتب", "lead": "الرئيسي", "role": "الدور", "funny": "مضحك", "friendly": "ودود",
+        "helps": "يساعد", "arranges": "يرتّب", "trips": "الرحلات", "takes": "يعتني", "care": "رعاية", "sick": "المرضى", "sells": "يبيع", "things": "أشياء", "customer": "العميل", "designs": "يصمّم", "buildings": "المباني", "roads": "الطرق",
+        "true": "صح", "false": "خطأ", "which": "الذي", "past": "الماضي", "verb": "فعل"
+    };
+
+    const exAr = {
+        "are": "يكونون", "am": "أكون", "is": "يكون", "were": "كانوا", "was": "كان",
+        "festival": "مهرجان", "today": "اليوم", "girl": "الفتاة", "moscow": "موسكو",
+        "suitcases": "الحقائب", "reading": "يقرأ", "writing": "يكتب", "playing": "يلعبون",
+        "love": "أحب", "run": "اركض", "between": "بين", "designs": "يصمم", "want": "يريد",
+        "feed": "أطعم", "never": "أبداً", "once": "مرة", "seldom": "نادراً", "cheese": "جبن",
+        "fries": "بطاطس", "good": "جيد", "enormous": "ضخم", "drinks": "مشروبات", "piece": "قطعة",
+        "no one": "لا أحد", "nothing": "لا شيء", "neither": "ولا", "so": "كذلك", "because": "لأن",
+        "when": "عندما", "should": "ينبغي"
+    };
+
+    const arDigits = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+    const vocabList = [
+        { q: "I was born in Mumbai, but I was ______ in New Delhi.", ar: "وُلدتُ في مومباي، لكني نشأتُ في نيودلهي.", o: ["killed", "raised", "introduced", "bought"], c: 1 },
+        { q: "Please, I have a ______ at your hotel with the name of Faris Saud.", ar: "من فضلك، لدي حجز في فندقك باسم فارس سعود.", o: ["festival", "reservation", "conference", "concierge"], c: 1 },
+        { q: "What is the purpose of your ______ to London? I'm travelling on business.", ar: "ما الغرض من رحلتك إلى لندن؟ أنا أسافر للعمل.", o: ["plane", "trap", "trip", "plan"], c: 2 },
+        { q: "Youth ______ are the best solution for travelers without a lot of money.", ar: "بيوت الشباب هي أفضل حل للمسافرين ذوي الميزانية المحدودة.", o: ["houses", "department", "compounds", "hostels"], c: 3 },
+        { q: "Many young people travelling around the world are ______ or students on a low budget.", ar: "كثير من الشباب المسافرين حول العالم رحّالة بحقائب ظهر أو طلاب بميزانية محدودة.", o: ["face packers", "businessmen", "backpackers", "mountaineers"], c: 2 },
+        { q: "The hotel ______ are from different cities or countries.", ar: "نزلاء الفندق قادمون من مدن أو دول مختلفة.", o: ["hosts", "owner", "guests", "builders"], c: 2 },
+        { q: "The accommodations in hostels are ______ because guests usually share rooms and bathrooms.", ar: "الإقامة في بيوت الشباب غير مكلفة لأن النزلاء يتشاركون الغرف والحمامات.", o: ["expensive", "high", "inexpensive", "old"], c: 2 },
+        { q: "The ______ is telling the actors what to do.", ar: "المخرج يخبر الممثلين بما يجب فعله.", o: ["editor", "director", "stuntman", "actors"], c: 1 },
+        { q: "The ______ is doing a dangerous scene in the film.", ar: "المجازف يؤدي مشهداً خطيراً في الفيلم.", o: ["stuntman", "director", "editor", "camera operator"], c: 0 },
+        { q: "I am watching a TV ______. It is about a detective story.", ar: "أشاهد مسلسلاً تلفزيونياً عن قصة بوليسية.", o: ["serious", "series", "serial", "several"], c: 1 },
+        { q: "The waiter is serving coffee to the ______ in the cafe.", ar: "النادل يقدم القهوة للزبائن في المقهى.", o: ["thieves", "costumes", "customers", "cows"], c: 2 },
+        { q: "People shouldn't try the ______ without proper training.", ar: "لا ينبغي للناس تجربة الحركات الخطرة دون تدريب مناسب.", o: ["episodes", "success", "stunts", "series"], c: 2 },
+        { q: "Where are they filming the ______ about wildlife?", ar: "أين يصورون الفيلم الوثائقي عن الحياة البرية؟", o: ["documentary", "karate", "training", "reporter"], c: 0 },
+        { q: "We can learn more about global ______ online.", ar: "يمكننا معرفة المزيد عن الاحتباس الحراري عبر الإنترنت.", o: ["warming", "warm", "worm", "world"], c: 0 },
+        { q: "Youth usually ______ with their friends; they just meet and talk.", ar: "يقضي الشباب وقتاً مع أصدقائهم؛ يلتقون ويتحدثون فقط.", o: ["hang on", "hang up", "hang out", "hang in"], c: 2 },
+        { q: "Seventy six percent of US teens like to get information and news about ______ events online.", ar: "يحب 76% من المراهقين معرفة الأخبار والأحداث الجارية عبر الإنترنت.", o: ["current", "rink", "leisure", "court"], c: 0 },
+        { q: "Shrimps and soup are two kinds of ______.", ar: "الروبيان والحساء نوعان من المقبلات.", o: ["salad", "drinks", "desserts", "appetizers"], c: 3 },
+        { q: "Cheesecake and ice cream are kinds of ______.", ar: "تشيز كيك والآيس كريم من أنواع الحلويات.", o: ["salad", "beverages", "desserts", "main courses"], c: 2 },
+        { q: "Shrimp can be served ______ or fried.", ar: "يمكن تقديم الروبيان مشوياً أو مقلياً.", o: ["boiled", "grilled", "burnt", "baked"], c: 1 },
+        { q: "Mixed salad may contain tomatoes, onions, carrots and ______.", ar: "قد تحتوي السلطة المشكلة على الطماطم والبصل والجزر والخيار.", o: ["cucumbers", "pie", "tea", "pasta"], c: 0 },
+        { q: "Coffee, tea and fresh fruit juice are kinds of ______.", ar: "القهوة والشاي وعصير الفواكه الطازج من أنواع المشروبات.", o: ["appetizers", "desserts", "beverages", "salad"], c: 2 },
+        { q: "That ______ shows wonderful modern art by a Spanish artist.", ar: "ذلك المعرض يعرض فناً حديثاً رائعاً لفنان إسباني.", o: ["restaurant", "exhibit", "history", "museums"], c: 1 },
+        { q: "She is ______ of dogs, she can't buy one.", ar: "هي خائفة من الكلاب ولا يمكنها شراؤه.", o: ["tired", "scared", "sleepy", "liked"], c: 1 },
+        { q: "The word 'calligraphy' means: ______.", ar: "تعني كلمة الخط العربي الكتابة الجميلة.", o: ["creative writing", "beautiful writing", "bad writing", "big writing"], c: 1 },
+        { q: "Choose the odd word: ______.", ar: "اختر الكلمة الشاذة.", o: ["ice cream", "apple pie", "green salad", "cheese cake"], c: 2 },
+        { q: "Choose the odd word: ______.", ar: "اختر الكلمة الشاذة.", o: ["desserts", "carrots", "appetizers", "beverages"], c: 1 },
+        { q: "Jen is so ______ because she stayed up late last night.", ar: "جين نعسانة جداً لأنها سهرت لوقت متأخر الليلة الماضية.", o: ["happy", "angry", "worried", "sleepy"], c: 3 },
+        { q: "Brian is so ______ because his brother was in an accident this morning.", ar: "براين قلق جداً لأن أخاه تعرض لحادث هذا الصباح.", o: ["happy", "tired", "surprised", "worried"], c: 3 },
+        { q: "Dan: Did you see the accident? Jack: Yes. I was ______.", ar: "دان: هل رأيت الحادث؟ جاك: نعم، كنت شاهداً.", o: ["an intersection", "a witness", "an injury", "insurance"], c: 1 },
+        { q: "My head hurts. I have a ______.", ar: "رأسي يؤلمني؛ لدي صداع.", o: ["headache", "flu", "cough", "earache"], c: 0 },
+        { q: "My stomach hurts. I have a ______.", ar: "معدتي تؤلمني؛ لدي ألم في المعدة.", o: ["flu", "earache", "stomachache", "toothache"], c: 2 }
+    ];
+
+    const grammarList = [
+        { q: "______ you here on vacation? Yes, I'm.", ar: "هل أنت هنا في إجازة؟ نعم.", o: ["Are", "Am", "Is", "Were"], c: 0, clue: "you", e: "اخترنا [[are]] لأن الكلمة الدالة [[you]] تأتي مع فعل الكينونة في المضارع البسيط بصيغة الجمع، بينما [[am]] تأتي مع المتكلم المفرد." },
+        { q: "Khalid and Saud ______ close friends.", ar: "خالد وسعود صديقان مقرّبان.", o: ["am", "are", "is", "was"], c: 1, clue: "and", e: "اخترنا [[are]] لأن الكلمة الدالة [[and]] جمعت اسمين فأصبح الفاعل جمعاً، والجمع يأخذ [[are]]." },
+        { q: "When ______ the festival?", ar: "متى موعد المهرجان؟", o: ["are", "am", "is", "were"], c: 2, clue: "festival", e: "اخترنا [[is]] لأن الكلمة الدالة [[festival]] اسم مفرد في المضارع البسيط، والمفرد يأخذ [[is]]." },
+        { q: "How ______ you today? I'm fine.", ar: "كيف حالك اليوم؟ أنا بخير.", o: ["is", "are", "am", "were"], c: 1, clue: "today", e: "اخترنا [[are]] لأن الكلمة الدالة [[today]] مع المخاطب في المضارع البسيط تستلزم [[are]]." },
+        { q: "Who ______ that girl?", ar: "من تلك الفتاة؟", o: ["am", "is", "are", "were"], c: 1, clue: "girl", e: "اخترنا [[is]] لأن الكلمة الدالة [[girl]] مفرد مؤنث، والمفرد يأخذ [[is]]." },
+        { q: "The capital of Russia ______ Moscow.", ar: "عاصمة روسيا هي موسكو.", o: ["is", "it is", "are", "being"], c: 0, clue: "capital", e: "اخترنا [[is]] لأن الكلمة الدالة [[capital]] مفرد، فنحتاج فعل الكينونة [[is]] فقط دون تكرار الضمير." },
+        { q: "Kate: What is wrong? Nawal: My suitcases ______ here.", ar: "كيت: ما الخطب؟ نوال: حقائبي ليست هنا.", o: ["isn't", "aren't", "not", "they not"], c: 1, clue: "suitcases", e: "اخترنا [[aren't]] لأن الكلمة الدالة [[suitcases]] اسم جمع، ونفي الجمع في المضارع البسيط يكون بـ [[aren't]]." },
+        { q: "I'm ______ now.", ar: "أنا أقرأ الآن.", o: ["read", "reads", "reading", "been reading"], c: 2, clue: "now", e: "اخترنا [[reading]] لأن الكلمة الدالة [[now]] تدل على المضارع المستمر، وبعد فعل الكينونة نضع الفعل مضافاً إليه علامة الاستمرار." },
+        { q: "I am ______ a story.", ar: "أنا أكتب قصة.", o: ["writing", "wrote", "write", "have written"], c: 0, clue: "am", e: "اخترنا [[writing]] لأن الكلمة الدالة [[am]] مع المضارع المستمر تتطلب الفعل بصيغة الاستمرار." },
+        { q: "Children are ______ football now.", ar: "الأطفال يلعبون كرة القدم الآن.", o: ["play", "played", "plays", "playing"], c: 3, clue: "Children", e: "اخترنا [[playing]] لأن الكلمة الدالة [[Children]] جمع مع فعل الكينونة، فالفعل يأتي بصيغة الاستمرار." },
+        { q: "What ______ you ______?", ar: "ماذا تقرأ؟", o: ["does/read", "are/reading", "is/reading", "are/read"], c: 1, clue: "What", e: "اخترنا [[are/reading]] لأن الكلمة الدالة [[What]] في سؤال المضارع المستمر مع الجمع تجمع بين فعل الكينونة والفعل المستمر." },
+        { q: "I ______ detective stories.", ar: "أحب القصص البوليسية.", o: ["love", "am love", "loving", "loves"], c: 0, clue: "stories", e: "اخترنا [[love]] لأن الكلمة الدالة [[stories]] تعبر عن ميل عام في المضارع البسيط، والفعل مع المتكلم يأتي مجرداً." },
+        { q: "Don't ______ in the classroom.", ar: "لا تركض في الفصل.", o: ["running", "runs", "ran", "run"], c: 3, clue: "classroom", e: "اخترنا [[run]] لأن الكلمة الدالة [[classroom]] وردت في جملة أمر منفي، وبعد أداة النهي يأتي الفعل مجرداً." },
+        { q: "The bank is ______ the post office and the restaurant.", ar: "البنك يقع بين مكتب البريد والمطعم.", o: ["next", "between", "on", "at"], c: 1, clue: "between", e: "اخترنا [[between]] لأن الكلمة الدالة [[between]] تفيد التوسط بين مكانين مختلفين." },
+        { q: "My father is a designer. He ______ beautiful websites.", ar: "والدي مصمم؛ يصمم مواقع إلكترونية جميلة.", o: ["designs", "design", "is design", "were designed"], c: 0, clue: "designs", e: "اخترنا [[designs]] لأن الكلمة الدالة [[designs]] تعبر عن عمل دائم في المضارع البسيط مع المفرد الغائب." },
+        { q: "______ your friends want to be scientists?", ar: "هل يريد أصدقاؤك أن يكونوا علماء؟", o: ["Does", "Are", "Do", "Is"], c: 2, clue: "want", e: "اخترنا [[Do]] لأن الكلمة الدالة [[want]] فعل أساسي مع فاعل جمع، فنستخدم فعل المساعدة للجمع في السؤال." },
+        { q: "Choose the correct negative imperative for (feed the fish).", ar: "اختر صيغة الأمر المنفي الصحيحة لـ (أطعم السمك).", o: ["No feed the fish", "Don't feed the fish", "Not feed them", "Doesn't feed them"], c: 1, clue: "feed", e: "اخترنا [[Don't feed the fish]] لأن الكلمة الدالة [[feed]] في الأمر المنفي تُسبق بأداة النهي المباشرة." },
+        { q: "Amira ______ cooks dinner. She doesn't know how to cook yet.", ar: "أميرة لا تطبخ العشاء أبداً؛ فهي لا تعرف الطبخ بعد.", o: ["always", "often", "never", "usually"], c: 2, clue: "never", e: "اخترنا [[never]] لأن الكلمة الدالة [[never]] تنفي حدوث الفعل تماماً وتطابق عدم المعرفة." },
+        { q: "Jack ______ works out. He goes to the gym once a week.", ar: "جاك يتمرن أحياناً؛ يذهب للنادي مرة في الأسبوع.", o: ["always", "sometimes", "usually", "never"], c: 1, clue: "once", e: "اخترنا [[sometimes]] لأن الكلمة الدالة [[once]] تدل على تكرار متوسط وليس دائماً أو منعدماً." },
+        { q: "Kate: Do you hang out at the mall often? Badria: No. I ______ hang out at the mall.", ar: "كيت: هل ترتاد المركز التجاري غالباً؟ بدرية: لا، نادراً ما أذهب.", o: ["usually", "seldom", "always", "often"], c: 1, clue: "seldom", e: "اخترنا [[seldom]] لأن الكلمة الدالة [[seldom]] تفيد الندرة وتتفق مع إجابة النفي." },
+        { q: "I'd like ______ cheese sandwich.", ar: "أود شطيرة جبن.", o: ["some", "a", "any", "an"], c: 1, clue: "cheese", e: "اخترنا [[a]] لأن الكلمة الدالة [[cheese]] تسبق اسماً مفرداً معدوداً يبدأ بصوت ساكن." },
+        { q: "Would you like ______ French fries with your steak?", ar: "هل تود بعض البطاطس المقلية مع شريحة اللحم؟", o: ["some", "any", "a", "an"], c: 0, clue: "fries", e: "اخترنا [[some]] لأن الكلمة الدالة [[fries]] جمع في صيغة عرض مهذب." },
+        { q: "How was the museum tour? - It ______ good.", ar: "كيف كانت جولة المتحف؟ كانت جيدة.", o: ["were", "is", "was", "none"], c: 2, clue: "good", e: "اخترنا [[was]] لأن الكلمة الدالة [[good]] وردت في سؤال عن الماضي للمفرد، فالمفرد يأخذ [[was]]." },
+        { q: "The dinosaur skeleton at the Natural History Museum is ______.", ar: "هيكل الديناصور في متحف التاريخ الطبيعي ضخم للغاية.", o: ["completely big", "absolutely enormous", "quite a big", "very huge"], c: 1, clue: "enormous", e: "اخترنا [[absolutely enormous]] لأن الكلمة الدالة [[enormous]] صفة مطلقة قوية وتُقوّى بظرف مناسب لها." },
+        { q: "Are there ______ drinks?", ar: "هل توجد أي مشروبات؟", o: ["any", "much", "many", "some"], c: 0, clue: "drinks", e: "اخترنا [[any]] لأن الكلمة الدالة [[drinks]] جمع في جملة استفهامية." },
+        { q: "I would like a ______ of pizza.", ar: "أود قطعة من البيتزا.", o: ["cup", "bottle", "glass", "piece"], c: 3, clue: "pizza", e: "اخترنا [[piece]] لأن الكلمة الدالة [[pizza]] تقترن بوحدة التجزئة المناسبة لها." },
+        { q: "I went to your house, but ______ was home.", ar: "ذهبت إلى منزلك، لكن لم يكن أحد هناك.", o: ["something", "no one", "someone", "anything"], c: 1, clue: "but", e: "اخترنا [[no one]] لأن الكلمة الدالة [[but]] تفيد الاستدراك والنفي لوجود أي شخص." },
+        { q: "Let's go home. There is ______ to do here.", ar: "لنعد إلى المنزل؛ لا يوجد شيء لنفعله هنا.", o: ["someone", "something", "nothing", "anything"], c: 2, clue: "home", e: "اخترنا [[nothing]] لأن الكلمة الدالة [[home]] مع جملة مثبتة الفعل تفيد انعدام الأنشطة." },
+        { q: "Ali never went abroad. ______ did I.", ar: "لم يسافر علي للخارج قط، ولا أنا.", o: ["So", "Neither", "Because", "but"], c: 1, clue: "never", e: "اخترنا [[neither]] لأن الكلمة الدالة [[never]] تحمل معنى النفي، فنوافقها بأداة الموافقة في النفي." },
+        { q: "They are late for school. So ______ I.", ar: "تأخروا عن المدرسة، وأنا كذلك.", o: ["is", "was", "are", "am"], c: 3, clue: "So", e: "اخترنا [[am]] لأن الكلمة الدالة [[so]] مع المتكلم المفرد في المضارع تستلزم فعل الكينونة الخاص به." },
+        { q: "Omar: Why are you worried? Ahmed: ______ I have a test tomorrow.", ar: "عمر: لماذا أنت قلق؟ أحمد: لأن لدي اختباراً غداً.", o: ["because", "why", "so", "none"], c: 0, clue: "Why", e: "اخترنا [[because]] لأن الكلمة الدالة [[Why]] تسأل عن السبب، والإجابة تبدأ بأداة التعليل." },
+        { q: "A: What did you do ______ you had the flu? B: I stayed in bed.", ar: "ماذا فعلت عندما أُصبت بالإنفلونزا؟ بقيت في السرير.", o: ["what", "where", "when", "which"], c: 2, clue: "flu", e: "اخترنا [[when]] لأن الكلمة الدالة [[flu]] ترتبط بالزمن الذي حدثت فيه الحالة." },
+        { q: "You ______ study harder to get high marks.", ar: "ينبغي أن تذاكر بجد أكبر لتحصل على درجات عالية.", o: ["should not", "must not", "has", "should"], c: 3, clue: "marks", e: "اخترنا [[should]] لأن الكلمة الدالة [[marks]] تدل على هدف إيجابي يناسبه فعل النصح." }
+    ];
+
+    const spellingList = [
+        { q: "vaca_ion", ar: "إجازة", o: ["t", "s"], c: 0 }, { q: "nickn_me", ar: "لقب", o: ["o", "a"], c: 1 },
+        { q: "suitc_ses", ar: "حقائب", o: ["i", "a"], c: 1 }, { q: "balan_e", ar: "توازن", o: ["c", "k"], c: 0 },
+        { q: "ladd_r", ar: "سلم", o: ["a", "e"], c: 1 }, { q: "stun_t", ar: "حركة خطرة", o: ["t", "d"], c: 0 },
+        { q: "fest_val", ar: "مهرجان", o: ["i", "a"], c: 0 }, { q: "host_l", ar: "نُزل شباب", o: ["o", "e"], c: 1 },
+        { q: "particip_nt", ar: "مشارك", o: ["a", "e"], c: 0 }, { q: "cr_w", ar: "طاقم", o: ["e", "o"], c: 0 },
+        { q: "detect_ve", ar: "محقق", o: ["i", "a"], c: 0 }, { q: "direct_r", ar: "مخرج", o: ["o", "a"], c: 0 },
+        { q: "appetiz_r", ar: "مقبلات", o: ["e", "i"], c: 0 }, { q: "sal_ry", ar: "راتب", o: ["a", "u"], c: 0 },
+        { q: "comp_ny", ar: "شركة", o: ["a", "o"], c: 0 }, { q: "pastim_s", ar: "هوايات", o: ["a", "e"], c: 1 },
+        { q: "chocol_te", ar: "شوكولاتة", o: ["a", "e"], c: 0 }, { q: "leis_re", ar: "وقت الفراغ", o: ["u", "o"], c: 0 }
+    ];
+
+    const matchGroups = [
+        { title: "Match 1 (5 items)", pairs: [
+            { en: "1. Witness", ar: "شاهد", mEn: "Someone who see an event.", mAr: "شخص يرى حدثاً" },
+            { en: "2. Insurance", ar: "تأمين", mEn: "payment for costs of an accident.", mAr: "دفع تكاليف حادث" },
+            { en: "3. Intersection", ar: "تقاطع", mEn: "Where two roads cross.", mAr: "حيث يتقاطع طريقان" },
+            { en: "4. Injury", ar: "إصابة", mEn: "hurt from an accident.", mAr: "أذى من حادث" },
+            { en: "5. Nothing much", ar: "لا جديد", mEn: "Not a great amount.", mAr: "ليس بالكثير" }
+        ]},
+        { title: "Match 2 (6 items)", pairs: [
+            { en: "1. Stuntman", ar: "مؤدي مشاهد خطرة", mEn: "The person who performs dangerous acts in place of actors.", mAr: "شخص يؤدي المشاهد الخطرة بدلاً من الممثل" },
+            { en: "2. Crew", ar: "طاقم العمل", mEn: "A group of people work together.", mAr: "مجموعة تعمل معاً" },
+            { en: "3. Not at all", ar: "إطلاقاً", mEn: "a strong (no) answer.", mAr: "إجابة نفي قوية" },
+            { en: "4. The actors", ar: "الممثلون", mEn: "are doing a martial arts scene.", mAr: "يؤدون مشهد فنون قتالية" },
+            { en: "5. Run away", ar: "يهرب", mEn: "escape.", mAr: "فرار أو هروب" },
+            { en: "6. The director", ar: "المخرج", mEn: "is telling the actors what to do.", mAr: "يخبر الممثلين بما يفعلون" }
+        ]}
+    ];
+
+    const comp1 = {
+        sentences: [
+            "A strange thing happened yesterday.", "Bob Hampton was in his car workshop with his guard dog, Pal.",
+            "Bob was working on a car when a fire started in the workshop.", "Bob and Pal ran outside to safety.",
+            "Bob tried to put the fire out.", "He was spraying the workshop with water when he said, \"I need help.\"",
+            "Pal ran away.", "Bob thought that Pal was hiding from the fire.", "Bob kept spraying the fire with water.",
+            "A little while later, Pal came back.", "Behind him was the city fire department.",
+            "The firefighters were working nearby when Pal ran up to them.",
+            "The firefighters saw the smoke in the distance and followed Pal back to Bob.",
+            "Thanks to Pal, the firefighters put the fire out quickly.", "Pal is now a hero.",
+            "Bob and his family are very happy to have Pal.", "They are going to give him a lot of extra treats!"
+        ],
+        ar: "حدث أمرٌ غريبٌ أمس؛ إذ كان بوب هامبتون في ورشة إصلاح السيارات برفقة كلبه الحارس «بال». وبينما كان بوب يعمل على إصلاح سيارة اندلع حريق داخل الورشة، فهرع الاثنان إلى الخارج لبلوغ برّ الأمان. حاول بوب إخماد الحريق برشّ الورشة بالماء قائلاً: «أحتاج إلى مساعدة»، فركض «بال» مبتعداً. ظنّ بوب أن الكلب يختبئ خوفاً من النار، فواصل رشّ الماء. وبعد فترة وجيزة عاد «بال» وخلفه فرقة إطفاء المدينة؛ فقد كان رجال الإطفاء يعملون في الجوار حين ركض إليهم، فرأوا الدخان عن بُعد وتبعوه إلى بوب. وبفضل «بال» أخمد رجال الإطفاء الحريق سريعاً، وأصبح اليوم بطلاً، وأسرة بوب سعيدة جداً بوجوده وستمنحه الكثير من المكافآت الإضافية.",
+        evSentenceMap: [2, 1, 10, 13, 11, 0],
+        qs: [
+            { q: "Bob was driving his car when the fire started.", ar: "كان بوب يقود سيارته عندما بدأ الحريق.", c: 1 },
+            { q: "Pal is Bob's son.", ar: "بال هو ابن بوب.", c: 1 },
+            { q: "Pal brought help to Bob.", ar: "أحضر بال المساعدة لبوب.", c: 0 },
+            { q: "Bob put the fire out.", ar: "أخمد بوب الحريق بنفسه.", c: 1 },
+            { q: "The firefighters were working nearby when Pal found them.", ar: "كان رجال الإطفاء يعملون بالقرب عندما وجدهم بال.", c: 0 },
+            { q: "The accident happened a week ago.", ar: "وقع الحادث قبل أسبوع.", c: 1 }
+        ]
+    };
+
+    const comp2 = {
+        sentences: [
+            "Farah is thirteen years old.", "She lives in Abha.", "Her best friend is Lura.",
+            "Farah has one sister.", "Her name is Sara.", "Farah went grocery shopping.",
+            "It took her 2 hours, so she was tired.", "Finally, she arrived at the checkout.",
+            "There Farah realized her wallet was somewhere in her bag.", "She took everything out, even a TV remote.",
+            "The cashier looked at her: 'Why are you carrying a remote?' he asked.",
+            "Farah smiled: 'I took it from my sister Sara because she didn't want to go shopping with me.'",
+            "Then Farah put her credit card into a reader.",
+            "'I bet you won't do it again,' said the cashier, and started taking away everything Farah wanted to buy.",
+            "Farah was shocked: 'These are my things!'",
+            "'Not really', the cashier replied, 'you haven't paid for them yet'.",
+            "'Unless you have some cash on you, you won't be able to pay with this,' the cashier said, showing Farah a credit card reader with 'TRANSACTION REJECTED' on it.",
+            "'I think your sister has blocked your credit card.'",
+            "Farah felt sad because her credit card didn't work."
+        ],
+        ar: "فرح في الثالثة عشرة من عمرها وتقيم في أبها، وصديقتها المقرّبة لورا، ولها شقيقة واحدة تُدعى سارة. ذهبت فرح للتسوّق لشراء حاجات البقالة، واستغرقت جولتها ساعتين حتى أنهكها التعب. وعندما وصلت أخيراً إلى نقطة المحاسبة أدركت أن محفظتها في مكان ما داخل حقيبتها، فأفرغت كل ما فيها حتى جهاز التحكّم عن بُعد الخاص بالتلفاز. نظر إليها المحاسب متسائلاً: «لماذا تحملين جهاز تحكّم؟»، فابتسمت فرح قائلة: «أخذته من أختي سارة لأنها لم تشأ الذهاب معي للتسوّق». ثم أدخلت بطاقتها الائتمانية في القارئ، فقال المحاسب: «أراهن أنك لن تكرريها»، وبدأ بإبعاد الأغراض. صُدمت فرح قائلة: «هذه أشيائي!»، فردّ: «ليس تماماً، لم تدفعي ثمنها بعد، ولن تتمكني من الدفع إلا نقداً»، وأراها شاشة القارئ التي كُتب عليها «رُفضت المعاملة»، مضيفاً: «أظن أن أختك قد أوقفت بطاقتك». فشعرت فرح بالحزن لأن بطاقتها لم تعمل.",
+        evSentenceMap: [3, 1, 6, 5, 17, 11, 0, 9, 16],
+        qs: [
+            { q: "Lura is Farah's sister.", ar: "لورا هي أخت فرح.", c: 1 },
+            { q: "Farah lives in Abha.", ar: "تعيش فرح في أبها.", c: 0 },
+            { q: "Farah went grocery shopping for 2 hours.", ar: "ذهبت فرح للتسوق لمدة ساعتين.", c: 0 },
+            { q: "She in line (3) refers to Sara.", ar: "الضمير في السطر الثالث يشير إلى سارة.", c: 1 },
+            { q: "Farah's friend has blocked her credit card.", ar: "صديقة فرح أوقفت بطاقتها.", c: 1 },
+            { q: "Sara didn't go shopping with Farah.", ar: "لم تذهب سارة للتسوق مع فرح.", c: 0 },
+            { q: "Farah is 18 years old.", ar: "عمر فرح 18 عاماً.", c: 1 },
+            { q: "Farah has a TV remote in her bag.", ar: "يوجد ريموت تلفاز في حقيبة فرح.", c: 0 },
+            { q: "Farah's credit card was accepted at the checkout.", ar: "تم قبول بطاقة فرح عند المحاسبة.", c: 1 }
+        ]
+    };
+
+    const correctList = [
+        { q: "Dubai aren't in Egypt.", ar: "تصحيح الفعل مع دبي.", o: ["isn't", "aren't"], c: 0, yellow: "aren't" },
+        { q: "Closing the window please.", ar: "تصحيح صيغة الأمر.", o: ["Closes", "Close"], c: 1, yellow: "Closing" },
+        { q: "I wanting a new phone.", ar: "تصحيح الفعل مع I.", o: ["want", "wants"], c: 0, yellow: "wanting" },
+        { q: "They are goes to the mall now.", ar: "تصحيح المضارع المستمر.", o: ["go", "going"], c: 1, yellow: "goes" },
+        { q: "Sara makes a cake yesterday.", ar: "تصحيح الماضي البسيط.", o: ["made", "make"], c: 0, yellow: "makes" },
+        { q: "They was at work.", ar: "تصحيح الفعل مع الجمع.", o: ["was", "were"], c: 1, yellow: "was" },
+        { q: "He did not see the stop sign, because he caused an accident.", ar: "تصحيح أداة الربط للنتيجة.", o: ["so", "because"], c: 0, yellow: "because" },
+        { q: "I was scared so he was driving too fast.", ar: "تصحيح أداة الربط للسبب.", o: ["so", "because"], c: 1, yellow: "so" }
+    ];
+
+    const agreementList = [
+        { q: "I didn't play football.", ar: "الموافقة على النفي الماضي.", o: ["Neither did I", "So did I"], c: 0, yellow: "didn't" },
+        { q: "I am a careful driver.", ar: "الموافقة على الإثبات.", o: ["Neither am I", "So am I"], c: 1, yellow: "am" },
+        { q: "I am not a good cook.", ar: "الموافقة على النفي.", o: ["Neither am I", "So am I"], c: 0, yellow: "not" },
+        { q: "I cleaned my room yesterday.", ar: "الموافقة على الإثبات الماضي.", o: ["Neither did I", "So did I"], c: 1, yellow: "cleaned" }
+    ];
+
+    const whoWhichList = [
+        { q: "The neighbor ______ lives downstairs is a chef.", ar: "الجار الذي يسكن بالأسفل طاهٍ.", o: ["who", "which"], c: 0, green: "neighbor" },
+        { q: "Is English a language ______ is easy to learn?", ar: "هل الإنجليزية لغة يسهل تعلمها؟", o: ["who", "which"], c: 1, green: "language" },
+        { q: "Would you like a job ______ has a large salary?", ar: "هل تود وظيفة براتب كبير؟", o: ["which", "who"], c: 0, green: "job" },
+        { q: "The actor ______ is playing the lead role is very funny.", ar: "الممثل الذي يؤدي الدور الرئيسي مضحك.", o: ["who", "which"], c: 0, green: "actor" },
+        { q: "The waiter ______ is serving the customers is friendly.", ar: "النادل الذي يخدم الزبائن ودود.", o: ["who", "which"], c: 0, green: "waiter" }
+    ];
+
+    const jobsList = [
+        { q: "Helps customers on the phone.", ar: "يساعد العملاء عبر الهاتف.", o: ["Customer service representative", "Travel agent"], c: 0, green: "phone" },
+        { q: "Arranges trips.", ar: "يرتّب الرحلات.", o: ["Nurse", "Travel agent"], c: 1, green: "trips" },
+        { q: "Takes care of sick people.", ar: "يعتني بالمرضى.", o: ["Nurse", "Salesperson"], c: 0, green: "sick" },
+        { q: "Sells things to customer.", ar: "يبيع للعملاء.", o: ["Engineer", "Salesperson"], c: 1, green: "Sells" },
+        { q: "Designs buildings and roads.", ar: "يصمّم المباني والطرق.", o: ["Engineer", "Nurse"], c: 0, green: "Designs" }
+    ];
+
+    const pastList = [
+        { q: "Buy", ar: "الماضي من يشتري.", o: ["bought", "buyed"], c: 0 },
+        { q: "Come", ar: "الماضي من يأتي.", o: ["comed", "came"], c: 1 },
+        { q: "Drink", ar: "الماضي من يشرب.", o: ["drank", "drinked"], c: 0 },
+        { q: "Drive", ar: "الماضي من يقود.", o: ["drived", "drove"], c: 1 },
+        { q: "Go", ar: "الماضي من يذهب.", o: ["went", "goed"], c: 0 },
+        { q: "Have", ar: "الماضي من يملك.", o: ["haved", "had"], c: 1 },
+        { q: "Know", ar: "الماضي من يعرف.", o: ["knew", "knowed"], c: 0 },
+        { q: "Make", ar: "الماضي من يصنع.", o: ["maked", "made"], c: 1 },
+        { q: "Sleep", ar: "الماضي من ينام.", o: ["slept", "sleeped"], c: 0 },
+        { q: "See", ar: "الماضي من يرى.", o: ["seed", "saw"], c: 1 },
+        { q: "Eat", ar: "الماضي من يأكل.", o: ["ate", "eated"], c: 0 },
+        { q: "Take", ar: "الماضي من يأخذ.", o: ["taked", "took"], c: 1 },
+        { q: "Write", ar: "الماضي من يكتب.", o: ["wrote", "writed"], c: 0 },
+        { q: "Ride", ar: "الماضي من يركب.", o: ["rided", "rode"], c: 1 }
+    ];
+
+    const writing1 = {
+        title: "موضوع التعبير 1 — الطعام الصحي (70 كلمة • تكرار مستمر)",
+        meta: "الكلمات المساعدة: energy, fruits, fit, active, vegetables, junk food",
+        lines: [
+            { en: "1. I eat good food each day.", ar: "1. أتناول طعاماً جيداً كل يوم." },
+            { en: "2. I need energy for my work.", ar: "2. أحتاج طاقة لعملي." },
+            { en: "3. We should eat fresh fruits now.", ar: "3. ينبغي أن نأكل فاكهة طازجة الآن." },
+            { en: "4. I like green vegetables a lot.", ar: "4. أحب الخضروات الخضراء كثيراً." },
+            { en: "5. We should keep our bodies fit.", ar: "5. ينبغي أن نحافظ على لياقة أجسادنا." },
+            { en: "6. I stay active in my class.", ar: "6. أبقى نشيطاً في صفي." },
+            { en: "7. We shouldn't eat junk food fast.", ar: "7. لا ينبغي أن نأكل الطعام السريع." },
+            { en: "8. I skip soda and sweet cake.", ar: "8. أتجنب الصودا والكعك الحلو." },
+            { en: "9. We should cook at home well.", ar: "9. ينبغي أن نطبخ في البيت جيداً." },
+            { en: "10. I feel safe, strong, and glad.", ar: "10. أشعر بالأمان والقوة والسرور." },
+            { en: "11. We shouldn't waste our good health.", ar: "11. لا ينبغي أن نضيع صحتنا الجيدة." },
+            { en: "12. I love my clean, wise life.", ar: "12. أحب حياتي النظيفة والحكيمة." }
+        ]
+    };
+
+    const writing2 = {
+        title: "موضوع التعبير 2 — إجازتي الأخيرة (70 كلمة • تكرار مستمر)",
+        meta: "الكلمات المساعدة: traveled, the beach, hotel, relaxing, the weather, swimming",
+        lines: [
+            { en: "1. We traveled by car last week.", ar: "1. سافرنا بالسيارة الأسبوع الماضي." },
+            { en: "2. I went to the beach early.", ar: "2. ذهبت إلى الشاطئ مبكراً." },
+            { en: "3. We stayed in a nice hotel.", ar: "3. أقمنا في فندق لطيف." },
+            { en: "4. I loved the relaxing days there.", ar: "4. أحببت الأيام المريحة هناك." },
+            { en: "5. The weather was mild and calm.", ar: "5. كان الطقس معتدلاً وهادئاً." },
+            { en: "6. We should enjoy swimming with care.", ar: "6. ينبغي أن نستمتع بالسباحة بحذر." },
+            { en: "7. I should wear a hat now.", ar: "7. ينبغي أن أرتدي قبعة الآن." },
+            { en: "8. We shouldn't stay out too long.", ar: "8. لا ينبغي أن نبقى بالخارج طويلاً." },
+            { en: "9. I walked on soft sand daily.", ar: "9. مشيت على الرمال الناعمة يومياً." },
+            { en: "10. We shouldn't leave trash on land.", ar: "10. لا ينبغي أن نترك قمامة على الأرض." },
+            { en: "11. I took many good photos too.", ar: "11. التقطت صوراً جميلة كثيرة أيضاً." },
+            { en: "12. We came home happy and rest.", ar: "12. عدنا للمنزل سعداء ومرتاحين." }
+        ]
+    };
+
+    let tab = "vocab", selKey = null, matched = 0, revealedMatch = false;
+    let playAllState = "idle", playAllIdx = 0, playAllTimer = null;
+    const cardState = {};
+    const revealedEvidenceSet = new Set();
+
+    const essayState = { status: "idle", lineIdx: 0, wordIdx: 0 };
+    const lineState = {};
+
+    function pickMaleVoice() {
+        try {
+            if (!("speechSynthesis" in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+            const hints = ["male", "david", "daniel", "mark", "guy", "arthur", "george", "ryan", "aaron"];
+            return en.find(v => hints.some(h => (v.name || "").toLowerCase().includes(h))) || en[0] || null;
+        } catch (e) { return null; }
+    }
+
+    function speak(text, onDone = null) {
+        try {
+            if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const clean = (text || "").replace(/[^a-zA-Z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+            if (!clean) { if (onDone) onDone(); return; }
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "en-US";
+            u.rate = 0.85;
+            const mv = pickMaleVoice();
+            if (mv) u.voice = mv;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    function renderWord(tok, extraClass = "") {
+        const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+        const ar = (arLex[clean] || "").replace(/_/g, " ");
+        return `<span class="w-unit ${extraClass}" onclick="event.stopPropagation();tapWordUnit(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${ar}</span><span class="w-en">${tok}</span></span>`;
+    }
+
+    window.tapWordUnit = (el, w) => {
+        document.querySelectorAll(".w-unit.hi").forEach(x => x.classList.remove("hi"));
+        el.classList.add("hi");
+        speak(w, () => el.classList.remove("hi"));
+    };
+
+    function formatExplain(raw) {
+        return (raw || "").replace(/\[\[([^\]]+)\]\]/g, (_, w) => {
+            const ar = exAr[w.toLowerCase()] || "";
+            return `<span class="ex-word" onclick="tapExWord(this,'${w.replace(/'/g,"\\'")}')">${w}${ar ? `<span class="ex-ar">${ar}</span>` : ""}</span>`;
+        });
+    }
+
+    function paintPassageEvidences(activeQIndex = null, scrollToTarget = false) {
+        const obj = tab === "comp1" ? comp1 : (tab === "comp2" ? comp2 : null);
+        if (!obj || !obj.evSentenceMap) return;
+        document.querySelectorAll("#passage-left .p-sentence").forEach(s => {
+            s.classList.remove("ev-hit", "ev-active");
+            s.querySelectorAll(".q-ar-pin").forEach(p => p.remove());
+        });
+        let targetEl = null;
+        revealedEvidenceSet.forEach(qIdx => {
+            const sIdx = obj.evSentenceMap[qIdx];
+            const sEl = document.querySelector(`#passage-left .p-sentence[data-s-idx="${sIdx}"]`);
+            if (!sEl) return;
+            sEl.classList.add("ev-hit");
+            if (qIdx === activeQIndex) { sEl.classList.add("ev-active"); targetEl = sEl; }
+            const pin = document.createElement("span");
+            pin.className = "q-ar-pin";
+            pin.textContent = arDigits[qIdx] || String(qIdx + 1);
+            sEl.insertBefore(pin, sEl.firstChild);
+        });
+        if (scrollToTarget && targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function syncEssayUI() {
+        const eBtn = document.getElementById("essay-spk-btn");
+        if (eBtn) {
+            eBtn.classList.remove("playing", "paused");
+            if (essayState.status === "playing") { eBtn.classList.add("playing"); eBtn.textContent = "⏸ إيقاف الموضوع"; }
+            else if (essayState.status === "paused") { eBtn.classList.add("paused"); eBtn.textContent = "▶ استئناف الموضوع"; }
+            else { eBtn.textContent = "🔊 تشغيل الموضوع كاملاً"; }
+        }
+        document.querySelectorAll(".btn-line-spk").forEach(btn => {
+            const idx = btn.dataset.lidx;
+            const st = lineState[idx]?.status || "idle";
+            btn.classList.remove("playing", "paused");
+            if (st === "playing") { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            else if (st === "paused") { btn.classList.add("paused"); btn.textContent = "▶ استئناف"; }
+            else { btn.textContent = "🔊 تشغيل"; }
+        });
+    }
+
+    function syncPlayAllBtn() {
+        const btn = document.getElementById("play-all-btn");
+        if (!btn) return;
+        btn.classList.remove("playing", "paused");
+        if (playAllState === "playing") { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف الكل"; }
+        else if (playAllState === "paused") { btn.classList.add("paused"); btn.textContent = "▶ استئناف الكل"; }
+        else { btn.textContent = "🔊 تشغيل كل الأسئلة"; }
+    }
+
+    function stopAll(pausedCardId = null, keepPlayAll = false, pauseEssay = false, pauseLineIdx = null) {
+        if (playAllTimer) { clearTimeout(playAllTimer); playAllTimer = null; }
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll(".w-unit.hi, .opt.reading-opt, .word-tap.hi").forEach(x => x.classList.remove("hi", "reading-opt"));
+        document.querySelectorAll(".essay-line.active-line").forEach(x => x.classList.remove("active-line"));
+
+        Object.keys(cardState).forEach(id => {
+            if (cardState[id].status === "playing") cardState[id].status = (id === pausedCardId) ? "paused" : "idle";
+        });
+        if (!keepPlayAll) { playAllState = "idle"; playAllIdx = 0; }
+        syncPlayAllBtn();
+
+        if (essayState.status === "playing") essayState.status = pauseEssay ? "paused" : "idle";
+        Object.keys(lineState).forEach(k => {
+            if (lineState[k].status === "playing") lineState[k].status = (String(k) === String(pauseLineIdx)) ? "paused" : "idle";
+        });
+        syncEssayUI();
+
+        document.querySelectorAll(".btn-spk").forEach(btn => {
+            const id = btn.dataset.cid;
+            const st = cardState[id]?.status || "idle";
+            btn.classList.remove("playing", "paused");
+            if (st === "playing") { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            else if (st === "paused") { btn.classList.add("paused"); btn.textContent = "▶ استئناف"; }
+            else { btn.textContent = "🔊 تشغيل"; }
+        });
+    }
+
+    function readEssayLoop(lineIdx, isWholeEssay) {
+        const lines = Array.from(document.querySelectorAll("#host .essay-line"));
+        if (!lines.length) return;
+        const safeIdx = lineIdx % lines.length;
+        const lineEl = lines[safeIdx];
+        const wordEls = Array.from(lineEl.querySelectorAll(".word-tap"));
+        const stObj = isWholeEssay ? essayState : (lineState[safeIdx] || { status: "playing", wordIdx: 0 });
+        lineEl.classList.add("active-line");
+        lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        function stepWord() {
+            const active = isWholeEssay ? (essayState.status === "playing") : (lineState[safeIdx]?.status === "playing");
+            if (!active) return;
+            if (stObj.wordIdx >= wordEls.length) {
+                lineEl.classList.remove("active-line");
+                stObj.wordIdx = 0;
+                if (isWholeEssay) { essayState.lineIdx = (safeIdx + 1) % lines.length; readEssayLoop(essayState.lineIdx, true); }
+                else { lineState[safeIdx] = { status: "playing", wordIdx: 0 }; readEssayLoop(safeIdx, false); }
+                return;
+            }
+            const wEl = wordEls[stObj.wordIdx];
+            const wordText = (wEl.textContent || "").replace(/^\d+\.\s*/, "");
+            document.querySelectorAll(".word-tap.hi").forEach(x => x.classList.remove("hi"));
+            wEl.classList.add("hi");
+            speak(wordText, () => { wEl.classList.remove("hi"); stObj.wordIdx++; stepWord(); });
+        }
+        stepWord();
+    }
+
+    window.toggleEssayWhole = function () {
+        if (essayState.status === "playing") { stopAll(null, false, true, null); return; }
+        if (essayState.status === "idle") { essayState.lineIdx = 0; essayState.wordIdx = 0; }
+        stopAll(null, false, false, null); essayState.status = "playing"; syncEssayUI();
+        readEssayLoop(essayState.lineIdx, true);
+    };
+
+    window.toggleEssayLine = function (lineIdx) {
+        const key = String(lineIdx); const st = lineState[key] || { status: "idle", wordIdx: 0 };
+        if (st.status === "playing") { stopAll(null, false, false, key); return; }
+        if (st.status === "idle") st.wordIdx = 0;
+        stopAll(null, false, false, null); lineState[key] = { status: "playing", wordIdx: st.wordIdx }; syncEssayUI();
+        readEssayLoop(lineIdx, false);
+    };
+
+    function applyCorrectGreen(card) {
+        const isExam = document.getElementById("panel").classList.contains("exam");
+        const okBox = card.querySelector('.opt[data-ok="true"]');
+        if (okBox) { card.classList.add("answered"); if (!isExam) card.classList.add("revealed"); okBox.classList.add("ok"); }
+        const qIdx = parseInt(card.dataset.qIdx || "-1", 10);
+        if (!isExam && qIdx >= 0 && (tab === "comp1" || tab === "comp2")) { revealedEvidenceSet.add(qIdx); paintPassageEvidences(qIdx, false); }
+    }
+
+    function runCardSequence(card, stObj, onFinished) {
+        const cid = card.id; const qUnits = Array.from(card.querySelectorAll(".q-en .w-unit"));
+        const opts = Array.from(card.querySelectorAll(".opt")); const rightText = card.dataset.ansText || "";
+        const btn = card.querySelector(".btn-spk");
+
+        function readQ() {
+            if (cardState[cid]?.status !== "playing") return;
+            if (stObj.qIdx >= qUnits.length) { stObj.stage = "opts"; stObj.oIdx = 0; readOpts(); return; }
+            const el = qUnits[stObj.qIdx]; const w = el.querySelector(".w-en")?.textContent || "";
+            document.querySelectorAll(".w-unit.hi").forEach(x => x.classList.remove("hi")); el.classList.add("hi");
+            speak(w, () => { el.classList.remove("hi"); stObj.qIdx++; readQ(); });
+        }
+
+        function readOpts() {
+            if (cardState[cid]?.status !== "playing") return;
+            if (stObj.oIdx >= opts.length) {
+                document.querySelectorAll(".opt.reading-opt").forEach(x => x.classList.remove("reading-opt")); applyCorrectGreen(card);
+                speak(`The correct answer is ${rightText}`, () => {
+                    stObj.status = "idle"; stObj.stage = "q"; stObj.qIdx = 0; stObj.oIdx = 0;
+                    if (btn) { btn.classList.remove("playing", "paused"); btn.textContent = "🔊 تشغيل"; }
+                    if (onFinished) onFinished();
+                });
+                return;
+            }
+            const box = opts[stObj.oIdx];
+            const txt = Array.from(box.querySelectorAll(".w-en")).map(e => e.textContent).join(" ") || box.querySelector(".opt-v")?.textContent || "";
+            document.querySelectorAll(".opt.reading-opt").forEach(x => x.classList.remove("reading-opt")); box.classList.add("reading-opt");
+            speak(txt, () => { box.classList.remove("reading-opt"); stObj.oIdx++; readOpts(); });
+        }
+
+        if (stObj.stage === "opts") readOpts(); else readQ();
+    }
+
+    window.toggleCardVoice = function (cid) {
+        const card = document.getElementById(cid); if (!card) return;
+        const stObj = cardState[cid] || { status: "idle", stage: "q", qIdx: 0, oIdx: 0 };
+        if (stObj.status === "playing") { stopAll(cid, false, false, null); return; }
+        if (stObj.status === "idle") { stObj.stage = "q"; stObj.qIdx = 0; stObj.oIdx = 0; }
+        stopAll(null, false, false, null); stObj.status = "playing"; cardState[cid] = stObj;
+        const btn = card.querySelector(".btn-spk"); if (btn) { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+        runCardSequence(card, stObj, null);
+    };
+
+    window.togglePlayAll = function () {
+        if (tab === "writing1" || tab === "writing2") { window.toggleEssayWhole(); return; }
+        if (playAllState === "playing") { playAllState = "paused"; stopAll(null, true, false, null); syncPlayAllBtn(); return; }
+        const cards = Array.from(document.querySelectorAll("#host .q-card")); if (!cards.length) return;
+        let idx = (playAllState === "paused" && playAllIdx < cards.length) ? playAllIdx : 0;
+        stopAll(null, true, false, null); playAllState = "playing"; playAllIdx = idx; syncPlayAllBtn();
+
+        function nextCard() {
+            if (playAllState !== "playing" || idx >= cards.length) { playAllState = "idle"; playAllIdx = 0; syncPlayAllBtn(); return; }
+            playAllIdx = idx; const card = cards[idx]; card.scrollIntoView({ behavior: "smooth", block: "center" });
+            const cid = card.id; const stObj = cardState[cid] || { status: "idle", stage: "q", qIdx: 0, oIdx: 0 };
+            stObj.status = "playing"; stObj.stage = "q"; stObj.qIdx = 0; stObj.oIdx = 0; cardState[cid] = stObj;
+            const btn = card.querySelector(".btn-spk"); if (btn) { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            runCardSequence(card, stObj, () => { idx++; playAllIdx = idx; playAllTimer = setTimeout(() => { if (playAllState === "playing") nextCard(); }, 450); });
+        }
+        nextCard();
+    };
+
+    function renderMcq(items, modeType = "default") {
+        const host = document.getElementById("host"); const isExam = document.getElementById("panel").classList.contains("exam");
+        const list = isExam ? [...items].sort(() => Math.random() - 0.5) : items; const letters = ["A", "B", "C", "D"]; host.innerHTML = "";
+        list.forEach((it, idx) => {
+            const cid = `q-${tab}-${idx}`;
+            const clueLower = (it.clue || "").toLowerCase();
+            const yellowLower = (it.yellow || "").toLowerCase();
+            const greenLower = (it.green || "").toLowerCase();
+
+            const qUnitsHtml = it.q.split(/\s+/).filter(Boolean).map(tok => {
+                const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+                let cls = "";
+                if (modeType === "grammar" && clueLower && clean === clueLower) cls = "clue-word";
+                else if ((modeType === "correct" || modeType === "agreement") && yellowLower && clean === yellowLower) cls = "cue-yellow";
+                else if ((modeType === "whowhich" || modeType === "jobs") && greenLower && clean === greenLower) cls = "cue-green";
+                return renderWord(tok, cls);
+            }).join(" ");
+
+            const optsHtml = it.o.map((v, i) => `<div class="opt" data-ok="${i === it.c}" onclick="pickOpt(this)"><div class="opt-l">${letters[i]}</div><div class="opt-v">${v.split(/\s+/).filter(Boolean).map(tok => renderWord(tok, "")).join(" ")}</div></div>`).join("");
+            const card = document.createElement("div"); card.className = "q-card"; card.id = cid; card.dataset.qIdx = String(idx); card.dataset.ansText = it.o[it.c] || "";
+            card.innerHTML = `<div class="q-head"><button class="btn-spk" data-cid="${cid}" onclick="toggleCardVoice('${cid}')">🔊 تشغيل</button><div class="q-en"><span class="q-num">${idx + 1}.</span>${qUnitsHtml}</div></div><div class="q-ar">${it.ar}</div><div class="opts">${optsHtml}</div>${modeType === "grammar" && it.e ? `<button class="explain-btn" onclick="toggleExplain(this)">إظهار الشرح</button><div class="explain-box">${formatExplain(it.e)}</div>` : ""}`;
+            host.appendChild(card);
+        });
+    }
+
+    function renderComp(obj) {
+        const host = document.getElementById("host");
+        const sentencesHtml = obj.sentences.map((sent, sIdx) => `<span class="p-sentence" data-s-idx="${sIdx}">${sent.split(/\s+/).filter(Boolean).map(tok => renderWord(tok, "")).join(" ")}</span>`).join(" ");
+        const letters = ["A", "B"];
+        const cardsHtml = obj.qs.map((it, idx) => {
+            const cid = `q-${tab}-${idx}`; const opts = ["True", "False"];
+            return `<div class="q-card" id="${cid}" data-q-idx="${idx}" data-ans-text="${opts[it.c]}"><div class="q-head"><button class="btn-spk" data-cid="${cid}" onclick="toggleCardVoice('${cid}')">🔊 تشغيل</button><div class="q-en"><span class="q-num">${idx + 1}.</span>${it.q.split(/\s+/).filter(Boolean).map(tok => renderWord(tok, "")).join(" ")}</div></div><div class="q-ar">${it.ar}</div><div class="opts">${opts.map((v, i) => `<div class="opt" data-ok="${i === it.c}" onclick="pickOpt(this)"><div class="opt-l">${letters[i]}</div><div class="opt-v">${renderWord(v, "")}</div></div>`).join("")}</div></div>`;
+        }).join("");
+        host.innerHTML = `<div class="comp-split"><div class="comp-left-pane" id="passage-left"><div class="comp-half-en">${sentencesHtml}</div><div class="comp-half-ar">${obj.ar}</div></div><div class="comp-right-pane">${cardsHtml}</div></div>`;
+        paintPassageEvidences(null, false);
+    }
+
+    function renderMatching(aligned) {
+        selKey = null; matched = 0; const host = document.getElementById("host"); host.innerHTML = "";
+        matchGroups.forEach((g, gi) => {
+            const left = g.pairs.map((p, i) => `<div class="m-box L${aligned ? " done" : ""}" data-k="${gi}-${i}" onclick="selL(this,'${p.en.replace(/'/g,"\\'")}')"><div class="en">${p.en}</div><div class="ar">${p.ar}</div></div>`).join("");
+            const rList = g.pairs.map((p, i) => ({ k: `${gi}-${i}`, en: p.mEn, ar: p.mAr }));
+            const rOrd = aligned ? rList : [...rList].sort(() => Math.random() - 0.5);
+            const right = rOrd.map(r => `<div class="m-box R${aligned ? " done" : ""}" data-k="${r.k}" onclick="selR(this,'${r.en.replace(/'/g,"\\'")}')"><div class="en">${r.en}</div><div class="ar">${r.ar}</div></div>`).join("");
+            host.innerHTML += `<h3 style="color:#1e3a8a;font-weight:900;">${g.title}</h3><div class="match-wrap"><div class="match-col"><div class="match-head">يسار</div>${left}</div><div class="match-col"><div class="match-head">يمين</div>${right}</div></div>`;
+        });
+    }
+
+    function renderWriting(topic) {
+        const host = document.getElementById("host");
+        const linesHtml = topic.lines.map((l, idx) => {
+            const words = l.en.split(/\s+/).map(w => `<span class="word-tap" onclick="event.stopPropagation();tapWord(this,'${w.replace(/[^a-zA-Z'-]/g,"")}')">${w}</span>`).join(" ");
+            return `<div class="essay-line" data-lidx="${idx}"><button class="btn-line-spk" data-lidx="${idx}" onclick="toggleEssayLine(${idx})">🔊 تشغيل</button><div class="essay-body"><div class="s-en">${words}</div><div class="s-ar">${l.ar}</div></div></div>`;
+        }).join("");
+        host.innerHTML = `<div class="essay-box"><div class="essay-top"><div class="essay-title">${topic.title}</div><button class="btn-essay-spk" id="essay-spk-btn" onclick="toggleEssayWhole()">🔊 تشغيل الموضوع كاملاً</button></div><div class="essay-meta">${topic.meta}</div>${linesHtml}</div>`;
+        syncEssayUI();
+    }
+
+    window.tapWord = (el, w) => { document.querySelectorAll(".word-tap.hi").forEach(x => x.classList.remove("hi")); el.classList.add("hi"); speak(w); };
+    window.selL = (el, t) => { if (el.classList.contains("done")) return; speak(t); document.querySelectorAll(".L").forEach(b => b.classList.remove("sel")); el.classList.add("sel"); selKey = el.dataset.k; };
+    window.selR = (el, t) => { if (el.classList.contains("done") || !selKey) return; speak(t); const L = document.querySelector(`.L[data-k="${selKey}"]`); if (L && el.dataset.k === selKey) { L.classList.remove("sel"); L.classList.add("done"); el.classList.add("done"); matched++; selKey = null; } };
+    window.toggleExplain = btn => btn.closest(".q-card").classList.toggle("revealed");
+
+    window.pickOpt = function (opt) {
+        const card = opt.closest(".q-card"); const isExam = document.getElementById("panel").classList.contains("exam");
+        if (isExam) { card.querySelectorAll(".opt").forEach(b => b.classList.remove("sel")); opt.classList.add("sel"); return; }
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+        card.querySelectorAll(".opt").forEach(b => { if (b.dataset.ok === "true") b.classList.add("ok"); });
+        if (opt.dataset.ok !== "true") opt.classList.add("bad");
+        const qIdx = parseInt(card.dataset.qIdx || "-1", 10);
+        if (qIdx >= 0 && (tab === "comp1" || tab === "comp2")) { revealedEvidenceSet.add(qIdx); paintPassageEvidences(qIdx, true); }
+    };
+
+    window.toggleAnswers = function () {
+        stopAll(null, false, false, null);
+        if (tab === "matching") { revealedMatch = !revealedMatch; renderMatching(revealedMatch); return; }
+        const p = document.getElementById("panel"); const show = p.dataset.show !== "true"; p.dataset.show = show ? "true" : "false";
+        document.querySelectorAll("#host .q-card").forEach(c => { c.classList.toggle("answered", show); c.classList.toggle("revealed", show); c.querySelectorAll(".opt").forEach(b => { b.classList.remove("ok", "bad", "sel"); if (show && b.dataset.ok === "true") b.classList.add("ok"); }); });
+        if (tab === "comp1" || tab === "comp2") {
+            revealedEvidenceSet.clear();
+            if (show) { const count = tab === "comp1" ? comp1.qs.length : comp2.qs.length; for (let i = 0; i < count; i++) revealedEvidenceSet.add(i); }
+            paintPassageEvidences(show ? 0 : null, show);
+        }
+    };
+
+    window.calcScore = function () {
+        const cards = Array.from(document.querySelectorAll("#host .q-card")); let sc = 0;
+        cards.forEach(c => { const ch = c.querySelector(".opt.sel"); if (ch && ch.dataset.ok === "true") { sc++; ch.classList.add("ok"); } else if (ch) { ch.classList.add("bad"); c.querySelector('.opt[data-ok="true"]')?.classList.add("ok"); } });
+        const box = document.getElementById("score-box"); box.style.display = "block"; box.textContent = `النتيجة: ${sc} / ${cards.length}`;
+    };
+
+    window.setMode = function (m, btn) {
+        stopAll(null, false, false, null); revealedEvidenceSet.clear();
+        const p = document.getElementById("panel"); p.classList.toggle("exam", m === "exam"); p.classList.toggle("train", m !== "exam");
+        p.dataset.show = "false"; revealedMatch = false; document.getElementById("score-box").style.display = "none";
+        document.querySelectorAll(".btn-train,.btn-exam").forEach(b => b.classList.remove("active-out")); btn.classList.add("active-out"); render();
+    };
+
+    window.switchTab = function (t, btn) {
+        stopAll(null, false, false, null); revealedEvidenceSet.clear();
+        essayState.status = "idle"; essayState.lineIdx = 0; essayState.wordIdx = 0;
+        Object.keys(lineState).forEach(k => delete lineState[k]);
+        tab = t; revealedMatch = false; document.getElementById("panel").dataset.show = "false";
+        document.getElementById("score-box").style.display = "none";
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active")); btn.classList.add("active"); render();
+    };
+
+    function render() {
+        if (tab === "vocab") renderMcq(vocabList, "default");
+        else if (tab === "grammar") renderMcq(grammarList, "grammar");
+        else if (tab === "spelling") renderMcq(spellingList, "default");
+        else if (tab === "matching") renderMatching(revealedMatch);
+        else if (tab === "comp1") renderComp(comp1);
+        else if (tab === "comp2") renderComp(comp2);
+        else if (tab === "correct") renderMcq(correctList, "correct");
+        else if (tab === "agreement") renderMcq(agreementList, "agreement");
+        else if (tab === "whowhich") renderMcq(whoWhichList, "whowhich");
+        else if (tab === "jobs") renderMcq(jobsList, "jobs");
+        else if (tab === "past") renderMcq(pastList, "default");
+        else if (tab === "writing1") renderWriting(writing1);
+        else renderWriting(writing2);
+    }
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") { window.speechSynthesis.onvoiceschanged = () => pickMaleVoice(); }
+    render();
+})();
+</script>
+</body>
+</html>
