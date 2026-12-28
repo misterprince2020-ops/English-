@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Reading Lesson</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --highlight: #facc15;
+      --sentence-yellow: #fef08a;
+      --ar-color: #dc2626;
+      --text-color: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-color);
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Top Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-stop {
+      background-color: #b91c1c;
+      color: #fff;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .speed-control select {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* Sentence Cards */
+    .sentence-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sentence-card.active-card {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sentence-num {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .sentence-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-full {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-full:hover {
+      background: #115e59;
+    }
+
+    .btn-word {
+      background: #ea580c;
+      color: #fff;
+    }
+
+    .btn-word:hover {
+      background: #c2410c;
+    }
+
+    /* English Text */
+    .en-text {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 2.35;
+      margin-bottom: 12px;
+      color: #0f172a;
+      padding: 12px 12px 6px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Single yellow highlight for the whole sentence during full-sentence playback */
+    .en-text.sentence-yellow {
+      background-color: var(--sentence-yellow);
+    }
+
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 2px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: transparent;
+      transition: background-color 0.1s ease;
+    }
+
+    .word:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* Yellow tracking highlight only for word-by-word mode */
+    .word.active-word {
+      background-color: var(--highlight);
+      color: #000000;
+    }
+
+    /* Simple red meaning directly above the clicked word (no highlight) */
+    .word.show-meaning::before {
+      content: attr(data-ar);
+      position: absolute;
+      bottom: 92%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--ar-color);
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      direction: rtl;
+      pointer-events: none;
+      line-height: 1.1;
+    }
+
+    /* Arabic Translation */
+    .ar-text {
+      direction: rtl;
+      text-align: right;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ar-color);
+      background: #fff5f5;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-right: 5px solid var(--ar-color);
+    }
+
+    .hint {
+      text-align: center;
+      color: #475569;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      direction: rtl;
+    }
+
+    @media (max-width: 640px) {
+      .en-text { font-size: 1.45rem; line-height: 2.4; }
+      .ar-text { font-size: 1.2rem; }
+      .top-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Sticky Bar -->
+    <div class="top-bar">
+      <div class="title-group">
+        <h1>📖 Interactive Reading Passage</h1>
+      </div>
+      <div class="controls-group">
+        <div class="speed-control">
+          <label for="rateSelect">السرعة:</label>
+          <select id="rateSelect">
+            <option value="0.55">بطيئة جداً (0.55x)</option>
+            <option value="0.75" selected>بطيئة (0.75x)</option>
+            <option value="0.9">متوسطة (0.9x)</option>
+            <option value="1.0">عادية (1.0x)</option>
+          </select>
+        </div>
+        <button id="playAllBtn" class="btn btn-primary" onclick="togglePlayAll()">
+          🔊 قراءة النص كامل
+        </button>
+        <button class="btn btn-stop" onclick="stopAll()">
+          ⏹ إيقاف
+        </button>
+      </div>
+    </div>
+
+    <div class="hint">
+      اضغط على أي كلمة إنجليزية لسماع نطقها وظهور معناها الأحمر فوقها مباشرة ✨
+    </div>
+
+    <!-- Sentences Container -->
+    <div id="sentences-container"></div>
+  </div>
+
+  <script>
+    const sentences = [
+      {
+        en: "When I was young, I enjoy playing football.",
+        ar: "عندما كنت صغيراً، أستمتع بلعب كرة القدم."
+      },
+      {
+        en: "Now I prefer visiting the zoo, where I could see camels.",
+        ar: "الآن أفضل زيارة حديقة الحيوان، حيث يمكنني رؤية الجمال."
+      },
+      {
+        en: "Camels live in a hot desert with sand and little water.",
+        ar: "تعيش الجمال في صحراء حارة بها رمال وماء قليل."
+      },
+      {
+        en: "One day I visited the zoo and ate pizza.",
+        ar: "في يوم من الأيام زرت حديقة الحيوان وأكلت بيتزا."
+      },
+      {
+        en: "While I was talking to my mom, someone sent me a strange message.",
+        ar: "بينما كنت أتحدث مع أمي، أرسل لي شخص ما رسالة غريبة."
+      },
+      {
+        en: "My mom told me to delete the message and not to click the link.",
+        ar: "أخبرتني أمي أن أحذف الرسالة وألا أضغط على الرابط."
+      }
+    ];
+
+    const dictionary = {
+      "when": "عندما",
+      "i": "أنا",
+      "was": "كنتُ",
+      "young": "صغيراً",
+      "enjoy": "أستمتع",
+      "playing": "لعب / ألعب",
+      "football": "كرة القدم",
+      "now": "الآن",
+      "prefer": "أفضّل",
+      "visiting": "زيارة",
+      "the": "الـ",
+      "zoo": "حديقة الحيوان",
+      "where": "حيث",
+      "could": "أستطيع / يمكنني",
+      "see": "أرى",
+      "camels": "الجمال",
+      "live": "تعيش",
+      "in": "في",
+      "a": "أداة نكرة",
+      "hot": "حارة",
+      "desert": "صحراء",
+      "with": "مع / بـ",
+      "sand": "رمال",
+      "and": "و",
+      "little": "قليل",
+      "water": "ماء",
+      "one": "واحد",
+      "day": "يوم",
+      "visited": "زرتُ",
+      "ate": "أكلتُ",
+      "pizza": "بيتزا",
+      "while": "بينما",
+      "talking": "أتحدث",
+      "to": "إلى / مع",
+      "my": "خاصتي",
+      "mom": "أمي",
+      "someone": "شخص ما",
+      "sent": "أرسل",
+      "me": "لي",
+      "strange": "غريبة",
+      "message": "رسالة",
+      "told": "أخبرت",
+      "delete": "أحذف",
+      "not": "لا / ألا",
+      "click": "أضغط",
+      "link": "الرابط"
+    };
+
+    const container = document.getElementById("sentences-container");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const rateSelect = document.getElementById("rateSelect");
+
+    let selectedVoice = null;
+    let isPlayingAll = false;
+    let isPaused = false;
+    let wordTimer = null;
+    let currentAllIndex = 0;
+
+    function loadVoices() {
+      const voices = speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => v.lang.startsWith("en"));
+      const maleNames = ["daniel", "george", "david", "mark", "alex", "tom", "james", "guy", "male", "arthur", "oliver"];
+      selectedVoice =
+        enVoices.find(v => maleNames.some(m => v.name.toLowerCase().includes(m))) ||
+        enVoices.find(v => v.lang === "en-GB") ||
+        enVoices[0] ||
+        null;
+    }
+    loadVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    sentences.forEach((item, sIdx) => {
+      const card = document.createElement("div");
+      card.className = "sentence-card";
+      card.id = `card-${sIdx}`;
+
+      const header = document.createElement("div");
+      header.className = "card-header";
+      header.innerHTML = `
+        <span class="sentence-num">جملة ${sIdx + 1}</span>
+        <div class="sentence-btns">
+          <button class="btn-sm btn-full" onclick="speakSentence(${sIdx})">
+            🔊 قراءة الجملة كاملة
+          </button>
+          <button class="btn-sm btn-word" onclick="speakWordByWord(${sIdx})">
+            🐢 قراءة كلمة كلمة
+          </button>
+        </div>
+      `;
+
+      const enDiv = document.createElement("div");
+      enDiv.className = "en-text";
+      enDiv.id = `en-${sIdx}`;
+      const words = item.en.split(" ");
+      words.forEach((w, wIdx) => {
+        const clean = w.toLowerCase().replace(/[^a-z]/g, "");
+        const span = document.createElement("span");
+        span.className = "word";
+        span.id = `s-${sIdx}-w-${wIdx}`;
+        span.textContent = w;
+        span.setAttribute("data-ar", dictionary[clean] || "—");
+        span.onclick = () => onWordClick(w, sIdx, wIdx);
+        enDiv.appendChild(span);
+      });
+
+      const arDiv = document.createElement("div");
+      arDiv.className = "ar-text";
+      arDiv.textContent = item.ar;
+
+      card.appendChild(header);
+      card.appendChild(enDiv);
+      card.appendChild(arDiv);
+      container.appendChild(card);
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll(".active-word").forEach(el => el.classList.remove("active-word"));
+      document.querySelectorAll(".active-card").forEach(el => el.classList.remove("active-card"));
+      document.querySelectorAll(".sentence-yellow").forEach(el => el.classList.remove("sentence-yellow"));
+    }
+
+    function stopAll() {
+      speechSynthesis.cancel();
+      clearTimeout(wordTimer);
+      isPlayingAll = false;
+      isPaused = false;
+      currentAllIndex = 0;
+      playAllBtn.innerHTML = "🔊 قراءة النص كامل";
+      clearHighlights();
+    }
+
+    // Click a word: pronounce + show red meaning above it ONLY (no yellow highlight)
+    function onWordClick(rawWord, sIdx, wIdx) {
+      stopAll();
+      const clean = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+
+      document.querySelectorAll(".show-meaning").forEach(el => el.classList.remove("show-meaning"));
+      const wordEl = document.getElementById(`s-${sIdx}-w-${wIdx}`);
+      if (wordEl) {
+        wordEl.classList.add("show-meaning");
+      }
+
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "en-GB";
+      utter.rate = parseFloat(rateSelect.value);
+      if (selectedVoice) utter.voice = selectedVoice;
+      speechSynthesis.speak(utter);
+    }
+
+    // Read full sentence: highlight the entire sentence ONCE in yellow (no word-by-word tracking)
+    function speakSentence(sIdx, onComplete = null) {
+      if (!onComplete) stopAll();
+      clearHighlights();
+
+      const card = document.getElementById(`card-${sIdx}`);
+      const enDiv = document.getElementById(`en-${sIdx}`);
+      if (card) {
+        card.classList.add("active-card");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (enDiv) {
+        enDiv.classList.add("sentence-yellow");
+      }
+
+      const utter = new SpeechSynthesisUtterance(sentences[sIdx].en);
+      utter.lang = "en-GB";
+      utter.rate = parseFloat(rateSelect.value);
+      if (selectedVoice) utter.voice = selectedVoice;
+
+      utter.onend = () => {
+        if (!onComplete) clearHighlights();
+        if (onComplete) onComplete();
+      };
+
+      speechSynthesis.speak(utter);
+    }
+
+    // Word-by-word reading mode
+    function speakWordByWord(sIdx) {
+      stopAll();
+      clearHighlights();
+
+      const card = document.getElementById(`card-${sIdx}`);
+      if (card) {
+        card.classList.add("active-card");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const words = sentences[sIdx].en.split(" ");
+      let i = 0;
+
+      function nextWord() {
+        if (i >= words.length) {
+          clearHighlights();
+          return;
+        }
+        document.querySelectorAll(".active-word").forEach(el => el.classList.remove("active-word"));
+        const el = document.getElementById(`s-${sIdx}-w-${i}`);
+        if (el) el.classList.add("active-word");
+
+        const clean = words[i].replace(/[^a-zA-Z']/g, "");
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "en-GB";
+        utter.rate = Math.min(parseFloat(rateSelect.value), 0.8);
+        if (selectedVoice) utter.voice = selectedVoice;
+
+        utter.onend = () => {
+          i++;
+          wordTimer = setTimeout(nextWord, 420);
+        };
+        speechSynthesis.speak(utter);
+      }
+
+      nextWord();
+    }
+
+    function togglePlayAll() {
+      if (!isPlayingAll) {
+        stopAll();
+        isPlayingAll = true;
+        isPaused = false;
+        currentAllIndex = 0;
+        playAllBtn.innerHTML = "⏸ إيقاف مؤقت";
+        playNextSentenceInAll();
+      } else if (isPlayingAll && !isPaused) {
+        speechSynthesis.pause();
+        isPaused = true;
+        playAllBtn.innerHTML = "▶️ استكمال القراءة";
+      } else if (isPlayingAll && isPaused) {
+        speechSynthesis.resume();
+        isPaused = false;
+        playAllBtn.innerHTML = "⏸ إيقاف مؤقت";
+      }
+    }
+
+    function playNextSentenceInAll() {
+      if (!isPlayingAll) return;
+      if (currentAllIndex >= sentences.length) {
+        stopAll();
+        return;
+      }
+      speakSentence(currentAllIndex, () => {
+        if (!isPlayingAll) return;
+        currentAllIndex++;
+        wordTimer = setTimeout(playNextSentenceInAll, 500);
+      });
+    }
+  </script>
+</body>
+</html>
