@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بنك قواعد أول ثانوي (القواعد 1 – 15) - إعداد الأستاذ: حمادة الديب</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; margin: 0; padding: 8px; color: #1e293b; }
+        .page { max-width: 1620px; width: 100%; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 14px 16px; border: 4px solid #facc15; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+        .hero { text-align: center; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; padding: 14px 16px; border-radius: 14px; margin-bottom: 14px; border-bottom: 4px solid #facc15; }
+        .hero h1 { margin: 0 0 6px; color: #facc15; font-size: clamp(1.5em, 2.4vw, 2.2em); font-weight: 900; }
+        .hero .sub { color: #e2e8f0; font-size: clamp(0.95em, 1.3vw, 1.12em); font-weight: 700; margin-bottom: 8px; }
+        .hero .badge { display: inline-block; background: #facc15; color: #0f172a; padding: 5px 20px; border-radius: 999px; font-weight: 900; font-size: 1.05em; }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 8px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+        }
+        .rule-tab {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            background: #ffffff; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 10px;
+            padding: 9px 6px; cursor: pointer; text-align: center; transition: 0.15s;
+        }
+        .rule-tab:hover { border-color: #1e3a8a; background: #eff6ff; }
+        .rule-tab .r-title { font-weight: 900; font-size: 1.04em; color: #1e3a8a; }
+        .rule-tab .r-sub { font-weight: 800; font-size: 0.88em; color: #dc2626; line-height: 1.25; }
+        .rule-tab.active { background: #1e3a8a; border-color: #1e3a8a; box-shadow: 0 4px 12px rgba(30,58,138,0.3); }
+        .rule-tab.active .r-title { color: #facc15; }
+        .rule-tab.active .r-sub { color: #ffffff; }
+
+        .bar { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; margin-bottom: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn { border: none; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 900; cursor: pointer; font-size: 1.02em; }
+        .speed-sel { padding: 9px 12px; border: 2px solid #1e3a8a; border-radius: 10px; font-weight: 900; color: #1e3a8a; background: #fff; cursor: pointer; font-size: 1em; }
+        .btn-train { background: #2563eb; }
+        .btn-exam { background: #64748b; }
+        .btn-play-all { background: #0284c7; }
+        .btn-play-all.playing { background: #dc2626; }
+        .btn-play-all.paused { background: #f59e0b; color: #0f172a; }
+        .btn-show { background: #16a34a; }
+        .btn-score { background: #d97706; display: none; }
+        .active-out { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        /* Exam mode hides ALL training aids AND all case colors/headers */
+        .panel.exam .btn-score { display: inline-block; }
+        .panel.exam .btn-show,
+        .panel.exam .btn-play-all,
+        .panel.exam .speed-sel,
+        .panel.exam .btn-spk,
+        .panel.exam .q-ar,
+        .panel.exam .w-ar,
+        .panel.exam .explain-btn,
+        .panel.exam .explain-box,
+        .panel.exam .group-header { display: none !important; }
+        .panel.exam .w-unit { cursor: default; }
+        .panel.exam .q-card { border-right: 2px solid #e2e8f0 !important; }
+        .panel.exam .q-num { color: #dc2626 !important; }
+        .panel.exam .exam-bottom-action { display: flex !important; }
+
+        .score-box { display: none; background: #eff6ff; border: 2px solid #2563eb; color: #1e3a8a; padding: 12px; border-radius: 10px; font-weight: 900; text-align: center; margin-bottom: 14px; font-size: 1.25em; }
+        .rule-banner { background: #eff6ff; border-right: 6px solid #1e3a8a; padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; }
+        .rule-banner h2 { margin: 0 0 4px; color: #1e3a8a; font-size: 1.5em; font-weight: 900; }
+        .rule-banner p { margin: 0; color: #334155; font-weight: 800; font-size: 1.08em; }
+
+        /* Case / Level Group Header */
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 11px 16px;
+            border-radius: 12px;
+            margin: 18px 0 10px;
+            color: #ffffff;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+        .group-header .g-title { font-size: 1.18em; }
+        .btn-grp-play {
+            border: 2px solid rgba(255,255,255,0.85);
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 1em;
+            transition: 0.15s;
+        }
+        .btn-grp-play:hover { background: rgba(255,255,255,0.32); }
+        .btn-grp-play.playing { background: #dc2626 !important; border-color: #ffffff !important; color: #ffffff !important; }
+        .btn-grp-play.paused { background: #facc15 !important; border-color: #0f172a !important; color: #0f172a !important; }
+
+        /* Color Themes for Cases (0..3) in Training Mode */
+        .grp-c0 { background: linear-gradient(90deg, #1d4ed8, #2563eb); }
+        .grp-c1 { background: linear-gradient(90deg, #047857, #059669); }
+        .grp-c2 { background: linear-gradient(90deg, #6d28d9, #7c3aed); }
+        .grp-c3 { background: linear-gradient(90deg, #c2410c, #ea580c); }
+
+        .panel.train .q-card.card-c0 { border-right: 7px solid #2563eb; }
+        .panel.train .q-card.card-c0 .btn-spk { background: #2563eb; }
+        .panel.train .q-card.card-c0 .q-num { color: #2563eb; }
+
+        .panel.train .q-card.card-c1 { border-right: 7px solid #059669; }
+        .panel.train .q-card.card-c1 .btn-spk { background: #059669; }
+        .panel.train .q-card.card-c1 .q-num { color: #059669; }
+
+        .panel.train .q-card.card-c2 { border-right: 7px solid #7c3aed; }
+        .panel.train .q-card.card-c2 .btn-spk { background: #7c3aed; }
+        .panel.train .q-card.card-c2 .q-num { color: #7c3aed; }
+
+        .panel.train .q-card.card-c3 { border-right: 7px solid #ea580c; }
+        .panel.train .q-card.card-c3 .btn-spk { background: #ea580c; }
+        .panel.train .q-card.card-c3 .q-num { color: #ea580c; }
+
+        .q-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; transition: border-color 0.2s; }
+        .q-card.active-card { border-color: #eab308 !important; background: #fefce8; }
+        .q-head { display: flex; align-items: center; gap: 10px; direction: ltr; }
+        .btn-spk { background: #0284c7; color: #fff; border: none; padding: 9px 10px; border-radius: 10px; font-weight: 900; cursor: pointer; flex-shrink: 0; min-width: 96px; font-size: 0.98em; }
+        .btn-spk.playing { background: #dc2626 !important; color: #fff !important; }
+        .btn-spk.paused { background: #f59e0b !important; color: #0f172a !important; }
+
+        /* Larger, prominent question line tuned to stay on 1 line whenever possible */
+        .q-en { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 5px; direction: ltr; text-align: left; color: #0f172a; line-height: 2.35; }
+        .q-num { color: #dc2626; font-weight: 900; font-size: clamp(20px, 1.8vw, 25px); margin-right: 5px; line-height: 1.15; }
+        .w-blank { font-weight: 900; color: #1e3a8a; font-size: clamp(20px, 1.75vw, 24px); padding: 0 3px; line-height: 1.15; }
+        .q-ar { margin-top: 8px; background: #fef2f2; border-right: 5px solid #dc2626; color: #dc2626; font-weight: 900; padding: 8px 14px; border-radius: 8px; direction: rtl; text-align: right; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; }
+
+        .w-unit { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; margin: 0 1px; vertical-align: bottom; }
+        .w-unit .w-ar { color: #dc2626 !important; font-size: 13.5px; font-weight: 900; line-height: 1.08; margin-bottom: -1px; white-space: nowrap; direction: rtl; }
+        .w-unit .w-en { color: #0f172a; font-size: clamp(20px, 1.8vw, 25px); font-weight: 900; line-height: 1.15; padding: 2px 4px; border-radius: 6px; transition: background-color 0.12s; }
+        /* Slightly tighter sizing for extra-long sentences so they stay on 1 line on wide screens */
+        .q-en.q-long .w-unit .w-en { font-size: clamp(18px, 1.5vw, 21.5px); padding: 2px 3px; }
+        .q-en.q-long .w-unit .w-ar { font-size: 12.5px; }
+        .q-en.q-long .q-num, .q-en.q-long .w-blank { font-size: clamp(18px, 1.5vw, 21.5px); }
+
+        .panel.train .w-unit.clue-word .w-en {
+            color: #15803d !important;
+            background: #dcfce7 !important;
+            border-bottom: 3.5px solid #dc2626 !important;
+            font-weight: 900;
+        }
+        .w-unit.hi .w-en { background: #fde047 !important; color: #000000 !important; box-shadow: 0 0 0 2px #ca8a04; }
+
+        /* Large, prominent choices */
+        .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; direction: ltr; margin-top: 11px; }
+        .opt { display: flex; align-items: center; background: #f8fafc; border: 2.5px solid #94a3b8; border-radius: 11px; cursor: pointer; min-height: 64px; transition: 0.15s; }
+        .opt:hover { border-color: #2563eb; background: #eff6ff; }
+        .opt-l { background: #e2e8f0; color: #0f172a; font-weight: 900; font-size: 1.25em; padding: 12px 15px; border-right: 2px solid #cbd5e1; border-radius: 8px 0 0 8px; align-self: stretch; display: flex; align-items: center; }
+        .opt-v { padding: 7px 11px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; font-weight: 900; color: #0f172a; width: 100%; }
+        .opt .w-unit .w-en { font-size: clamp(19px, 1.6vw, 23px); font-weight: 900; }
+        .opt .w-unit .w-ar { font-size: 13px; }
+        .opt.reading-opt { background: #fef08a !important; border-color: #eab308 !important; }
+        .opt.reading-opt .opt-l { background: #eab308 !important; color: #0f172a !important; }
+        .opt.sel { border-color: #2563eb; background: #eff6ff; }
+        .opt.sel .opt-l { background: #2563eb; color: #fff; }
+        .opt.ok { background: #22c55e !important; border-color: #15803d !important; color: #fff !important; }
+        .opt.ok .opt-l { background: #15803d !important; color: #fff !important; }
+        .opt.ok .w-en { color: #fff !important; }
+        .opt.ok .w-ar { color: #fef08a !important; }
+        .opt.bad { background: #ef4444 !important; border-color: #b91c1c !important; color: #fff !important; }
+        .opt.bad .opt-l { background: #b91c1c !important; color: #fff !important; }
+        .opt.bad .w-en { color: #fff !important; }
+        .opt.bad .w-ar { color: #fef08a !important; }
+
+        /* Larger Explanation Box with strict LTR English phrases & zero parentheses */
+        .explain-btn { margin-top: 10px; background: #7c3aed; color: #fff; border: none; padding: 8px 16px; border-radius: 9px; font-weight: 900; cursor: pointer; font-size: 1.02em; }
+        .explain-box { display: none; margin-top: 8px; background: #fefce8; border-right: 5px solid #eab308; color: #0f172a; padding: 12px 16px; border-radius: 10px; font-weight: 800; font-size: clamp(17px, 1.35vw, 20.5px); direction: rtl; text-align: right; line-height: 2.55; }
+        .ex-phrase { display: inline-flex; flex-direction: row; direction: ltr; align-items: flex-end; gap: 6px; margin: 0 4px; vertical-align: bottom; unicode-bidi: isolate; }
+        .ex-w { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; vertical-align: bottom; cursor: pointer; direction: ltr; line-height: 1.08; }
+        .ex-w .ex-ar { color: #dc2626 !important; font-size: 13px; font-weight: 900; line-height: 1.05; margin-bottom: -1px; white-space: nowrap; direction: rtl; }
+        .ex-w .ex-en { color: #1e3a8a; font-weight: 900; font-size: 1.08em; line-height: 1.15; }
+        .ex-w.speaking .ex-en { color: #dc2626; }
+        .ex-sym { color: #475569; font-weight: 900; font-size: 1em; line-height: 1.15; padding: 0 1px; }
+        .q-card.revealed .explain-box { display: block; }
+
+        /* Bottom Exam Score Button & Large Bottom Result Card */
+        .exam-bottom-action { display: none; justify-content: center; margin: 22px 0 12px; }
+        .btn-score-big {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: #ffffff;
+            border: 3px solid #facc15;
+            padding: 15px 40px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-score-big:hover { transform: translateY(-2px); }
+
+        .bottom-result-card {
+            display: none;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            border: 4px solid #facc15;
+            border-radius: 18px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+        }
+        .brc-title { font-size: 1.4em; font-weight: 900; color: #facc15; margin-bottom: 10px; }
+        .brc-score { font-size: 3em; font-weight: 900; color: #ffffff; margin: 6px 0; letter-spacing: 1px; }
+        .brc-percent { display: inline-block; background: #22c55e; color: #ffffff; padding: 6px 22px; border-radius: 999px; font-size: 1.3em; font-weight: 900; margin-bottom: 14px; }
+        .brc-stats { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; font-size: 1.15em; font-weight: 800; }
+        .brc-stat-ok { color: #86efac; }
+        .brc-stat-bad { color: #fca5a5; }
+        .brc-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .brc-btn { border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.08em; font-weight: 900; cursor: pointer; }
+        .brc-retry { background: #facc15; color: #0f172a; }
+        .brc-next { background: #22c55e; color: #ffffff; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>بنك قواعد أول ثانوي — الجزء الأول (القواعد 1 – 15)</h1>
+        <div class="sub">313 سؤالاً كاملاً • خط كبير وواضح جداً • العلامة الدالة بالأخضر وخط أحمر • شرح تفاعلي بدون أقواس</div>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+
+    <div id="rules-grid" class="rules-grid"></div>
+
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <select id="speed-sel" class="speed-sel" onchange="onSpeed()">
+                <option value="0.55">🐢 أبطأ (0.55x)</option>
+                <option value="0.68" selected>إملاء واضح (0.68x)</option>
+                <option value="0.85">متوسط (0.85x)</option>
+                <option value="1.00">عادي (1.00x)</option>
+            </select>
+            <button class="btn btn-train active-out" onclick="setMode('train', this)">🎓 وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam', this)">🔴 وضع الاختبار (عشوائي)</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">🔊 تشغيل الكل</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">✅ إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">📋 إظهار النتيجة</button>
+        </div>
+        <div id="score-box" class="score-box"></div>
+        <div id="rule-banner" class="rule-banner"></div>
+        <div id="host"></div>
+
+        <div class="exam-bottom-action">
+            <button class="btn-score-big" onclick="calcScore()">📋 إظهار النتيجة الآن</button>
+        </div>
+
+        <div id="bottom-result-card" class="bottom-result-card">
+            <div class="brc-title" id="brc-title">نتيجة القاعدة</div>
+            <div class="brc-score" id="brc-score">0 / 20</div>
+            <div class="brc-percent" id="brc-percent">0%</div>
+            <div class="brc-stats">
+                <span class="brc-stat-ok" id="brc-ok">✅ إجابات صحيحة: 0</span>
+                <span class="brc-stat-bad" id="brc-bad">❌ إجابات خاطئة: 0</span>
+            </div>
+            <div class="brc-actions">
+                <button class="brc-btn brc-retry" onclick="retryRule()">🔄 إعادة القاعدة</button>
+                <button class="brc-btn brc-next" id="brc-next-btn" onclick="nextRule()">القاعدة التالية ⬅</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arLex = {"10": "١٠", "120": "١٢٠", "1790s": "تسعينيات 1790", "1932": "١٩٣٢", "1957": "١٩٥٧", "1985": "١٩٨٥", "1995": "١٩٩٥", "2": "٢", "2005": "٢٠٠٥", "2010": "٢٠١٠", "2015": "٢٠١٥", "2050": "٢٠٥٠", "2100": "٢١٠٠", "23": "٢٣", "3": "٣", "30": "٣٠", "3000": "٣٠٠٠", "4": "٤", "5": "٥", "50": "٥٠", "7": "٧", "8": "٨", "9": "٩", "9:30": "٩:٣٠", "930": "٩:٣٠", "a.m.": "صباحاً", "p.m.": "مساءً", "u.s.": "أمريكا", "mr.": "الأستاذ", "a": "ـ", "abdul": "عبدول", "abha": "أبها", "about": "عن", "abu": "أبو", "accident": "حادث", "activate": "يشغّل", "activated": "شغّل", "activates": "يشغّل", "activating": "يشغّل", "actor": "الممثل", "after": "بعد", "afternoon": "الظهر", "age": "عمر", "ago": "منذ", "ahmad": "أحمد", "ahmed": "أحمد", "airplanes": "الطائرات", "airport": "المطار", "ali": "علي", "all": "كل", "along": "على طول", "always": "دائماً", "am": "أكون", "an": "ـ", "and": "و", "applied": "تقدّم", "apply": "يتقدّم", "arabia": "العربية", "arabic": "العربية", "arabsat": "عربسات", "are": "يكونون", "area": "منطقة", "aren't": "ليسوا", "around": "حول", "arrive": "يصل", "arrived": "وصل", "arrives": "يصل", "arriving": "يصل", "art": "فنون", "artificial": "صناعي", "arwa": "أروى", "as": "مثل", "astronauts": "رواد الفضاء", "at": "في/عند", "ate": "أكل", "attend": "يحضر", "aunt": "خالتها", "australia": "أستراليا", "b": "ب", "baby": "الطفل", "bank": "البنك", "be": "يكون", "beach": "الشاطئ", "because": "لأن", "becoming": "يصبح", "been": "كان", "before": "قبل", "being": "كونه", "best": "الأفضل", "better": "أفضل", "bicycle": "الدراجة", "bike": "دراجة", "bikes": "دراجات", "bin": "بن", "birds": "الطيور", "boiled": "غلى", "boiling": "يغلي", "boils": "يغلي", "book": "كتاب", "books": "كتب", "boring": "مملة", "born": "وُلد", "borrow": "يستعير", "borrowed": "استعار", "borrowing": "استعارة", "borrows": "يستعير", "bought": "اشترى", "boy": "الولد", "boys": "فتية", "bread": "خبز", "break": "استراحة", "brother": "أخ", "brush": "ينظف", "brushed": "نظّف", "brushes": "ينظف", "brushing": "تنظيف", "build": "يبني", "building": "بناء", "builds": "يبني", "built": "بُني", "burgers": "برغر", "bus": "الحافلة", "busy": "مشغول", "but": "لكن", "buy": "يشتري", "buying": "شراء", "buys": "يشتري", "by": "بواسطة", "cake": "كعكة", "california": "كاليفورنيا", "call": "يتصل", "calling": "يتصل", "came": "جاء", "can": "يستطيع", "can't": "لا أستطيع", "cancer": "السرطان", "capsule": "كبسولة", "car": "سيارة", "career": "مسيرة", "cars": "سيارات", "cause": "سبب", "caused": "سبب", "causing": "يسبب", "cell": "محمول", "centuries": "قرون", "changed": "تغير", "changes": "يتغير", "changing": "يتغير", "cheap": "رخيص", "cheaper": "أرخص", "cheapest": "الأرخص", "chess": "شطرنج", "children": "أطفال", "chinese": "الصينية", "cities": "مدن", "class": "فصل/دورة", "clean": "ينظف/نظيف", "cleaned": "نظّف", "cleaner": "أنظف", "cleanest": "الأنظف", "cleaning": "تنظيف", "cleans": "ينظف", "close": "قريب/يغلق", "coffee": "قهوة", "college": "الكلية", "come": "يأتي", "comedy": "كوميدي", "coming": "قادم", "compact": "مدمجة", "companies": "شركات", "company": "الشركة", "computer": "حاسوب", "computers": "حواسيب", "conference": "المؤتمر", "cook": "يطبخ", "cooked": "طُبخ", "cooking": "طبخ", "cooks": "تطبخ", "corner": "الزاوية", "cotton": "القطن", "country": "بلد", "cousins": "أبناء عمي", "crying": "يبكي", "cup": "الكأس", "cure": "علاج", "currency": "عملة", "currently": "حالياً", "customers": "العملاء", "dark": "مظلمة", "day": "يوم", "days": "أيام", "design": "تصميم", "desktop": "مكتبي", "develop": "يطوّر", "developed": "طُوّر", "developing": "تطوير", "develops": "يطوّر", "dhabi": "ظبي", "dhahran": "الظهران", "did": "هل/فعل", "didn't": "لم", "different": "مختلفة", "dinner": "العشاء", "discover": "يكتشف", "discovered": "اكتشف", "discovering": "اكتشاف", "discovers": "يكتشف", "discovery": "ديسكفري", "do": "يفعل/هل", "doctors": "الأطباء", "documentary": "وثائقي", "does": "هل", "doesn't": "لا", "doing": "يفعل", "don't": "لا", "done": "منجز", "downstairs": "بالأسفل", "drinks": "يشرب", "drive": "يقود", "driven": "مقود", "driver": "سائق", "drives": "يقود", "driving": "قيادة", "drove": "قاد", "dubai": "دبي", "during": "خلال", "e-mail": "بريد إلكتروني", "early": "مبكراً", "earth": "الأرض", "earthquake": "الزلزال", "easier": "أسهل", "easiest": "الأسهل", "easy": "سهل", "eat": "يأكل", "eaten": "مأكول", "eating": "أكل", "eats": "يأكل", "egypt": "مصر", "eight": "الثامنة", "emails": "رسائل بريد", "endangered": "مهددة", "engine": "محرك", "english": "الإنجليزية", "environment": "البيئة", "escape": "يهرب", "escaped": "هرب", "escapes": "يهرب", "escaping": "هروب", "established": "تأسست", "evening": "المساء", "every": "كل", "exam": "اختبار", "expensive": "غالي", "experts": "خبراء", "explained": "شرحت", "factories": "مصانع", "factory": "مصنع", "fair": "معرض", "far": "الآن", "fast": "سريع", "faster": "أسرع", "fastest": "الأسرع", "father": "والد", "fifteen": "خمس عشرة", "film": "فيلم", "find": "يجد", "finding": "إيجاد", "finds": "يجد", "finish": "ينهي", "finished": "أنهى", "finishes": "ينهي", "finishing": "إنهاء", "first": "أول", "five": "خمس", "flew": "طار", "flies": "يقود/يطير", "flooded": "أغرق", "flowers": "زهور", "fly": "يطير", "flying": "يطير", "food": "طعام", "football": "كرة القدم", "for": "لـ/لمدة", "forget": "تنسى", "found": "موجود", "franc": "الفرنك", "france": "فرنسا", "free": "فراغ", "friday": "الجمعة", "friend": "صديق", "friendly": "ودود", "friends": "أصدقاء", "from": "من", "functions": "وظائف", "funny": "مضحك", "future": "المستقبل", "game": "مباراة", "games": "مباريات", "gate": "البوابة", "get": "يحصل", "gets": "يحصل", "getting": "الحصول", "global": "عالمي", "go": "يذهب", "goes": "يذهب", "going": "سوف/ذاهب", "gold": "الذهب", "gone": "ذهب", "good": "جيد", "got": "حصل", "grand": "كبرى", "grandmother": "جدة", "grandparents": "أجداد", "graphic": "جرافيكي", "great": "رائع", "grow": "يزرع", "growing": "زراعة", "grown": "مزروع", "grows": "يزرع", "guide": "يرشد", "guided": "أرشد", "guiding": "إرشاد", "guitar": "جيتار", "had": "كان لديه", "haircut": "قصة شعر", "hameed": "حميد", "hanan": "حنان", "happened": "حدث", "has": "لديه/قد", "hasn't": "ألم", "have": "يملك/قد", "haven't": "لم", "having": "يملك", "he": "هو", "he's": "هو", "heavier": "أثقل", "heavy": "ثقيل", "help": "يساعد", "helped": "ساعد", "her": "ـها", "here": "هنا", "hidden": "مخفي", "highway": "الطريق السريع", "his": "ـه", "holiday": "إجازة", "home": "المنزل", "homemade": "منزلي", "homework": "واجب", "hospital": "مستشفى", "hot": "حار", "hotter": "أحر", "hottest": "الأحر", "hour": "ساعة", "hours": "ساعات", "house": "منزل", "housework": "أعمال المنزل", "how": "كم/كيف", "hundred": "مئة", "hybrid": "هجينة", "i": "أنا", "i'd": "أود", "i'll": "سأكون", "i'm": "أنا", "ice": "الجليد", "idea": "فكرة", "immigrants": "مهاجرين", "in": "في", "increase": "يزداد", "increased": "ازداد", "increases": "يزداد", "increasing": "يزداد", "interest": "اهتمام", "interested": "مهتم", "interesting": "ممتع", "interestinger": "أمتع*", "interests": "يهتم", "into": "إلى", "introduce": "أقدم", "invented": "اخترع", "is": "يكون", "isn't": "ليس", "it": "هو/إنها", "it's": "إنها", "its": "ـها", "jacket": "سترة", "japan": "اليابان", "japanese": "اليابانيون", "jeddah": "جدة", "job": "وظيفة", "jobs": "وظائف", "joel": "جويل", "juice": "عصير", "kingdom": "المملكة", "kitchen": "المطبخ", "laptop": "حاسوب محمول", "large": "كبيرة", "last": "الماضي", "late": "متأخر", "later": "لاحقاً", "laughing": "تضحك", "launch": "يطلق", "launched": "أطلق", "launches": "يطلق", "launching": "إطلاق", "layla": "ليلى", "lead": "الرئيسي", "leading": "رائدون", "learn": "يتعلم", "learned": "تعلّم", "learning": "تعلّم", "learns": "يتعلم", "leather": "جلدية", "leave": "يغادر", "leaves": "تغادر", "left": "غادرنا", "lessons": "دروس", "let's": "هيا", "library": "المكتبة", "lie": "يستلقي", "lied": "استلقى", "lies": "يستلقي", "like": "يحب", "likes": "يحب", "linda": "ليندا", "link": "إرشاد", "list": "قائمة", "live": "يعيش", "lived": "عاش", "lives": "يعيش", "living": "يعيش", "london": "لندن", "long": "طويل/متى", "look": "انظر/ابحث", "looked": "نظر", "looking": "يبحث", "looks": "ينظر", "lose": "يفقد", "lost": "فقد", "lunch": "الغداء", "lying": "مستلقياً", "made": "مصنوع", "maha": "مها", "make": "يصنع", "makes": "يصنع", "making": "صنع/جعل", "makkah": "مكة", "mall": "المركز التجاري", "man": "الرجل", "many": "عديد", "married": "تزوج", "marries": "يتزوج", "marry": "يتزوج", "marrying": "زواج", "match": "المباراة", "math": "الرياضيات", "matthew": "ماثيو", "maybe": "ربما", "mazin": "مازن", "me": "ـني", "meet": "يلتقي", "meeting": "اجتماع/يقابل", "melt": "يذيب", "merri": "ميري", "met": "قابل", "minutes": "دقائق", "models": "موديلات", "mohammed": "محمد", "mom": "أم", "moment": "لحظة", "monday": "الاثنين", "mondays": "أيام الاثنين", "month": "شهر", "months": "أشهر", "moon": "القمر", "more": "أكثر", "morning": "الصباح", "most": "معظم/الأكثر", "mother": "أم", "move": "ينتقل", "moved": "انتقل", "movie": "فيلم", "mr": "الأستاذ", "much": "كمية", "muscat": "مسقط", "museum": "المتحف", "my": "ـي", "narrow": "ضيق", "narrower": "أضيق", "narrowest": "الأضيق", "ned": "نيد", "need": "نحتاج", "netherlands": "هولندا", "new": "جديد", "news": "أخبار", "newspaper": "صحيفة", "next": "القادم", "nice": "جميل", "night": "الليل", "no": "لا", "nora": "نورة", "not": "لا/ليس", "nothing": "لا شيء", "noura": "نورة", "novels": "روايات", "now": "الآن", "nowadays": "أيامنا هذه", "number": "عدد", "o'clock": "الساعة", "ocean": "المحيط", "of": "من", "off": "إطفاء/إجازة", "office": "مكتب", "officially": "رسمياً", "often": "غالباً", "oil": "نفط", "old": "قديم/عمر", "omar": "عمر", "on": "في/على", "once": "مرة", "one": "واحد", "only": "فقط", "opened": "افتُتح", "opening": "افتتاح", "order": "يطلب", "ordered": "طلب", "ordering": "طلب", "orders": "يطلب", "organized": "نظّم", "other": "أخرى", "others": "الآخرين", "our": "ـنا", "out": "خارج/كشف", "outdoors": "في الخارج", "over": "في أنحاء", "own": "الخاص", "pages": "صفحات", "paper": "ورقية", "park": "الحديقة", "part": "جزء", "part-time": "دوام جزئي", "party": "الحفلة", "passport": "جواز سفر", "past": "الماضي", "pasta": "معكرونة", "people": "الناس", "percent": "بالمئة", "perform": "يؤدي", "performing": "أداء", "performs": "يؤدي", "perfumes": "عطور", "perhaps": "ربما", "person": "شخص", "phone": "هاتف", "photographer": "مصور", "photography": "التصوير", "piano": "البيانو", "pilot": "طيار", "pizza": "بيتزا", "place": "مكان", "plane": "طائرة", "planets": "كواكب", "plastic": "بلاستيكية", "play": "يلعب", "played": "لعب", "player": "لاعب", "playing": "يلعب", "plays": "يلعب", "please": "من فضلك", "pm": "مساءً", "poles": "القطبين", "polite": "مهذب", "pollution": "تلوث", "portable": "محمول", "portabler": "أسهل حمل*", "present": "يعرض", "presented": "عرض", "presenting": "عرض", "presents": "يعرض", "press": "اضغط", "prix": "جائزة", "probably": "على الأرجح", "problem": "مشكلة", "produce": "ينتج", "produced": "أُنتج", "producing": "إنتاج", "products": "منتجات", "programs": "برامج", "project": "مشروع", "protect": "يحمي", "public": "الجمهور", "quickly": "بسرعة", "quiet": "هادئ", "rain": "مطر/تمطر", "rained": "أمطرت", "raining": "تمطر", "rains": "تمطر", "rang": "رنّ", "reach": "يصل", "read": "يقرأ/قرأ", "reading": "يقرأ", "reads": "يقرأ", "relax": "يسترخي", "relaxed": "استرخى", "relaxes": "يسترخي", "relaxing": "مسترخياً", "remember": "يتذكر", "repair": "يصلح", "repaired": "أصلح", "repairing": "إصلاح", "repairs": "يصلح", "reporter": "مراسل", "represent": "يمثل", "represented": "مثّل", "represents": "يمثل", "reserves": "احتياطي", "restaurant": "مطعم", "returning": "عائدون", "rice": "أرز", "right": "الآن", "riyadh": "الرياض", "road": "طريق", "robot": "روبوت", "robotics": "الروبوتات", "robots": "روبوتات", "role": "دور", "room": "غرفة", "rooms": "غرف", "russians": "الروس", "sale": "تخفيضات", "salesperson": "بائع", "salman": "سلمان", "same": "نفس", "samir": "سمير", "sandwiches": "شطائر", "sang": "غنى", "satellite": "قمر صناعي", "satellites": "أقمار صناعية", "satisfying": "مرضية", "saturday": "السبت", "saturdays": "أيام السبت", "saudi": "السعودية", "saw": "رأى", "school": "مدرسة", "science": "علوم", "scientist": "عالم", "scientists": "علماء", "see": "يرى", "seeing": "رؤية", "seen": "رأى", "sees": "يرى", "selling": "تُباع", "september": "سبتمبر", "she": "هي", "shirt": "قميص", "shop": "متجر", "shopping": "تسوق", "should": "ينبغي", "shouted": "صرخوا", "silver": "الفضة", "since": "منذ", "sing": "يغني", "singing": "الغناء", "sister": "أخت", "sleep": "ينام", "sleeping": "نائم", "sleeps": "ينام", "slept": "نام", "small": "صغير", "smaller": "أصغر", "smallest": "الأصغر", "smart": "أنيق", "smartphone": "هاتف ذكي", "smile": "يبتسم", "snow": "ثلج", "snows": "تثلج", "so": "جداً/حتى", "some": "بعض", "someone": "شخص ما", "soon": "قريباً", "sorry": "آسف", "space": "الفضاء", "speak": "يتحدث", "speaking": "تحدث", "speaks": "يتحدث", "species": "أنواع", "spend": "يقضي", "spoke": "تحدث", "spoken": "يُتحدث", "sports": "رياضية", "start": "يبدأ", "started": "بدأ", "starts": "يبدأ", "states": "الولايات", "stay": "يقيم", "stayed": "أقام", "staying": "يقيم", "stop": "يتوقف", "stopping": "توقف", "stops": "يتوقف", "store": "متجر", "street": "شارع", "streets": "شوارع", "stressful": "مرهق", "stressfuller": "أرهق*", "strong": "قوي", "stronger": "أقوى", "strongest": "الأقوى", "students": "الطلاب", "studied": "درس", "studies": "يدرس", "studio": "استوديو", "study": "يدرس", "studying": "يدرس", "suitcase": "حقيبة", "sultan": "سلطان", "summer": "الصيف", "sunday": "الأحد", "sweets": "حلويات", "swim": "يسبح", "swimming": "يسبح", "swims": "يسبح", "switch": "مفتاح", "take": "يأخذ", "takes": "يأخذ", "taking": "يؤدي/أخذ", "talking": "يتحدث", "talks": "يتحدث", "tall": "طويل", "taller": "أطول", "tallest": "الأطول", "tastes": "مذاقه", "taught": "درّس", "taxi": "تاكسي", "teach": "يدرّس", "teacher": "معلم", "teachers": "معلمون", "teaches": "يدرّس", "teaching": "تدريس", "team": "فريق", "technology": "تقنية", "teeth": "أسنان", "television": "تلفاز", "ten": "عشر", "tennis": "تنس", "than": "من", "thank": "شكراً", "that": "ذلك/الذي", "the": "الـ", "their": "ـهم", "them": "ـهم", "there": "هناك", "they": "هم", "thief": "اللص", "things": "أشياء", "think": "تعتقد", "this": "هذا", "three": "ثلاث", "through": "عبر/إلى", "thursday": "الخميس", "tigers": "النمور", "time": "وقت", "times": "مرات", "to": "إلى/أن", "today": "اليوم", "together": "معاً", "tomorrow": "غداً", "tonight": "الليلة", "took": "أخذ/أقيم", "tourist": "السائح", "traffic": "المرور", "train": "قطار", "travel": "يسافر", "traveled": "سافر", "travelers": "المسافرون", "traveling": "سفر", "travels": "يسافر", "treasure": "الكنز", "tried": "حاول", "tries": "يحاول", "truck": "شاحنة", "truth": "الحقيقة", "try": "يجرب", "trying": "يحاول", "tsunami": "تسونامي", "turn": "يطفئ", "tv": "تلفاز", "two": "اثنان", "uae": "الإمارات", "uncle": "عم", "understand": "يفهم", "understanding": "فهم", "unemployment": "البطالة", "united": "المتحدة", "university": "الجامعة", "until": "حتى", "up": "ـ", "us": "نا/لنا", "use": "يستخدم", "used": "استخدم", "uses": "يستخدم", "using": "استخدام", "usually": "عادةً", "very": "جداً", "village": "القرية", "visit": "يزور", "visited": "زار", "visiting": "زيارة", "visits": "يزور", "wait": "ينتظر", "waited": "انتظر", "waiting": "ينتظر", "waits": "ينتظر", "wake": "يستيقظ", "wakes": "يستيقظ", "walk": "يمشي", "walked": "مشى", "walking": "يمشي", "walks": "يمشي", "want": "يريد", "warming": "احترار", "was": "كان", "wasn't": "لم يكن", "wassan": "وسن", "watch": "يشاهد", "watched": "شاهد", "watches": "يشاهد", "watching": "يشاهد", "water": "الماء", "ways": "طرق", "we": "نحن", "wears": "ترتدي", "website": "موقع", "wedding": "الزفاف", "week": "أسبوع", "weekdays": "أيام العمل", "weekend": "نهاية الأسبوع", "well": "جيداً", "went": "ذهب", "were": "كانوا", "weren't": "لم يكونوا", "what": "ماذا", "when": "عندما/متى", "where": "أين/حيث", "which": "الذي", "while": "بينما", "who": "الذي/من", "why": "لماذا", "will": "سوف/هل", "win": "يفوز", "windows": "النوافذ", "winter": "الشتاء", "with": "مع", "woke": "استيقظ", "woken": "مستيقظ", "won": "فاز", "won't": "لن", "work": "يعمل", "worked": "عمل", "working": "يعمل", "works": "يعمل", "world": "العالم", "write": "يكتب", "writes": "يكتب", "writing": "كتابة", "written": "مكتوب", "wrote": "كتب", "year": "سنة", "years": "سنوات", "yemen": "اليمن", "yes": "نعم", "yesterday": "أمس", "york": "يورك", "you": "أنت", "you're": "أنت", "your": "ـك", "yours": "ملكك", "d": "دال", "goal": "هدف", "mega": "ميجا", "v-ing": "فعل+ing", "v2": "ماضي", "v3": "تصريف ثالث", "er": "لاحقة مقارنة", "es": "لاحقة مفرد", "ier": "لاحقة مقارنة", "ing": "استمرار", "p.m": "مساءً", "s": "لاحقة مفرد", "t": "حرف t", "y": "حرف y", "112": "١١٢", "abdullah": "عبدالله", "across": "مقابل", "adventure": "مغامرة", "advert": "إعلان", "advice": "نصيحة", "africa": "أفريقيا", "ahead": "للأمام", "ahmed's": "لأحمد", "alarm": "منبه", "alone": "وحده", "also": "أيضاً", "although": "رغم", "animal": "حيوان", "answered": "أجاب", "any": "أي", "anymore": "بعد الآن", "apples": "تفاح", "appliances": "أجهزة", "appointment": "موعد", "arm": "ذراع", "article": "أداة", "asleep": "نائم", "assemble": "يركّب", "august": "أغسطس", "away": "بعيداً", "back": "للخلف", "backpack": "حقيبة ظهر", "bad": "سيء", "baddest": "الأسوأ*", "bag": "حقيبة", "bahrain": "البحرين", "basketball": "كرة السلة", "beautiful": "جميل", "bed": "السرير", "belongs": "ينتمي", "belt": "حزام", "between": "بين", "big": "كبير", "bigger": "أكبر", "biggest": "الأكبر", "biologist": "عالم أحياء", "black": "أسود", "blocks": "مربعات", "blue": "أزرق", "boat": "قارب", "bookcase": "خزانة كتب", "bookstore": "مكتبة", "boots": "أحذية", "bottles": "زجاجات", "box": "صندوق", "bridge": "الجسر", "broken": "مكسور", "brother's": "أخي", "brown": "بني", "bull": "الثور", "burned": "أحرق", "business": "أعمال", "cafe": "مقهى", "called": "اتصل", "care": "حذر", "careful": "حذر", "carefully": "بحذر", "carefulness": "الحذر", "carefuly": "بحذر*", "carry": "يحمل", "cat": "قطة", "cds": "أقراص", "cellphone": "جوال", "cellular": "خلوية", "ceo": "المدير", "chair": "كرسي", "chairs": "كراسي", "channel": "قناة", "cheetah": "الفهد", "city": "مدينة", "classic": "كلاسيكية", "clear": "واضح", "clearest": "الأوضح", "clearly": "بوضوح", "clocks": "ساعات", "closet": "خزانة", "clothes": "ملابس", "coat": "معطف", "cold": "بارد", "colder": "أبرد", "coldest": "الأبرد", "color": "لون", "comfortable": "مريح", "competition": "المسابقة", "condition": "حالة", "cost": "تكلف", "could": "يمكن", "crash": "يصطدم", "cross": "اعبر", "crossing": "عبور", "cut": "جرح/قص", "cycling": "ركوب الدراجة", "danger": "خطر", "dangerous": "خطير", "dangerously": "بخطورة", "delicious": "لذيذ", "dentist": "طبيب أسنان", "desk": "مكتب", "diamonds": "الألماس", "difference": "الفرق", "difficult": "صعب", "discard": "يرمي", "doctor": "طبيب", "doctor's": "طبيب", "doorbell": "جرس الباب", "down": "أسفل", "drank": "شرب", "drawing": "رسم", "drink": "يشرب", "drinking": "شرب", "each": "بعضهم", "either": "أيضاً", "electric": "كهربائية", "electrical": "كهربائية", "emergency": "طوارئ", "engineer": "مهندس", "enjoyed": "استمتعوا", "enough": "بما يكفي", "equal": "متساوٍ", "especially": "خاصة", "even": "حتى", "ever": "قط", "everest": "إيفرست", "everybody": "الجميع", "exams": "اختبارات", "exciting": "مثير", "exercises": "يتمرن", "expected": "توقعت", "expensivest": "الأغلى*", "fahad": "فهد", "fahd": "فهد", "faisal": "فيصل", "fallen": "سقط", "fasted": "صام*", "fasting": "صيام*", "fastly": "بسرعة*", "fatima": "فاطمة", "feel": "يشعر", "feels": "يشعر", "fell": "سقط", "few": "قليل", "filled": "ملأ", "fit": "لائق", "fixed": "أصلح", "floor": "الأرضية", "flu": "إنفلونزا", "form": "استمارة", "fragrance": "عطر", "freezing": "متجمد", "fresh": "طازج", "fries": "بطاطس", "fruit": "فاكهة", "gallery": "المعرض", "garry": "غاري", "gave": "أعطى", "girl": "فتاة", "give": "يعطي", "gives": "يعطي", "goodest": "الأفضل*", "goodly": "جيداً*", "gotten": "أصبح", "grandfather": "جد", "green": "أخضر", "gym": "نادي", "habit": "عادة", "hair": "شعر", "hamad": "حمد", "hand": "يد", "happy": "سعيد", "hard": "بجد/صعب", "harder": "أصعب", "hardly": "بالكاد", "hardness": "صلابة", "headache": "صداع", "headphones": "سماعات", "hear": "تسمع", "heaviest": "الأثقل", "helmet": "خوذة", "henk": "هينك", "here's": "ها هو", "hers": "ملكها", "herself": "نفسها", "high": "عالي", "higher": "أعلى", "highest": "الأعلى", "him": "ـه", "himself": "نفسه", "hit": "يُصاب", "honest": "صادقة", "hotel": "فندق", "hungry": "جائع", "hurry": "عجلة", "hurt": "يؤذي", "hurting": "يؤلم", "hurts": "يؤلم", "icy": "جليدي", "if": "إذا", "immediately": "فوراً", "improve": "يحسّن", "industries": "صناعات", "injured": "أصابوا", "instructions": "تعليمات", "interestingest": "الأمتع*", "internationally": "عالمياً", "internet": "إنترنت", "intersection": "تقاطع", "interviewed": "أُجريت مقابلة", "introduced": "قدّم", "issue": "قضية", "itself": "نفسه", "jasem": "جاسم", "jerry": "جيري", "junk": "سريع", "just": "تماماً", "keep": "يحتفظ", "keeps": "يحفظ", "khaled": "خالد", "king": "الملك", "knees": "ركبتي", "knife": "سكين", "know": "أعرف", "land": "اليابسة", "larger": "أكبر", "largest": "الأكبر", "law": "القانون", "learner": "متعلم", "lemons": "ليمون", "license": "رخصة", "light": "خفيف/إشارة", "lighter": "أخف", "lightest": "الأخف", "lightning": "برق", "lights": "إشارات", "likely": "مرجح", "limit": "الحد", "listen": "استمع", "little": "قليل", "longer": "أطول", "longest": "الأطول", "lot": "كثير", "lots": "كثير", "loud": "عالي", "loves": "يحب", "magazines": "مجلات", "managed": "تمكنا", "mango": "مانجو", "map": "خريطة", "matter": "يهم", "may": "قد", "meself": "نفسي*", "microscope": "مجهر", "midnight": "منتصف الليل", "might": "قد", "mike": "مايك", "milk": "حليب", "mine": "ملكي", "minute": "دقيقة", "mirror": "مرآة", "miss": "تفوّت", "mobile": "جوال", "money": "مال", "mosque": "المسجد", "mount": "جبل", "mountain": "جبل", "music": "موسيقى", "must": "يجب", "mustn't": "ممنوع", "myself": "نفسي", "names": "أسماء", "near": "قرب", "neighbors": "جيران", "neither": "ولا", "never": "أبداً", "nile": "النيل", "novel": "رواية", "object": "جسم", "offers": "تعرض", "ok": "حسناً", "older": "أكبر", "oldest": "الأكبر", "one's": "المرء", "ones": "تلك", "oneself": "النفس", "or": "أو", "ought": "ينبغي", "ours": "ملكنا", "ourselves": "أنفسنا", "outside": "بالخارج", "oven": "الفرن", "owned": "مملوكة", "pack": "يحزم", "painted": "مدهون", "parents": "والدين", "parking": "وقوف", "parrot": "ببغاء", "pass": "ينجح", "peeling": "تقشير", "pen": "قلم", "pens": "أقلام", "perfume": "عطر", "pharmacy": "صيدلية", "phones": "هواتف", "picture": "صورة", "planned": "خططوا", "pocket": "جيب", "pop": "بوب", "post": "بريد", "poster": "ملصق", "postpone": "يؤجل", "potatoes": "بطاطس", "prefer": "أفضل", "pressed": "ضغط", "presses": "يضغط", "pressing": "ضغط", "product": "منتج", "put": "يضع", "puts": "يضع", "putting": "وضع", "puzzle": "لغز", "question": "سؤال", "quick": "سريع", "quicker": "أسرع", "quickness": "سرعة", "radio": "مذياع", "really": "حقاً", "received": "استلمت", "recycle": "أعد تدوير", "red": "أحمر", "reem": "ريم", "refreshing": "منعش", "relatives": "أقارب", "report": "تقرير", "ride": "يركب", "river": "نهر", "rode": "ركب", "roses": "ورود", "rug": "سجادة", "running": "جاري", "saad": "سعد", "sabah": "صباح", "safe": "آمن", "salt": "ملح", "salty": "مالح", "sara": "سارة", "sarah": "سارة", "say": "تقول", "says": "تقول", "seat": "مقعد", "seatbelt": "حزام أمان", "second": "الثاني", "serious": "خطيرة", "shape": "لياقة", "sharp": "حادة", "she's": "هي", "shelter": "مأوى", "shirts": "قمصان", "shoes": "أحذية", "shouldn't": "لا ينبغي", "show": "برنامج", "sick": "مريض", "sidewalk": "الرصيف", "sign": "لوحة", "similar": "متشابهان", "sit": "يجلس", "six": "ستة", "skyscrapers": "ناطحات سحاب", "slip": "ينزلق", "slipped": "انزلق", "slippers": "نعال", "slow": "بطيء", "slowed": "أبطأ", "slower": "أبطأ", "slowing": "إبطاء", "slowly": "ببطء", "smarter": "أذكى", "smartest": "الأذكى", "smell": "رائحة", "smelled": "شممت", "smells": "رائحته", "smoking": "التدخين", "soap": "صابون", "soft": "ناعم", "softer": "أنعم", "softest": "الأنعم", "solve": "يحل", "solved": "حل", "something": "شيء ما", "song": "أغنية", "sound": "صوت", "sounds": "يبدو صوته", "soup": "حساء", "special": "خاصة", "speed": "السرعة", "spent": "قضيت", "sport": "رياضة", "stairs": "الدرج", "stand": "تقف", "standing": "وقوف", "stands": "يقف", "stays": "يبقى", "stood": "وقف", "stopped": "توقفت", "storm": "عاصفة", "straight": "مباشرة", "strawberries": "فراولة", "stressed": "متوتر", "sugar": "سكر", "suitcases": "حقائب", "supermarket": "سوبرماركت", "sweet": "حلو", "table": "طاولة", "tablet": "جهاز لوحي", "taste": "طعم", "tea": "شاي", "term": "فصل دراسي", "test": "اختبار", "thanks": "شكراً", "that's": "لذلك", "theirs": "ملكهم", "themselves": "أنفسهم", "then": "ثم", "these": "هؤلاء/هذه", "those": "أولئك/تلك", "though": "رغم", "threw": "رمى", "throw": "يرمي", "throwing": "رمي", "throws": "يرمي", "thunder": "رعد", "tired": "متعب", "too": "جداً", "toothache": "ألم أسنان", "touch": "تلمس", "trees": "أشجار", "trip": "رحلة", "turned": "حضر/أطفأ", "turning": "تدوير", "turns": "يدير", "twins": "التوأم", "umbrella": "مظلة", "under": "تحت", "vacation": "إجازة", "vault": "خزنة", "waking": "استيقاظ", "wanted": "أراد", "wants": "يريد", "warm": "دافئ", "warmer": "أدفأ", "washed": "غسلت", "wear": "يرتدي", "wearing": "ارتداء", "weather": "طقس", "weight": "وزن", "wet": "مبلل", "what's": "ماذا", "who's": "من هو", "whom": "من", "whose": "لمن", "window": "نافذة", "without": "بدون", "wore": "ارتدى", "worse": "أسوأ", "worst": "الأسوأ", "yellow": "أصفر", "yoga": "اليوغا", "you'd": "من الأفضل", "you'll": "سوف", "yourself": "نفسك", "yourselves": "أنفسكم", "zebra": "مشاة", "est": "لاحقة تفضيل", "ly": "لاحقة ظرف", "v1": "المصدر", "a.m": "صباحاً"};
+    const ruleMeta = [["المضارع البسيط", "العادات اليومية والحقائق العلمية"], ["المضارع المستمر", "أحداث تقع الآن أو مؤقتة"], ["الماضي البسيط", "أحداث انتهت في الماضي"], ["الماضي المستمر", "مع when / while في الماضي"], ["المضارع التام البسيط", "نتائج وعدد المرات"], ["المضارع التام المستمر", "الاستمرار مع المدة الزمنية"], ["at / in / on", "حروف الجر للوقت"], ["good at / interested in", "الصفات مع حروف الجر"], ["who / which / that / where", "ضمائر الوصل"], ["المستقبل البسيط", "will / be going to"], ["المستقبل المستمر", "will be + V-ing"], ["Let's / How about", "الاقتراحات"], ["الأسئلة المذيلة", "Tag Questions"], ["المبني للمجهول", "Passive Voice"], ["صفات المقارنة", "-er / more... than"]];
+    const banks = {"1": [["Ali ______ early every morning.", ["wake up", "woke up", "woken up", "wakes up"], 3, "علي يستيقظ مبكراً كل صباح.", "اخترنا wakes up عشان Ali و every مفرد وعادة يومية في المضارع البسيط فنضيف s للفعل."], ["She ______ to school every day.", ["goes", "going", "go"], 0, "هي تذهب إلى المدرسة كل يوم.", "اخترنا goes عشان She و every مفرد في المضارع البسيط فنضيف s للفعل."], ["Omar ______ in Riyadh.", ["live", "is live", "lives", "is living"], 2, "عمر يعيش في الرياض.", "اخترنا lives عشان Omar مفرد في المضارع البسيط فنضيف s للفعل."], ["The moon ______ around the earth.", ["have gone", "went", "goes"], 2, "القمر يدور حول الأرض.", "اخترنا goes عشان moon مفرد في المضارع البسيط فنضيف s للفعل."], ["Press this switch. It ______ the robot.", ["activate", "is activating", "activates", "activated"], 2, "اضغط هذا المفتاح. إنه يشغّل الروبوت.", "اخترنا activates عشان It مفرد في المضارع البسيط فنضيف s للفعل."], ["He's a good player. He ______ well.", ["play", "played", "playing", "plays"], 3, "إنه لاعب جيد. هو يلعب جيداً.", "اخترنا plays عشان He مفرد في المضارع البسيط فنضيف s للفعل."], ["They ______ football every week.", ["play", "plays", "playing", "played"], 0, "هم يلعبون كرة القدم كل أسبوع.", "اخترنا play عشان They و every جمع أو I في المضارع البسيط فيأتي الفعل في المصدر."], ["On Mondays, I always ______ at the mall.", ["stop", "stops", "stopping", "is stopping"], 0, "في أيام الاثنين، أتوقف دائماً عند المركز التجاري.", "اخترنا stop عشان I و always جمع أو I في المضارع البسيط فيأتي الفعل في المصدر."], ["He doesn't ______ his teeth.", ["brush", "brushes", "brushed", "brushing"], 0, "هو لا ينظف أسنانه بالفرشاة.", "اخترنا brush عشان كلمة doesn't يأتي بعدها الفعل في المصدر دون إضافات."], ["He ______ clean his room every day.", ["don't", "do", "doesn't"], 2, "هو لا ينظف غرفته كل يوم.", "اخترنا doesn't عشان He و clean مفرد غائب وفي النفي بالمضارع البسيط نستخدم doesn't."], ["Mazin ______ in an office. He works at the bank.", ["don't working", "doesn't work", "isn't work"], 1, "مازن لا يعمل في مكتب. هو يعمل في البنك.", "اخترنا doesn't work عشان Mazin و works مفرد غائب وفي النفي بالمضارع البسيط نستخدم doesn't."], ["Dubai is part of the UAE, but it ______ as many oil reserves as Abu Dhabi.", ["don't have", "doesn't have", "aren't having"], 1, "دبي جزء من الإمارات، لكنها لا تملك نفس احتياطي النفط مثل أبوظبي.", "اخترنا doesn't have عشان it مفرد غائب وفي النفي بالمضارع البسيط نستخدم doesn't."], ["Many people ______ global warming.", ["not understand", "do not understand", "not understanding"], 1, "كثير من الناس لا يفهمون الاحتباس الحراري.", "اخترنا do not understand عشان Many و people جمع وفي النفي بالمضارع البسيط نستخدم don't أو do not."], ["The scientists ______ the cause of the problem.", ["not understand", "don't understand", "doesn't understand"], 1, "العلماء لا يفهمون سبب المشكلة.", "اخترنا don't understand عشان scientists جمع وفي النفي بالمضارع البسيط نستخدم don't أو do not."], ["We ______ the year the first Grand Prix took place in Dubai.", ["don't remember", "doesn't remember", "aren't remember"], 0, "نحن لا نتذكر العام الذي أقيم فيه أول سباق جائزة كبرى في دبي.", "اخترنا don't remember عشان We جمع وفي النفي بالمضارع البسيط نستخدم don't أو do not."], ["______ it snow in your country in winter?", ["Do", "Does", "Is"], 1, "هل تتساقط الثلوج في بلدك في الشتاء؟", "اخترنا Does عشان it و snow في سؤال المضارع البسيط مع فعل أساسي."], ["Where ______ he work?", ["do", "does", "are"], 1, "أين يعمل هو؟", "اخترنا does عشان he و work في سؤال المضارع البسيط مع فعل أساسي."], ["Where does your father ______? He works in a hospital.", ["is working", "works", "work"], 2, "أين يعمل والدك؟ هو يعمل في مستشفى.", "اخترنا work عشان كلمة does يأتي بعدها الفعل في المصدر دون إضافات."], ["______ his car to college every day?", ["Does Ali drive", "Ali drives", "Is Ali driving", "Has Ali drive"], 0, "هل يقود علي سيارته إلى الكلية كل يوم؟", "اخترنا Does Ali drive عشان his و every مفرد وعادة يومية فالسؤال يبدأ بـ Does."], ["What ______ you do? - I am a teacher.", ["do", "doing", "does"], 0, "ماذا تعمل؟ - أنا معلم.", "اخترنا do عشان you و do في سؤال المضارع البسيط مع فعل أساسي."], ["What ______ you think of my idea?", ["do", "does", "are"], 0, "ما رأيك في فكرتي؟", "اخترنا do عشان you و think في سؤال المضارع البسيط مع فعل أساسي."], ["Where ______ you work?", ["do", "does", "are"], 0, "أين تعمل؟", "اخترنا do عشان you و work في سؤال المضارع البسيط مع فعل أساسي."], ["______ they play football?", ["Do", "Does", "Are", "Is"], 0, "هل يلعبون كرة القدم؟", "اخترنا Do عشان they و play في سؤال المضارع البسيط مع فعل أساسي."]], "2": [["It is ______ right now.", ["rain", "rains", "rained", "raining"], 3, "إنها تمطر الآن.", "اخترنا raining عشان كلمة is مع now تحتاج الفعل مضافاً إليه ing."], ["She ______ her room at the moment.", ["clean", "cleans", "cleaned", "is cleaning"], 3, "هي تنظف غرفتها في هذه اللحظة.", "اخترنا is cleaning عشان She و moment تدل على حدث مستمر الآن في المضارع المستمر."], ["Be quiet! The baby ______ now.", ["sleeps", "is sleeping", "slept", "sleep"], 1, "اهدأ! الطفل نائم الآن.", "اخترنا is sleeping عشان baby و now تدل على حدث مستمر الآن في المضارع المستمر."], ["The water ______. Please turn it off.", ["boils", "is boiling", "boiled"], 1, "الماء يغلي الآن. من فضلك أطفئه.", "اخترنا is boiling عشان water و turn تدل على حدث مستمر الآن في المضارع المستمر."], ["My mother ______ dinner in the kitchen now.", ["cooks", "cooked", "is cooking", "are cooking"], 2, "أمي تطبخ العشاء في المطبخ الآن.", "اخترنا is cooking عشان mother و now تدل على حدث مستمر الآن في المضارع المستمر."], ["Samir goes to college in the U.S., but he ______ in Australia this year.", ["studying", "study", "is studying", "studies"], 2, "سمير يدرس في أمريكا، لكنه يدرس في أستراليا هذا العام.", "اخترنا is studying عشان he و this تدل على حدث مستمر الآن في المضارع المستمر."], ["He ______ with his uncle until he can find his own place.", ["live", "lives", "is living"], 2, "هو يسكن مع عمه حتى يجد مكانه الخاص.", "اخترنا is living عشان He و until تدل على حدث مستمر الآن في المضارع المستمر."], ["Computer technology ______ quickly right now.", ["is changing", "changes", "has changed", "changed"], 0, "تقنية الحاسوب تتغير بسرعة الآن.", "اخترنا is changing عشان technology و now تدل على حدث مستمر الآن في المضارع المستمر."], ["Currently, the number of immigrants in our country ______.", ["increase", "increases", "is increasing"], 2, "حالياً، عدد المهاجرين في بلدنا يزداد.", "اخترنا is increasing عشان Currently و number تدل على حدث مستمر الآن في المضارع المستمر."], ["Ned is from New York. He ______ English in Riyadh at the moment.", ["teaches", "is teaching", "teach", "taught"], 1, "نيد من نيويورك. هو يدرّس الإنجليزية في الرياض حالياً.", "اخترنا is teaching عشان He و moment تدل على حدث مستمر الآن في المضارع المستمر."], ["Nora: What are you doing? Maha: I ______ my homework.", ["finishing", "am finishing", "have finished"], 1, "نورة: ماذا تفعلين؟ مها: أنا أنهي واجبي.", "اخترنا am finishing عشان doing و I تدل على حدث مستمر الآن في المضارع المستمر."], ["I am ______ in Jeddah at the moment.", ["live", "lives", "lived", "living"], 3, "أنا أعيش في جدة في الوقت الحالي.", "اخترنا living عشان كلمة am مع moment تحتاج الفعل مضافاً إليه ing."], ["I am ______ in London at the moment.", ["live", "lived", "living"], 2, "أنا أعيش في لندن في الوقت الحالي.", "اخترنا living عشان كلمة am مع moment تحتاج الفعل مضافاً إليه ing."], ["They are ______ football now.", ["plays", "play", "playing"], 2, "هم يلعبون كرة القدم الآن.", "اخترنا playing عشان كلمة are مع now تحتاج الفعل مضافاً إليه ing."], ["Look! The students ______ in the library right now.", ["study", "are studying", "studied", "studies"], 1, "انظر! الطلاب يذاكرون في المكتبة الآن.", "اخترنا are studying عشان Look و students تدل على حدث مستمر الآن في المضارع المستمر."], ["Ali ______ today; he has a day off.", ["not work", "don't working", "isn't working"], 2, "علي لا يعمل اليوم؛ لديه يوم إجازة.", "اخترنا isn't working عشان Ali مفرد وكلمة today تدل على نفي المضارع المستمر."], ["Ahmed has a part-time job on Saturdays, but he ______ today.", ["don't work", "doesn't work", "isn't working"], 2, "أحمد لديه عمل جزئي أيام السبت، لكنه لا يعمل اليوم.", "اخترنا isn't working عشان he مفرد وكلمة today تدل على نفي المضارع المستمر."], ["When ______ they watching the movie?", ["do", "does", "is", "are"], 3, "متى يشاهدون الفيلم؟", "اخترنا are عشان they جمع وكلمة watching فيها ing فتأخذ are."], ["Why ______ you laughing?", ["are", "do", "does", "is"], 0, "لماذا تضحك؟", "اخترنا are عشان you جمع وكلمة laughing فيها ing فتأخذ are."], ["When ______ they flying to Dubai?", ["am", "is", "was", "are"], 3, "متى سيسافرون جواً إلى دبي؟", "اخترنا are عشان they جمع وكلمة flying فيها ing فتأخذ are."]], "3": [["She ______ her house yesterday.", ["clean", "cleans", "cleaned", "cleaning"], 2, "هي نظفت منزلها أمس.", "اخترنا cleaned عشان yesterday تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["He ______ his grandmother yesterday.", ["visits", "visited", "visiting"], 1, "هو زار جدته أمس.", "اخترنا visited عشان yesterday تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["We ______ a nice movie last night.", ["see", "saw", "sees", "seeing"], 1, "شاهدنا فيلماً جميلاً الليلة الماضية.", "اخترنا saw عشان last و night تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["Linda ______ in Dubai last week.", ["has arrived", "is arriving", "arrives", "arrived"], 3, "وصلت ليندا إلى دبي الأسبوع الماضي.", "اخترنا arrived عشان last و week تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["Ahmed ______ his job last year.", ["lost", "lose", "has lost"], 0, "فقد أحمد وظيفته العام الماضي.", "اخترنا lost عشان last و year تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["Last year, my country ______ 23 satellites.", ["launch", "launches", "launched", "is launching"], 2, "العام الماضي، أطلقت بلادي 23 قمراً صناعياً.", "اخترنا launched عشان Last و year تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["Traffic ______ 50 percent last year.", ["increase", "increased", "has increased", "increases"], 1, "زادت حركة المرور بنسبة 50 بالمئة العام الماضي.", "اخترنا increased عشان last و year تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["Today I have a bike. Last year, I ______ a car.", ["have", "has", "had", "having"], 2, "اليوم لدي دراجة. العام الماضي كانت لدي سيارة.", "اخترنا had عشان Last و year تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["In 1995, France ______ the franc for its currency.", ["use", "used", "uses", "using"], 1, "في عام 1995، استخدمت فرنسا الفرنك عملةً لها.", "اخترنا used عشان 1995 تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["I ______ born in Jeddah in 2005.", ["is", "was", "were"], 1, "وُلدتُ في جدة عام 2005.", "اخترنا was عشان I مفرد ومع 2005 في الماضي نستخدم was."], ["When my grandparents ______ to Dubai, I was 7 years old.", ["move", "moved", "were", "have moved"], 1, "عندما انتقل أجدادي إلى دبي، كان عمري 7 سنوات.", "اخترنا moved عشان was تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["In the past, large factories often ______ pollution.", ["cause", "caused", "causing", "have cause"], 1, "في الماضي، كانت المصانع الكبيرة غالباً تسبب التلوث.", "اخترنا caused عشان past تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["In the past, link boys ______ people through dark streets.", ["guided", "were guiding", "have guided", "are going to guide"], 0, "في الماضي، كان فتية الإرشاد يرشدون الناس عبر الشوارع المظلمة.", "اخترنا guided عشان past تدل على الماضي البسيط فنستخدم التصريف الثاني V2."], ["I ______ the game last night because I had to study.", ["not watched", "didn't watch", "don't watch"], 1, "لم أشاهد المباراة الليلة الماضية لأنه كان عليّ المذاكرة.", "اخترنا didn't watch عشان last و night تدل على نفي الماضي البسيط بـ didn't والمصدر."], ["Sorry, I ______ come on time for the meeting yesterday.", ["not coming", "didn't come", "am not came"], 1, "آسف، لم أحضر في الموعد للاجتماع أمس.", "اخترنا didn't come عشان Sorry و yesterday تدل على نفي الماضي البسيط بـ didn't والمصدر."], ["Why ______ you call me 2 hours ago?", ["does", "are", "did"], 2, "لماذا اتصلت بي قبل ساعتين؟", "اخترنا did عشان ago تدل على الماضي البسيط في السؤال."], ["What ______ he want to write yesterday?", ["does", "did", "do"], 1, "ماذا أراد أن يكتب أمس؟", "اخترنا did عشان yesterday تدل على الماضي البسيط في السؤال."], ["Where ______ his friend live last year?", ["did", "do", "does"], 0, "أين عاش صديقه العام الماضي؟", "اخترنا did عشان last و year تدل على الماضي البسيط في السؤال."], ["______ he want to leave the country last month?", ["Do", "Did", "Does"], 1, "هل أراد مغادرة البلاد الشهر الماضي؟", "اخترنا Did عشان last و month تدل على الماضي البسيط في السؤال."], ["Samir: Did you watch that documentary last night? Abdul: ______", ["Yes, I did.", "Yes, I watched.", "No, I didn't watch.", "No, I didn't."], 0, "سمير: هل شاهدت ذلك الفيلم الوثائقي الليلة الماضية؟ عبدول: نعم، فعلت.", "اخترنا Yes, I did. عشان السؤال بدأ بـ Did you فالإجابة المختصرة تكون بـ did."]], "4": [["I was ______ English when I lived in London.", ["learn", "learns", "learned", "learning"], 3, "كنت أتعلم الإنجليزية عندما عشت في لندن.", "اخترنا learning عشان كلمة was يأتي بعدها الفعل مضافاً إليه ing."], ["We were ______ TV when it rained.", ["watching", "watch", "watched"], 0, "كنا نشاهد التلفاز عندما أمطرت.", "اخترنا watching عشان كلمة were يأتي بعدها الفعل مضافاً إليه ing."], ["I ______ to school when I saw my friend Omar.", ["walked", "walking", "was walking"], 2, "كنت أمشي إلى المدرسة عندما رأيت صديقي عمر.", "اخترنا was walking عشان I و when مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["Noura ______ when the tsunami flooded the village.", ["was sleeping", "were sleeping", "sleeping"], 0, "كانت نورة نائمة عندما أغرق التسونامي القرية.", "اخترنا was sleeping عشان Noura و when مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["The people ______ when the earthquake happened.", ["were sleeping", "was sleeping", "sleep", "sleeping"], 0, "كان الناس نائمين عندما وقع الزلزال.", "اخترنا were sleeping عشان people و when جمع وحدث مستمر في الماضي فنستخدم were + V-ing."], ["It ______ while they were playing.", ["rains", "raining", "was raining", "were raining"], 2, "كانت تمطر بينما كانوا يلعبون.", "اخترنا was raining عشان It و while مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["While I was calling my friend, my mother ______ to reach me.", ["tries", "was trying", "had tried", "try"], 1, "بينما كنت أتصل بصديقي، كانت أمي تحاول الوصول إليّ.", "اخترنا was trying عشان While و mother مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["The baby was crying while her mom ______ on the phone.", ["talking", "was talking", "talks"], 1, "كان الطفل يبكي بينما كانت أمه تتحدث على الهاتف.", "اخترنا was talking عشان while و mom مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["Mohammed ______ on the computer while his brother was talking on the phone.", ["was working", "were working", "are working"], 0, "كان محمد يعمل على الحاسوب بينما كان أخوه يتحدث على الهاتف.", "اخترنا was working عشان Mohammed و while مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["While you ______ at the photography studio, I was studying graphic design.", ["was working", "were working", "are working"], 1, "بينما كنت تعمل في استوديو التصوير، كنت أدرس التصميم الجرافيكي.", "اخترنا were working عشان While و you جمع وحدث مستمر في الماضي فنستخدم were + V-ing."], ["They were waiting at the office while their father ______ for them at home.", ["was waiting", "were waiting", "are waiting"], 0, "كانوا ينتظرون في المكتب بينما كان والدهم ينتظرهم في المنزل.", "اخترنا was waiting عشان while و father مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["While she ______ with her sister downstairs, her mother was looking for her.", ["was talking", "were talking", "are talking"], 0, "بينما كانت تتحدث مع أختها بالأسفل، كانت أمها تبحث عنها.", "اخترنا was talking عشان While و she مفرد وحدث مستمر في الماضي فنستخدم was + V-ing."], ["They were talking while they ______ for the bus.", ["waited", "were waiting", "was waiting", "wait"], 1, "كانوا يتحدثون بينما كانوا ينتظرون الحافلة.", "اخترنا were waiting عشان while و they جمع وحدث مستمر في الماضي فنستخدم were + V-ing."], ["It was raining ______ we were returning home.", ["what", "who", "while"], 2, "كانت تمطر بينما كنا عائدين إلى المنزل.", "اخترنا while عشان وجود was و were يدل على حدثين مستمرين معاً فنربط بـ while."], ["The students were waiting for the bus when the rain ______.", ["started", "start", "starts"], 0, "كان الطلاب ينتظرون الحافلة عندما بدأ المطر.", "اخترنا started عشان كلمة when يأتي بعدها الفعل القصير في الماضي البسيط V2."], ["Ali was walking when he ______ Ahmed.", ["see", "saw", "sees", "seeing"], 1, "كان علي يمشي عندما رأى أحمد.", "اخترنا saw عشان كلمة when يأتي بعدها الفعل القصير في الماضي البسيط V2."], ["Sultan bin Salman ______ ARABSAT when he was flying in Discovery in 1985.", ["represented", "represent", "represents"], 0, "مثّل سلطان بن سلمان عربسات عندما كان يحلق في ديسكفري عام 1985.", "اخترنا represented عشان كلمة when يأتي بعدها الفعل القصير في الماضي البسيط V2."], ["She ______ sleeping when the phone rang.", ["wasn't", "weren't", "didn't", "isn't"], 0, "لم تكن نائمة عندما رنّ الهاتف.", "اخترنا wasn't عشان She مفرد وكلمة sleeping فيها ing فتأخذ wasn't."], ["A: Were you waiting for me there at the gate? B: Yes, ______.", ["I were", "I was not", "I was"], 2, "أ: هل كنت تنتظرني هناك عند البوابة؟ ب: نعم، كنت كذلك.", "اخترنا I was عشان السؤال بدأ بـ Were و Yes فالإجابة المثبتة مع I تكون was."], ["Were you watching the football match on your smartphone?", ["Yes, I was", "Yes, it was", "Yes, he was"], 0, "هل كنت تشاهد مباراة كرة القدم على هاتفك الذكي؟", "اخترنا Yes, I was عشان السؤال بدأ بـ Were و you فالإجابة المثبتة مع I تكون was."]], "5": [["He has ______ for one hour.", ["study", "studies", "studied", "studying"], 2, "لقد درس لمدة ساعة واحدة.", "اخترنا studied عشان كلمة has يأتي بعدها التصريف الثالث V3."], ["Ahmed has ______ three burgers.", ["eat", "eats", "ate", "eaten"], 3, "لقد أكل أحمد ثلاث شطائر برغر.", "اخترنا eaten عشان كلمة has يأتي بعدها التصريف الثالث V3."], ["She ______ two emails today.", ["has written", "has been writing", "writes", "wrote"], 0, "لقد كتبت رسالتين بريديتين اليوم.", "اخترنا has written عشان She و two مفرد وتركيز على النتيجة أو المدة فنستخدم has + V3."], ["Unemployment ______ since 2010.", ["increases", "is increasing", "has increased"], 2, "ازدادت البطالة منذ عام 2010.", "اخترنا has increased عشان Unemployment و since مفرد وتركيز على النتيجة أو المدة فنستخدم has + V3."], ["The thief has ______.", ["escape", "escapes", "escaping", "escaped"], 3, "لقد هرب اللص.", "اخترنا escaped عشان كلمة has يأتي بعدها التصريف الثالث V3."], ["She ______ 30 pages.", ["has read", "have read", "have been reading"], 0, "لقد قرأت 30 صفحة.", "اخترنا has read عشان She و 30 مفرد وتركيز على النتيجة أو المدة فنستخدم has + V3."], ["She ______ eaten 3 sandwiches.", ["has", "have", "is", "are"], 0, "لقد أكلت 3 شطائر.", "اخترنا has عشان She مفرد ومع التصريف الثالث eaten نستخدم has."], ["Ahmed ______ played tennis.", ["has", "have", "is", "are"], 0, "لقد لعب أحمد التنس.", "اخترنا has عشان Ahmed مفرد ومع التصريف الثالث played نستخدم has."], ["My father has ______ at many different jobs during his career.", ["work", "works", "worked", "been working"], 2, "لقد عمل والدي في وظائف مختلفة كثيرة خلال مسيرته.", "اخترنا worked عشان كلمة has يأتي بعدها التصريف الثالث V3."], ["They have ______ tennis three times.", ["play", "played", "plays", "playing"], 1, "لقد لعبوا التنس ثلاث مرات.", "اخترنا played عشان كلمة have يأتي بعدها التصريف الثالث V3."], ["I have ______ to Dubai three times.", ["travel", "travels", "traveled", "traveling"], 2, "لقد سافرت إلى دبي ثلاث مرات.", "اخترنا traveled عشان كلمة have يأتي بعدها التصريف الثالث V3."], ["They ______ in three different cities.", ["have lived", "have been living", "lived", "live"], 0, "لقد عاشوا في ثلاث مدن مختلفة.", "اخترنا have lived عشان They و three جمع أو I مع المضارع التام البسيط have + V3."], ["We ______ many interesting things since we left home.", ["have seen", "see", "saw", "have saw"], 0, "لقد رأينا أشياء مثيرة كثيرة منذ أن غادرنا المنزل.", "اخترنا have seen عشان We و since جمع أو I مع المضارع التام البسيط have + V3."], ["I ______ five games so far.", ["has been playing", "have been playing", "have played"], 2, "لقد لعبت خمس مباريات حتى الآن.", "اخترنا have played عشان I و far جمع أو I مع المضارع التام البسيط have + V3."], ["They have ______ tennis for 3 years.", ["play", "plays", "played", "playing"], 2, "لقد لعبوا التنس لمدة 3 سنوات.", "اخترنا played عشان كلمة have يأتي بعدها التصريف الثالث V3."], ["Tigers ______ on the endangered species list for a long time.", ["are", "been", "are being", "have been"], 3, "النمور على قائمة الأنواع المهددة بالانقراض منذ وقت طويل.", "اخترنا have been عشان Tigers و for جمع أو I مع المضارع التام البسيط have + V3."], ["We ______ in the same house for fifteen years.", ["live", "living", "have lived", "been living"], 2, "لقد عشنا في نفس المنزل لمدة خمس عشرة سنة.", "اخترنا have lived عشان We و for جمع أو I مع المضارع التام البسيط have + V3."], ["______ lessons has she explained?", ["How long", "How much", "How many", "How often"], 2, "كم عدد الدروس التي شرحتها؟", "اخترنا How many عشان كلمة lessons جمع معدود وفيها s فنسأل عن عددها بـ How many."], ["______ companies have you worked for? Three companies.", ["How many", "How much", "How long"], 0, "كم عدد الشركات التي عملت بها؟ ثلاث شركات.", "اخترنا How many عشان كلمة companies جمع معدود وفيها s فنسأل عن عددها بـ How many."], ["How many pages of that book ______?", ["has you been reading", "have you been reading", "have you read"], 2, "كم عدد صفحات ذلك الكتاب التي قرأتها؟", "اخترنا have you read عشان How و many جمع أو I مع المضارع التام البسيط have + V3."], ["How many pages have you ______?", ["read", "reads", "reading", "been reading"], 0, "كم عدد الصفحات التي قرأتها؟", "اخترنا read عشان كلمة have يأتي بعدها التصريف الثالث V3."]], "6": [["Omar ______ TV for three hours.", ["has watched", "has been watching", "watches", "is watching"], 1, "عمر يشاهد التلفاز منذ ثلاث ساعات.", "اخترنا has been watching عشان Omar مفرد وكلمة for تدل على استمرار الفعل فنستخدم has been."], ["Layla ______ the guitar since morning.", ["has been playing", "has played", "is playing", "plays"], 0, "ليلى تعزف على الجيتار منذ الصباح.", "اخترنا has been playing عشان Layla مفرد وكلمة since تدل على استمرار الفعل فنستخدم has been."], ["He ______ studying English since 2015.", ["have", "has been", "have been"], 1, "هو يدرس الإنجليزية منذ عام 2015.", "اخترنا has been عشان He مفرد وكلمة studying تدل على استمرار الفعل فنستخدم has been."], ["Hanan ______ a book for two hours.", ["has been reading", "have been reading", "have read"], 0, "حنان تقرأ كتاباً منذ ساعتين.", "اخترنا has been reading عشان Hanan مفرد وكلمة for تدل على استمرار الفعل فنستخدم has been."], ["She ______ that book for three days.", ["read", "reads", "has read", "has been reading"], 3, "هي تقرأ ذلك الكتاب منذ ثلاثة أيام.", "اخترنا has been reading عشان She مفرد وكلمة for تدل على استمرار الفعل فنستخدم has been."], ["Matthew ______ as a food scientist for the last three years.", ["has been working", "have been working", "working", "works"], 0, "ماثيو يعمل كعالم أغذية منذ السنوات الثلاث الأخيرة.", "اخترنا has been working عشان Matthew مفرد وكلمة for تدل على استمرار الفعل فنستخدم has been."], ["It has been ______ all morning.", ["rain", "rained", "raining", "rains"], 2, "إنها تمطر طوال الصباح.", "اخترنا raining عشان has و been يأتي بعدها الفعل مضافاً إليه ing."], ["They have been ______ football since morning.", ["play", "plays", "playing", "played"], 2, "هم يلعبون كرة القدم منذ الصباح.", "اخترنا playing عشان have و been يأتي بعدها الفعل مضافاً إليه ing."], ["I ______ this book for 30 minutes now.", ["has read", "have been reading", "been reading"], 1, "أنا أقرأ هذا الكتاب منذ 30 دقيقة الآن.", "اخترنا have been reading عشان I جمع أو I وكلمة for تدل على استمرار الفعل فنستخدم have been."], ["My teachers have been ______ in this school for a long time.", ["teaching", "teach", "teaches"], 0, "معلموّ يدرّسون في هذه المدرسة منذ وقت طويل.", "اخترنا teaching عشان have و been يأتي بعدها الفعل مضافاً إليه ing."], ["We ______ tennis together for years, but I have only won once.", ["have playing", "have been playing", "playing", "played"], 1, "نحن نلعب التنس معاً منذ سنوات، لكني فزت مرة واحدة فقط.", "اخترنا have been playing عشان We جمع أو I وكلمة for تدل على استمرار الفعل فنستخدم have been."], ["I ______ for you for two hours!", ["have been waiting", "wait", "waits"], 0, "أنا أنتظرك منذ ساعتين!", "اخترنا have been waiting عشان I جمع أو I وكلمة for تدل على استمرار الفعل فنستخدم have been."], ["I have ______ for a job for 3 months.", ["look", "looks", "looked", "been looking"], 3, "أنا أبحث عن وظيفة منذ 3 أشهر.", "اخترنا been looking عشان have جمع أو I وكلمة for تدل على استمرار الفعل فنستخدم have been."], ["What are you doing? I ______ television since I arrived.", ["have been watching", "is watching", "has watched"], 0, "ماذا تفعل؟ أنا أشاهد التلفاز منذ أن وصلت.", "اخترنا have been watching عشان I جمع أو I وكلمة since تدل على استمرار الفعل فنستخدم have been."], ["They have been ______ TV since 7 o'clock.", ["watch", "watched", "watching", "watches"], 2, "هم يشاهدون التلفاز منذ الساعة السابعة.", "اخترنا watching عشان have و been يأتي بعدها الفعل مضافاً إليه ing."], ["How ______ have you been working there?", ["long", "many", "much", "often"], 0, "منذ متى وأنت تعمل هناك؟", "اخترنا long عشان How و been تسأل عن طول المدة الزمنية بـ How long."], ["______ have you been living here? For 10 years now.", ["How long", "How many", "How much"], 0, "منذ متى وأنت تعيش هنا؟ منذ 10 سنوات الآن.", "اخترنا How long عشان For و years تسأل عن طول المدة الزمنية بـ How long."], ["How long ______ English?", ["has you studied", "have you been studying", "studying", "study"], 1, "منذ متى وأنت تدرس الإنجليزية؟", "اخترنا have you been studying عشان How جمع أو I وكلمة long تدل على استمرار الفعل فنستخدم have been."], ["How long ______ that book?", ["has you been reading", "have you been reading", "you have been reading"], 1, "منذ متى وأنت تقرأ ذلك الكتاب؟", "اخترنا have you been reading عشان How جمع أو I وكلمة long تدل على استمرار الفعل فنستخدم have been."], ["How long have you been ______?", ["work", "works", "worked", "working"], 3, "منذ متى وأنت تعمل؟", "اخترنا working عشان have و been يأتي بعدها الفعل مضافاً إليه ing."]], "7": [["I eat lunch ______ 2 p.m. every day.", ["at", "on", "to", "in"], 0, "أتناول الغداء الساعة الثانية مساءً كل يوم.", "اخترنا at عشان 2 و p.m ساعة محددة أو كلمة night فتأخذ at."], ["The plane to Riyadh leaves ______ ten o'clock.", ["in", "at", "on"], 1, "الطائرة إلى الرياض تغادر الساعة العاشرة.", "اخترنا at عشان ten و o'clock ساعة محددة أو كلمة night فتأخذ at."], ["He goes to work ______ five o'clock.", ["to", "on", "at"], 2, "هو يذهب إلى العمل الساعة الخامسة.", "اخترنا at عشان five و o'clock ساعة محددة أو كلمة night فتأخذ at."], ["The movie starts ______ eight o'clock.", ["at", "on", "in"], 0, "يبدأ الفيلم الساعة الثامنة.", "اخترنا at عشان eight و o'clock ساعة محددة أو كلمة night فتأخذ at."], ["He is flying ______ 9:30 a.m.", ["at", "in", "on"], 0, "هو مسافر جواً الساعة 9:30 صباحاً.", "اخترنا at عشان 9:30 و a.m ساعة محددة أو كلمة night فتأخذ at."], ["He works ______ night.", ["in", "on", "at"], 2, "هو يعمل في الليل.", "اخترنا at عشان night ساعة محددة أو كلمة night فتأخذ at."], ["I will see you ______ Thursday.", ["in", "on", "at"], 1, "سأراك يوم الخميس.", "اخترنا on عشان Thursday يوم أو تاريخ أو weekend فتأخذ on."], ["He works at the hospital ______ Sunday.", ["in", "at", "on"], 2, "هو يعمل في المستشفى يوم الأحد.", "اخترنا on عشان Sunday يوم أو تاريخ أو weekend فتأخذ on."], ["I will clean the house ______ Friday.", ["in", "on", "at"], 1, "سأنظف المنزل يوم الجمعة.", "اخترنا on عشان Friday يوم أو تاريخ أو weekend فتأخذ on."], ["We went shopping ______ Saturday afternoon.", ["at", "on", "in"], 1, "ذهبنا للتسوق بعد ظهر يوم السبت.", "اخترنا on عشان Saturday يوم أو تاريخ أو weekend فتأخذ on."], ["The Kingdom of Saudi Arabia was officially established ______ September 23, 1932.", ["in", "on", "at"], 1, "تأسست المملكة العربية السعودية رسمياً في 23 سبتمبر 1932.", "اخترنا on عشان September و 23 يوم أو تاريخ أو weekend فتأخذ on."], ["Hameed works ______ weekdays.", ["in", "on", "at", "of"], 1, "يعمل حميد في أيام العمل الأسبوعية.", "اخترنا on عشان weekdays يوم أو تاريخ أو weekend فتأخذ on."], ["We don't go to school ______ the weekend.", ["on", "at", "in"], 0, "لا نذهب إلى المدرسة في عطلة نهاية الأسبوع.", "اخترنا on عشان weekend يوم أو تاريخ أو weekend فتأخذ on."], ["I used to work ______ the weekend, but now I work Sunday through Thursday.", ["on", "at", "in", "every"], 0, "كنت أعمل في عطلة نهاية الأسبوع، لكن الآن أعمل من الأحد إلى الخميس.", "اخترنا on عشان weekend يوم أو تاريخ أو weekend فتأخذ on."], ["They go to school ______ the morning.", ["on", "in", "at", "of"], 1, "يذهبون إلى المدرسة في الصباح.", "اخترنا in عشان morning فترة يوم أو فصل أو سنة فتأخذ in."], ["She always drinks coffee ______ the morning.", ["at", "on", "in"], 2, "هي تشرب القهوة دائماً في الصباح.", "اخترنا in عشان morning فترة يوم أو فصل أو سنة فتأخذ in."], ["My sister usually does homework ______ the evening.", ["on", "at", "in"], 2, "أختي عادةً تحل الواجب في المساء.", "اخترنا in عشان evening فترة يوم أو فصل أو سنة فتأخذ in."], ["He likes to play tennis ______ his free time.", ["in", "on", "at"], 0, "هو يحب لعب التنس في وقت فراغه.", "اخترنا in عشان free و time فترة يوم أو فصل أو سنة فتأخذ in."], ["It usually snows ______ winter.", ["on", "at", "in"], 2, "عادةً تتساقط الثلوج في فصل الشتاء.", "اخترنا in عشان winter فترة يوم أو فصل أو سنة فتأخذ in."], ["The Russians launched the first artificial satellite ______ 1957.", ["at", "on", "in"], 2, "أطلق الروس أول قمر صناعي في عام 1957.", "اخترنا in عشان 1957 فترة يوم أو فصل أو سنة فتأخذ in."]], "8": [["He is good ______ speaking English.", ["at", "in", "on", "of"], 0, "هو جيد في التحدث بالإنجليزية.", "اخترنا at عشان كلمة good تأخذ دائماً حرف الجر at."], ["They are good ______ working in a team.", ["on", "at", "in"], 1, "هم جيدون في العمل ضمن فريق.", "اخترنا at عشان كلمة good تأخذ دائماً حرف الجر at."], ["I will apply for that job because I am good ______ using computers.", ["in", "it", "at", "of"], 2, "سأتقدم لتلك الوظيفة لأني جيد في استخدام الحواسيب.", "اخترنا at عشان كلمة good تأخذ دائماً حرف الجر at."], ["The reporter is good ______ speaking in public.", ["at", "for", "in"], 0, "المراسل جيد في التحدث أمام الجمهور.", "اخترنا at عشان كلمة good تأخذ دائماً حرف الجر at."], ["He is interested ______ reading novels.", ["at", "in", "on", "of"], 1, "هو مهتم بقراءة الروايات.", "اخترنا in عشان كلمة interested تأخذ دائماً حرف الجر in."], ["I'm interested ______ getting a new job.", ["in", "at", "on"], 0, "أنا مهتم بالحصول على وظيفة جديدة.", "اخترنا in عشان كلمة interested تأخذ دائماً حرف الجر in."], ["Are you interested ______ playing chess?", ["with", "in", "at"], 1, "هل أنت مهتم بلعب الشطرنج؟", "اخترنا in عشان كلمة interested تأخذ دائماً حرف الجر in."], ["Joel is ______ in becoming a news reporter.", ["interest", "interested", "interesting", "interests"], 1, "جويل مهتم بأن يصبح مراسلاً إخبارياً.", "اخترنا interested عشان is و in تصف اهتمام الشخص وتأخذ حرف الجر in."], ["He is good at ______ cars.", ["repair", "repairs", "repaired", "repairing"], 3, "هو جيد في إصلاح السيارات.", "اخترنا repairing عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["I'm good at ______ computers.", ["use", "used", "using"], 2, "أنا جيد في استخدام الحواسيب.", "اخترنا using عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["Merri is good at ______.", ["sang", "sing", "singing"], 2, "ميري جيدة في الغناء.", "اخترنا singing عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["I am a photographer. I am good at ______ people smile.", ["make", "makes", "making", "made"], 2, "أنا مصور. أنا جيد في جعل الناس يبتسمون.", "اخترنا making عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["He is a reporter. He is good at ______ out the truth.", ["find", "finds", "finding", "found"], 2, "هو مراسل. هو جيد في اكتشاف الحقيقة.", "اخترنا finding عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["Matthew is good at ______ his new products to customers.", ["present", "presents", "presenting", "presented"], 2, "ماثيو جيد في عرض منتجاته الجديدة للعملاء.", "اخترنا presenting عشان عبارة good و at يأتي بعدها الفعل مضافاً إليه ing."], ["She is interested in ______ pasta.", ["cook", "cooks", "cooked", "cooking"], 3, "هي مهتمة بطبخ المعكرونة.", "اخترنا cooking عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."], ["He is interested in ______ outdoors.", ["work", "worked", "working"], 2, "هو مهتم بالعمل في الهواء الطلق.", "اخترنا working عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."], ["I am reading that book because I am interested in ______ about birds.", ["learn", "learned", "learning", "have learned"], 2, "أقرأ ذلك الكتاب لأني مهتم بالتعلم عن الطيور.", "اخترنا learning عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."], ["She is interested in ______ at the school newspaper.", ["to write", "writing", "write"], 1, "هي مهتمة بالكتابة في صحيفة المدرسة.", "اخترنا writing عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."], ["He is interested in ______ sports cars.", ["drive", "drives", "driving", "drove"], 2, "هو مهتم بقيادة السيارات الرياضية.", "اخترنا driving عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."], ["He is a scientist. He is interested in ______ ways to protect the environment.", ["discover", "discovering", "discovered", "discovers"], 1, "هو عالم. هو مهتم باكتشاف طرق لحماية البيئة.", "اخترنا discovering عشان عبارة interested و in يأتي بعدها الفعل مضافاً إليه ing."]], "9": [["This is the boy ______ had an accident.", ["who", "which", "where", "when"], 0, "هذا هو الولد الذي تعرض لحادث.", "اخترنا who عشان كلمة boy تدل على شخص عاقل فيأخذ who."], ["That is the taxi driver ______ drove us to school yesterday.", ["who", "which", "what"], 0, "ذلك هو سائق التاكسي الذي أوصلنا للمدرسة أمس.", "اخترنا who عشان كلمة driver تدل على شخص عاقل فيأخذ who."], ["The new driver ______ started work yesterday is very quiet.", ["who", "which", "where"], 0, "السائق الجديد الذي بدأ العمل أمس هادئ جداً.", "اخترنا who عشان كلمة driver تدل على شخص عاقل فيأخذ who."], ["I'd like to introduce you to the person ______ organized the conference.", ["who", "which", "where"], 0, "أود أن أقدمك للشخص الذي نظّم المؤتمر.", "اخترنا who عشان كلمة person تدل على شخص عاقل فيأخذ who."], ["The actor ______ was playing the lead role was very funny.", ["who", "which", "where"], 0, "الممثل الذي كان يؤدي الدور الرئيسي كان مضحكاً جداً.", "اخترنا who عشان كلمة actor تدل على شخص عاقل فيأخذ who."], ["The salesperson ______ helped me was very friendly.", ["who", "which", "what"], 0, "البائع الذي ساعدني كان ودوداً جداً.", "اخترنا who عشان كلمة salesperson تدل على شخص عاقل فيأخذ who."], ["This is the man ______ I met last month.", ["that", "which", "what"], 0, "هذا هو الرجل الذي قابلته الشهر الماضي.", "اخترنا that عشان كلمة man يمكن ربطها بضمير الوصل that."], ["Mr. Ahmad, ______ is a taxi driver, lives on the corner.", ["who", "which", "what"], 0, "الأستاذ أحمد، الذي يعمل سائق تاكسي، يعيش على الزاوية.", "اخترنا who عشان كلمة Mr و Ahmad تدل على شخص عاقل فيأخذ who."], ["The children ______ shouted in the street are not from our school.", ["who", "which", "what"], 0, "الأطفال الذين صرخوا في الشارع ليسوا من مدرستنا.", "اخترنا who عشان كلمة children تدل على شخص عاقل فيأخذ who."], ["I like people ______ are polite and friendly.", ["who", "which", "what"], 0, "أحب الناس المهذبين والودودين.", "اخترنا who عشان كلمة people تدل على شخص عاقل فيأخذ who."], ["A pilot is someone ______ flies airplanes.", ["who", "which", "what"], 0, "الطيار هو شخص يقود الطائرات.", "اخترنا who عشان كلمة someone تدل على شخص عاقل فيأخذ who."], ["Astronauts are scientists ______ fly into space.", ["who", "which", "what"], 0, "رواد الفضاء هم علماء يطيرون إلى الفضاء.", "اخترنا who عشان كلمة scientists تدل على شخص عاقل فيأخذ who."], ["The man ______ was talking to the tourist was friendly.", ["when", "where", "who"], 2, "الرجل الذي كان يتحدث مع السائح كان ودوداً.", "اخترنا who عشان كلمة man تدل على شخص عاقل فيأخذ who."], ["This is the shirt ______ I bought yesterday.", ["who", "which", "where", "when"], 1, "هذا هو القميص الذي اشتريته أمس.", "اخترنا which عشان كلمة shirt شيء غير عاقل فيأخذ which."], ["This is my new cell phone ______ I bought on the sale.", ["who", "which", "what"], 1, "هذا هو هاتفي المحمول الجديد الذي اشتريته في التخفيضات.", "اخترنا which عشان كلمة cell و phone شيء غير عاقل فيأخذ which."], ["The products ______ they launched this week are selling well.", ["who", "which", "where"], 1, "المنتجات التي أطلقوها هذا الأسبوع تُباع بشكل جيد.", "اخترنا which عشان كلمة products شيء غير عاقل فيأخذ which."], ["That isn't the job ______ he applied for.", ["who", "which", "where"], 1, "ليست تلك الوظيفة التي تقدم لها.", "اخترنا which عشان كلمة job شيء غير عاقل فيأخذ which."], ["Isn't that the book ______ you were reading last week?", ["who", "which", "where"], 1, "أليس ذلك الكتاب الذي كنت تقرؤه الأسبوع الماضي؟", "اخترنا which عشان كلمة book شيء غير عاقل فيأخذ which."], ["Wassan works in a shop ______ makes sweets.", ["who", "which", "what"], 1, "تعمل وسن في متجر يصنع الحلويات.", "اخترنا which عشان كلمة shop و makes شيء غير عاقل فيأخذ which."], ["I live in a house ______ has 4 rooms.", ["who", "what", "which"], 2, "أعيش في منزل يحتوي على 4 غرف.", "اخترنا which عشان كلمة house و has شيء غير عاقل فيأخذ which."], ["I want a job ______ is satisfying.", ["who", "that", "what"], 1, "أريد وظيفة مرضية.", "اخترنا that عشان كلمة job يمكن ربطها بضمير الوصل that."], ["I don't like books ______ are boring.", ["who", "that", "what"], 1, "لا أحب الكتب المملة.", "اخترنا that عشان كلمة books يمكن ربطها بضمير الوصل that."], ["Thank you very much for your e-mail, ______ was very interesting.", ["who", "which", "what"], 1, "شكراً جزيلاً على بريدك الإلكتروني الذي كان ممتعاً جداً.", "اخترنا which عشان كلمة e-mail شيء غير عاقل فيأخذ which."], ["Arwa wears a jacket ______ makes her smart.", ["who", "which", "what"], 1, "ترتدي أروى سترة تجعلها أنيقة.", "اخترنا which عشان كلمة jacket شيء غير عاقل فيأخذ which."], ["A hospital is a place ______ doctors work.", ["who", "which", "where"], 2, "المستشفى هو مكان يعمل فيه الأطباء.", "اخترنا where عشان كلمة place تدل على مكان فيأخذ where."]], "10": [["They will ______ tomorrow.", ["arrive", "arrives", "arrived", "arriving"], 0, "سيصلون غداً.", "اخترنا arrive عشان كلمة will يأتي بعدها الفعل في المصدر دون إضافات."], ["She will ______ her aunt next week.", ["visits", "visit", "visited", "visiting"], 1, "ستزور خالتها الأسبوع القادم.", "اخترنا visit عشان كلمة will يأتي بعدها الفعل في المصدر دون إضافات."], ["Computers will ______ many functions.", ["perform", "performs", "performing"], 0, "ستؤدي الحواسيب وظائف كثيرة.", "اخترنا perform عشان كلمة will يأتي بعدها الفعل في المصدر دون إضافات."], ["Our team ______ the cup next week.", ["going win", "will win", "will be win"], 1, "سيفوز فريقنا بالكأس الأسبوع القادم.", "اخترنا will win عشان next و week تدل على المستقبل البسيط بـ will."], ["We need bread. I ______ to the store to buy some.", ["be going", "am gone", "will going", "will go"], 3, "نحتاج خبزاً. سأذهب للمتجر لشراء بعضه.", "اخترنا will go عشان need و bread تدل على المستقبل البسيط بـ will."], ["Probably, I ______ visit my friend next Friday.", ["am", "will", "going to", "am going to"], 1, "على الأرجح، سأزور صديقي الجمعة القادمة.", "اخترنا will عشان Probably تدل على المستقبل البسيط بـ will."], ["Probably, we ______ at the mall on the weekend.", ["will meeting", "will meet", "are going to meet"], 1, "على الأرجح، سنلتقي في المركز التجاري في عطلة نهاية الأسبوع.", "اخترنا will meet عشان Probably تدل على المستقبل البسيط بـ will."], ["Perhaps I ______ call you later tonight.", ["am", "will", "going to", "am going"], 1, "ربما أتصل بك لاحقاً الليلة.", "اخترنا will عشان Perhaps تدل على المستقبل البسيط بـ will."], ["Maybe I ______ tomorrow night.", ["won't coming", "am going to come", "will come"], 2, "ربما آتي غداً مساءً.", "اخترنا will come عشان Maybe تدل على المستقبل البسيط بـ will."], ["I ______ attend the meeting tomorrow.", ["don't", "won't", "didn't", "haven't"], 1, "لن أحضر الاجتماع غداً.", "اخترنا won't عشان tomorrow تدل على نفي المستقبل بـ won't."], ["We ______ go to school next Friday. It's a holiday.", ["don't", "didn't", "won't", "haven't"], 2, "لن نذهب للمدرسة الجمعة القادمة. إنها إجازة.", "اخترنا won't عشان next و holiday تدل على نفي المستقبل بـ won't."], ["______ he travel to Dubai tomorrow?", ["Will", "Do", "Does", "Did"], 0, "هل سيسافر إلى دبي غداً؟", "اخترنا Will عشان tomorrow تدل على المستقبل البسيط بـ will."], ["______ they play football tomorrow?", ["Do", "Does", "Will", "Did"], 2, "هل سيلعبون كرة القدم غداً؟", "اخترنا Will عشان tomorrow تدل على المستقبل البسيط بـ will."], ["Will they go shopping next Monday? - Yes, they ______.", ["will", "are", "do", "won't"], 0, "هل سيذهبون للتسوق الاثنين القادم؟ - نعم، سيفعلون.", "اخترنا will عشان السؤال بدأ بـ Will والإجابة Yes مثبتة."], ["Will you help me tomorrow? - Yes, I ______.", ["do", "am", "will", "won't"], 2, "هل ستساعدني غداً؟ - نعم، سأفعل.", "اخترنا will عشان السؤال بدأ بـ Will والإجابة Yes مثبتة."], ["My brother is going to ______ next month.", ["marry", "marries", "married", "marrying"], 0, "أخي سيتزوج الشهر القادم.", "اخترنا marry عشان going و to تدل على المستقبل البسيط بـ will."], ["My cousins are going to ______ a new car next year.", ["buys", "bought", "buying", "buy"], 3, "أبناء عمي سيشترون سيارة جديدة العام القادم.", "اخترنا buy عشان going و to تدل على المستقبل البسيط بـ will."], ["I ______ spend next summer in Riyadh.", ["going", "is going to", "am going to"], 2, "سأقضي الصيف القادم في الرياض.", "اخترنا am going to عشان I و next تدل على خطة مستقبلية بصيغة be going to."], ["This summer, I ______ an art class.", ["am going to take", "am going taking", "going to take", "going take"], 0, "هذا الصيف، سأخذ دورة فنون.", "اخترنا am going to take عشان This و I تدل على خطة مستقبلية بصيغة be going to."], ["People ______ have more free time.", ["am going to", "is going to", "are going to"], 2, "الناس سيكون لديهم وقت فراغ أكثر.", "اخترنا are going to عشان People تدل على خطة مستقبلية بصيغة be going to."], ["Global warming ______ the ice at the poles.", ["will be melt", "is going to melt", "going melt"], 1, "الاحتباس الحراري سيذيب الجليد في القطبين.", "اخترنا is going to melt عشان Global و warming تدل على خطة مستقبلية بصيغة be going to."], ["Are we ______ to travel to Makkah next week?", ["going", "go", "goes", "went"], 0, "هل سنسافر إلى مكة الأسبوع القادم؟", "اخترنا going عشان Are و to تدل على خطة مستقبلية بصيغة be going to."], ["______ to visit Abha? Yes, I am.", ["You are going", "Are going", "Are you going"], 2, "هل ستزور أبها؟ نعم.", "اخترنا Are you going عشان to و am تدل على خطة مستقبلية بصيغة be going to."], ["What are you ______ this weekend?", ["going to do", "will do", "going do"], 0, "ماذا ستفعل في عطلة نهاية الأسبوع هذه؟", "اخترنا going to do عشان are و you تدل على خطة مستقبلية بصيغة be going to."]], "11": [["At this time tomorrow, he will be ______ along the road.", ["walk", "walks", "walked", "walking"], 3, "في مثل هذا الوقت غداً، سيكون يمشي على طول الطريق.", "اخترنا walking عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["At 8 o'clock tomorrow, we will be ______ to Jeddah.", ["fly", "flies", "flew", "flying"], 3, "الساعة الثامنة غداً، سنكون متجهين جواً إلى جدة.", "اخترنا flying عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["A week from today, I'll be ______ on the beach.", ["relax", "relaxing", "relaxed", "relaxes"], 1, "بعد أسبوع من اليوم، سأكون مسترخياً على الشاطئ.", "اخترنا relaxing عشان I'll و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["A week from today, I'll be ______ on the beach in California.", ["lie", "lying", "lied", "lies"], 1, "بعد أسبوع من اليوم، سأكون مستلقياً على الشاطئ في كاليفورنيا.", "اخترنا lying عشان I'll و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["This time tomorrow, I'll be ______ in the ocean.", ["swim", "swims", "swimming"], 2, "في مثل هذا الوقت غداً، سأكون أسبح في المحيط.", "اخترنا swimming عشان I'll و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["This time tomorrow, I ______ to Dubai.", ["will be flying", "will flying", "will be fly"], 0, "في مثل هذا الوقت غداً، سأكون مسافراً جواً إلى دبي.", "اخترنا will be flying عشان time و tomorrow تدل على حدث مستمر في وقت محدد بالمستقبل."], ["At this time next week, she ______ in Makkah.", ["will staying", "will be staying", "will be stay", "stayed"], 1, "في مثل هذا الوقت الأسبوع القادم، ستكون مقيمة في مكة.", "اخترنا will be staying عشان time و next تدل على حدث مستمر في وقت محدد بالمستقبل."], ["This time next year, Ali will be ______ at university.", ["study", "studied", "studying", "studies"], 2, "في مثل هذا الوقت العام القادم، سيكون علي يدرس في الجامعة.", "اخترنا studying عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["Tomorrow at 10 a.m., they will be ______ an exam.", ["take", "taking", "took", "takes"], 1, "غداً الساعة العاشرة صباحاً، سيكونون يؤدون اختباراً.", "اخترنا taking عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["My mother will be ______ rice in the afternoon.", ["cook", "cooks", "cooking", "cooked"], 2, "أمي ستكون تطبخ الأرز بعد الظهر.", "اخترنا cooking عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["I will be ______ TV at 9 o'clock tonight.", ["watch", "watching", "watched", "watches"], 1, "سأكون أشاهد التلفاز الساعة التاسعة الليلة.", "اخترنا watching عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["In one hundred years, people will ______ on other planets.", ["be live", "going to live", "be living"], 2, "بعد مئة عام، سيكون الناس يعيشون على كواكب أخرى.", "اخترنا be living عشان years و will تدل على حدث مستمر في وقت محدد بالمستقبل."], ["By the year 3000, people will be ______ to the age of 120.", ["living", "lives", "live"], 0, "بحلول عام 3000، سيكون الناس يعيشون حتى عمر 120 عاماً.", "اخترنا living عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["By 2050, robots will be ______ most of the housework.", ["do", "doing", "done", "did"], 1, "بحلول عام 2050، ستكون الروبوتات تؤدي معظم الأعمال المنزلية.", "اخترنا doing عشان will و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["By the year 2100, people ______ on the moon.", ["going to live", "going to be living", "are going to be living", "are going to been living"], 2, "بحلول عام 2100، سيكون الناس يعيشون على القمر.", "اخترنا are going to be living عشان 2100 و people تدل على حدث مستمر في وقت محدد بالمستقبل."], ["I ______ my friends at the airport tomorrow at 8 a.m.", ["will meeting", "going to meet", "am meeting"], 2, "سأقابل أصدقائي في المطار غداً الساعة 8 صباحاً.", "اخترنا am meeting عشان I و tomorrow ترتيب مستقبلي محدد والصيغة الصحيحة مع I هي am meeting."], ["At 5 p.m. tomorrow, we won't be ______ football.", ["play", "played", "playing", "plays"], 2, "الساعة الخامسة مساءً غداً، لن نكون نلعب كرة القدم.", "اخترنا playing عشان won't و be تدل على حدث مستمر في وقت محدد بالمستقبل."], ["______ you be working on the weekend? No, I won't.", ["Won't", "Will", "Are"], 1, "هل ستكون تعمل في عطلة نهاية الأسبوع؟ لا، لن أفعل.", "اخترنا Will عشان be و won't في سؤال المستقبل المستمر والإجابة بـ won't."], ["______ to the wedding tonight?", ["You go", "Will go you", "You will be going", "Will you be going"], 3, "هل ستذهب إلى حفل الزفاف الليلة؟", "اخترنا Will you be going عشان tonight تدل على حدث مستمر في وقت محدد بالمستقبل."], ["Will you be ______ tonight? - No, I won't.", ["study", "studies", "studying", "studied"], 2, "هل ستكون تذاكر الليلة؟ - لا.", "اخترنا studying عشان Will و be تدل على حدث مستمر في وقت محدد بالمستقبل."]], "12": [["Let's ______ for the hidden treasure.", ["look", "looks", "looking"], 0, "هيا نبحث عن الكنز المخفي.", "اخترنا look عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["Let's ______ for the exam.", ["study", "studying", "studied", "studies"], 0, "هيا نذاكر للاختبار.", "اخترنا study عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["Let's ______ to the park.", ["going", "goes", "go", "went"], 2, "هيا نذهب إلى الحديقة.", "اخترنا go عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["Let's ______ a break for ten minutes.", ["take", "taking", "took", "takes"], 0, "هيا نأخذ استراحة لعشر دقائق.", "اخترنا take عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["Let's ______ our homework before dinner.", ["finish", "finishing", "finished", "finishes"], 0, "هيا ننهي واجبنا قبل العشاء.", "اخترنا finish عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["Let's ______ a haircut before the party.", ["get", "getting", "got", "gets"], 0, "هيا نقص شعرنا قبل الحفلة.", "اخترنا get عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["______ visit our grandparents this weekend.", ["How about", "Let's", "What about"], 1, "هيا نزور أجدادنا في عطلة نهاية الأسبوع هذه.", "اخترنا Let's عشان كلمة visit فعل في المصدر فتأخذ Let's."], ["______ watching a comedy film?", ["Why don't", "Let's", "How about"], 2, "ما رأيك في مشاهدة فيلم كوميدي؟", "اخترنا How about عشان كلمة watching فيها ing فتأخذ How about."], ["______ playing football after school?", ["Let's", "How about", "Why don't we"], 1, "ما رأيك في لعب كرة القدم بعد المدرسة؟", "اخترنا How about عشان كلمة playing فيها ing فتأخذ How about."], ["______ watching a movie tonight?", ["Let's", "How about", "Should we"], 1, "ما رأيك في مشاهدة فيلم الليلة؟", "اخترنا How about عشان كلمة watching فيها ing فتأخذ How about."], ["______ eating at the new fast food restaurant?", ["Let's", "How about", "Why don't"], 1, "ما رأيك في الأكل في مطعم الوجبات السريعة الجديد؟", "اخترنا How about عشان كلمة eating فيها ing فتأخذ How about."], ["How about ______ a time capsule for the school project?", ["make", "makes", "making"], 2, "ما رأيك في صنع كبسولة زمنية لمشروع المدرسة؟", "اخترنا making عشان How و about يأتي بعدها الفعل مضافاً إليه ing."], ["How about ______ to the museum on Saturday?", ["go", "goes", "going", "went"], 2, "ما رأيك في الذهاب إلى المتحف يوم السبت؟", "اخترنا going عشان How و about يأتي بعدها الفعل مضافاً إليه ing."], ["What about ______ some pizza for dinner?", ["order", "ordered", "ordering", "orders"], 2, "ماذا عن طلب بعض البيتزا للعشاء؟", "اخترنا ordering عشان What و about يأتي بعدها الفعل مضافاً إليه ing."], ["How about ______ a book from the library?", ["borrow", "borrowing", "borrowed", "borrows"], 1, "ما رأيك في استعارة كتاب من المكتبة؟", "اخترنا borrowing عشان How و about يأتي بعدها الفعل مضافاً إليه ing."], ["How about ______ a robot for the science fair?", ["build", "builds", "building", "built"], 2, "ما رأيك في بناء روبوت لمعرض العلوم؟", "اخترنا building عشان How و about يأتي بعدها الفعل مضافاً إليه ing."], ["Why don't we ______ a new restaurant tonight?", ["try", "trying", "tried", "tries"], 0, "لماذا لا نجرب مطعماً جديداً الليلة؟", "اخترنا try عشان اقتراح Why يُرد عليه بالموافقة Great idea."], ["Why don't we ______ tennis this afternoon?", ["playing", "plays", "play", "played"], 2, "لماذا لا نلعب التنس بعد ظهر اليوم؟", "اخترنا play عشان اقتراح Why يُرد عليه بالموافقة Great idea."], ["A: Let's design a class website. B: ______", ["How not?", "Great idea!", "Nothing"], 1, "أ: هيا نصمم موقعاً للفصل. ب: فكرة رائعة!", "اخترنا Great idea! عشان كلمة Let's يأتي بعدها الفعل في المصدر."], ["A: How about going to the mall? B: ______, I'm busy today.", ["Sorry, I can't", "Great idea", "Yes, I do"], 0, "أ: ما رأيك في الذهاب للمركز التجاري؟ ب: آسف، لا أستطيع، أنا مشغول اليوم.", "اخترنا Sorry, I can't عشان كلمة busy تعني مشغول فتناسب الاعتذار."]], "13": [["You are from Riyadh, ______?", ["aren't you", "are you", "weren't you", "were you"], 0, "أنت من الرياض، أليس كذلك؟", "اخترنا aren't you عشان You و are مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["You're going to study in the United States next year, ______?", ["don't you", "aren't you", "are you"], 1, "ستدرس في الولايات المتحدة العام القادم، أليس كذلك؟", "اخترنا aren't you عشان You're مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["Your father is from Jeddah, ______?", ["isn't he", "didn't he", "hasn't he"], 0, "والدك من جدة، أليس كذلك؟", "اخترنا isn't he عشان father و is مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["Scientists are close to finding a cure for cancer, ______?", ["are they", "they are", "aren't they"], 2, "العلماء قريبون من إيجاد علاج للسرطان، أليس كذلك؟", "اخترنا aren't they عشان Scientists و are مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["The Japanese are the leading experts in robotics, ______?", ["isn't he", "are they", "aren't they", "they aren't"], 2, "اليابانيون هم الخبراء الرائدون في الروبوتات، أليس كذلك؟", "اخترنا aren't they عشان Japanese و are مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["He plays the piano, ______?", ["does he", "is he", "doesn't he", "isn't he"], 2, "هو يعزف على البيانو، أليس كذلك؟", "اخترنا doesn't he عشان He و plays مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["She speaks English well, ______?", ["does she", "doesn't she", "isn't she", "didn't she"], 1, "هي تتحدث الإنجليزية جيداً، أليس كذلك؟", "اخترنا doesn't she عشان She و speaks مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["It usually snows in winter, ______?", ["it doesn't", "doesn't it", "does it"], 1, "عادةً تتساقط الثلوج في الشتاء، أليس كذلك؟", "اخترنا doesn't it عشان It و snows مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["It usually rains in winter, ______?", ["does it", "doesn't it", "isn't it", "won't it"], 1, "عادةً تمطر في الشتاء، أليس كذلك؟", "اخترنا doesn't it عشان It و rains مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["The school will close soon, ______?", ["will it", "it won't", "it will", "won't it"], 3, "ستغلق المدرسة قريباً، أليس كذلك؟", "اخترنا won't it عشان school و will مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["You will call me, ______?", ["will you", "won't you", "do you", "don't you"], 1, "ستتصل بي، أليس كذلك؟", "اخترنا won't you عشان You و will مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["They will win the match, ______?", ["will they", "won't they", "don't they", "aren't they"], 1, "سيفوزون بالمباراة، أليس كذلك؟", "اخترنا won't they عشان They و will مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["Ali can swim very fast, ______?", ["can he", "can't he", "doesn't he", "isn't he"], 1, "علي يستطيع السباحة بسرعة كبيرة، أليس كذلك؟", "اخترنا can't he عشان Ali و can مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["He has finished his project, ______?", ["has he", "hasn't he", "doesn't he", "isn't he"], 1, "لقد أنهى مشروعه، أليس كذلك؟", "اخترنا hasn't he عشان He و has مثبتة فالسؤال المذيل يكون منفياً بنفس الفعل المساعد."], ["She doesn't live here, ______?", ["is she", "doesn't she", "didn't she", "does she"], 3, "هي لا تعيش هنا، أليس كذلك؟", "اخترنا does she عشان She و doesn't منفية فالسؤال المذيل يكون مثبتاً."], ["It doesn't rain often in Saudi Arabia, ______?", ["don't it", "does it", "doesn't it"], 1, "لا تمطر كثيراً في السعودية، أليس كذلك؟", "اخترنا does it عشان It و doesn't منفية فالسؤال المذيل يكون مثبتاً."], ["She isn't from Muscat, ______?", ["is she", "she is", "isn't she"], 0, "هي ليست من مسقط، أليس كذلك؟", "اخترنا is she عشان She و isn't منفية فالسؤال المذيل يكون مثبتاً."], ["There won't be paper books, ______?", ["will there", "won't there", "are they"], 0, "لن تكون هناك كتب ورقية، أليس كذلك؟", "اخترنا will there عشان There و won't منفية فالسؤال المذيل يكون مثبتاً."], ["They won't be late, ______?", ["will they", "won't they", "are they", "do they"], 0, "لن يتأخروا، أليس كذلك؟", "اخترنا will they عشان They و won't منفية فالسؤال المذيل يكون مثبتاً."], ["You didn't forget your passport, ______?", ["didn't you", "did you", "do you", "were you"], 1, "لم تنسَ جواز سفرك، أليس كذلك؟", "اخترنا did you عشان You و didn't منفية فالسؤال المذيل يكون مثبتاً."]], "14": [["Cotton is ______ in Egypt.", ["grow", "grows", "growing", "grown"], 3, "يُزرع القطن في مصر.", "اخترنا grown عشان Cotton و is تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Coffee is ______ in Yemen.", ["grow", "grows", "growing", "grown"], 3, "تُزرع القهوة في اليمن.", "اخترنا grown عشان Coffee و is تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["This car is ______ in Japan.", ["made", "make", "making", "makes"], 0, "هذه السيارة مصنوعة في اليابان.", "اخترنا made عشان car و is تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Oil is ______ in Dhahran.", ["find", "finds", "found", "finding"], 2, "يوجد النفط في الظهران.", "اخترنا found عشان Oil و is تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Perfumes ______ from flowers.", ["make", "are made", "is made"], 1, "تُصنع العطور من الزهور.", "اخترنا are made عشان Perfumes تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Nowadays, the same TV programs ______ all over the world.", ["watch", "are watched", "is watched", "watched"], 1, "في أيامنا هذه، تُشاهد نفس البرامج التلفزيونية في كل أنحاء العالم.", "اخترنا are watched عشان Nowadays و programs تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The cake was ______ by children.", ["eat", "eaten", "ate", "eating"], 1, "أُكلت الكعكة بواسطة الأطفال.", "اخترنا eaten عشان was و by تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The windows were ______ yesterday.", ["cleaned", "clean", "cleaning", "cleans"], 0, "نُظّفت النوافذ أمس.", "اخترنا cleaned عشان were و yesterday تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The suitcase was ______ in the Netherlands.", ["develop", "developed", "develops", "developing"], 1, "طُوّرت الحقيبة في هولندا.", "اخترنا developed عشان suitcase و was تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["In the past, bikes ______ by many people to go to work.", ["were used", "was used", "uses"], 0, "في الماضي، استُخدمت الدراجات من قِبل كثير من الناس للذهاب للعمل.", "اخترنا were used عشان past و bikes تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The bicycle ______ in the 1790s in France.", ["invented", "was invented", "is invented", "were invented"], 1, "اخترعت الدراجة في تسعينيات القرن الثامن عشر في فرنسا.", "اخترنا was invented عشان bicycle و 1790s تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Football has been ______ all over the world.", ["play", "plays", "played", "playing"], 2, "لُعبت كرة القدم في كل أنحاء العالم.", "اخترنا played عشان has و been تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Arabic has been ______ in this area for centuries.", ["speak", "spoke", "spoken", "speaking"], 2, "تُتحدث العربية في هذه المنطقة منذ قرون.", "اخترنا spoken عشان has و been تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["A new factory has ______ by the company.", ["opened", "been opening", "been opened"], 2, "افتُتح مصنع جديد بواسطة الشركة.", "اخترنا been opened عشان has و by تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["Our products have been ______ by travelers all over the world.", ["use", "using", "used"], 2, "استُخدمت منتجاتنا من قِبل المسافرين حول العالم.", "اخترنا used عشان have و been تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The food will ______ by my mother.", ["cook", "cooked", "be cooked", "been cooking"], 2, "سيُطبخ الطعام بواسطة أمي.", "اخترنا be cooked عشان will و by تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["The new school will ______ next year.", ["build", "built", "be built", "been building"], 2, "ستُبنى المدرسة الجديدة العام القادم.", "اخترنا be built عشان school و will تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["In the future, smaller and smaller cars ______ by people.", ["will drive", "will be driven", "drove"], 1, "في المستقبل، ستُقاد سيارات أصغر فأصغر بواسطة الناس.", "اخترنا will be driven عشان future و by تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["More hybrid cars ______ in the future.", ["will buy", "will be bought", "will bought"], 1, "ستُشترى سيارات هجينة أكثر في المستقبل.", "اخترنا will be bought عشان cars و future تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."], ["A clean engine will be ______ in the future.", ["produce", "producing", "produced"], 2, "سيُنتج محرك نظيف في المستقبل.", "اخترنا produced عشان will و be تدل على المبني للمجهول فنستخدم be مع التصريف الثالث V3."]], "15": [["I'm ______ than my sister.", ["tall", "taller", "tallest", "as tall"], 1, "أنا أطول من أختي.", "اخترنا taller عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["My brother is ______ than me.", ["tall", "taller", "tallest", "as tall"], 1, "أخي أطول مني.", "اخترنا taller عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["This car is ______ than the others.", ["clean", "cleaned", "cleaner", "cleaning"], 2, "هذه السيارة أنظف من الأخريات.", "اخترنا cleaner عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["It's ______ than other models.", ["clean", "more clean", "cleanest", "cleaner"], 3, "إنها أنظف من الموديلات الأخرى.", "اخترنا cleaner عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["My suitcase is ______ than yours.", ["heavy", "heavier", "most heavy"], 1, "حقيبتي أثقل من حقيبتك.", "اخترنا heavier عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["English is ______ than Math.", ["easy", "easier", "easiest", "more easy"], 1, "الإنجليزية أسهل من الرياضيات.", "اخترنا easier عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["Arabic is ______ than Chinese.", ["easy", "easier", "easiest", "most easy"], 1, "العربية أسهل من الصينية.", "اخترنا easier عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["A compact car is ______ than a truck.", ["small", "smaller", "smallest", "more small"], 1, "السيارة المدمجة أصغر من الشاحنة.", "اخترنا smaller عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["Summer in Riyadh is ______ than winter.", ["hot", "hotter", "hottest", "more hot"], 1, "الصيف في الرياض أحر من الشتاء.", "اخترنا hotter عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["A plane is ______ than a train.", ["fast", "faster", "fastest", "more fast"], 1, "الطائرة أسرع من القطار.", "اخترنا faster عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["Fast food is ______ than homemade food.", ["cheap", "cheaper", "cheapest", "more cheap"], 1, "الطعام السريع أرخص من الطعام المنزلي.", "اخترنا cheaper عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["This leather suitcase is ______ than the plastic one.", ["strong", "stronger", "strongest", "more strong"], 1, "هذه الحقيبة الجلدية أقوى من البلاستيكية.", "اخترنا stronger عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["This road is ______ than the highway.", ["narrow", "narrower", "narrowest", "most narrow"], 1, "هذا الطريق أضيق من الطريق السريع.", "اخترنا narrower عشان كلمة than للمقارنة مع صفة قصيرة فنضيف er."], ["Gold is ______ than silver.", ["expensive", "more expensive", "as expensive", "the most expensive"], 1, "الذهب أغلى من الفضة.", "اخترنا more expensive عشان كلمة than مع صفة طويلة فنضع قبلها more."], ["It's ______ than others.", ["expensive", "more expensive", "the most expensive"], 1, "إنها أغلى من غيرها.", "اخترنا more expensive عشان كلمة than مع صفة طويلة فنضع قبلها more."], ["A laptop is ______ than a desktop computer.", ["portable", "more portable", "most portable", "portabler"], 1, "الحاسوب المحمول أسهل في الحمل من الحاسوب المكتبي.", "اخترنا more portable عشان كلمة than مع صفة طويلة فنضع قبلها more."], ["Jobs today are ______ than they were in the past.", ["stressful", "more stressful", "most stressful", "stressfuller"], 1, "الوظائف اليوم أكثر إرهاقاً مما كانت عليه في الماضي.", "اخترنا more stressful عشان كلمة than مع صفة طويلة فنضع قبلها more."], ["Reading a book is ______ than watching TV.", ["interesting", "more interesting", "most interesting", "interestinger"], 1, "قراءة كتاب أكثر متعة من مشاهدة التلفاز.", "اخترنا more interesting عشان كلمة than مع صفة طويلة فنضع قبلها more."], ["This new phone is ______ than my old one.", ["good", "better", "best", "more good"], 1, "هذا الهاتف الجديد أفضل من هاتفي القديم.", "اخترنا better عشان كلمة than للمقارنة وصفة good شاذة فتصبح better."], ["Our juice tastes ______ than all the others.", ["good", "better", "best", "more good"], 1, "عصيرنا مذاقه أفضل من كل العصائر الأخرى.", "اخترنا better عشان كلمة than للمقارنة وصفة good شاذة فتصبح better."]]};
+    const ruleGroups = {"1": [[0, 6, "الحالة 1: الإثبات مع المفرد (He / She / It + V-s)", 0], [6, 8, "الحالة 2: الإثبات مع الجمع و (I / They + V1)", 1], [8, 15, "الحالة 3: النفي (don't / doesn't + V1)", 2], [15, 23, "الحالة 4: السؤال (Do / Does + S + V1?)", 3]], "2": [[0, 10, "الحالة 1: الإثبات مع المفرد (is + V-ing)", 0], [10, 15, "الحالة 2: الإثبات مع (am / are + V-ing)", 1], [15, 17, "الحالة 3: النفي (isn't + V-ing)", 2], [17, 20, "الحالة 4: السؤال (are + S + V-ing?)", 3]], "3": [[0, 13, "الحالة 1: الإثبات في الماضي البسيط (V2 / was)", 0], [13, 15, "الحالة 2: النفي (didn't + V1)", 2], [15, 20, "الحالة 3: السؤال والإجابة المختصرة (Did ...?)", 3]], "4": [[0, 5, "الحالة 1: الماضي المستمر مع (when)", 0], [5, 14, "الحالة 2: حدثان مستمران مع (while)", 1], [14, 17, "الحالة 3: الفعل القصير بعد (when + V2)", 2], [17, 20, "الحالة 4: النفي والسؤال (wasn't / Were you...?)", 3]], "5": [[0, 9, "الحالة 1: المفرد (has + V3)", 0], [9, 17, "الحالة 2: الجمع و I (have + V3)", 1], [17, 21, "الحالة 3: السؤال عن العدد (How many ...?)", 2]], "6": [[0, 7, "الحالة 1: المفرد (has been + V-ing)", 0], [7, 15, "الحالة 2: الجمع و I (have been + V-ing)", 1], [15, 20, "الحالة 3: السؤال عن المدة (How long ...?)", 2]], "7": [[0, 6, "الحالة 1: استخدام (at) مع الساعات و night", 0], [6, 14, "الحالة 2: استخدام (on) مع الأيام والتواريخ", 1], [14, 20, "الحالة 3: استخدام (in) مع الفترات والفصول والسنوات", 2]], "8": [[0, 4, "الحالة 1: حرف الجر مع (good at)", 0], [4, 8, "الحالة 2: حرف الجر مع (interested in)", 1], [8, 14, "الحالة 3: الفعل + ing بعد (good at)", 2], [14, 20, "الحالة 4: الفعل + ing بعد (interested in)", 3]], "9": [[0, 13, "الحالة 1: للعاقل (who / that)", 0], [13, 24, "الحالة 2: لغير العاقل (which / that)", 1], [24, 25, "الحالة 3: للمكان (where)", 2]], "10": [[0, 9, "الحالة 1: المستقبل بـ (will + V1) والتنبؤ", 0], [9, 15, "الحالة 2: النفي والسؤال بـ (won't / Will)", 2], [15, 24, "الحالة 3: الخطط المسبقة (am / is / are + going to)", 1]], "11": [[0, 11, "الحالة 1: المستقبل المستمر (will be + V-ing)", 0], [11, 16, "الحالة 2: المستقبل البعيد والترتيبات (By 2050 / 2100)", 1], [16, 20, "الحالة 3: النفي والسؤال (won't be / Will ... be)", 2]], "12": [[0, 7, "الحالة 1: الاقتراح بـ (Let's + V1)", 0], [7, 16, "الحالة 2: الاقتراح بـ (How about / What about + V-ing)", 1], [16, 20, "الحالة 3: (Why don't we + V1) والرد على الاقتراح", 2]], "13": [[0, 5, "الحالة 1: جملة مثبتة بـ (is / are) ← ذيل منفي", 0], [5, 9, "الحالة 2: مضارع بسيط مثبت ← (doesn't)", 1], [9, 14, "الحالة 3: جملة مثبتة بـ (will / can / has) ← ذيل منفي", 2], [14, 20, "الحالة 4: جملة منفية ← ذيل مثبت", 3]], "14": [[0, 6, "الحالة 1: المبني للمجهول في المضارع (is / are + V3)", 0], [6, 11, "الحالة 2: المبني للمجهول في الماضي (was / were + V3)", 1], [11, 15, "الحالة 3: المبني للمجهول في المضارع التام (has / have been + V3)", 2], [15, 20, "الحالة 4: المبني للمجهول في المستقبل (will be + V3)", 3]], "15": [[0, 13, "الحالة 1: الصفات القصيرة (adj-er + than)", 0], [13, 18, "الحالة 2: الصفات الطويلة (more + adj + than)", 1], [18, 20, "الحالة 3: الصفات الشاذة (good → better than)", 2]]};
+    const clueIndices = {"1": [[0, 3], [0, 4], [0], [1], [3], [4], [0, 3], [2, 3], [1], [0, 2], [0, 6], [7], [0, 1], [1], [0], [1, 2], [2, 3], [1], [1, 5], [2, 3], [2, 3], [2, 3], [1, 2]], "2": [[1, 4], [0, 6], [3, 5], [1, 4], [1, 7], [8, 12], [0, 5], [1, 5], [0, 2], [5, 12], [4, 6], [1, 7], [1, 7], [1, 4], [0, 2], [0, 2], [8, 10], [2, 3], [2, 3], [2, 3]], "3": [[4], [4], [5, 6], [4, 5], [4, 5], [0, 1], [4, 5], [5, 6], [1], [0, 6], [7], [2], [2], [4, 5], [0, 9], [7], [6], [5, 6], [7, 8], [1, 2]], "4": [[1], [1], [0, 4], [0, 2], [1, 3], [0, 2], [0, 7], [4, 6], [0, 5], [0, 1], [6, 8], [0, 1], [3, 4], [1, 5], [7], [3], [5, 12], [0, 2], [1, 11], [0, 1]], "5": [[1], [1], [0, 2], [0, 2], [2], [0, 2], [0, 2], [0, 2], [2], [1], [1], [0, 3], [0, 5], [0, 5], [1], [0, 7], [0, 6], [1], [1, 6], [0, 1], [3]], "6": [[0, 3], [0, 4], [0, 2], [0, 4], [0, 4], [0, 6], [1, 2], [1, 2], [0, 4], [2, 3], [0, 4], [0, 4], [1, 6], [4, 7], [1, 2], [0, 4], [6, 8], [0, 1], [0, 1], [2, 4]], "7": [[4, 5], [6, 7], [5, 6], [4, 5], [4, 5], [3], [5], [6], [6], [4], [9, 10], [3], [7], [6], [6], [6], [7], [7, 8], [4], [8]], "8": [[2], [2], [9], [3], [2], [1], [2], [1, 3], [2, 3], [1, 2], [2, 3], [6, 7], [6, 7], [2, 3], [2, 3], [2, 3], [8, 9], [2, 3], [2, 3], [6, 7]], "9": [[3], [4], [2], [7], [1], [1], [3], [0, 1], [1], [2], [3], [2], [1], [3], [4, 5], [1], [3], [3], [4, 6], [4, 6], [3], [3], [6], [3], [4]], "10": [[1], [1], [1], [5, 6], [1, 2], [0], [0], [0], [0], [5], [5, 9], [5], [4], [0, 7], [0, 6], [3, 4], [3, 4], [0, 3], [0, 2], [0], [0, 1], [0, 3], [1, 6], [1, 2]], "11": [[5, 6], [5, 6], [4, 5], [4, 5], [3, 4], [1, 2], [2, 3], [5, 6], [5, 6], [2, 3], [1, 2], [3, 5], [5, 6], [3, 4], [3, 4], [0, 7], [5, 6], [2, 9], [4], [0, 2]], "12": [[0], [0], [0], [0], [0], [0], [1], [1], [1], [1], [1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [1], [10]], "13": [[0, 1], [0], [1, 2], [0, 1], [1, 2], [0, 1], [0, 1], [0, 2], [0, 2], [1, 2], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1]], "14": [[0, 1], [0, 1], [1, 2], [0, 1], [0], [0, 4], [2, 4], [2, 4], [1, 2], [2, 3], [1, 5], [1, 2], [1, 2], [3, 5], [2, 3], [2, 4], [2, 3], [2, 8], [2, 6], [3, 4]], "15": [[2], [4], [4], [2], [4], [3], [3], [5], [5], [4], [4], [5], [4], [3], [2], [4], [4], [5], [5], [4]]};
+
+    let currentRule = 1, currentRate = 0.68;
+    let playAllState = "idle", playAllIdx = 0, playAllTimer = null;
+    let groupPlayState = { gIdx: -1, status: "idle", list: [], pos: 0 };
+    const cardState = {};
+
+    function pickMaleVoice() {
+        try {
+            if (!("speechSynthesis" in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+            const hints = ["male", "david", "daniel", "mark", "guy", "arthur", "george", "ryan", "aaron"];
+            return en.find(v => hints.some(h => (v.name || "").toLowerCase().includes(h))) || en[0] || null;
+        } catch (e) { return null; }
+    }
+
+    function speak(text, onDone = null) {
+        try {
+            if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const clean = (text || "").replace(/_+/g, " ").replace(/[^a-zA-Z0-9\s'.:-]/g, " ").replace(/\s+/g, " ").trim();
+            if (!clean) { if (onDone) onDone(); return; }
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "en-US";
+            u.rate = currentRate;
+            const mv = pickMaleVoice();
+            if (mv) u.voice = mv;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    window.onSpeed = function () {
+        const val = parseFloat(document.getElementById("speed-sel")?.value || "0.68");
+        currentRate = Number.isFinite(val) ? val : 0.68;
+    };
+
+    function getArForToken(tok) {
+        const rawLow = tok.replace(/^[,?!."'()]+|[,?!."'()]+$/g, "").toLowerCase();
+        if (arLex[rawLow]) return arLex[rawLow];
+        const clean = tok.replace(/[^a-zA-Z0-9'-]/g, "").toLowerCase();
+        if (arLex[clean]) return arLex[clean];
+        return "";
+    }
+
+    function renderWord(tok, isClue = false) {
+        if (/^_+$/.test(tok) || tok === "-" || tok === "—") {
+            return `<span class="w-blank">${tok}</span>`;
+        }
+        if (tok === "A:" || tok === "B:") {
+            const ar = tok === "A:" ? "أ:" : "ب:";
+            return `<span class="w-unit"><span class="w-ar">${ar}</span><span class="w-en">${tok}</span></span>`;
+        }
+        const safeSpeak = tok.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const ar = getArForToken(tok);
+        return `<span class="w-unit${isClue ? " clue-word" : ""}" onclick="event.stopPropagation();tapWord(this,'${safeSpeak}')"><span class="w-ar">${ar}</span><span class="w-en">${tok}</span></span>`;
+    }
+
+    window.tapWord = function (el, word) {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        document.querySelectorAll(".w-unit.hi").forEach(x => x.classList.remove("hi"));
+        el.classList.add("hi");
+        speak(word, () => el.classList.remove("hi"));
+    };
+
+    // Keeps multi-word English expressions strictly Left-to-Right inside RTL Arabic explanation
+    function formatExplain(text) {
+        if (!text) return "";
+        const abbrevSet = new Set(["p.m.", "a.m.", "mr.", "u.s."]);
+        return text.replace(/[A-Za-z][A-Za-z0-9'\-\.]*(?:(?:,\s*|\s+(?:[+/]\s+)?)[A-Za-z0-9][A-Za-z0-9'\-\.]*)*/g, (rawPhrase) => {
+            let phrase = rawPhrase;
+            let trailing = "";
+            if (phrase.endsWith(".") && !abbrevSet.has(phrase.toLowerCase()) && !/\b(?:p\.m\.|a\.m\.|mr\.|u\.s\.)$/i.test(phrase)) {
+                phrase = phrase.slice(0, -1);
+                trailing = ".";
+            }
+            const parts = phrase.split(/\s+/).filter(Boolean);
+            const inner = parts.map((p) => {
+                if (p === "+" || p === "/") return `<span class="ex-sym">${p}</span>`;
+                const ar = getArForToken(p);
+                const safeSpeak = p.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                return `<span class="ex-w" onclick="event.stopPropagation();tapExWord(this,'${safeSpeak}')"><span class="ex-ar">${ar}</span><span class="ex-en">${p}</span></span>`;
+            }).join("");
+            return `<span class="ex-phrase" dir="ltr">${inner}</span>${trailing}`;
+        });
+    }
+
+    window.tapExWord = function (el, word) {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        document.querySelectorAll(".ex-w.speaking").forEach(x => x.classList.remove("speaking"));
+        el.classList.add("speaking");
+        speak(word, () => el.classList.remove("speaking"));
+    };
+
+    function syncPlayAllBtn() {
+        const btn = document.getElementById("play-all-btn");
+        if (!btn) return;
+        btn.classList.remove("playing", "paused");
+        if (playAllState === "playing") { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف الكل"; }
+        else if (playAllState === "paused") { btn.classList.add("paused"); btn.textContent = "▶ استئناف الكل"; }
+        else { btn.textContent = "🔊 تشغيل الكل"; }
+    }
+
+    function syncGroupBtns() {
+        document.querySelectorAll(".btn-grp-play").forEach(btn => {
+            const g = Number(btn.dataset.gidx);
+            btn.classList.remove("playing", "paused");
+            if (groupPlayState.gIdx === g && groupPlayState.status === "playing") {
+                btn.classList.add("playing"); btn.textContent = "⏸ إيقاف المجموعة";
+            } else if (groupPlayState.gIdx === g && groupPlayState.status === "paused") {
+                btn.classList.add("paused"); btn.textContent = "▶ استئناف المجموعة";
+            } else {
+                btn.textContent = "🔊 تشغيل هذه المجموعة";
+            }
+        });
+    }
+
+    function stopAll(pausedCardId = null, keepPlayAll = false, keepGroup = false) {
+        if (playAllTimer) { clearTimeout(playAllTimer); playAllTimer = null; }
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll(".w-unit.hi, .opt.reading-opt").forEach(x => x.classList.remove("hi", "reading-opt"));
+        document.querySelectorAll(".q-card.active-card").forEach(x => x.classList.remove("active-card"));
+        Object.keys(cardState).forEach(id => {
+            if (cardState[id].status === "playing") cardState[id].status = (id === pausedCardId) ? "paused" : "idle";
+        });
+        if (!keepPlayAll) { playAllState = "idle"; playAllIdx = 0; }
+        if (!keepGroup) { groupPlayState = { gIdx: -1, status: "idle", list: [], pos: 0 }; }
+        syncPlayAllBtn();
+        syncGroupBtns();
+        document.querySelectorAll(".btn-spk").forEach(btn => {
+            const id = btn.dataset.cid;
+            const st = cardState[id]?.status || "idle";
+            btn.classList.remove("playing", "paused");
+            if (st === "playing") { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            else if (st === "paused") { btn.classList.add("paused"); btn.textContent = "▶ استئناف"; }
+            else { btn.textContent = "🔊 تشغيل"; }
+        });
+    }
+
+    function runCardVoice(card, stObj, onFinished) {
+        const cid = card.id;
+        const btn = card.querySelector(".btn-spk");
+        const qUnits = Array.from(card.querySelectorAll(".q-en .w-unit"));
+        const opts = Array.from(card.querySelectorAll(".opt"));
+        const qNum = card.dataset.qnum || "1";
+        const rightText = card.dataset.anstext || "";
+        card.classList.add("active-card");
+
+        function readNumThenWords() {
+            if (cardState[cid]?.status !== "playing") return;
+            stObj.stage = "q";
+            speak(`Number ${qNum}`, () => readNextWord());
+        }
+
+        function readNextWord() {
+            if (cardState[cid]?.status !== "playing") return;
+            if (stObj.wIdx >= qUnits.length) { stObj.stage = "opts"; stObj.oIdx = 0; readOptions(); return; }
+            const el = qUnits[stObj.wIdx];
+            const w = el.querySelector(".w-en")?.textContent || "";
+            if (w === "A:" || w === "B:") { stObj.wIdx++; readNextWord(); return; }
+            document.querySelectorAll(".w-unit.hi").forEach(x => x.classList.remove("hi"));
+            el.classList.add("hi");
+            speak(w, () => { el.classList.remove("hi"); stObj.wIdx++; readNextWord(); });
+        }
+
+        function readOptions() {
+            if (cardState[cid]?.status !== "playing") return;
+            if (stObj.oIdx >= opts.length) {
+                document.querySelectorAll(".opt.reading-opt").forEach(x => x.classList.remove("reading-opt"));
+                stObj.stage = "ans";
+                const okBox = card.querySelector('.opt[data-ok="true"]');
+                if (okBox) { card.classList.add("answered", "revealed"); okBox.classList.add("ok"); }
+                speak(`The correct answer is ${rightText}`, () => {
+                    card.classList.remove("active-card");
+                    stObj.status = "idle"; stObj.stage = "q"; stObj.wIdx = 0; stObj.oIdx = 0;
+                    if (btn) { btn.classList.remove("playing", "paused"); btn.textContent = "🔊 تشغيل"; }
+                    if (onFinished) onFinished();
+                });
+                return;
+            }
+            const box = opts[stObj.oIdx];
+            const val = Array.from(box.querySelectorAll(".w-en")).map(e => e.textContent).join(" ") || box.querySelector(".opt-v")?.textContent || "";
+            document.querySelectorAll(".opt.reading-opt").forEach(x => x.classList.remove("reading-opt"));
+            box.classList.add("reading-opt");
+            speak(val, () => { box.classList.remove("reading-opt"); stObj.oIdx++; readOptions(); });
+        }
+
+        if (stObj.stage === "opts") readOptions();
+        else if (stObj.wIdx > 0) readNextWord();
+        else readNumThenWords();
+    }
+
+    window.toggleCardVoice = function (cid) {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        const card = document.getElementById(cid); if (!card) return;
+        const stObj = cardState[cid] || { status: "idle", stage: "q", wIdx: 0, oIdx: 0 };
+        if (stObj.status === "playing") { stopAll(cid, false, false); return; }
+        if (stObj.status === "idle") { stObj.stage = "q"; stObj.wIdx = 0; stObj.oIdx = 0; }
+        stopAll(null, false, false);
+        stObj.status = "playing"; cardState[cid] = stObj;
+        const btn = card.querySelector(".btn-spk");
+        if (btn) { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+        runCardVoice(card, stObj, null);
+    };
+
+    window.toggleGroupPlay = function (gIdx) {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        if (groupPlayState.gIdx === gIdx && groupPlayState.status === "playing") {
+            groupPlayState.status = "paused";
+            stopAll(null, false, true);
+            syncGroupBtns();
+            return;
+        }
+        const cards = Array.from(document.querySelectorAll(`#host .q-card[data-gidx="${gIdx}"]`));
+        if (!cards.length) return;
+        const startPos = (groupPlayState.gIdx === gIdx && groupPlayState.status === "paused" && groupPlayState.pos < cards.length) ? groupPlayState.pos : 0;
+        stopAll(null, false, true);
+        groupPlayState = { gIdx, status: "playing", list: cards, pos: startPos };
+        syncGroupBtns();
+
+        function nextInGroup() {
+            if (groupPlayState.status !== "playing" || groupPlayState.pos >= groupPlayState.list.length) {
+                groupPlayState = { gIdx: -1, status: "idle", list: [], pos: 0 };
+                syncGroupBtns();
+                return;
+            }
+            const card = groupPlayState.list[groupPlayState.pos];
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            const cid = card.id;
+            const stObj = { status: "playing", stage: "q", wIdx: 0, oIdx: 0 };
+            cardState[cid] = stObj;
+            const btn = card.querySelector(".btn-spk");
+            if (btn) { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            runCardVoice(card, stObj, () => {
+                groupPlayState.pos++;
+                playAllTimer = setTimeout(() => { if (groupPlayState.status === "playing") nextInGroup(); }, 450);
+            });
+        }
+        nextInGroup();
+    };
+
+    window.togglePlayAll = function () {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        if (playAllState === "playing") { playAllState = "paused"; stopAll(null, true, false); syncPlayAllBtn(); return; }
+        const cards = Array.from(document.querySelectorAll("#host .q-card")); if (!cards.length) return;
+        let idx = (playAllState === "paused" && playAllIdx < cards.length) ? playAllIdx : 0;
+        stopAll(null, true, false); playAllState = "playing"; playAllIdx = idx; syncPlayAllBtn();
+
+        function nextCard() {
+            if (playAllState !== "playing" || idx >= cards.length) { playAllState = "idle"; playAllIdx = 0; syncPlayAllBtn(); return; }
+            playAllIdx = idx;
+            const card = cards[idx];
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            const cid = card.id;
+            const stObj = { status: "playing", stage: "q", wIdx: 0, oIdx: 0 };
+            cardState[cid] = stObj;
+            const btn = card.querySelector(".btn-spk");
+            if (btn) { btn.classList.add("playing"); btn.textContent = "⏸ إيقاف"; }
+            runCardVoice(card, stObj, () => {
+                idx++; playAllIdx = idx;
+                playAllTimer = setTimeout(() => { if (playAllState === "playing") nextCard(); }, 450);
+            });
+        }
+        nextCard();
+    };
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+    }
+
+    function buildTabs() {
+        const grid = document.getElementById("rules-grid");
+        grid.innerHTML = "";
+        for (let r = 1; r <= 15; r++) {
+            const [name] = ruleMeta[r - 1];
+            const btn = document.createElement("button");
+            btn.className = `rule-tab${r === currentRule ? " active" : ""}`;
+            btn.dataset.rule = String(r);
+            btn.innerHTML = `<span class="r-title">قاعدة ${r}</span><span class="r-sub">${name}</span>`;
+            btn.onclick = () => selectRule(r);
+            grid.appendChild(btn);
+        }
+    }
+
+    function showBottomResultCard(correctCount, totalCount, modeLabel) {
+        const wrongCount = totalCount - correctCount;
+        const pct = totalCount ? Math.round((correctCount / totalCount) * 100) : 0;
+        const card = document.getElementById("bottom-result-card");
+        const [name] = ruleMeta[currentRule - 1];
+        document.getElementById("brc-title").textContent = `${modeLabel} — قاعدة ${currentRule}: ${name}`;
+        document.getElementById("brc-score").textContent = `${correctCount} / ${totalCount}`;
+        const pctEl = document.getElementById("brc-percent");
+        pctEl.textContent = `${pct}%`;
+        pctEl.style.background = pct >= 80 ? "#22c55e" : (pct >= 50 ? "#f59e0b" : "#ef4444");
+        document.getElementById("brc-ok").textContent = `✅ إجابات صحيحة: ${correctCount}`;
+        document.getElementById("brc-bad").textContent = `❌ إجابات خاطئة: ${wrongCount}`;
+        const nextBtn = document.getElementById("brc-next-btn");
+        nextBtn.style.display = currentRule < 15 ? "inline-block" : "none";
+        card.style.display = "block";
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function checkTrainAutoResult() {
+        const cards = Array.from(document.querySelectorAll("#host .q-card"));
+        if (!cards.length) return;
+        const answered = cards.filter(c => c.classList.contains("answered"));
+        if (answered.length === cards.length) {
+            const correctCount = cards.filter(c => c.dataset.userCorrect === "true").length;
+            showBottomResultCard(correctCount, cards.length, "🎉 أحسنت! أنهيت التدريب");
+        }
+    }
+
+    function renderRule() {
+        stopAll(null, false, false);
+        document.getElementById("bottom-result-card").style.display = "none";
+        const [name, desc] = ruleMeta[currentRule - 1];
+        const isExam = document.getElementById("panel").classList.contains("exam");
+        const items = banks[String(currentRule)] || [];
+        const groups = ruleGroups[String(currentRule)] || [[0, items.length, name, 0]];
+        const letters = ["A", "B", "C", "D"];
+
+        document.getElementById("rule-banner").innerHTML = `<h2>قاعدة ${currentRule} — ${name}</h2><p>${desc} (${items.length} سؤالاً)</p>`;
+        const host = document.getElementById("host");
+        host.innerHTML = "";
+
+        if (isExam) {
+            const list = shuffle(items);
+            list.forEach(([qText, opts, cIdx, arText, expText], i) => {
+                host.appendChild(buildCardEl(qText, opts, cIdx, arText, expText, i, 0, -1, true, letters, []));
+            });
+        } else {
+            let qCounter = 0;
+            groups.forEach(([startIdx, endIdx, label, colorIdx], gIdx) => {
+                const hdr = document.createElement("div");
+                hdr.className = `group-header grp-c${colorIdx}`;
+                hdr.innerHTML = `
+                    <span class="g-title">${label} (${endIdx - startIdx} أسئلة)</span>
+                    <button class="btn-grp-play" data-gidx="${gIdx}" onclick="toggleGroupPlay(${gIdx})">🔊 تشغيل هذه المجموعة</button>
+                `;
+                host.appendChild(hdr);
+
+                for (let idx = startIdx; idx < endIdx; idx++) {
+                    const [qText, opts, cIdx, arText, expText] = items[idx];
+                    const clues = (clueIndices[String(currentRule)] || [])[idx] || [];
+                    host.appendChild(buildCardEl(qText, opts, cIdx, arText, expText, qCounter, colorIdx, gIdx, false, letters, clues));
+                    qCounter++;
+                }
+            });
+        }
+    }
+
+    function buildCardEl(qText, opts, cIdx, arText, expText, i, colorIdx, gIdx, isExam, letters, clues = []) {
+        const cid = `r${currentRule}-q${i}`;
+        const optObjs = opts.map((v, oi) => ({ v, ok: oi === cIdx }));
+        const finalOpts = isExam ? shuffle(optObjs) : optObjs;
+        const ansText = opts[cIdx] || "";
+        const clueSet = new Set(isExam ? [] : clues);
+        const isLong = qText.length > 52;
+        const qWordsHtml = qText.split(/\s+/).filter(Boolean).map((tok, tIdx) => renderWord(tok, clueSet.has(tIdx))).join(" ");
+
+        const card = document.createElement("div");
+        card.className = `q-card card-c${colorIdx}`;
+        card.id = cid;
+        card.dataset.qnum = String(i + 1);
+        card.dataset.anstext = ansText;
+        card.dataset.gidx = String(gIdx);
+
+        card.innerHTML = `
+            <div class="q-head">
+                <button class="btn-spk" data-cid="${cid}" onclick="toggleCardVoice('${cid}')">🔊 تشغيل</button>
+                <div class="q-en${isLong ? " q-long" : ""}"><span class="q-num">${i + 1}.</span>${qWordsHtml}</div>
+            </div>
+            <div class="q-ar">${arText || ""}</div>
+            <div class="opts">
+                ${finalOpts.map((op, oi) => `<div class="opt" data-ok="${op.ok}" onclick="pickOpt(this)"><div class="opt-l">${letters[oi]}</div><div class="opt-v">${op.v.split(/\s+/).filter(Boolean).map(tok => renderWord(tok, false)).join(" ")}</div></div>`).join("")}
+            </div>
+            <button class="explain-btn" onclick="toggleExplain(this)">👁️ إظهار / إخفاء الشرح</button>
+            <div class="explain-box">${formatExplain(expText || "")}</div>
+        `;
+        return card;
+    }
+
+    window.toggleExplain = btn => btn.closest(".q-card").classList.toggle("revealed");
+
+    window.selectRule = function (r) {
+        currentRule = r;
+        document.getElementById("panel").dataset.show = "false";
+        document.getElementById("score-box").style.display = "none";
+        document.querySelectorAll(".rule-tab").forEach(b => b.classList.toggle("active", Number(b.dataset.rule) === r));
+        renderRule();
+        document.getElementById("rule-banner")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.retryRule = function () {
+        document.getElementById("panel").dataset.show = "false";
+        document.getElementById("score-box").style.display = "none";
+        renderRule();
+        document.getElementById("rule-banner")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.nextRule = function () {
+        if (currentRule < 15) selectRule(currentRule + 1);
+    };
+
+    window.pickOpt = function (opt) {
+        const card = opt.closest(".q-card");
+        const isExam = document.getElementById("panel").classList.contains("exam");
+        if (isExam) { card.querySelectorAll(".opt").forEach(b => b.classList.remove("sel")); opt.classList.add("sel"); return; }
+        if (card.classList.contains("answered")) return;
+        card.classList.add("answered", "revealed");
+        const isRight = opt.dataset.ok === "true";
+        card.dataset.userCorrect = isRight ? "true" : "false";
+        card.querySelectorAll(".opt").forEach(b => { if (b.dataset.ok === "true") b.classList.add("ok"); });
+        if (!isRight) opt.classList.add("bad");
+        checkTrainAutoResult();
+    };
+
+    window.toggleAnswers = function () {
+        if (document.getElementById("panel").classList.contains("exam")) return;
+        stopAll(null, false, false);
+        const p = document.getElementById("panel");
+        const show = p.dataset.show !== "true";
+        p.dataset.show = show ? "true" : "false";
+        document.getElementById("bottom-result-card").style.display = "none";
+        document.querySelectorAll("#host .q-card").forEach(c => {
+            c.classList.toggle("answered", show); c.classList.toggle("revealed", show);
+            c.dataset.userCorrect = show ? "true" : "";
+            c.querySelectorAll(".opt").forEach(b => { b.classList.remove("ok", "bad", "sel"); if (show && b.dataset.ok === "true") b.classList.add("ok"); });
+        });
+    };
+
+    window.calcScore = function () {
+        const cards = Array.from(document.querySelectorAll("#host .q-card"));
+        let sc = 0;
+        cards.forEach(c => {
+            const ch = c.querySelector(".opt.sel");
+            if (ch && ch.dataset.ok === "true") { sc++; ch.classList.add("ok"); }
+            else if (ch) { ch.classList.add("bad"); c.querySelector('.opt[data-ok="true"]')?.classList.add("ok"); }
+            else { c.querySelector('.opt[data-ok="true"]')?.classList.add("ok"); }
+        });
+        const box = document.getElementById("score-box");
+        box.style.display = "block";
+        box.textContent = `نتيجة قاعدة ${currentRule}: ${sc} / ${cards.length}`;
+        showBottomResultCard(sc, cards.length, "📋 نتيجة الاختبار");
+    };
+
+    window.setMode = function (m, btn) {
+        const p = document.getElementById("panel");
+        p.classList.toggle("exam", m === "exam");
+        p.classList.toggle("train", m !== "exam");
+        p.dataset.show = "false";
+        document.getElementById("score-box").style.display = "none";
+        document.querySelectorAll(".btn-train,.btn-exam").forEach(b => b.classList.remove("active-out"));
+        btn.classList.add("active-out");
+        renderRule();
+    };
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => pickMaleVoice();
+    }
+    buildTabs();
+    renderRule();
+})();
+</script>
+</body>
+</html>
