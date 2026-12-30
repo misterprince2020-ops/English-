@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صح وخطأ أسئلة عامة Mega Goal 1 — الجزء الثاني (الوحدتان 3 و 4) — إعداد الأستاذ: حمادة الديب</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 10px; }
+.wrap { max-width: 1480px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 16px; border: 2px solid #cbd5e1; }
+.hero { background: #1e3a8a; color: #fff; padding: 16px; border-radius: 12px; text-align: center; margin-bottom: 14px; }
+.hero h1 { margin: 0 0 6px; font-size: clamp(1.35em, 2.2vw, 1.95em); }
+.hero p { margin: 0; font-weight: 700; color: #e2e8f0; }
+
+.bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.bar button { border: none; padding: 10px 22px; border-radius: 10px; font-weight: 900; cursor: pointer; font-size: 1.05em; color: #fff; }
+.b-train { background: #1d4ed8; }
+.b-exam { background: #334155; }
+.active-out { outline: 3px solid #facc15; outline-offset: 2px; }
+
+.chunks-nav { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 16px; padding: 10px; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; }
+.chunk-tab { border: 2px solid #93c5fd; background: #fff; color: #1e3a8a; padding: 7px 14px; border-radius: 9px; font-weight: 900; cursor: pointer; font-size: 0.96em; }
+.chunk-tab.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+
+.chunk-sec { display: none; }
+.chunk-sec.active { display: block; }
+.chunk-head { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border-right: 6px solid #1e3a8a; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.chunk-head h2 { margin: 0; color: #1e3a8a; font-size: 1.2em; }
+
+.q-card { border: 2px solid #cbd5e1; border-radius: 12px; padding: 13px 15px; margin-bottom: 11px; background: #fff; }
+.q-rule-tag { font-size: 0.88em; color: #475569; font-weight: 800; margin-bottom: 6px; direction: rtl; text-align: right; }
+.q-top { display: flex; align-items: center; gap: 10px; direction: ltr; flex-wrap: wrap; }
+.q-num { color: #dc2626; font-weight: 900; font-size: 1.2em; min-width: 30px; }
+.btn-play-3 { background: #0284c7; color: #fff; border: none; border-radius: 9px; padding: 8px 13px; font-weight: 900; cursor: pointer; font-size: 0.95em; flex-shrink: 0; }
+.btn-play-3.playing { background: #dc2626; }
+.btn-play-3.paused { background: #f59e0b; color: #0f172a; }
+.q-words { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 5px 6px; direction: ltr; text-align: left; }
+.w-unit { display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.w-unit .w-ar { color: #dc2626; font-size: 13.5px; font-weight: 900; line-height: 1.1; direction: rtl; white-space: nowrap; }
+.w-unit .w-en { color: #0f172a; font-size: clamp(19px, 1.55vw, 23px); font-weight: 900; line-height: 1.2; }
+.w-unit.hi .w-en { background: #fde047; color: #000; }
+.w-unit.sig-w .w-en { background: #fde047 !important; color: #000000 !important; padding: 1px 5px; border-radius: 5px; }
+.w-unit.err-w .w-en { background: transparent !important; color: #dc2626 !important; border-bottom: 3.5px solid #dc2626 !important; padding-bottom: 1px; }
+
+.tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-tf { border: 2px solid #94a3b8; background: #f8fafc; padding: 7px 14px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 0.98em; }
+.btn-tf.picked { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+
+.ans-pill { font-weight: 900; font-size: 1.05em; padding: 5px 12px; border-radius: 8px; flex-shrink: 0; }
+.ans-pill.t { background: #dcfce7; color: #15803d; border: 2px solid #16a34a; }
+.ans-pill.f { background: #fee2e2; color: #dc2626; border: 2px solid #dc2626; }
+
+.train-extra { margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #cbd5e1; direction: rtl; text-align: right; }
+.corr-box { direction: ltr; text-align: left; color: #7c3aed; font-weight: 900; font-size: 1.12em; margin-bottom: 6px; }
+.reason-box { color: #0f172a; font-weight: 800; font-size: 1.06em; direction: rtl; text-align: right; line-height: 1.7; unicode-bidi: embed; }
+.reason-box bdi { direction: ltr; unicode-bidi: isolate; color: #1d4ed8; font-weight: 900; }
+
+.train-mode .tf-btns, .exam-mode .train-extra, .exam-mode .ans-pill, .exam-mode .w-ar, .exam-mode .btn-play-3 { display: none !important; }
+.exam-mode .tf-btns { display: flex !important; }
+
+.chunk-footer { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+.btn-show-score { background: #15803d; color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-size: 1.1em; font-weight: 900; cursor: pointer; }
+.btn-next-chunk { background: #1e3a8a; color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-size: 1.1em; font-weight: 900; cursor: pointer; }
+.chunk-score-box { display: none; margin: 10px auto 16px; max-width: 480px; background: #1e3a8a; color: #fff; border-radius: 12px; padding: 16px; text-align: center; font-weight: 900; }
+.chunk-score-box .sc { font-size: 2.2em; color: #facc15; margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap train-mode" id="app">
+    <div class="hero">
+        <h1>صح وخطأ أسئلة عامة Mega Goal 1 — الجزء الثاني (الوحدتان 3 و 4)</h1>
+        <p>50 سؤالاً مقسّمة إلى 5 مجموعات (10 أسئلة لكل مجموعة) • إعداد الأستاذ: حمادة الديب</p>
+    </div>
+    <div class="bar">
+        <button class="b-train active-out" id="btn-train" onclick="setMode('train')">وضع التدريب</button>
+        <button class="b-exam" id="btn-exam" onclick="setMode('exam')">وضع الاختبار</button>
+    </div>
+    <div class="chunks-nav" id="chunks-nav"></div>
+    <div id="host"></div>
+</div>
+<script>
+(function () {
+    const arLex = {"the": "الـ", "kingdom": "المملكة", "of": "من", "saudi": "السعودية", "arabia": "العربية", "was": "كان", "officially": "رسمياً", "established": "تأسست", "on": "في", "september": "سبتمبر", "1932": "١٩٣٢", "1935": "١٩٣٥", "in": "في", "currency": "عملة", "united": "المتحدة", "states": "الولايات", "is": "هي", "euro": "اليورو", "holy": "المقدس", "quran": "القرآن", "constitution": "دستور", "air": "الهواء", "pollution": "تلوث", "decreasing": "يتناقص", "because": "بسبب", "factories": "المصانع", "and": "و", "cars": "السيارات", "arabic": "العربية", "national": "الوطنية", "language": "اللغة", "heart": "قلب", "arab": "العربي", "islamic": "الإسلامي", "worlds": "العالمين", "has": "لها", "unique": "فريد", "geographical": "جغرافي", "location": "موقع", "that": "الذي", "connects": "يربط", "five": "خمسة", "continents": "قارات", "vision": "رؤية", "2030": "٢٠٣٠", "aims": "تهدف", "to": "إلى", "diversify": "تنويع", "economy": "الاقتصاد", "build": "بناء", "vibrant": "حيوي", "society": "مجتمع", "colder": "أبرد", "winters": "شتاء", "are": "هي", "main": "الرئيسي", "effect": "تأثير", "global": "العالمي", "warming": "الاحترار", "we": "نحن", "should": "يجب", "take": "نأخذ", "for": "لـ", "granted": "مسلّمة", "always": "دائماً", "have": "لدينا", "fresh": "عذبة", "water": "مياه", "heavy": "ثقيل", "traffic": "المرور", "big": "الكبيرة", "cities": "المدن", "often": "غالباً", "causes": "يسبب", "delays": "تأخيرات", "drivers": "للسائقين", "vaccination": "التطعيم", "helps": "يساعد", "protect": "حماية", "people": "الناس", "from": "من", "dangerous": "الخطيرة", "diseases": "الأمراض", "weak": "الضعيف", "provides": "يوفر", "more": "أكثر", "jobs": "وظائف", "stability": "استقرار", "population": "للسكان", "floods": "الفيضانات", "earthquakes": "الزلازل", "examples": "أمثلة", "man-made": "صناعية", "inventions": "اختراعات", "terrorism": "الإرهاب", "poverty": "الفقر", "issues": "قضايا", "scientists": "العلماء", "launch": "يطلقون", "send": "لإرسال", "satellites": "الأقمار", "into": "إلى", "space": "الفضاء", "russians": "الروس", "first": "الأول", "artificial": "صناعي", "satellite": "قمر", "1957": "١٩٥٧", "1995": "١٩٩٥", "france": "فرنسا", "used": "استخدمت", "franc": "الفرنك", "its": "الخاصة", "capital": "عاصمة", "city": "مدينة", "london": "لندن", "word": "كلمة", "hub": "مركز", "means": "تعني", "end": "نهاية", "abu": "أبو", "dhabi": "ظبي", "hosts": "تستضيف", "own": "الخاص", "grand": "الجائزة", "prix": "الكبرى", "at": "في", "yas": "ياس", "marina": "مارينا", "moon": "القمر", "goes": "يدور", "around": "حول", "earth": "الأرض", "internet": "الإنترنت", "started": "بدأ", "2010": "٢٠١٠", "did": "فعل", "not": "لا", "change": "يغير", "how": "كيف", "communicate": "يتواصلون", "opposite": "عكس", "wealth": "الثراء", "expression": "عبارة", "by": "بـ", "way": "المناسبة", "conversation": "المحادثة", "salespeople": "البائعون", "shy": "خجولين", "avoid": "لتجنب", "talking": "التحدث", "customers": "العملاء", "laboratory": "المختبر", "usually": "عادة", "wear": "يرتدون", "white": "أبيض", "lab": "معطف", "coat": "مختبر", "computer": "الحاسوب", "skills": "مهارات", "ability": "القدرة", "use": "استخدام", "technology": "التقنية", "organizational": "التنظيمية", "repair": "إصلاح", "interpersonal": "الاجتماعية", "get": "التوافق", "along": "مع", "with": "الآخرين", "other": "الآخرين", "analytical": "التحليلية", "cook": "طهي", "new": "جديدة", "flavors": "نكهات", "bored": "ملل", "death": "قاتل", "feeling": "الشعور", "very": "جداً", "excited": "متحمسين", "communication": "التواصل", "write": "نكتب", "speak": "نتحدث", "clearly": "بوضوح", "tv": "التلفاز", "reporter": "مراسل", "needs": "يحتاج", "adaptability": "التكيف", "plans": "الخطط", "quickly": "بسرعة", "when": "عندما", "news": "الأخبار", "breaks": "تظهر", "car": "السيارة", "sculptor": "نحات", "only": "فقط", "reports": "تقارير", "newspapers": "للصحف", "animators": "رسامو", "make": "يجعلون", "cartoon": "الرسوم", "characters": "الشخصيات", "move": "تتحرك", "talk": "تتحدث", "civil": "المدني", "engineer": "مهندس", "unable": "غير قادر", "read": "قراءة", "blueprints": "المخططات", "teaching": "التدريس", "nursing": "التمريض", "accounting": "المحاسبة", "personal": "الشخصية", "hobbies": "الهوايات", "good": "الجيد", "teamwork": "العمل الجماعي", "work": "يعملون", "well": "جيداً", "together": "معاً", "leader": "القائد", "integrity": "النزاهة", "fair": "المعرض", "everyone": "الجميع", "someone": "شخص", "strong": "قوية", "ethic": "أخلاقيات", "finishes": "ينهي", "tasks": "المهام", "late": "متأخراً", "luckily": "لحسن الحظ", "show": "يُظهر", "event": "الحدث", "negative": "سلبياً", "resume": "السيرة الذاتية", "includes": "تشمل", "education": "التعليم", "experience": "الخبرة", "awards": "الجوائز", "pompeii": "بومبي", "famous": "مشهورة", "ancient": "قديمة", "italy": "إيطاليا", "media": "الإعلام", "intern": "متدرب", "works": "يعمل", "hospital": "المستشفى", "doctor": "الطبيب", "medical": "طبي", "degree": "شهادة", "qualification": "كمؤهل", "journalist": "الصحفي", "medicine": "الطب", "out": "إقناع", "it": "عن الأمر", "encourage": "تشجيع", "same": "نفس", "thing": "الشيء", "day": "يوم", "after": "بعد", "following": "اتباع", "pattern": "نمط", "routine": "روتين", "hard-working": "المجتهد", "lazy": "الكسول", "question": "السؤال", "asks": "يسأل", "person's": "الشخص", "age": "عمر", "company": "الشركة", "1886": "١٨٨٦", "does": "تفعل", "exist": "موجودة", "today": "اليوم", "1939": "١٩٣٩", "created": "أنشأت", "time": "زمنية", "capsule": "كبسولة", "york": "يورك", "world's": "العالمي", "filled": "ملأت", "gold": "الذهب", "diamonds": "الألماس", "plymouth": "بليموث", "belvedere": "بيلفيدير", "buried": "دُفنت", "tulsa": "تولسا", "2007": "٢٠٠٧", "park": "إيقافها", "both": "كلتا", "capsules": "الكبسولتين", "planned": "مخطط", "be": "تُفتح", "opened": "فتحها", "year": "عام", "6939": "٦٩٣٩", "intelligent": "الذكي", "home": "المنزل", "physical": "جسدية", "metal": "معدني", "key": "مفتاح", "open": "مفتوح", "front": "أمامك", "door": "الباب", "brand": "جديدة", "gallons": "جالونات", "gas": "وقود", "included": "مضمنة", "fast": "السريعة", "food": "الطعام", "restaurants": "مطاعم", "slow": "بطيئة", "expensive": "باهظة", "something": "الشيء", "obsolete": "متقادم", "modern": "حديث", "vault": "الخزنة", "fifty": "خمسون", "years": "سنة", "certainly": "بالتأكيد", "buildings": "المباني", "monitor": "تراقب", "optimize": "وتحسّن", "household": "المنزلية", "systems": "الأنظمة", "smart": "الذكي", "house": "المنزل", "climate": "المناخ", "control": "التحكم", "lighting": "والإضاءة", "adjust": "تتعدل", "automatically": "تلقائياً", "enter": "تدخل", "refrigerator": "الثلاجة", "checked": "فحصها", "remotely": "عن بُعد", "shopping": "التسوق", "future": "المستقبل", "robots": "الروبوتات", "able": "قادرة", "perform": "أداء", "cleaning": "التنظيف", "washing": "والغسيل", "cooking": "والطبخ", "lawn": "العشب", "mower": "جزازة", "kitchen": "المطبخ", "appliance": "جهاز", "nobody": "أحد", "construction": "بناء", "skyscrapers": "ناطحات السحاب", "safe": "آمن", "place": "مكان", "keep": "تحافظ على", "valuable": "الثمينة", "things": "الأشياء", "withstand": "الصمود", "break": "ينكسر", "easily": "بسهولة", "under": "تحت", "pressure": "ضغط", "witness": "يشهد", "happen": "يحدث", "bobby": "دبوس", "pin": "شعر", "kind": "نوع", "kidding": "مزاح", "pleasant": "سارة", "surprise": "مفاجأة", "activate": "تفعيل", "start": "بدء", "advertisement": "الإعلان", "real": "حقيقية", "picture": "صورة", "product": "المنتج", "false": "الكاذب", "advertising": "الإعلان", "untrue": "غير صحيحة", "information": "معلومات", "given": "تُعطى", "buy": "شراء", "stores": "المتاجر", "must": "يجب", "provide": "توفير", "advertise": "تعلن", "compact": "المدمجة", "large": "كبيرة", "difficult": "صعب", "cell": "الهاتف", "phone": "المحمول", "service": "خدمة", "took": "استغرق", "short": "قصيراً", "become": "أصبح", "commercially": "تجارياً", "accessible": "متاحاً", "item": "سلعة", "sale": "تخفيضات", "considered": "يُعتبر", "nicknamed": "لُقبت", "lights": "الأنوار", "lit": "أُضيئت", "electric": "كهربائية", "candles": "الشموع", "important": "مهم", "recognize": "إدراك", "tricks": "حيل", "laptop": "المحمولة", "computers": "الحواسيب", "portable": "محمولة", "easy": "سهل", "carry": "حملها", "credit": "الائتمان", "cards": "بطاقات", "pay": "يولون", "goods": "السلع", "services": "الخدمات", "developed": "طُوّرت", "everything": "كل شيء", "cash": "النقد", "became": "أصبح", "impractical": "غير عملي", "henk": "هينك", "most": "الأغلى", "suitcase": "حقيبة", "world": "العالم", "made": "مصنوعة", "australia": "أستراليا", "status": "مكانة", "symbol": "رمز", "customize": "تخصيص", "destroy": "تدمير", "completely": "كلياً", "person": "شخص", "through": "عبر", "wireless": "اللاسلكي", "atmosphere": "الفضاء", "1865": "١٨٦٥", "dentist": "طبيب أسنان", "cellular": "الخلوية", "industry": "صناعة", "association": "رابطة", "ctia": "CTIA", "1950": "١٩٥٠", "streetlights": "أضواء الشوارع", "turn": "تُفتح", "off": "وتُغلق", "biologist": "عالم أحياء", "microscope": "مجهر", "small": "الصغيرة", "throw": "رمي", "away": "بعيداً", "instead": "بدلاً", "recycling": "إعادة تدوير", "bottles": "الزجاجات", "inconceivable": "غير معقول", "imagine": "تخيل", "what": "ماذا", "doing": "تفعل", "now": "الآن", "slogan": "الشعار", "long": "طويل", "book": "كتاب", "history": "التاريخ", "job": "العمل", "stress": "التوتر", "hurt": "آذيت", "yourself": "نفسك", "seat": "حزام", "belt": "الأمان", "while": "أثناء", "driving": "القيادة", "injury": "الإصابة", "safety": "السلامة", "equipment": "معدات", "distracted": "المشتتون", "full": "كامل", "attention": "الانتباه", "road": "للطريق", "fog": "الضباب", "sandstorms": "والعواصف الرملية", "easier": "أسهل", "skateboarders": "متزلجو الألواح", "helmets": "الخوذات", "knee": "الركبة", "pads": "وواقيات", "don't": "لا", "allowed": "مسموحاً", "driver's": "القيادة", "license": "رخصة", "drowsy": "نعسان", "another": "أخرى", "sleepy": "نعسان", "eat": "تأكل", "fatigue": "الإرهاق", "cause": "يسبب", "fall": "ينام", "asleep": "نائماً", "wheel": "المقود", "lightning": "البرق", "weather": "جوية", "condition": "حالة", "aggressive": "العدوانية", "ignoring": "تجاهل", "others": "الآخرين", "risks": "المخاطر", "standing": "الوقوف", "tall": "العالية", "trees": "الأشجار", "towers": "الأبراج", "shower": "الاستحمام", "bath": "حمام", "tailgating": "الاقتراب الشديد", "bald": "أصلع", "lot": "الكثير", "hair": "الشعر", "head": "الرأس", "obey": "تلتزم", "speed": "السرعة", "limit": "بحدود", "stop": "التوقف", "red": "الأحمر", "light": "إشارة", "chance": "احتمال", "being": "التعرض", "struck": "للصعق", "about": "حوالي", "1": "١", "10": "١٠", "field": "حقل", "1,800": "١٨٠٠", "thunderstorms": "عواصف رعدية", "happening": "تحدث", "somewhere": "مكان ما", "any": "أي", "moment": "لحظة", "wait": "تنتظر", "30": "٣٠", "minutes": "دقيقة", "going": "العودة", "back": "للخارج", "outside": "بالخارج", "storm": "العاصفة", "putting": "وضع", "hot": "ساخن", "oil": "زيت", "burned": "المصابة", "hand": "اليد", "relieve": "تخفيف", "burn": "الحرق", "turning": "فصل", "electricity": "الكهرباء", "before": "قبل", "fixing": "إصلاح", "appliances": "الأجهزة", "shock": "صدمة", "recover": "التعافي", "worse": "أسوأ", "burst": "ينفجر", "explode": "ينفجر", "antonym": "ضد", "allow": "يسمح", "permit": "يسمح", "risk": "خطر", "synonym": "مرادف", "danger": "الخطر", "fewer": "أقل", "hours": "ساعات", "than": "مما", "past": "الماضي", "immediately": "فوراً", "quit": "تترك", "stressed": "متوتراً", "fast-changing": "سريعة التغير", "habit": "عادة", "healthy": "صحية", "bad": "ضار", "health": "صحتك", "mental": "نفسية", "smoking": "التدخين", "recommend": "ينصحون", "depression": "الاكتئاب", "problem": "مشكلة", "accept": "قبول", "offer": "عرض", "boss": "مديرك", "too": "أكثر من اللازم", "handle": "تتحمله", "making": "تخصيص", "relaxing": "الاسترخاء", "fun": "الممتعة", "activities": "الأنشطة", "fitness": "اللياقة", "exercising": "التمرين", "regularly": "بانتظام", "fit": "رشيقاً", "anorexia": "فقدان الشهية", "type": "نوع", "exercise": "تمرين", "contain": "تحتوي", "fat": "دهون", "breakfast": "الإفطار", "morning": "الصباح", "doctors": "الأطباء", "advise": "ينصحون", "us": "لنا", "eating": "تناول", "much": "الكثير من", "sugar": "السكر", "lean": "قليل الدهن", "meat": "اللحم", "huge": "ضخمة", "amount": "كمية", "fruits": "الفواكه", "vegetables": "والخضروات", "condiments": "توابل", "painkiller": "مسكن ألم", "headache": "صداع", "younger": "الأصغر سناً", "sometimes": "أحياناً", "peer": "الأقران", "lose": "فقدان", "weight": "الوزن", "gain": "زيادة", "slim": "نحيف", "down": "حزين", "put": "تأجيل", "postpone": "تأجيل", "later": "لاحقاً", "forever": "للأبد", "self-esteem": "تقدير الذات", "worth": "قيمة"};
+    const chunksData = [[{"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Tulsa Time Capsule buried in 1957 was a brand new car.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Five gallons of gas were included with the buried car in Tulsa.", "ans": "F", "corr": "The car was sealed in a vault without five gallons of gas.", "reason": "لم تُدفن السيارة مع خمسة جالونات من الوقود."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Both Westinghouse time capsules are planned to be opened in the year 6939.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "In an intelligent home, you always need a physical metal key to open the front door.", "ans": "F", "corr": "Smart homes can use codes, cards, or biometric locks.", "reason": "المنزل الذكي يعتمد على أنظمة دخول ذكية دون مفتاح معدني دائماً."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Westinghouse time capsule is buried in a park in New York.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Plymouth Belvedere was buried in Tulsa in 2007.", "ans": "F", "corr": "The Plymouth Belvedere was buried in Tulsa in 1957.", "reason": "دُفنت السيارة في تولسا عام <bdi dir='ltr'>1957</bdi> وليس <bdi dir='ltr'>2007</bdi>."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "In 1939, Westinghouse created a time capsule for the New York World's Fair.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Westinghouse filled the 1939 time capsule with gold and diamonds.", "ans": "F", "corr": "It contained everyday objects, microfilm, and cultural items.", "reason": "الكبسولة الزمنية احتوت على مواد وأدوات تعكس حياة العصر."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Westinghouse Company was established in 1886.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Westinghouse Company does not exist today.", "ans": "F", "corr": "Westinghouse's legacy and brand names continue in various forms.", "reason": "اسم الشركة وموروثها ما زالا معروفين في مجالات متعددة."}], [{"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A used car is a brand new car that nobody has owned before.", "ans": "F", "corr": "A used car was previously owned by someone else.", "reason": "السيارة المستعملة سبق امتلاكها واستخدامها."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Future household robots will be able to perform cleaning, washing, and cooking tasks.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A lawn mower is an example of a kitchen appliance.", "ans": "F", "corr": "A lawn mower is used for cutting grass outdoors.", "reason": "جزازة العشب أداة خارجية للحديقة وليست من أجهزة المطبخ."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "In a smart house, climate control and lighting adjust automatically when you enter.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A smart refrigerator cannot be checked remotely while shopping.", "ans": "F", "corr": "Smart refrigerators can connect to apps for remote checking.", "reason": "الثلاجة الذكية يمكن متابعتها عن بُعد عبر التطبيقات."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Intelligent buildings monitor and optimize household systems automatically.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "\"Certainly!\" is an expression used to say \"no\".", "ans": "F", "corr": "\"Certainly!\" means \"yes\" or \"of course\".", "reason": "عبارة <bdi dir='ltr'>Certainly!</bdi> تعني بالتأكيد أو نعم."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The Tulsa vault was opened in 2007, fifty years after it was buried.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Something that is \"obsolete\" is modern and used by everyone today.", "ans": "F", "corr": "\"Obsolete\" means outdated and no longer in use.", "reason": "كلمة <bdi dir='ltr'>obsolete</bdi> تعني قديماً أو متقادماً."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "Fast food restaurants are slow and very expensive.", "ans": "F", "corr": "Fast food restaurants are generally quick and inexpensive.", "reason": "مطاعم الوجبات السريعة تتميز بالسرعة والسعر المناسب غالباً."}], [{"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Stores must provide the products that they advertise for.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "An advertisement does not have to show a real picture of the product.", "ans": "F", "corr": "Advertisements should represent products truthfully and not mislead.", "reason": "يجب ألا يضلّل الإعلان المستهلك بصور أو معلومات غير حقيقية."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "False advertising is untrue information given to people to make them buy a product.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "The opposite of \"activate\" is \"start\".", "ans": "F", "corr": "The opposite of \"activate\" is \"deactivate\" or \"turn off\".", "reason": "عكس <bdi dir='ltr'>activate</bdi> هو تعطيل أو إيقاف التشغيل."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "\"No kidding?\" is an expression used to show pleasant surprise.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A \"bobby pin\" is a kind of car key.", "ans": "F", "corr": "A bobby pin is a hairpin used to hold hair in place.", "reason": "دبوس الشعر يُستخدم لتثبيت الشعر وليس مفتاح سيارة."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "\"To witness\" means to see an event happen.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "\"To withstand\" means to break easily under pressure.", "ans": "F", "corr": "\"To withstand\" means to resist or endure pressure.", "reason": "الفعل <bdi dir='ltr'>withstand</bdi> يعني التحمل والصمود أمام الضغط."}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A vault is a safe place used to keep valuable things.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 3", "en": "What Will Be, Will Be", "ar": "ما سيكون سيكون", "stmt": "A lot of steel is used in the construction of skyscrapers.", "ans": "T", "corr": "", "reason": ""}], [{"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "The Henk suitcase was developed in Australia.", "ans": "F", "corr": "Henk is associated with Dutch design (the Netherlands).", "reason": "تصميم حقيبة <bdi dir='ltr'>Henk</bdi> يرتبط بهولندا وليس أستراليا."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Credit cards were developed because paying for everything with cash became impractical.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Henk, the most expensive suitcase in the world, is made from cheap plastic.", "ans": "F", "corr": "Luxury suitcases use high-end materials, not cheap plastic.", "reason": "الحقائب الفاخرة تُصنع من خامات عالية الجودة لا بلاستيك رخيص."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Laptop computers are portable and easy to carry.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Credit cards can only be used to pay for goods, not services.", "ans": "F", "corr": "Credit cards can pay for both goods and services.", "reason": "بطاقات الائتمان تُستخدم للسلع والخدمات معاً."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "It is important for people to recognize false advertising tricks.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "London was nicknamed the \"City of Lights\" because it was first lit by electric candles.", "ans": "F", "corr": "Paris is traditionally known as the \"City of Light\".", "reason": "لقب مدينة النور يرتبط بباريس وليس لندن."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "If an item is always \"on sale\", it is considered false advertising.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Cell phone service took a very short time to become commercially accessible.", "ans": "F", "corr": "Commercial cellular service expanded gradually over decades.", "reason": "انتشار خدمات الهاتف المحمول تجارياً استغرق وقتاً طويلاً."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "A compact car is very large and difficult to park in the city.", "ans": "F", "corr": "Compact cars are small and easy to park in crowded cities.", "reason": "السيارة المدمجة صغيرة ويسهل إيقافها في المدن."}], [{"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "\"What are you up to?\" means \"What are you doing now?\".", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "A \"slogan\" is a long book about history.", "ans": "F", "corr": "A slogan is a short, catchy phrase used in advertising.", "reason": "الشعار الإعلاني عبارة قصيرة لافتة وليس كتاباً تاريخياً."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "A biologist uses a microscope to see very small things.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "\"Inconceivable\" means easy to imagine.", "ans": "F", "corr": "\"Inconceivable\" means impossible to imagine or believe.", "reason": "كلمة <bdi dir='ltr'>inconceivable</bdi> تعني غير معقول أو يصعب تصوره."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "Today, streetlights are taken for granted because they turn on and off automatically.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "We should throw away plastic bottles instead of recycling them.", "ans": "F", "corr": "We should recycle plastic bottles to reduce waste.", "reason": "الأفضل إعادة تدوير الزجاجات البلاستيكية بدلاً من رميها."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "The first person to communicate through the wireless atmosphere in 1865 was a dentist.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "The Cellular Technology Industry Association (CTIA) was developed in 1950.", "ans": "F", "corr": "CTIA was founded later (in 1984) as wireless telephony grew.", "reason": "تأسيس <bdi dir='ltr'>CTIA</bdi> كان في فترة لاحقة لعام 1950."}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "An expensive car is a common status symbol.", "ans": "T", "corr": "", "reason": ""}, {"unit": "Unit 4", "en": "The Art of Advertising", "ar": "فن الإعلان", "stmt": "To \"customize\" a product means to destroy it completely.", "ans": "F", "corr": "To \"customize\" means to modify or tailor to personal needs.", "reason": "تخصيص المنتج يعني تعديله ليناسب الذوق أو الحاجة."}]];
+    const signalWords = ["every", "always", "never", "usually", "often", "today", "now", "1932", "1957", "1995", "2030", "must", "should", "only", "not", "instead", "before", "after", "while", "when"];
+    const userChoices = {};
+    let currentChunk = 0;
+    const playState = { activeGid: null, status: 'idle', idx: 0, units: [] };
+
+    function speak(txt, onDone) {
+        try {
+            if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = 'en-US'; u.rate = 0.72;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    function syncPlayButtons() {
+        document.querySelectorAll('.btn-play-3').forEach(btn => {
+            const gid = btn.dataset.gid;
+            btn.classList.remove('playing', 'paused');
+            if (playState.activeGid === gid && playState.status === 'playing') { btn.classList.add('playing'); btn.textContent = 'إيقاف'; }
+            else if (playState.activeGid === gid && playState.status === 'paused') { btn.classList.add('paused'); btn.textContent = 'استئناف'; }
+            else { btn.textContent = 'تشغيل'; }
+        });
+    }
+
+    window.togglePlay3 = function (gid) {
+        if (playState.activeGid === gid && playState.status === 'playing') {
+            playState.status = 'paused';
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            syncPlayButtons(); return;
+        }
+        if (playState.activeGid !== gid || playState.status === 'idle') {
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            document.querySelectorAll('.w-unit.hi').forEach(x => x.classList.remove('hi'));
+            playState.activeGid = gid; playState.idx = 0;
+            playState.units = Array.from(document.querySelectorAll('[data-read-group="' + gid + '"] .w-unit'));
+        }
+        playState.status = 'playing'; syncPlayButtons();
+        function step() {
+            if (playState.activeGid !== gid || playState.status !== 'playing') return;
+            document.querySelectorAll('.w-unit.hi').forEach(x => x.classList.remove('hi'));
+            if (playState.idx >= playState.units.length) { playState.status = 'idle'; playState.activeGid = null; playState.idx = 0; syncPlayButtons(); return; }
+            const el = playState.units[playState.idx];
+            const word = el.querySelector('.w-en')?.textContent || '';
+            el.classList.add('hi'); playState.idx++;
+            speak(word, step);
+        }
+        step();
+    };
+
+    window.tapWord = function (el, word) {
+        document.querySelectorAll('.w-unit.hi').forEach(x => x.classList.remove('hi'));
+        el.classList.add('hi'); speak(word, () => el.classList.remove('hi'));
+    };
+
+    function renderWords(stmt, corr, ans) {
+        const toks = stmt.split(/\s+/).filter(Boolean);
+        const cSet = new Set((corr || '').split(/\s+/).map(x => x.replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase()));
+        return toks.map(tok => {
+            const cl = tok.replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase();
+            const ar = arLex[cl] || '';
+            const isErr = ans === 'F' && corr && cl && !cSet.has(cl) && signalWords.includes(cl);
+            const isSig = !isErr && signalWords.includes(cl);
+            const cls = (isErr ? ' err-w' : '') + (isSig ? ' sig-w' : '');
+            const safe = tok.replace(/'/g, "\\'");
+            return '<span class="w-unit' + cls + '" onclick="tapWord(this,\'' + safe + '\')"><span class="w-ar">' + ar + '</span><span class="w-en">' + tok + '</span></span>';
+        }).join(' ');
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('chunks-nav');
+        nav.innerHTML = chunksData.map((_, ci) => `<button class="chunk-tab${ci === currentChunk ? ' active' : ''}" onclick="showChunk(${ci})">المجموعة ${ci + 1} (${chunksData[ci].length})</button>`).join('');
+    }
+
+    function renderChunks() {
+        const host = document.getElementById('host');
+        host.innerHTML = '';
+        chunksData.forEach((items, ci) => {
+            const sec = document.createElement('section');
+            sec.className = 'chunk-sec' + (ci === currentChunk ? ' active' : '');
+            sec.dataset.ci = String(ci);
+            sec.innerHTML = `<div class="chunk-head"><h2>المجموعة ${ci + 1} من ${chunksData.length}</h2><span>${items.length} أسئلة</span></div>`;
+            items.forEach((it, idx) => {
+                const gid = `c-${ci}-${idx}`;
+                const picked = userChoices[gid] || '';
+                const corrHtml = (it.ans === 'F' && it.corr) ? `<div class="corr-box">✓ ${it.corr}</div>` : '';
+                const reasonHtml = (it.ans === 'F' && it.reason) ? `<div class="reason-box">السبب: ${it.reason}</div>` : '';
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.dataset.gid = gid;
+                card.dataset.ans = it.ans;
+                card.innerHTML = `
+                    <div class="q-rule-tag">${it.unit}: ${it.ar} (${it.en})</div>
+                    <div class="q-top">
+                        <span class="q-num">${idx + 1}.</span>
+                        <button class="btn-play-3" data-gid="${gid}" onclick="togglePlay3('${gid}')">تشغيل</button>
+                        <div class="q-words" data-read-group="${gid}">${renderWords(it.stmt, it.corr, it.ans)}</div>
+                        <div class="tf-btns">
+                            <button class="btn-tf${picked === 'T' ? ' picked' : ''}" onclick="pickTF('${gid}','T',this)">True</button>
+                            <button class="btn-tf${picked === 'F' ? ' picked' : ''}" onclick="pickTF('${gid}','F',this)">False</button>
+                        </div>
+                        <span class="ans-pill ${it.ans === 'T' ? 't' : 'f'}">${it.ans === 'T' ? 'True' : 'False'}</span>
+                    </div>
+                    <div class="train-extra">${corrHtml}${reasonHtml}</div>
+                `;
+                sec.appendChild(card);
+            });
+            const footer = document.createElement('div');
+            footer.innerHTML = `
+                <div class="chunk-footer">
+                    <button class="btn-show-score" onclick="showChunkScore(${ci})">إظهار النتيجة</button>
+                    ${ci < chunksData.length - 1 ? `<button class="btn-next-chunk" onclick="showChunk(${ci + 1})">المجموعة التالية ⬅</button>` : ''}
+                </div>
+                <div class="chunk-score-box" id="cscore-${ci}">
+                    <div>نتيجة المجموعة ${ci + 1}</div>
+                    <div class="sc" id="cscore-val-${ci}">0 / ${items.length}</div>
+                    <div id="cscore-pct-${ci}">0%</div>
+                </div>
+            `;
+            sec.appendChild(footer);
+            host.appendChild(sec);
+        });
+        syncPlayButtons();
+    }
+
+    window.showChunk = function (ci) {
+        currentChunk = ci;
+        document.querySelectorAll('.chunk-tab').forEach((b, i) => b.classList.toggle('active', i === ci));
+        document.querySelectorAll('.chunk-sec').forEach((s, i) => s.classList.toggle('active', i === ci));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.pickTF = function (gid, val, btn) {
+        userChoices[gid] = val;
+        const card = btn.closest('.q-card');
+        card.querySelectorAll('.btn-tf').forEach(b => b.classList.remove('picked'));
+        btn.classList.add('picked');
+    };
+
+    window.showChunkScore = function (ci) {
+        const sec = document.querySelector(`.chunk-sec[data-ci="${ci}"]`);
+        if (!sec) return;
+        const cards = Array.from(sec.querySelectorAll('.q-card'));
+        let ok = 0;
+        cards.forEach(c => { if (userChoices[c.dataset.gid] === c.dataset.ans) ok++; });
+        const pct = cards.length ? Math.round((ok / cards.length) * 100) : 0;
+        document.getElementById(`cscore-val-${ci}`).textContent = `${ok} / ${cards.length}`;
+        document.getElementById(`cscore-pct-${ci}`).textContent = `${pct}%`;
+        const box = document.getElementById(`cscore-${ci}`);
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.setMode = function (mode) {
+        playState.status = 'idle'; playState.activeGid = null;
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        const app = document.getElementById('app');
+        app.classList.toggle('exam-mode', mode === 'exam');
+        app.classList.toggle('train-mode', mode !== 'exam');
+        document.getElementById('btn-train').classList.toggle('active-out', mode === 'train');
+        document.getElementById('btn-exam').classList.toggle('active-out', mode === 'exam');
+        renderChunks();
+    };
+
+    buildNav();
+    renderChunks();
+})();
+</script>
+</body>
+</html>
