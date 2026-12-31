@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة Notes — اختياري وتوصيل — إعداد الأستاذ: حمادة الديب</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f1f5f9; color: #0f172a; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 14px 16px 40px; }
+.hero { background: #0f2342; border-bottom: 4px solid #facc15; color: #fff; padding: 16px 20px; border-radius: 14px; text-align: center; margin-bottom: 14px; }
+.hero h1 { margin: 0 0 6px; color: #facc15; font-size: 1.45em; font-weight: 900; }
+.tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.tab { border: 2px solid #94a3b8; background: #fff; color: #0f2342; padding: 9px 20px; border-radius: 10px; font-weight: 900; cursor: pointer; font-size: 1em; }
+.tab.active { background: #0f2342; color: #facc15; border-color: #0f2342; }
+.filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.fbtn { border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; padding: 6px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+.fbtn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.card { background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.q-top { display: flex; align-items: center; gap: 8px; direction: ltr; flex-wrap: wrap; }
+.badge { font-size: 0.78em; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+.badge-grammar { background: #dbeafe; color: #1e3a8a; }
+.badge-vocab { background: #fef3c7; color: #92400e; }
+.spk { background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: 900; }
+.spk.playing { background: #d97706; }
+.spk.paused { background: #16a34a; }
+.words { display: inline-flex; flex-wrap: wrap; gap: 3px 6px; align-items: flex-end; direction: ltr; font-weight: 900; font-size: 1.08em; }
+.w { display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; padding: 1px 3px; border-radius: 4px; }
+.w .ar { font-size: 11px; color: #dc2626; font-weight: 900; direction: rtl; white-space: nowrap; line-height: 1.05; }
+.w .hi { background: #fde047; color: #000; border-radius: 3px; padding: 0 2px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; direction: ltr; }
+.opt { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 9px; padding: 8px 12px; cursor: pointer; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.opt.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+.q-ar { margin-top: 8px; background: #fff5f5; border-right: 4px solid #dc2626; padding: 6px 10px; border-radius: 6px; color: #991b1b; font-weight: 800; }
+.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; direction: ltr; }
+@media (max-width: 820px) { .m-grid { grid-template-columns: 1fr; } }
+.m-hdr { background: #0f2342; color: #fff; text-align: center; padding: 8px; border-radius: 8px; font-weight: 900; margin-bottom: 8px; }
+.m-item { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 9px; padding: 9px 12px; margin-bottom: 7px; cursor: pointer; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.m-item.sel { border-color: #2563eb; background: #dbeafe; }
+.m-item.done { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+.m-ar { color: #dc2626; font-size: 0.88em; direction: rtl; }
+.score-bar { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+.btn-score { background: #7c3aed; color: #fff; border: none; border-radius: 9px; padding: 9px 20px; font-weight: 900; cursor: pointer; }
+.score-box { display: none; background: #ede9fe; border: 2px solid #7c3aed; color: #4c1d95; padding: 10px 14px; border-radius: 10px; text-align: center; font-weight: 900; margin-bottom: 12px; }
+.score-box.show { display: block; }
+
+.tab-mode-bar { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.m-btn { border: none; border-radius: 8px; padding: 7px 16px; font-weight: 900; cursor: pointer; font-size: 0.94em; }
+.m-btn.active-train { background: #2563eb; color: #fff; }
+.m-btn.active-exam { background: #0f2342; color: #fff; }
+.m-btn.muted { background: #e2e8f0; color: #1e293b; }
+.btn-shuffle { background: #0d9488; color: #fff; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 900; cursor: pointer; font-size: 0.88em; }
+.m-group-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.mode-exam .q-ar, .mode-exam .w .ar, .mode-exam .m-ar { display: none !important; }
+.mode-exam:not(.graded) .opt.ok, .mode-exam:not(.graded) .opt.bad { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+.mode-exam .opt.picked { background: #dbeafe !important; border-color: #2563eb !important; color: #1e3a8a !important; }
+.m-item.done { cursor: pointer; }
+
+
+.mode-exam .opt.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+.mode-exam .opt.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+.q-live-tag { margin-inline-start: auto; font-size: 0.82em; font-weight: 900; padding: 2px 9px; border-radius: 999px; }
+.q-live-tag.right { background: #dcfce7; color: #15803d; border: 1px solid #16a34a; }
+.q-live-tag.wrong { background: #fee2e2; color: #dc2626; border: 1px solid #dc2626; }
+.group-grade-box { margin-top: 12px; background: #f0fdf4; border: 2px solid #16a34a; color: #14532d; border-radius: 10px; padding: 10px 14px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.btn-group-grade { background: #15803d; color: #fff; border: none; border-radius: 8px; padding: 7px 16px; font-weight: 900; cursor: pointer; font-size: 0.92em; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>مراجعة Notes التفاعلية — اختياري وتوصيل</h1>
+    <div id="topScore" style="font-weight:900;color:#fff;">النتيجة: 0</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="tabMcq" onclick="setTab('mcq')">أسئلة اختياري (مصنفة: جرامر وكلمات)</button>
+    <button class="tab" id="tabMatch" onclick="setTab('match')">التوصيل (Real Talk + المفردات)</button>
+  </div>
+  <div class="tab-mode-bar" id="tabModeBar">
+    <button class="m-btn muted" id="btnTrain" onclick="setMode('train')">وضع التدريب</button>
+    <button class="m-btn active-exam" id="btnExam" onclick="setMode('exam')">وضع الاختبار</button>
+  </div>
+  <div class="filters" id="catFilters">
+    <button class="fbtn active" data-cat="all" onclick="setCat('all')">الكل (25)</button>
+    <button class="fbtn" data-cat="grammar" onclick="setCat('grammar')">جرامر Grammar (17)</button>
+    <button class="fbtn" data-cat="vocab" onclick="setCat('vocab')">كلمات Vocabulary (8)</button>
+  </div>
+  <div class="score-bar"><button class="btn-score" onclick="showScore()">📊 إظهار الدرجة</button></div>
+  <div class="score-box" id="scoreBox"></div>
+  <div id="content"></div>
+</div>
+<script>
+const MCQ = [{"id": 1, "cat": "vocab", "q": "to gather (paragraph 1) means _____.", "ar": "تجمع (الفقرة 1) تعني ___.", "opts": ["to come together", "to separate", "to join"], "ans": 0}, {"id": 2, "cat": "vocab", "q": "to witness (paragraph 1) means _____.", "ar": "يشهد (الفقرة 1) تعني ___.", "opts": ["to give evidence", "to help", "to see an event"], "ans": 2}, {"id": 3, "cat": "vocab", "q": "vault (paragraph 4) means _____.", "ar": "قبو/خزنة (الفقرة 4) تعني ___.", "opts": ["an electric measure", "a safe", "a can"], "ans": 1}, {"id": 4, "cat": "vocab", "q": "cash in (paragraph 3) means _____.", "ar": "يكسب مالاً من (الفقرة 3) تعني ___.", "opts": ["to make money from", "use a cash machine", "to invest"], "ans": 0}, {"id": 5, "cat": "vocab", "q": "What is the meaning of 'bored to death'?", "ar": "ما معنى عبارة يشعر بملل قاتل؟", "opts": ["very bored", "very angry", "very tired"], "ans": 0}, {"id": 6, "cat": "vocab", "q": "What is the meaning of 'Certainly'?", "ar": "ما معنى كلمة بالتأكيد؟", "opts": ["used to say no", "used to say yes", "used to ask"], "ans": 1}, {"id": 7, "cat": "vocab", "q": "What is the meaning of 'What are you up to?'", "ar": "ما معنى ماذا تفعل الآن؟", "opts": ["What are you doing now?", "Where are you going?", "How old are you?"], "ans": 0}, {"id": 8, "cat": "vocab", "q": "What is the meaning of 'feeling down'?", "ar": "ما معنى يشعر بالإحباط؟", "opts": ["feeling excited", "feeling depressed", "feeling hungry"], "ans": 1}, {"id": 9, "cat": "grammar", "q": "A: I'm a careful driver. B: _____ am I.", "ar": "أنا سائق حذر — وأنا كذلك.", "opts": ["So", "Neither", "Nor"], "ans": 0}, {"id": 10, "cat": "grammar", "q": "Jerry called the emergency number 112 _____ there was an emergency.", "ar": "اتصل جيري برقم الطوارئ 112 ___ كانت هناك حالة طوارئ.", "opts": ["so", "because", "but"], "ans": 1}, {"id": 11, "cat": "grammar", "q": "I didn't want to wake up late, _____ I used two alarm clocks.", "ar": "لم أرد الاستيقاظ متأخراً ___ استخدمت منبهين.", "opts": ["because", "so", "although"], "ans": 1}, {"id": 12, "cat": "grammar", "q": "He didn't turn off the electricity, _____ he got a shock.", "ar": "لم يفصل الكهرباء ___ تعرض لصدمة.", "opts": ["because", "so", "unless"], "ans": 1}, {"id": 13, "cat": "grammar", "q": "I took off my sneakers and put _____ away in the locker.", "ar": "خلعت حذائي الرياضي ووضعته في الخزانة.", "opts": ["it", "them", "they"], "ans": 1}, {"id": 14, "cat": "grammar", "q": "When I received the form, I filled _____ out.", "ar": "عندما استلمت النموذج قمت بتعبئته.", "opts": ["it", "them", "they"], "ans": 0}, {"id": 15, "cat": "grammar", "q": "I finished reading the book and took _____ back to the library.", "ar": "أنهيت قراءة الكتاب وأعدته إلى المكتبة.", "opts": ["it", "them", "those"], "ans": 0}, {"id": 16, "cat": "grammar", "q": "His hair was too long, so he cut _____ off.", "ar": "كان شعره طويلاً جداً فقصّه.", "opts": ["it", "them", "him"], "ans": 0}, {"id": 17, "cat": "grammar", "q": "The magazines were old. That's why I threw _____ away.", "ar": "كانت المجلات قديمة لذلك تخلصت منها.", "opts": ["it", "them", "this"], "ans": 1}, {"id": 18, "cat": "grammar", "q": "When you finish using the computer, please turn _____ off.", "ar": "عندما تنتهي من استخدام الحاسوب يرجى إطفاءه.", "opts": ["it", "them", "us"], "ans": 0}, {"id": 19, "cat": "grammar", "q": "Laura has been sick. It's time she _____ a doctor.", "ar": "لورا مريضة؛ حان الوقت لأن ترى طبيباً.", "opts": ["sees", "saw", "seen"], "ans": 1}, {"id": 20, "cat": "grammar", "q": "It's getting late. It's time you _____ home.", "ar": "الوقت يتأخر؛ حان الوقت لتعود إلى المنزل.", "opts": ["go", "went", "gone"], "ans": 1}, {"id": 21, "cat": "grammar", "q": "Will you be working on the weekend? Yes, _____.", "ar": "هل ستعمل في عطلة نهاية الأسبوع؟ نعم، سأفعل.", "opts": ["I will", "I am", "I do"], "ans": 0}, {"id": 22, "cat": "grammar", "q": "This car _____ in Japan.", "ar": "هذه السيارة ___ في اليابان.", "opts": ["is made", "are made", "making"], "ans": 0}, {"id": 23, "cat": "grammar", "q": "A clean engine _____ in the future.", "ar": "محرك نظيف ___ في المستقبل.", "opts": ["will produce", "will be produced", "produced"], "ans": 1}, {"id": 24, "cat": "grammar", "q": "This new doorbell _____ just like a parrot.", "ar": "جرس الباب الجديد ___ تماماً مثل الببغاء.", "opts": ["sounds", "sound", "sounding"], "ans": 0}, {"id": 25, "cat": "grammar", "q": "I like this new fragrance. It _____ like roses.", "ar": "يعجبني هذا العطر الجديد؛ إنه ___ كالورود.", "opts": ["smell", "smells", "smelling"], "ans": 1}];
+const MATCH = [{"title": "Real Talk — عبارات المحادثة الواقعية", "pairs": [["bored to death", "very bored", "ملل شديد", "يشعر بملل قاتل"], ["Certainly", "used to say yes", "بالتأكيد", "يُستخدم للقول نعم"], ["What are you up to?", "What are you doing now?", "ما أخبارك / ماذا تفعل؟", "ماذا تفعل الآن؟"], ["feeling down", "feeling depressed", "يشعر بالإحباط", "يشعر بالحزن أو الاكتئاب"], ["lucky day", "a day of good fortune", "يوم محظوظ", "يوم حظ جيد"], ["stuck in", "caught and unable to move out", "عالق في", "محصور ولا يستطيع الخروج"]]}, {"title": "Vocabulary & Reading Matching — توصيل الكلمات والمعاني", "pairs": [["bald", "having no hair on the head", "أصلع", "بلا شعر على الرأس"], ["to challenge", "to contest or fight against", "يتحدى", "ينازع أو يواجه"], ["to weave through", "to move through something by turning and avoiding", "يشق طريقه متعرجاً", "المرور بالالتفاف والتفادي"], ["to hurl", "to throw with great force", "يقذف بقوة", "يرمي بقوة شديدة"], ["to burst", "to explode", "ينفجر", "ينفجر فجأة"], ["to recover", "to get better", "يتعافى", "يتحسن بعد إصابة"], ["vault", "a safe", "خزنة / قبو", "مكان آمن للحفظ"], ["cash in", "to make money from", "يكسب مالاً من", "تحقيق ربح مالي من"]]}];
+const LEX = {"to": "إلى", "gather": "يتجمع", "witness": "يشهد", "vault": "خزنة", "cash": "نقد", "in": "في", "bored": "ملل", "death": "قاتل", "certainly": "بالتأكيد", "what": "ماذا", "are": "تكون", "you": "أنت", "up": "مشغول", "feeling": "شعور", "down": "محبط", "lucky": "محظوظ", "day": "يوم", "stuck": "عالق", "bald": "أصلع", "challenge": "يتحدى", "weave": "يشق", "through": "عبر", "hurl": "يقذف", "burst": "ينفجر", "recover": "يتعافى", "driver": "سائق", "careful": "حذر", "emergency": "طوارئ", "because": "لأن", "so": "لذلك", "electricity": "كهرباء", "shock": "صدمة", "sneakers": "حذاء رياضي", "put": "وضعت", "them": "ـهم", "away": "بعيداً", "locker": "خزانة", "form": "نموذج", "filled": "ملأت", "out": "خارج", "book": "كتاب", "library": "مكتبة", "hair": "شعر", "cut": "قصّ", "magazines": "مجلات", "threw": "تخلصت", "computer": "حاسوب", "turn": "يفصل", "off": "إيقاف", "sick": "مريضة", "time": "الوقت", "doctor": "طبيب", "late": "متأخر", "home": "المنزل", "weekend": "عطلة", "car": "سيارة", "made": "صنعت", "japan": "اليابان", "engine": "محرك", "future": "المستقبل", "doorbell": "جرس باب", "fragrance": "عطر", "roses": "ورود", "very": "جداً", "yes": "نعم", "now": "الآن", "safe": "خزنة/آمن", "money": "مال", "better": "أفضل", "come": "يأتي", "together": "معاً", "separate": "ينفصل", "join": "ينضم", "give": "يعطي", "evidence": "دليل", "help": "يساعد", "see": "يرى", "an": "ـ", "event": "حدث", "electric": "كهربائي", "measure": "مقياس", "can": "علبة", "make": "يجني", "from": "من", "use": "يستخدم", "machine": "ماكينة", "invest": "يستثمر", "angry": "غاضب", "tired": "متعب", "used": "تُستخدم", "say": "للقول", "no": "لا", "ask": "للسؤال", "doing": "تفعل", "where": "أين", "going": "ذاهب", "how": "كم", "old": "عمر", "excited": "متحمس", "depressed": "مكتئب/حزين", "hungry": "جائع", "good": "جيد", "fortune": "حظ", "caught": "محصور", "unable": "غير قادر", "move": "يتحرك", "having": "يمتلك", "on": "على", "head": "رأس", "contest": "ينازع", "or": "أو", "fight": "يواجه", "against": "ضد", "something": "شيء", "by": "بواسطة", "turning": "الالتفاف", "and": "و", "avoiding": "التفادي", "throw": "يرمي", "with": "بـ", "great": "عظيمة", "force": "قوة", "explode": "ينفجر", "get": "يتحسن", "means": "تعني", "paragraph": "الفقرة", "a": "ـ", "am": "أكون", "i": "أنا", "i'm": "أنا", "neither": "ولا", "nor": "ولا", "jerry": "جيري", "called": "اتصل", "number": "رقم", "112": "١١٢", "there": "هناك", "was": "كان", "but": "لكن", "didn't": "لم", "want": "أرد", "wake": "أستيقظ", "alarm": "منبه", "clocks": "منبهات", "two": "اثنين", "although": "رغم", "he": "هو", "got": "تعرض", "unless": "ما لم", "took": "خلعت", "my": "ـي", "it": "ـه", "they": "هم", "when": "عندما", "received": "استلمت", "the": "الـ", "finished": "أنهيت", "reading": "قراءة", "back": "أعدت", "those": "تلك", "his": "ـه", "long": "طويلاً", "him": "ـه", "were": "كانت", "that's": "لذلك", "why": "سبب", "this": "هذا", "finish": "تنتهي", "using": "استخدام", "please": "يرجى", "us": "ـنا", "laura": "لورا", "has": "قد", "been": "كانت", "it's": "حان", "she": "هي", "sees": "ترى", "saw": "رأت", "seen": "مرئية", "getting": "يصبح", "go": "تذهب", "went": "ذهبت", "gone": "ذاهبة", "will": "سوف", "be": "تكون", "working": "تعمل", "is": "هي", "making": "صنع", "clean": "نظيف", "produce": "ينتج", "produced": "يُنتج", "new": "جديد", "just": "تماماً", "like": "مثل", "parrot": "ببغاء", "sounds": "يبدو", "sound": "صوت", "sounding": "يبدو", "smell": "رائحة", "smells": "تفوح", "smelling": "رائحة", "meaning": "معنى", "of": "من"};
+
+let tab = 'mcq';
+let mode = { mcq: 'exam', match: 'exam' };
+let graded = { mcq: false, match: false };
+let matchOrders = {};
+let cat = 'all';
+let picks = {};
+let selL = null;
+let matched = {};
+let spk = { id: null, state: 'idle', session: 0, paused: false, resumeFn: null };
+
+function cleanSpk(t) {
+  return String(t || '').replace(/_+/g,' ').replace(/\b(blank|dot)\b/gi,' ').replace(/[.،,:;!?؟]+/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function wordsHtml(text) {
+  return text.split(/\s+/).filter(Boolean).map(w => {
+    const k = w.replace(/[^a-zA-Z0-9'-]/g,'').toLowerCase();
+    const ar = LEX[k] || '';
+    const safe = w.replace(/'/g,"\\'");
+    return `<span class="w" onclick="event.stopPropagation();speakOne('${safe}',this)"><span class="ar">${ar}</span><span class="en">${w}</span></span>`;
+  }).join(' ');
+}
+
+function clearHi() { document.querySelectorAll('.w .hi').forEach(e => e.classList.remove('hi')); }
+
+function syncSpkBtns() {
+  document.querySelectorAll('.spk[data-id]').forEach(b => {
+    const s = (spk.id === b.dataset.id) ? spk.state : 'idle';
+    b.classList.toggle('playing', s === 'playing');
+    b.classList.toggle('paused', s === 'paused');
+    b.textContent = s === 'paused' ? '⏯' : (s === 'playing' ? '⏸' : '🔊');
+  });
+}
+
+function sleepP(ms, sess) {
+  return new Promise(res => {
+    let rem = ms, last = Date.now();
+    const tick = () => {
+      if (sess !== spk.session) return res(false);
+      const now = Date.now();
+      if (spk.paused) { spk.resumeFn = () => { last = Date.now(); tick(); }; return; }
+      rem -= (now - last); last = now;
+      if (rem <= 0) return res(true);
+      setTimeout(tick, Math.min(50, rem));
+    };
+    tick();
+  });
+}
+
+function speakWord(w, el, sess) {
+  return new Promise(res => {
+    if (sess !== spk.session) return res(false);
+    const t = cleanSpk(w);
+    if (!t) return res(true);
+    const run = () => {
+      if (sess !== spk.session) return res(false);
+      if (spk.paused) { spk.resumeFn = run; return; }
+      clearHi();
+      const en = el ? el.querySelector('.en') : null;
+      if (en) en.classList.add('hi');
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-US'; u.rate = 0.88;
+        let done = false;
+        const fin = () => { if (done) return; done = true; clearHi(); res(true); };
+        const tm = setTimeout(fin, Math.max(1200, t.length * 140 + 500));
+        u.onend = () => { clearTimeout(tm); fin(); };
+        u.onerror = () => { clearTimeout(tm); fin(); };
+        window.speechSynthesis.speak(u);
+      } catch (e) { fin(); }
+    };
+    run();
+  });
+}
+
+function speakOne(w, el) {
+  if ((mode[tab] || 'exam') === 'exam') return;
+  spk.session += 1; const sess = spk.session;
+  spk.id = 'w_' + sess; spk.state = 'playing'; spk.paused = false;
+  speakWord(w, el, sess).finally(() => { if (sess === spk.session) { spk.state = 'idle'; syncSpkBtns(); } });
+}
+
+function toggleQSpk(id, qObj, cardEl) {
+  if ((mode[tab] || 'exam') === 'exam') return;
+  if (spk.id === id && spk.state === 'playing') {
+    spk.paused = true; spk.state = 'paused';
+    try { if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) window.speechSynthesis.pause(); } catch (e) {}
+    syncSpkBtns(); return;
+  }
+  if (spk.id === id && spk.state === 'paused') {
+    spk.paused = false; spk.state = 'playing';
+    try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
+    if (spk.resumeFn) { const f = spk.resumeFn; spk.resumeFn = null; f(); }
+    syncSpkBtns(); return;
+  }
+  spk.session += 1; const sess = spk.session;
+  spk.id = id; spk.state = 'playing'; spk.paused = false;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  syncSpkBtns();
+
+  (async () => {
+    const qBoxes = cardEl ? Array.from(cardEl.querySelectorAll('.words .w')) : [];
+    const qWords = cleanSpk(qObj.q).split(/\s+/).filter(Boolean);
+    for (let i = 0; i < qWords.length; i++) {
+      if (!await speakWord(qWords[i], qBoxes[i] || null, sess)) return;
+      if (!await sleepP(120, sess)) return;
+    }
+    const optEls = cardEl ? Array.from(cardEl.querySelectorAll('.opt')) : [];
+    for (let i = 0; i < qObj.opts.length; i++) {
+      const oWords = cleanSpk(qObj.opts[i]).split(/\s+/).filter(Boolean);
+      for (let j = 0; j < oWords.length; j++) {
+        if (!await speakWord(oWords[j], null, sess)) return;
+        if (!await sleepP(100, sess)) return;
+      }
+    }
+    if (!await speakWord('The correct answer is', null, sess)) return;
+    const ansWord = qObj.opts[qObj.ans];
+    if (optEls[qObj.ans]) optEls[qObj.ans].classList.add('ok');
+    await speakWord(ansWord, null, sess);
+  })().finally(() => {
+    if (sess === spk.session) { spk.state = 'idle'; spk.id = null; syncSpkBtns(); }
+  });
+}
+
+
+function ensureMatchOrders() {
+  MATCH.forEach((g, gi) => {
+    if (!matchOrders[gi]) {
+      matchOrders[gi] = { left: g.pairs.map((_, i) => i), right: g.pairs.map((_, i) => i) };
+      shuffleArray(matchOrders[gi].right);
+    }
+  });
+}
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+function reshuffleGroup(gi) {
+  const g = MATCH[gi];
+  const left = g.pairs.map((_, i) => i);
+  const right = g.pairs.map((_, i) => i);
+  shuffleArray(left); shuffleArray(right);
+  matchOrders[gi] = { left, right };
+  selL = null; render();
+}
+function setMode(m) {
+  mode[tab] = m; graded[tab] = false;
+  if (m === 'exam') {
+    spk.session += 1; spk.state = 'idle'; spk.id = null;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  syncModeUI(); render();
+}
+function syncModeUI() {
+  const curM = mode[tab] || 'exam';
+  const bTr = document.getElementById('btnTrain');
+  const bEx = document.getElementById('btnExam');
+  if (bTr) bTr.className = 'm-btn ' + (curM === 'train' ? 'active-train' : 'muted');
+  if (bEx) bEx.className = 'm-btn ' + (curM === 'exam' ? 'active-exam' : 'muted');
+  const wrap = document.querySelector('.wrap');
+  if (wrap) {
+    wrap.classList.toggle('mode-exam', curM === 'exam');
+    wrap.classList.toggle('mode-train', curM === 'train');
+    wrap.classList.toggle('graded', !!graded[tab]);
+  }
+}
+
+function setTab(t) {
+  tab = t;
+  document.getElementById('tabMcq').classList.toggle('active', t === 'mcq');
+  document.getElementById('tabMatch').classList.toggle('active', t === 'match');
+  document.getElementById('catFilters').style.display = t === 'mcq' ? 'flex' : 'none';
+  document.getElementById('scoreBox').classList.remove('show');
+  syncModeUI();
+  syncModeUI(); render(); updateTopScore();
+}
+
+function setCat(c) {
+  cat = c;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+  render();
+}
+
+let groupGrades = {};
+function pickOpt(id, idx) {
+  picks[id] = idx;
+  if ((mode[tab] || 'exam') === 'exam') {
+    graded[tab] = true;
+    syncModeUI();
+  }
+  render(); updateTopScore();
+}
+function gradeGroup(gi) {
+  const g = MATCH[gi];
+  let ok = 0;
+  g.pairs.forEach((_, i) => { if (matched[`${gi}_${i}`]) ok++; });
+  groupGrades[gi] = { ok, total: g.pairs.length };
+  graded.match = true;
+  syncModeUI();
+  render();
+}
+
+function speakPairSentence(lTxt, rTxt) {
+  spk.session += 1; const sess = spk.session;
+  spk.id = 'm_pair_' + sess; spk.state = 'playing'; spk.paused = false;
+  syncSpkBtns();
+  (async () => {
+    const phrase = `${lTxt} is ${rTxt}`;
+    for (const w of cleanSpk(phrase).split(/\s+/).filter(Boolean)) {
+      if (!await speakWord(w, null, sess)) return;
+      await sleepP(120, sess);
+    }
+  })().finally(() => { if (sess === spk.session) { spk.state = 'idle'; syncSpkBtns(); } });
+}
+
+function clickMatch(gi, side, i, lTxt, rTxt) {
+  if (matched[`${gi}_${i}`]) {
+    speakPairSentence(lTxt, rTxt);
+    return;
+  }
+  if (side === 'L') { selL = { gi, i }; render(); return; }
+  if (selL && selL.gi === gi) {
+    if (selL.i === i) {
+      matched[`${gi}_${i}`] = true;
+      speakPairSentence(lTxt, rTxt);
+    }
+    selL = null; render(); updateTopScore();
+  }
+}
+
+function calcScore() {
+  if (tab === 'mcq') {
+    const list = cat === 'all' ? MCQ : MCQ.filter(x => x.cat === cat);
+    let ok = 0;
+    list.forEach(q => { if (picks[q.id] === q.ans) ok++; });
+    return { ok, total: list.length };
+  }
+  let ok = 0, total = 0;
+  MATCH.forEach((g, gi) => g.pairs.forEach((_, i) => { total++; if (matched[`${gi}_${i}`]) ok++; }));
+  return { ok, total };
+}
+
+function updateTopScore() {
+  const { ok, total } = calcScore();
+  document.getElementById('topScore').textContent = `النتيجة: ${ok} / ${total}`;
+}
+
+function showScore() {
+  const { ok, total } = calcScore();
+  const el = document.getElementById('scoreBox');
+  graded[tab] = true;
+  syncModeUI();
+  el.innerHTML = `النتيجة: <strong>${ok} / ${total}</strong>`;
+  el.classList.add('show');
+  render();
+}
+
+function render() {
+  const host = document.getElementById('content');
+  if (tab === 'mcq') {
+    const list = cat === 'all' ? MCQ : MCQ.filter(x => x.cat === cat);
+    host.innerHTML = list.map(q => {
+      const p = picks[q.id];
+      const badge = q.cat === 'grammar' ? '<span class="badge badge-grammar">Grammar</span>' : '<span class="badge badge-vocab">Vocabulary</span>';
+      const opts = q.opts.map((o, i) => {
+        let cls = 'opt';
+        if (p !== undefined) {
+          if (i === q.ans) cls += ' ok';
+          else if (i === p) cls += ' bad';
+        }
+        return `<div class="${cls}" onclick="pickOpt(${q.id},${i})"><strong>${['A','B','C'][i]}.</strong> <span class="words">${wordsHtml(o)}</span></div>`;
+      }).join('');
+      return `
+        <div class="card" id="qcard_${q.id}">
+          <div class="q-top">
+            <button class="spk" data-id="q_${q.id}" onclick="toggleQSpk('q_${q.id}',MCQ.find(x=>x.id===${q.id}),document.getElementById('qcard_${q.id}'))">🔊</button>
+            ${badge}
+            <span style="font-weight:900;color:#dc2626">${q.id}.</span>
+            <div class="words">${wordsHtml(q.q)}</div>
+            ${p !== undefined ? `<span class="q-live-tag ${p === q.ans ? 'right' : 'wrong'}">${p === q.ans ? '✓ 1 / 1' : '✗ 0 / 1'}</span>` : ''}
+          </div>
+          <div class="opts">${opts}</div>
+          <div class="q-ar">${q.ar} — الإجابة الصحيحة: <strong>${q.opts[q.ans]}</strong></div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    ensureMatchOrders();
+    host.innerHTML = MATCH.map((g, gi) => {
+      const ord = matchOrders[gi];
+      const left = ord.left.map((i, idx) => {
+        const pr = g.pairs[i];
+        const done = matched[`${gi}_${i}`];
+        const sel = selL && selL.gi === gi && selL.i === i;
+        return `<div class="m-item ${done?'done':''} ${sel?'sel':''}" onclick="clickMatch(${gi},'L',${i},'${pr[0].replace(/'/g,"\\'")}','${pr[1].replace(/'/g,"\\'")}')"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>${idx+1}.</strong> <span class="words">${wordsHtml(pr[0])}</span></span><span class="m-ar">${pr[2]}</span></div>`;
+      }).join('');
+      const right = ord.right.map((i, idx) => {
+        const pr = g.pairs[i];
+        const done = matched[`${gi}_${i}`];
+        return `<div class="m-item ${done?'done':''}" onclick="clickMatch(${gi},'R',${i},'${pr[0].replace(/'/g,"\\'")}','${pr[1].replace(/'/g,"\\'")}')"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>${String.fromCharCode(65+idx)}.</strong> <span class="words">${wordsHtml(pr[1])}</span></span><span class="m-ar">${pr[3]}</span></div>`;
+      }).join('');
+      let gOk = 0;
+      g.pairs.forEach((_, i) => { if (matched[`${gi}_${i}`]) gOk++; });
+      const gSaved = groupGrades[gi];
+      return `<div class="card"><div class="m-group-hdr"><h3 style="margin:0;color:#0f2342">${g.title}</h3><button class="btn-shuffle" onclick="reshuffleGroup(${gi})">🔀 إعادة لخبطة الجدول</button></div><div class="m-grid"><div><div class="m-hdr">1, 2, 3, 4 (يسار)</div>${left}</div><div><div class="m-hdr">A, B, C, D (يمين)</div>${right}</div></div><div class="group-grade-box"><span>درجة المجموعة: <strong>${gOk} / ${g.pairs.length}</strong>${gSaved ? ` (معتمدة: ${gSaved.ok} / ${gSaved.total})` : ''}</span><button class="btn-group-grade" onclick="gradeGroup(${gi})">✓ تصحيح المجموعة</button></div></div>`;
+    }).join('');
+  }
+  syncSpkBtns();
+}
+
+render(); updateTopScore();
+</script>
+</body>
+</html>
