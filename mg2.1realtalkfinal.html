@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>توصيل Real Talk — Mega Goal 2.1 (الوحدات 1–6) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1420px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.9em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.t-btn{border:2px solid transparent;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.9em;opacity:.88;min-width:155px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3}
+.t-btn .t-sub{font-size:.78em;opacity:.95;direction:ltr}
+.t-btn.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-reorder{background:#0f766e}.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.panel.exam .btn-show{display:none}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.banner{border-radius:12px;padding:13px 18px;color:#fff;font-weight:900;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.banner .b-ar{font-size:1.25em}.banner .b-en{font-size:1em;direction:ltr;opacity:.95}
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;direction:ltr}
+@media(max-width:780px){.match-wrap{grid-template-columns:1fr}}
+.match-col{display:flex;flex-direction:column;gap:11px}
+.match-head{background:#1e3a8a;color:#facc15;font-weight:900;text-align:center;padding:10px;border-radius:10px;font-size:1.08em}
+.m-box{background:#f8fafc;border:3px solid #94a3b8;border-radius:12px;padding:13px 15px;cursor:pointer;transition:background-color .18s,border-color .18s}
+.m-box .en{font-weight:900;color:#0f172a;text-align:left;font-size:1.15em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-box .ar{font-weight:900;color:#b91c1c;text-align:right;direction:rtl;font-size:1.02em;margin-top:6px}
+.m-tag{background:#1e3a8a;color:#facc15;padding:2px 9px;border-radius:999px;font-size:.82em;font-weight:900;flex-shrink:0}
+.m-box.sel{background:#fef08a!important;border-color:#ca8a04!important}
+.m-box.flash-red{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d!important}
+.m-box.matched-green{background:#bbf7d0!important;border-color:#15803d!important;color:#052e16!important}
+.m-box.exam-picked{background:#dbeafe!important;border-color:#1d4ed8!important}
+.m-box.exam-wrong{background:#fecaca!important;border-color:#dc2626!important}
+.panel.exam:not(.show-graded) .m-box .ar{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>توصيل Real Talk — الصف الثاني الثانوي (Mega Goal 2.1)</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-reorder" onclick="reorderCurrent()">إعادة الترتيب</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="banner" class="banner"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const TABLES=[
+{
+    id:"u1",tab:"الوحدة 1",sub:"Unit 1: Technology",ar:"الوحدة 1: التواصل عبر التكنولوجيا",en:"Unit 1: Connected by Technology — Real Talk",color:"#1d4ed8",
+    pairs:[
+        {en:"How on earth?",ar:"كيف بحق السماء؟",mEn:"used to express surprise or disbelief",mAr:"تُستخدم للتعبير عن الدهشة الشديدة"},
+        {en:"Hold on",ar:"انتظر لحظة",mEn:"wait a moment",mAr:"انتظر قليلاً"},
+        {en:"hang out",ar:"يقضي وقتاً مع الأصدقاء",mEn:"spend time together informally",mAr:"قضاء وقت غير رسمي معاً"},
+        {en:"got it",ar:"فهمت",mEn:"I understand",mAr:"أفهم ذلك"}
+    ],
+    extra:{en:"very easy to do",ar:"سهل جداً فعله (مشتت إضافي)"}
+},
+{
+    id:"u2",tab:"الوحدة 2",sub:"Unit 2: Crime",ar:"الوحدة 2: الجريمة لا تفيد",en:"Unit 2: Crime Doesn't Pay — Real Talk",color:"#0f766e",
+    pairs:[
+        {en:"Are you kidding?",ar:"هل تمزح؟",mEn:"used to express surprise or disbelief",mAr:"تُستخدم للتعبير عن الدهشة أو عدم التصديق"},
+        {en:"Come on",ar:"هيا / معقول!",mEn:"used to encourage someone or show disbelief",mAr:"تُستخدم للتشجيع أو الاستغراب"},
+        {en:"I mean",ar:"أقصد / أعني",mEn:"used to explain or clarify what you said",mAr:"تُستخدم لتوضيح ما تقصده"},
+        {en:"nabbed",ar:"أُلقي القبض عليه",mEn:"caught or arrested by the police",mAr:"تم القبض عليه من قِبل الشرطة"}
+    ],
+    extra:{en:"throw away quickly",ar:"يرمي بسرعة (مشتت إضافي)"}
+},
+{
+    id:"u3",tab:"الوحدة 3",sub:"Unit 3: Travel",ar:"الوحدة 3: بعيداً جداً",en:"Unit 3: Far and Away — Real Talk",color:"#7c3aed",
+    pairs:[
+        {en:"crummy",ar:"سيئ / رديء",mEn:"bad or of very poor quality",mAr:"سيئ أو ذو جودة رديئة"},
+        {en:"drag",ar:"أمر ممل ومزعج",mEn:"something boring or disappointing",mAr:"شيء ممل أو مخيب للآمال"},
+        {en:"awesome",ar:"رائع جداً",mEn:"amazing or wonderful",mAr:"مذهل أو رائع"},
+        {en:"all of a sudden",ar:"فجأة",mEn:"unexpectedly and quickly",mAr:"بشكل مفاجئ وسريع"}
+    ],
+    extra:{en:"take someone's place at work",ar:"يحل محل شخص في العمل (مشتت إضافي)"}
+},
+{
+    id:"u4",tab:"الوحدة 4",sub:"Unit 4: TV",ar:"الوحدة 4: التلفاز حول العالم",en:"Unit 4: TV Around the World — Real Talk",color:"#b45309",
+    pairs:[
+        {en:"bugs",ar:"يزعج",mEn:"annoys or bothers someone",mAr:"يزعج أو يضايق شخصاً ما"},
+        {en:"couch potato",ar:"شخص كسول يشاهد التلفاز كثيراً",mEn:"someone who watches too much TV",mAr:"شخص يقضي وقتاً طويلاً في مشاهدة التلفاز"},
+        {en:"get a kick out of",ar:"يستمتع كثيراً بـ",mEn:"enjoy something very much",mAr:"الاستمتاع بشيء كثيراً"},
+        {en:"cram",ar:"يذاكر بكثافة في وقت قصير",mEn:"study a lot in a short time before a test",mAr:"المذاكرة المكثفة قبل الاختبار"}
+    ],
+    extra:{en:"spend time with friends",ar:"يقضي وقتاً مع الأصدقاء (مشتت إضافي)"}
+},
+{
+    id:"u5",tab:"الوحدة 5",sub:"Unit 5: Working",ar:"الوحدة 5: العمل من 9 إلى 5",en:"Unit 5: Working 9 to 5 — Real Talk",color:"#be123c",
+    pairs:[
+        {en:"in a bind",ar:"في ورطة / مأزق",mEn:"in a difficult situation",mAr:"في موقف صعب أو مأزق"},
+        {en:"help me out",ar:"ساعدني",mEn:"do a favor or assist someone",mAr:"تقديم معروف أو مساعدة لشخص"},
+        {en:"cover",ar:"يغطي / يحل محل",mEn:"take someone's place temporarily at work",mAr:"يحل محل زميل مؤقتاً في العمل"},
+        {en:"keep it to yourself",ar:"احتفظ به لنفسك (سراً)",mEn:"do not tell anyone else",mAr:"لا تخبر أحداً آخر"},
+        {en:"will do",ar:"سأفعل ذلك",mEn:"an informal way to say I will do it",mAr:"طريقة غير رسمية لقول سأفعل"}
+    ],
+    extra:{en:"bad or poor quality",ar:"سيئ أو رديء الجودة (مشتت إضافي)"}
+},
+{
+    id:"u6",tab:"الوحدة 6",sub:"Unit 6: Green",ar:"الوحدة 6: التحول للأخضر (البيئة)",en:"Unit 6: Going Green — Real Talk",color:"#15803d",
+    pairs:[
+        {en:"a piece of cake",ar:"سهل جداً",mEn:"very easy to do",mAr:"سهل جداً القيام به"},
+        {en:"chuck",ar:"يرمي / يتخلص من",mEn:"throw out or get rid of",mAr:"يرمي أو يتخلص من شيء"},
+        {en:"I guess",ar:"أعتقد / أظن",mEn:"used to show you are not completely sure",mAr:"تُستخدم عند عدم التأكد التام"},
+        {en:"lame",ar:"ضعيف / غير مقنع",mEn:"bad, weak, or unconvincing",mAr:"سيئ أو غير مقنع"},
+        {en:"no-brainer",ar:"قرار بديهي وسهل",mEn:"a very easy decision to make",mAr:"قرار سهل لا يحتاج تفكيراً"}
+    ],
+    extra:{en:"annoys or bothers",ar:"يزعج أو يضايق (مشتت إضافي)"}
+}
+];
+
+let curIdx=0,selLeftKey=null,locked=false,revealed=false;
+const rightOrders={},solvedTrain={},examPicks={};
+const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text){
+    try{
+        if(!("speechSynthesis" in window))return;
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean)return;
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.8;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        window.speechSynthesis.speak(u);
+    }catch(e){}
+}
+function ensureOrder(idx,force=false){
+    const t=TABLES[idx];
+    if(!force&&rightOrders[t.id])return;
+    const arr=t.pairs.map((p,i)=>({k:`${t.id}-${i}`,en:p.mEn,ar:p.mAr}));
+    arr.push({k:`${t.id}-extra`,en:t.extra.en,ar:t.extra.ar});
+    rightOrders[t.id]=arr.sort(()=>Math.random()-.5);
+}
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function buildTabs(){
+    document.getElementById("tabs").innerHTML=TABLES.map((t,i)=>
+        `<button class="t-btn ${i===curIdx?"active":""}" style="background:${t.color}" onclick="selectTable(${i},this)"><span>${t.tab}</span><span class="t-sub">${t.sub}</span></button>`
+    ).join("");
+}
+function render(){
+    const t=TABLES[curIdx];
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const isGraded=document.getElementById("panel").classList.contains("show-graded");
+    ensureOrder(curIdx,false);
+    selLeftKey=null;locked=false;
+    const banner=document.getElementById("banner");
+    banner.style.background=t.color;
+    banner.innerHTML=`<div class="b-ar">${t.ar}</div><div class="b-en">${t.en}</div>`;
+    const rList=(!isExam&&revealed)?t.pairs.map((p,i)=>({k:`${t.id}-${i}`,en:p.mEn,ar:p.mAr})).concat([{k:`${t.id}-extra`,en:t.extra.en,ar:t.extra.ar}]):rightOrders[t.id];
+    const rLetterByKey={};
+    rList.forEach((r,ri)=>{rLetterByKey[r.k]=ALPHA[ri]});
+
+    const leftHtml=t.pairs.map((p,i)=>{
+        const key=`${t.id}-${i}`;
+        let cls="",tag="";
+        if(isExam){
+            const pickedR=examPicks[key];
+            if(pickedR){
+                tag=`<span class="m-tag">${rLetterByKey[pickedR]||""}</span>`;
+                if(isGraded)cls=(pickedR===key)?" matched-green":" exam-wrong";
+                else cls=" exam-picked";
+            }else if(isGraded){cls=" exam-wrong"}
+        }else if(revealed||solvedTrain[key]){
+            cls=" matched-green";
+            tag=`<span class="m-tag">${rLetterByKey[key]||""}</span>`;
+        }
+        return `<div class="m-box L${cls}" data-k="${key}" data-phrase="${p.en.replace(/"/g,"&quot;")}" onclick="onLeft(this)"><div class="en"><span><strong>${i+1}.</strong> ${p.en}</span>${tag}</div><div class="ar">${p.ar}</div></div>`;
+    }).join("");
+
+    const rightHtml=rList.map((r,ri)=>{
+        let cls="";
+        if(!isExam&&(revealed||solvedTrain[r.k]))cls=" matched-green";
+        else if(isExam&&isGraded&&!r.k.endsWith("-extra"))cls=" matched-green";
+        return `<div class="m-box R${cls}" data-k="${r.k}" data-phrase="${r.en.replace(/"/g,"&quot;")}" onclick="onRight(this)"><div class="en"><span><strong>${ALPHA[ri]}.</strong> ${r.en}</span></div><div class="ar">${r.ar}</div></div>`;
+    }).join("");
+
+    document.getElementById("host").innerHTML=`<div class="match-wrap"><div class="match-col"><div class="match-head">العمود الأول (1–${t.pairs.length})</div>${leftHtml}</div><div class="match-col"><div class="match-head">العمود الثاني (A–${ALPHA[rList.length-1]})</div>${rightHtml}</div></div>`;
+}
+window.onLeft=function(el){
+    if(locked)return;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    document.querySelectorAll(".L").forEach(b=>b.classList.remove("sel"));
+    el.classList.add("sel");selLeftKey=el.dataset.k;
+    if(!isExam)speak(el.dataset.phrase||"");
+};
+window.onRight=function(el){
+    if(locked)return;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    if(!selLeftKey){if(!isExam)speak(el.dataset.phrase||"");return}
+    const L=document.querySelector(`.L[data-k="${selLeftKey}"]`);if(!L)return;
+    const chosenL=selLeftKey,chosenR=el.dataset.k;
+    selLeftKey=null;L.classList.remove("sel");
+    if(isExam){
+        examPicks[chosenL]=chosenR;
+        document.getElementById("panel").classList.remove("show-graded");
+        setScores("");render();return;
+    }
+    speak(el.dataset.phrase||"");
+    if(chosenL===chosenR){solvedTrain[chosenL]=true;render();return}
+    locked=true;L.classList.add("flash-red");el.classList.add("flash-red");
+    setTimeout(()=>{L.classList.remove("flash-red");el.classList.remove("flash-red");locked=false},800);
+};
+window.reorderCurrent=function(){
+    const t=TABLES[curIdx];
+    ensureOrder(curIdx,true);
+    Object.keys(solvedTrain).forEach(k=>{if(k.startsWith(t.id+"-"))delete solvedTrain[k]});
+    Object.keys(examPicks).forEach(k=>{if(k.startsWith(t.id+"-"))delete examPicks[k]});
+    revealed=false;document.getElementById("panel").classList.remove("show-graded");setScores("");render();
+};
+window.toggleAnswers=function(){
+    const t=TABLES[curIdx];revealed=!revealed;
+    if(revealed)t.pairs.forEach((_,i)=>{solvedTrain[`${t.id}-${i}`]=true});
+    else Object.keys(solvedTrain).forEach(k=>{if(k.startsWith(t.id+"-"))delete solvedTrain[k]});
+    render();
+};
+window.calcScore=function(){
+    const t=TABLES[curIdx];let sc=0;
+    t.pairs.forEach((_,i)=>{const key=`${t.id}-${i}`;if(examPicks[key]===key)sc++});
+    document.getElementById("panel").classList.add("show-graded");
+    setScores(`النتيجة: ${sc} / ${t.pairs.length}`);render();
+};
+window.selectTable=function(idx,btn){
+    curIdx=idx;revealed=false;document.getElementById("panel").classList.remove("show-graded");setScores("");
+    document.querySelectorAll(".t-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+};
+window.setMode=function(m,btn){
+    const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");revealed=false;
+    if(m==="exam")ensureOrder(curIdx,true);
+    setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");render();
+};
+buildTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>
