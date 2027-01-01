@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>قطعة تفاعلية - إعداد الأستاذ: حمادة الديب</title>
+    <style>
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; margin: 0; padding: 20px; color: #1e293b; }
+        .page { max-width: 1380px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 28px; border: 4px solid #facc15; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+        .hero { text-align: center; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; padding: 20px; border-radius: 14px; margin-bottom: 20px; border-bottom: 4px solid #facc15; }
+        .hero h1 { margin: 0 0 8px; color: #facc15; font-size: 2em; font-weight: 900; }
+        .hero .badge { display: inline-block; background: #facc15; color: #0f172a; padding: 6px 18px; border-radius: 999px; font-weight: 900; font-size: 1.05em; }
+
+        .bar { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn { border: none; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+        .btn-train { background: #2563eb; }
+        .btn-exam { background: #64748b; }
+        .btn-spk { background: #0284c7; }
+        .btn-clear { background: #dc2626; }
+        .active-out { outline: 3px solid #facc15; outline-offset: 2px; }
+
+        .comp-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; direction: ltr; }
+        @media (max-width: 920px) { .comp-split { grid-template-columns: 1fr; } }
+
+        .comp-left-pane { position: sticky; top: 16px; display: flex; flex-direction: column; border: 3px solid #1e3a8a; border-radius: 16px; overflow: hidden; background: #eff6ff; }
+        .comp-half-en { padding: 18px 20px; background: #eff6ff; direction: ltr; text-align: left; font-size: 1.12em; font-weight: 700; line-height: 2.7; color: #0f172a; border-bottom: 3px solid #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px; }
+        .comp-half-ar { padding: 16px 20px; background: #fef2f2; direction: rtl; text-align: right; color: #dc2626; font-weight: 900; font-size: 1.05em; line-height: 2.1; }
+
+        .p-sentence { display: inline-flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; padding: 2px 6px; border-radius: 8px; position: relative; transition: background-color 0.25s, box-shadow 0.25s; }
+        .p-sentence.ev-hit { background: #fde047 !important; border-bottom: 3px solid #dc2626; box-shadow: 0 0 0 2px #eab308; }
+        .p-sentence.ev-active { outline: 3px solid #dc2626; outline-offset: 2px; }
+        .q-ar-pin { display: inline-block; background: #dc2626; color: #ffffff; font-size: 12px; font-weight: 900; padding: 1px 8px; border-radius: 999px; margin-right: 5px; direction: rtl; vertical-align: middle; }
+
+        .w-unit { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; margin: 0 1px; vertical-align: bottom; }
+        .w-unit .w-ar { color: #dc2626 !important; font-size: 11px; font-weight: 900; line-height: 1.05; margin-bottom: -2px; white-space: nowrap; direction: rtl; }
+        .w-unit .w-en { color: #0f172a; font-size: 17px; font-weight: 800; line-height: 1.15; padding: 2px 4px; border-radius: 6px; }
+        .w-unit.hi .w-en { background: #fef08a !important; color: #000 !important; }
+
+        .comp-right-pane { display: flex; flex-direction: column; gap: 12px; direction: ltr; }
+        .wh-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+        .wh-card:hover { border-color: #dc2626; background: #fef2f2; }
+        .wh-card.active { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 3px rgba(220,38,38,0.18); }
+        .wh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .wh-q { color: #dc2626; font-weight: 900; font-size: 1.22em; }
+        .wh-ar { color: #dc2626; font-weight: 900; font-size: 0.98em; direction: rtl; text-align: right; }
+        .wh-ans { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fefce8; border-left: 4px solid #dc2626; color: #0f172a; font-weight: 800; text-align: left; }
+        .wh-card.active .wh-ans { display: block; }
+
+        .panel.exam .w-ar, .panel.exam .comp-half-ar, .panel.exam .wh-ar, .panel.exam .q-ar-pin { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>قطعة تفاعلية — حادث سيارة</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train', this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam', this)">وضع الاختبار</button>
+            <button class="btn btn-spk" onclick="speakPassage()">🔊 نطق القطعة</button>
+            <button class="btn btn-clear" onclick="clearHighlight()">إلغاء التحديد</button>
+        </div>
+
+        <div class="comp-split">
+            <div class="comp-left-pane" id="passage-left">
+                <div class="comp-half-en" id="passage-en"></div>
+                <div class="comp-half-ar" id="passage-ar"></div>
+            </div>
+            <div class="comp-right-pane" id="wh-host"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const arLex = {
+        "three": "ثلاثة", "days": "أيام", "ago": "مضت", "it": "كان", "was": "كان", "a.m.": "صباحاً",
+        "in": "في", "the": "الـ", "morning": "الصباح", "i": "أنا", "driving": "أقود", "fast": "سريعاً",
+        "on": "على", "king": "الملك", "abul": "أبو", "aziz": "العزيز", "road": "طريق", "near": "بالقرب_من",
+        "red": "البحر", "see": "الأحمر", "mall": "مول", "using": "أستخدم", "my": "هاتفي", "phone": "الهاتف",
+        "when": "عندما", "suddenly": "فجأة", "crashed": "اصطدمت", "into": "بـ", "car": "السيارة",
+        "infront": "أمامي", "of": "من", "me": "ـي", "fortunately": "لحسن_الحظ", "no": "لا", "one": "أحد",
+        "hurt": "أُصيب", "know": "أعلم", "it's": "إنه", "mistake": "خطأي", "not": "عدم", "to": "ـ",
+        "focus": "التركيز", "felt": "شعرت", "bad": "بالسوء", "about": "بشأن", "what": "ما", "happened": "حدث",
+        "and": "و", "will": "سوف", "be": "أكون", "more": "أكثر", "cautious": "حذراً", "next": "القادمة", "time": "المرة"
+    };
+
+    const sentences = [
+        "Three days ago, it was 7 A.M. in the morning.",
+        "I was driving fast on King Abul Aziz Road near the Red See Mall.",
+        "I was using my phone when I suddenly crashed into the car Infront of me.",
+        "Fortunately, no one was hurt.",
+        "I know it's my mistake not to focus when driving.",
+        "I felt bad about what happened and I will be more cautious next time."
+    ];
+
+    const passageAr = "قبل ثلاثة أيام، كانت الساعة السابعة صباحاً، وكنت أقود بسرعة على طريق الملك عبدالعزيز بالقرب من رد سي مول. كنت أستخدم هاتفي عندما اصطدمت فجأة بالسيارة التي أمامي. ولحسن الحظ لم يُصب أحد بأذى. أعلم أنه خطأي ألا أركّز أثناء القيادة، وقد شعرت بالأسف لما حدث وسأكون أكثر حذراً في المرة القادمة.";
+
+    const whItems = [
+        { num: "1", q: "What", ar: "ما الحادث؟", sentIdx: 2, ans: "a car accident (crashed into the car Infront of me)" },
+        { num: "2", q: "Where", ar: "أين وقع؟", sentIdx: 1, ans: "King Abul Aziz Road near the Red See Mall" },
+        { num: "3", q: "When", ar: "متى وقع؟", sentIdx: 0, ans: "Three days ago, it was 7 A.M. in the morning." },
+        { num: "4", q: "How", ar: "كيف وقع؟", sentIdx: 2, ans: "I was using my phone when I suddenly crashed into the car Infront of me." },
+        { num: "5", q: "Why", ar: "لماذا وقع؟", sentIdx: 4, ans: "I know it's my mistake not to focus when driving." },
+        { num: "6", q: "Who", ar: "من المعني؟", sentIdx: 5, ans: "I was driving... I felt bad about what happened and I will be more cautious next time." }
+    ];
+
+    const arDigits = ["١", "٢", "٣", "٤", "٥", "٦"];
+
+    function pickMaleVoice() {
+        try {
+            if (!("speechSynthesis" in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+            const hints = ["male", "david", "daniel", "mark", "guy", "arthur", "george", "ryan", "aaron"];
+            return en.find(v => hints.some(h => (v.name || "").toLowerCase().includes(h))) || en[0] || null;
+        } catch (e) { return null; }
+    }
+
+    function speak(text, onDone = null) {
+        if (document.getElementById("panel").classList.contains("exam")) { if (onDone) onDone(); return; }
+        try {
+            if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = 0.85;
+            const mv = pickMaleVoice();
+            if (mv) u.voice = mv;
+            u.onend = () => { if (onDone) onDone(); };
+            u.onerror = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onDone) onDone(); }
+    }
+
+    function renderWord(tok) {
+        const clean = tok.replace(/[^a-zA-Z0-9'.-]/g, "").toLowerCase();
+        const ar = (arLex[clean] || "").replace(/_/g, " ");
+        return `<span class="w-unit" onclick="event.stopPropagation();tapWord(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${ar}</span><span class="w-en">${tok}</span></span>`;
+    }
+
+    window.tapWord = function (el, w) {
+        document.querySelectorAll(".w-unit.hi").forEach(x => x.classList.remove("hi"));
+        el.classList.add("hi");
+        speak(w, () => el.classList.remove("hi"));
+    };
+
+    function renderPassage() {
+        const host = document.getElementById("passage-en");
+        host.innerHTML = sentences.map((s, idx) =>
+            `<span class="p-sentence" data-s-idx="${idx}">${s.split(/\s+/).filter(Boolean).map(renderWord).join(" ")}</span>`
+        ).join(" ");
+        document.getElementById("passage-ar").textContent = passageAr;
+    }
+
+    function renderWhCards() {
+        const host = document.getElementById("wh-host");
+        host.innerHTML = whItems.map((it, idx) => `
+            <div class="wh-card" id="wh-${idx}" onclick="selectWh(${idx})">
+                <div class="wh-top">
+                    <div class="wh-q">${it.num}. ${it.q}</div>
+                    <div class="wh-ar">${it.ar}</div>
+                </div>
+                <div class="wh-ans">${it.ans}</div>
+            </div>
+        `).join("");
+    }
+
+    window.selectWh = function (idx) {
+        const it = whItems[idx];
+        if (!it) return;
+        document.querySelectorAll(".wh-card").forEach(c => c.classList.remove("active"));
+        const card = document.getElementById(`wh-${idx}`);
+        if (card) card.classList.add("active");
+
+        document.querySelectorAll("#passage-en .p-sentence").forEach(s => {
+            s.classList.remove("ev-hit", "ev-active");
+            s.querySelectorAll(".q-ar-pin").forEach(p => p.remove());
+        });
+
+        const sEl = document.querySelector(`#passage-en .p-sentence[data-s-idx="${it.sentIdx}"]`);
+        if (sEl) {
+            sEl.classList.add("ev-hit", "ev-active");
+            const pin = document.createElement("span");
+            pin.className = "q-ar-pin";
+            pin.textContent = arDigits[idx] || it.num;
+            sEl.insertBefore(pin, sEl.firstChild);
+            sEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        speak(it.q);
+    };
+
+    window.clearHighlight = function () {
+        document.querySelectorAll(".wh-card").forEach(c => c.classList.remove("active"));
+        document.querySelectorAll("#passage-en .p-sentence").forEach(s => {
+            s.classList.remove("ev-hit", "ev-active");
+            s.querySelectorAll(".q-ar-pin").forEach(p => p.remove());
+        });
+    };
+
+    window.speakPassage = function () {
+        speak(sentences.join(" "));
+    };
+
+    window.setMode = function (m, btn) {
+        const p = document.getElementById("panel");
+        p.classList.toggle("exam", m === "exam");
+        p.classList.toggle("train", m !== "exam");
+        document.querySelectorAll(".btn-train,.btn-exam").forEach(b => b.classList.remove("active-out"));
+        btn.classList.add("active-out");
+        if (m === "exam") {
+            try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        }
+    };
+
+    renderPassage();
+    renderWhCards();
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => pickMaleVoice();
+    }
+})();
+</script>
+</body>
+</html>
