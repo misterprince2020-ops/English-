@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تمارين الحرف الناقص الشاملة (120 كلمة) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1380px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.95em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.group-tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.g-tab{border:2px solid transparent;color:#fff;padding:8px 13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.9em;opacity:.88;display:inline-flex;flex-direction:column;align-items:center;min-width:120px;line-height:1.3}
+.g-tab .g-sub{font-size:.8em;opacity:.95}
+.g-tab.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-play-all{background:#0369a1;min-width:165px}.btn-play-all.playing{background:#b91c1c}.btn-play-all.paused{background:#eab308;color:#0f172a}
+.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.panel.exam .btn-show,.panel.exam .btn-play-all{display:none!important}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.group-banner{border-radius:12px;padding:12px 18px;color:#fff;font-weight:900;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.group-banner .gb-ar{font-size:1.25em}.group-banner .gb-en{font-size:1em;direction:ltr;opacity:.95}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:12px}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}}
+.q-card{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;direction:ltr;transition:background-color .2s,border-color .2s}
+.q-card.hi-card{background:#fef9c3;border-color:#ca8a04;box-shadow:0 0 0 3px #fde047}
+.q-left{display:flex;align-items:center;gap:10px;direction:ltr;flex:1;min-width:210px}
+.q-num{color:#b91c1c;font-weight:900;font-size:1.15em;min-width:30px}
+.btn-spk{background:#0369a1;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-weight:900;cursor:pointer;font-size:1em;flex-shrink:0}
+.word-btn{background:#f8fafc;border:2px solid #94a3b8;border-radius:10px;padding:6px 14px;font-size:1.45em;font-weight:900;letter-spacing:1.5px;color:#0f172a;cursor:pointer;direction:ltr;transition:background-color .18s}
+.panel.train .word-btn:hover{background:#e0f2fe;border-color:#0284c7}
+.panel.exam .word-btn{cursor:default}
+.word-btn .blank{display:inline-block;min-width:24px;text-align:center;color:#dc2626;border-bottom:3px solid #dc2626;margin:0 2px;line-height:1.1}
+.word-btn .blank.filled-ok{color:#15803d;border-bottom-color:#15803d}
+.word-btn .blank.filled-bad{color:#dc2626;border-bottom-color:#dc2626}
+.ar-mean{color:#b91c1c;background:#fef2f2;border:2px solid #fecaca;padding:6px 12px;border-radius:10px;font-weight:900;font-size:1.08em;white-space:nowrap;direction:rtl}
+.opts{display:flex;gap:8px;direction:ltr;flex-shrink:0}
+.opt-letter{min-width:52px;height:50px;border:3px solid #94a3b8;background:#f8fafc;color:#0f172a;border-radius:12px;font-size:1.3em;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s,background-color .18s}
+.opt-letter:active{transform:scale(.95)}
+.opt-letter.sel{background:#dbeafe;border-color:#1d4ed8;color:#1e3a8a}
+.opt-letter.ok{background:#15803d!important;border-color:#052e16!important;color:#fff!important}
+.opt-letter.bad{background:#dc2626!important;border-color:#7f1d1d!important;color:#fff!important}
+.panel.exam .ar-mean,.panel.exam .btn-spk{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>تمارين الحرف الناقص الشاملة (120 كلمة — 12 مجموعة)</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="group-tabs" id="group-tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">تشغيل جميع الكلمات</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="group-banner" class="group-banner"></div>
+        <div id="host" class="cards-grid"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const COLORS=["#1d4ed8","#0f766e","#7c3aed","#b45309","#be123c","#0369a1","#4338ca","#047857","#a16207","#0e7490","#6d28d9","#c2410c"];
+
+// [masked, fullWord, correctLetter, dist1, dist2, arabicMeaning]
+const ALL_WORDS=[
+// Group 1 (1-10)
+["star_ing","starving","v","d","w","جائع جداً"],["_eeting","meeting","m","c","g","اجتماع"],["boo_","book","k","j","a","كتاب"],["_ouse","house","h","m","p","منزل"],["terrib_e","terrible","l","h","k","فظيع / سيئ"],
+["a_ay","away","w","t","b","بعيداً"],["t_y","toy","o","a","u","لعبة"],["n_ght","night","i","e","a","ليل"],["A_ril","April","p","b","d","أبريل"],["Th_rsday","Thursday","u","o","a","الخميس"],
+// Group 2 (11-20)
+["sorr_","sorry","y","i","e","آسف"],["_onths","months","m","n","e","أشهر"],["tu_tle","turtle","r","l","j","سلحفاة"],["not_book","notebook","e","i","y","دفتر"],["Mo_day","Monday","n","u","q","الاثنين"],
+["ni_e","nice","c","p","z","لطيف"],["than_s","thanks","k","n","v","شكراً"],["_ay","day","d","q","n","يوم"],["f_iend","friend","r","l","t","صديق"],["_ou","you","y","v","r","أنت"],
+// Group 3 (21-30)
+["c_te","cute","u","y","c","لطيف"],["armch_ir","armchair","a","e","o","كرسي بذراعين"],["Egyp_","Egypt","t","d","k","مصر"],["clos_t","closet","e","a","i","خزانة"],["famil_","family","y","i","e","عائلة"],
+["Sp_in","Spain","a","e","o","إسبانيا"],["Jor_an","Jordan","d","t","b","الأردن"],["f_ther","father","a","o","e","أب"],["cou_in","cousin","s","z","t","ابن العم/الخال"],["O_an","Oman","m","n","r","عُمان"],
+// Group 4 (31-40)
+["par_nts","parents","e","a","o","الوالدان"],["ch_ldren","children","i","e","o","أطفال"],["Ca_ada","Canada","n","s","q","كندا"],["touri_t","tourist","s","c","z","سائح"],["tele_ision","television","v","f","w","تلفاز"],
+["ba_k","bank","n","r","c","بنك"],["mirr_r","mirror","o","e","u","مرآة"],["Fr_nce","France","a","e","o","فرنسا"],["Ch_na","China","i","e","a","الصين"],["d_ughter","daughter","a","o","e","ابنة"],
+// Group 5 (41-50)
+["w_men","women","o","e","i","نساء"],["com_ortable","comfortable","f","v","p","مريح"],["hus_and","husband","b","p","d","زوج"],["b_s","bus","u","a","o","حافلة"],["e_ail","email","m","n","w","بريد إلكتروني"],
+["m_ll","mall","a","c","k","مول تجاري"],["gy_","gym","m","n","d","نادي رياضي"],["microwa_e","microwave","v","n","e","ميكروويف"],["o_line","online","n","m","p","متصل بالإنترنت"],["museu_","museum","m","h","j","متحف"],
+// Group 6 (51-60)
+["shel_","shelf","f","v","p","رف"],["apart_ent","apartment","m","n","f","شقة"],["maga_ine","magazine","z","s","t","مجلة"],["cl_b","club","u","o","a","نادي"],["li_e","live","v","u","c","يعيش"],
+["nea_","near","r","k","a","قريب"],["piz_eria","pizzeria","z","s","k","مطعم بيتزا"],["va_ation","vacation","c","s","k","إجازة"],["teach_r","teacher","e","a","i","معلم"],["pa_e","page","g","j","k","صفحة"],
+// Group 7 (61-70)
+["f_oor","floor","l","r","t","طابق"],["s_eak","speak","p","b","d","يتحدث"],["s_udent","student","t","d","j","طالب"],["fa_ous","famous","m","n","r","مشهور"],["h_t","hot","o","a","u","حار"],
+["m_rning","morning","o","u","a","صباح"],["num_ers","numbers","b","p","d","أرقام"],["wo_ld","world","r","l","n","عالم"],["e_ening","evening","v","m","w","مساء"],["cl_ss","class","a","e","u","فصل"],
+// Group 8 (71-80)
+["goo_bye","goodbye","d","t","b","مع السلامة"],["seco_d","second","n","m","l","الثاني"],["b_y","buy","u","o","a","يشتري"],["po_ter","poster","s","h","p","ملصق"],["te_ephone","telephone","l","r","t","هاتف"],
+["st_eet","street","r","l","k","شارع"],["b_by","baby","a","e","u","رضيع"],["o_ly","only","n","m","l","فقط"],["gara_e","garage","g","j","s","مرآب"],["pr_tty","pretty","e","i","a","جميل"],
+// Group 9 (81-90)
+["p_ice","price","r","l","n","سعر"],["l_w","low","o","a","e","منخفض"],["deli_er","deliver","v","f","r","يوصل"],["s_ndwich","sandwich","a","e","i","شطيرة"],["na_e","name","m","n","l","اسم"],
+["lat_r","later","e","a","i","لاحقاً"],["ca_e","care","r","l","t","عناية"],["M_y","May","a","e","o","مايو"],["fi_th","fifth","f","v","p","الخامس"],["t_te","tote","o","u","a","حقيبة قماشية"],
+// Group 10 (91-100)
+["bi_es","bikes","k","c","t","دراجات"],["g_ft","gift","i","e","a","هدية"],["ca_ital","capital","p","b","m","عاصمة"],["gran_father","grandfather","d","t","p","جد"],["c_mes","comes","o","u","a","يأتي"],
+["ta_le","table","b","p","d","طاولة"],["r_g","rug","u","a","o","سجادة"],["neighbor_ood","neighborhood","h","k","t","حي سكني"],["scie_ce","science","n","m","l","علوم"],["airpl_ne","airplane","a","e","o","طائرة"],
+// Group 11 (101-110)
+["count_y","country","r","l","n","دولة"],["ma_","map","p","b","t","خريطة"],["c_t","cat","a","u","o","قطة"],["w_fe","wife","i","e","y","زوجة"],["gran_parents","grandparents","d","t","m","الأجداد"],
+["m_n","man","a","e","o","رجل"],["ho_e","home","m","n","v","بيت"],["ca_era","camera","m","n","r","كاميرا"],["la_guage","language","n","m","r","لغة"],["to_let","toilet","i","e","y","مرحاض"],
+// Group 12 (111-120)
+["la_p","lamp","m","n","r","مصباح"],["_harmacy","pharmacy","p","f","b","صيدلية"],["books_ore","bookstore","t","d","k","مكتبة كتب"],["restauran_","restaurant","t","d","s","مطعم"],["cus_omer","customer","t","d","p","عميل"],
+["_rayon","crayon","c","k","s","قلم تلوين"],["Dece_ber","December","m","n","r","ديسمبر"],["basket_all","basketball","b","p","s","كرة السلة"],["di_osaur","dinosaur","n","m","r","ديناصور"],["reindee_","reindeer","r","l","n","غزال الرنة"]
+];
+
+const GROUPS=[];
+for(let i=0;i<ALL_WORDS.length;i+=10)GROUPS.push(ALL_WORDS.slice(i,i+10));
+
+let curGroup=0,playState="idle",playIdx=0,playTimer=null;
+
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speakFullWord(word,onDone=null){
+    try{
+        if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance((word||"").trim());
+        u.lang="en-US";u.rate=.82;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        u.onend=()=>{if(onDone)onDone()};u.onerror=()=>{if(onDone)onDone()};
+        window.speechSynthesis.speak(u);
+    }catch(e){if(onDone)onDone()}
+}
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function syncPlayBtn(){
+    const b=document.getElementById("play-all-btn");if(!b)return;
+    b.classList.remove("playing","paused");
+    if(playState==="playing"){b.classList.add("playing");b.textContent="إيقاف الكل"}
+    else if(playState==="paused"){b.classList.add("paused");b.textContent="استئناف الكل"}
+    else b.textContent="تشغيل جميع الكلمات";
+}
+function stopSpeech(keepState=false){
+    if(playTimer){clearTimeout(playTimer);playTimer=null}
+    try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+    document.querySelectorAll(".q-card.hi-card").forEach(x=>x.classList.remove("hi-card"));
+    if(!keepState){playState="idle";playIdx=0}
+    syncPlayBtn();
+}
+function buildTabs(){
+    document.getElementById("group-tabs").innerHTML=GROUPS.map((g,i)=>{
+        const s=i*10+1,e=s+g.length-1;
+        return `<button class="g-tab ${i===curGroup?"active":""}" style="background:${COLORS[i%COLORS.length]}" onclick="selectGroup(${i},this)"><span>المجموعة ${i+1}</span><span class="g-sub">(${s}–${e})</span></button>`;
+    }).join("");
+}
+function arrangeThree(ans,d1,d2,pos){
+    if(pos===0)return[ans,d1,d2];
+    if(pos===1)return[d1,ans,d2];
+    return[d1,d2,ans];
+}
+function render(){
+    const grp=GROUPS[curGroup]||[],start=curGroup*10+1,end=start+grp.length-1;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const banner=document.getElementById("group-banner");
+    banner.style.background=COLORS[curGroup%COLORS.length];
+    banner.innerHTML=`<div class="gb-ar">المجموعة ${curGroup+1} (${start}–${end})</div><div class="gb-en">Missing Letter Group ${curGroup+1}</div>`;
+
+    const items=isExam?[...grp].sort(()=>Math.random()-.5):grp;
+    const host=document.getElementById("host");host.innerHTML="";
+
+    // Balanced varied positions (0, 1, 2) so answers are never all 1st, 2nd, or 3rd
+    const posPattern=[1,2,0,2,1,0,1,0,2,1];
+
+    items.forEach((it,idx)=>{
+        const [masked,full,ans,d1,d2,ar]=it;
+        const pos=isExam?Math.floor(Math.random()*3):posPattern[(idx+curGroup)%posPattern.length];
+        const choices=arrangeThree(ans,d1,d2,pos);
+        const parts=masked.trim().split("_");
+        const wordHtml=`${parts[0]||""}<span class="blank">&nbsp;</span>${parts[1]||""}`;
+        const card=document.createElement("div");
+        card.className="q-card";
+        card.dataset.full=full;
+        card.dataset.ans=ans;
+        card.innerHTML=`
+            <div class="q-left">
+                <span class="q-num">${start+idx}.</span>
+                <button class="btn-spk" onclick="playWordCard(this)" title="نطق الكلمة كاملة">🔊</button>
+                <button class="word-btn" onclick="playWordCard(this)" title="اضغط لنطق الكلمة كاملة">${wordHtml}</button>
+            </div>
+            <div class="ar-mean">${ar}</div>
+            <div class="opts">
+                ${choices.map(ch=>`<button class="opt-letter" data-ok="${ch===ans}" data-ch="${ch}" onclick="pickLetter(this)">${ch}</button>`).join("")}
+            </div>`;
+        host.appendChild(card);
+    });
+    syncPlayBtn();
+}
+window.playWordCard=function(el){
+    if(document.getElementById("panel").classList.contains("exam"))return;
+    const card=el.closest(".q-card");if(!card)return;
+    stopSpeech(false);
+    card.classList.add("hi-card");
+    speakFullWord(card.dataset.full,()=>card.classList.remove("hi-card"));
+};
+window.pickLetter=function(btn){
+    const card=btn.closest(".q-card");if(!card)return;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const blank=card.querySelector(".blank");
+    if(isExam){
+        card.querySelectorAll(".opt-letter").forEach(b=>b.classList.remove("sel","ok","bad"));
+        btn.classList.add("sel");
+        if(blank){blank.textContent=btn.dataset.ch;blank.classList.remove("filled-ok","filled-bad")}
+        return;
+    }
+    if(card.classList.contains("answered"))return;
+    card.classList.add("answered");
+    const isOk=btn.dataset.ok==="true";
+    card.querySelectorAll(".opt-letter").forEach(b=>{if(b.dataset.ok==="true")b.classList.add("ok")});
+    if(!isOk)btn.classList.add("bad");
+    if(blank){blank.textContent=card.dataset.ans;blank.classList.add("filled-ok")}
+    speakFullWord(card.dataset.full);
+};
+window.togglePlayAll=function(){
+    if(document.getElementById("panel").classList.contains("exam"))return;
+    if(playState==="playing"){playState="paused";stopSpeech(true);return}
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));if(!cards.length)return;
+    let idx=(playState==="paused"&&playIdx<cards.length)?playIdx:0;
+    stopSpeech(true);playState="playing";playIdx=idx;syncPlayBtn();
+    function next(){
+        if(playState!=="playing"||idx>=cards.length){playState="idle";playIdx=0;syncPlayBtn();return}
+        playIdx=idx;const card=cards[idx];
+        document.querySelectorAll(".q-card.hi-card").forEach(x=>x.classList.remove("hi-card"));
+        card.classList.add("hi-card");
+        card.scrollIntoView({behavior:"smooth",block:"center"});
+        speakFullWord(card.dataset.full,()=>{
+            card.classList.remove("hi-card");
+            idx++;playIdx=idx;
+            playTimer=setTimeout(()=>{if(playState==="playing")next()},450);
+        });
+    }
+    next();
+};
+window.toggleAnswers=function(){
+    stopSpeech(false);
+    const p=document.getElementById("panel");
+    const show=p.dataset.show!=="true";p.dataset.show=show?"true":"false";
+    document.querySelectorAll("#host .q-card").forEach(c=>{
+        c.classList.toggle("answered",show);
+        const blank=c.querySelector(".blank");
+        if(blank){blank.innerHTML=show?c.dataset.ans:"&nbsp;";blank.classList.toggle("filled-ok",show);blank.classList.remove("filled-bad")}
+        c.querySelectorAll(".opt-letter").forEach(b=>{b.classList.remove("ok","bad","sel");if(show&&b.dataset.ok==="true")b.classList.add("ok")});
+    });
+};
+window.calcScore=function(){
+    stopSpeech(false);
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));
+    let sc=0;
+    cards.forEach(c=>{
+        c.querySelectorAll(".opt-letter").forEach(b=>b.classList.remove("ok","bad"));
+        const ch=c.querySelector(".opt-letter.sel");
+        const blank=c.querySelector(".blank");
+        if(ch&&ch.dataset.ok==="true"){
+            sc++;ch.classList.add("ok");
+            if(blank){blank.textContent=c.dataset.ans;blank.classList.add("filled-ok")}
+        }else{
+            if(ch)ch.classList.add("bad");
+            c.querySelector('.opt-letter[data-ok="true"]')?.classList.add("ok");
+            if(blank){blank.textContent=c.dataset.ans;blank.classList.add("filled-bad")}
+        }
+    });
+    setScores(`النتيجة: ${sc} / ${cards.length}`);
+};
+window.selectGroup=function(i,btn){
+    stopSpeech(false);curGroup=i;document.getElementById("panel").dataset.show="false";setScores("");
+    document.querySelectorAll(".g-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+    render();
+};
+window.setMode=function(m,btn){
+    stopSpeech(false);const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.dataset.show="false";setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");
+    render();
+};
+buildTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>

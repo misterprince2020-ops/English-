@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>قواعد أول متوسط (18 قاعدة) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1420px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.95em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.rule-tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.r-tab{border:2px solid transparent;color:#fff;padding:7px 11px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.84em;opacity:.88;display:inline-flex;flex-direction:column;align-items:center;min-width:136px;line-height:1.3}
+.r-tab .r-en{font-size:.8em;opacity:.95;direction:ltr}
+.r-tab.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-play-all{background:#0369a1;min-width:160px}.btn-play-all.playing{background:#b91c1c}.btn-play-all.paused{background:#eab308;color:#0f172a}
+.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.rule-banner{border-radius:12px;padding:13px 18px;color:#fff;font-weight:900;margin-bottom:12px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.rule-banner .rb-ar{font-size:1.28em}.rule-banner .rb-en{font-size:1.02em;direction:ltr;opacity:.96}
+.pdf-guide{background:#eff6ff;border:2px solid #3b82f6;border-right:7px solid #1d4ed8;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-weight:800;line-height:1.9;color:#0f172a}
+.pdf-guide .pg-title{color:#1e3a8a;font-weight:900;font-size:1.08em;margin-bottom:4px}
+.pdf-guide .pg-ex{margin-top:6px;background:#fff;padding:7px 12px;border-radius:8px;border:1px solid #bfdbfe;direction:ltr;text-align:left;color:#1e3a8a;font-weight:900}
+.q-card{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:15px;margin-bottom:13px}
+.q-head{display:flex;align-items:center;gap:10px;direction:ltr}
+.btn-spk{background:#0369a1;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;min-width:108px}
+.btn-spk.playing{background:#b91c1c}.btn-spk.paused{background:#eab308;color:#0f172a}
+.q-en{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-size:1.22em;font-weight:900;direction:ltr;text-align:left;color:#0f172a;line-height:2.5}
+.q-num{color:#b91c1c;font-weight:900;margin-right:6px}
+.w-unit{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;margin:0 1px;vertical-align:bottom}
+.w-unit .w-ar{color:#b91c1c!important;font-size:12px;font-weight:900;line-height:1.1;white-space:nowrap;direction:rtl}
+.w-unit .w-en{color:#0f172a;font-size:18px;font-weight:900;line-height:1.15;padding:2px 5px;border-radius:6px}
+.panel.train .w-unit.clue-word .w-en{color:#14532d!important;background:#86efac;border:2px solid #15803d}
+.w-unit.hi .w-en{background:#fde047!important;color:#000!important}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;direction:ltr;margin-top:11px}
+.opt{display:flex;align-items:center;background:#f8fafc;border:3px solid #94a3b8;border-radius:10px;cursor:pointer;min-height:56px}
+.opt-l{background:#cbd5e1;color:#0f172a;font-weight:900;padding:10px 13px;border-right:2px solid #64748b}
+.opt-v{padding:6px 10px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-weight:900;color:#0f172a;width:100%}
+.opt.reading-opt{background:#fef08a!important;border-color:#ca8a04!important}
+.opt.sel{border-color:#1d4ed8;background:#dbeafe}
+.opt.ok{background:#15803d!important;border-color:#052e16!important;color:#fff!important}
+.opt.ok .opt-l{background:#052e16!important;color:#fde047!important}
+.opt.ok .w-en,.opt.ok .w-ar{color:#fff!important}
+.opt.bad{background:#dc2626!important;border-color:#7f1d1d!important;color:#fff!important}
+.opt.bad .w-en{color:#fff!important}
+.explain-btn{margin-top:11px;background:#6d28d9;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:900;cursor:pointer}
+.explain-box{display:none;margin-top:10px;background:#fef9c3;border-right:6px solid #ca8a04;padding:13px 16px;border-radius:10px;font-weight:900;direction:rtl;text-align:right;line-height:2.25;font-size:1.12em}
+.q-card.revealed .explain-box,.q-card.graded-show .explain-box{display:block}
+.ex-word{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;direction:ltr;color:#991b1b;background:#fee2e2;border-bottom:2px solid #dc2626;padding:1px 8px;border-radius:6px;font-weight:900;cursor:pointer;margin:0 3px;line-height:1.2}
+.ex-word .ex-ar{font-size:11px;color:#dc2626;direction:rtl}
+.ex-word.spoken-red{background:#dc2626!important;color:#fff!important;border-bottom-color:#7f1d1d!important}
+.ex-word.spoken-red .ex-ar{color:#fef08a!important}
+.panel.exam:not(.show-graded) .explain-box,.panel.exam:not(.show-graded) .w-ar,.panel.exam:not(.show-graded) .pdf-guide{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>قواعد أول متوسط (18 قاعدة) — Super Goal 1</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="rule-tabs" id="rule-tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">تشغيل جميع الأسئلة</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="rule-banner" class="rule-banner"></div>
+        <div id="pdf-guide" class="pdf-guide"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const DICT={
+"i":"أنا","i'm":"أنا","am":"أكون","is":"يكون","are":"يكونون","was":"كان","were":"كانوا","am not":"لست","isn't":"ليس","aren't":"ليسوا",
+"he is":"هو كذلك","they aren't":"ليسوا كذلك","a":"أداة نكرة","an":"أداة نكرة","the":"الـ","ø":"بدون أداة","ø (no article)":"بدون أداة",
+"student":"طالب","very":"جداً","happy":"سعيد","omar":"عمر","this":"هذا","that":"ذلك","these":"هؤلاء","those":"أولئك",
+"my":"لي","your":"لك","his":"له","her":"لها","our":"لنا","their":"لهم","its":"له (غير عاقل)","friend":"صديق","she":"هي","teacher":"معلم",
+"huda":"هدى","smart":"ذكي","sara":"سارة","nurse":"ممرضة","mr.":"الأستاذ","smith":"سميث","you":"أنت","doctor":"طبيب","they":"هم","from":"من",
+"united":"المتحدة","states":"الولايات","asma":"أسماء","and":"و","nura":"نورة","friends":"أصدقاء","not":"لا","saudi":"السعودية","arabia":"العربية",
+"he":"هو","don't":"لا","know":"أعرف","them":"هم","oman":"عُمان","yes":"نعم","sultan":"سلطان","ahmed":"أحمد","where":"أين","at":"في",
+"school":"المدرسة","right":"الآن","now":"الآن","brazil":"البرازيل","egyptian":"مصري","no":"لا","name":"اسم","ali":"علي","little":"صغير",
+"sister":"أخت","aisha":"عائشة","want":"أريد","to":"أن","change":"أغير","job":"وظيفة","what's":"ما","sabah":"صباح","book":"كتاب","brother":"أخ",
+"tom":"توم","cleaned":"نظّف","teeth":"أسنان","went":"ذهب","bed":"سرير","father":"أب","miss":"الآنسة","mona":"منى","sarah":"سارة","mother":"أم",
+"kate":"كيت","nada":"ندى","we":"نحن","brothers":"إخوة","yahya":"يحيى","adel":"عادل","house":"منزل","big":"كبير","live":"نعيش","riyadh":"الرياض",
+"excited":"متحمسون","about":"بشأن","graduation":"تخرج","day":"يوم","khaled":"خالد","students":"طلاب","have":"يملك","has":"يملك","cat":"قطة",
+"snow":"سنو","books":"كتب","belong":"تخص","belongs":"تخص","lina":"لينا","amal":"أمل","car":"سيارة","bag":"حقيبة","desk":"مكتب","one":"واحد",
+"baby":"رضيع","toy":"لعبة","office":"مكتب","first":"الأول","floor":"طابق","boys":"الأولاد","uncle":"عم","girls":"البنات","room":"غرفة",
+"parents":"الوالدان","teachers":"المعلمون","lounge":"استراحة","bikes":"دراجات","children":"الأطفال","men":"الرجال","shoes":"أحذية","women":"النساء",
+"bags":"حقائب","people":"الناس","names":"أسماء","washing":"غسيل","machine":"غسالة","there":"يوجد","new":"جديد","bike":"دراجة","mosque":"مسجد",
+"eat":"آكل","apple":"تفاحة","every":"كل","see":"أرى","angry":"غاضب","tiger":"نمر","orange":"برتقالة","exam":"اختبار","tomorrow":"غداً",
+"apartment":"شقة","armchair":"كرسي","living":"المعيشة","sun":"الشمس","rises":"تشرق","east":"الشرق","sets":"تغرب","west":"الغرب","read":"أقرأ",
+"holy":"الكريم","quran":"القرآن","nile":"النيل","egypt":"مصر","moon":"القمر","bright":"مضيء","tonight":"الليلة","look":"انظر","bird":"طائر",
+"sky":"السماء","visit":"يزورون","jeddah":"جدة","summer":"الصيف","rome":"روما","italy":"إيطاليا","favorite":"المفضل","subject":"مادة","english":"الإنجليزية",
+"pencil":"قلم","near":"قريب","far":"بعيد","here":"هنا","key":"مفتاح","hand":"يدي","stars":"نجوم","airplanes":"طائرات","up":"أعلى","table":"طاولة",
+"plural":"جمع","box":"صندوق","boxes":"صناديق","bus":"حافلة","buses":"حافلات","dish":"طبق","dishes":"أطباق","watch":"ساعة","watches":"ساعات",
+"babies":"رضّع","city":"مدينة","cities":"مدن","family":"عائلة","families":"عائلات","knife":"سكين","knives":"سكاكين","half":"نصف","halves":"أنصاف",
+"leaf":"ورقة","leaves":"أوراق","man":"رجل","woman":"امرأة","foot":"قدم","feet":"أقدام","tooth":"سن","mouse":"فأر","mice":"فئران","person":"شخص",
+"hameed":"حميد","today":"اليوم","date":"التاريخ","go":"تذهب","month":"شهر","wedding":"زفاف","september":"سبتمبر","get":"يستيقظ","morning":"الصباح",
+"vacation":"إجازة","may":"مايو","birth":"ميلاد","fine":"بخير","thanks":"شكراً","old":"عمر","fifteen":"15","twelve":"12","how":"كيف","how many":"كم العدد",
+"what":"ما","when":"متى","cousins":"أبناء العم","rooms":"غرف","monday":"الاثنين","january":"يناير","april":"أبريل","football":"كرة القدم","friday":"الجمعة",
+"national":"الوطني","business":"عمل","ski":"يتزلج","winter":"الشتاء","july":"يوليو","hot":"حار","homework":"الواجب","evening":"المساء","dinner":"العشاء",
+"sleeps":"ينام","night":"الليل","train":"القطار","arrives":"يصل","noon":"الظهيرة","next":"القادم","week":"أسبوع","son":"ابن","some":"بعض","any":"أي",
+"does":"هل/يفعل","doesn't":"لا","do":"هل/يفعل","nephews":"أبناء الأخ","garage":"مرآب","mirror":"مرآة","bathroom":"حمام","kitchen":"مطبخ","tv":"تلفاز",
+"chairs":"كراسي","lamps":"مصابيح","flowers":"زهور","dining":"طعام","camera":"كاميرا","trees":"أشجار","garden":"حديقة","refrigerator":"ثلاجة",
+"curtains":"ستائر","bedroom":"غرفة النوم","microwave":"ميكروويف","write":"نكتب","class":"الفصل","rug":"سجادة","closet":"خزانة","speak":"تحدث",
+"slowly":"ببطء","clearly":"بوضوح","sofa":"أريكة","cannot":"لا أستطيع","french":"الفرنسية","party":"حفلة","tired":"متعب","thin":"نحيف","strong":"قوي",
+"pen":"قلم","sit":"تجلس","draw":"ترسم","picture":"صورة","bahrain":"البحرين","but":"لكن","or":"أو","china":"الصين","canada":"كندا","smaller":"أصغر",
+"taller":"أطول","hotel":"فندق","buildings":"مباني","amazon":"الأمازون","river":"نهر","longer":"أطول","planes":"الطائرات","faster":"أسرع",
+"supermarket":"المتجر","bigger":"أكبر","store":"بقالة","yesterday":"أمس","hotter":"أحر","math":"الرياضيات","easier":"أسهل","nicer":"أجمل",
+"autumn":"الخريف","colder":"أبرد","grandfather":"الجد","older":"أكبر سناً","cuter":"ألطف","bookstore":"المكتبة","library":"المكتبة","more popular":"أكثر شهرة",
+"park":"الحديقة","spring":"الربيع","more beautiful":"أجمل","museums":"المتاحف","malls":"المراكز","more interesting":"أكثر متعة","expensive":"غالٍ",
+"more expensive":"أغلى","bicycles":"الدراجات","healthy":"صحي","food":"طعام","better":"أفضل","pizza":"بيتزا","worse":"أسوأ","weather":"الطقس","than":"من",
+"tallest":"الأطول","hottest":"الأحر","the hottest":"الأحر","subway":"المترو","the fastest":"الأسرع","quiet":"هادئ","the quietest":"الأهدأ",
+"largest":"الأكبر","oldest":"الأقدم","coldest":"الأبرد","easiest":"الأسهل","biggest":"الأكبر","nicest":"الأجمل","smallest":"الأصغر",
+"most popular":"الأكثر شهرة","most beautiful":"الأجمل","most interesting":"الأكثر متعة","most expensive":"الأغلى","best":"الأفضل","worst":"الأسوأ",
+"in":"في","on":"على","third":"الثالث","twelfth":"الثاني عشر","stop":"موقف","corner":"زاوية","bank":"البنك","between":"بين","pharmacy":"الصيدلية",
+"post":"البريد","mall":"المركز","across from":"مقابل","next to":"بجانب","under":"تحت","pot":"قدر","stove":"موقد","turn":"انعطف","left":"يساراً",
+"straight":"مباشرة","main":"الرئيسي","right":"يميناً","traffic":"المرور","lights":"إشارات","blocks":"مربعات","talking":"يتحدثون","studying":"يدرس",
+"is working":"يعمل","is reading":"يقرأ","watching":"يشاهد","moment":"اللحظة","listen":"استمع","surfing":"يتصفح","internet":"الإنترنت","eating":"يأكلون",
+"sandwiches":"شطائر","cooking":"تطبخ","playing":"يلعبون","sleeping":"نائم","doing":"يفعل","listening":"تستمع","living":"تعيشون","open":"افتح",
+"please":"من فضلك","sit":"اجلس","carefully":"بعناية","paper":"الورقة","close":"أغلق","stand":"قف","be":"كن","run":"اركض","hallway":"الممر",
+"late":"متأخراً","notebook":"دفتر","during":"أثناء","use":"تستخدم","touch":"تلمس","leave":"تترك","door":"الباب","can":"يستطيع","can't":"لا يستطيع",
+"ride":"تركب","swim":"يسبح","fly":"تطير","cats":"القطط","italian":"الإيطالية","raining":"تمطر","help":"يساعد","borrow":"يستعير","piano":"البيانو",
+"arabic":"العربية","cook":"تطبخ","glass":"كوب","water":"ماء","would":"يود","like":"يرغب","salad":"سلطة","cup":"فنجان","tea":"شاي","juice":"عصير",
+"burger":"برجر","fries":"بطاطس","makkah":"مكة","buy":"يشتري","order":"يطلب","cake":"كيك","drink":"يشرب","coffee":"قهوة","thank you":"شكراً لك"
+};
+
+const RULES_META=[
+{id:1,name:"Verb to Be (am / is / are)",ar:"فعل الكينونة",color:"#1d4ed8",pdf:"يُستخدم فعل الكينونة للتعريف بالنفس أو الآخرين، ووصف الصفات والمهن والأماكن في الزمن الحاضر: (I + am)، (He/She/It + is)، (You/We/They + are). وفي النفي نضيف not (am not / isn't / aren't)، وفي السؤال نضع Am / Is / Are في بداية الجملة.",ex:"I am a student. | He is my friend. | They are happy. | Is he a teacher?"},
+{id:2,name:"Possessive Adjectives",ar:"صفات الملكية",color:"#0f766e",pdf:"تُستخدم صفات الملكية للدلالة على أن شيئاً ما يخص شخصاً معيناً، ويأتي بعدها دائماً اسم: I → my، You → your، He → his، She → her، We → our، They → their، It → its.",ex:"my book | your name | his pen | her bag | our school | their car"},
+{id:3,name:"Possessive 's / s'",ar:"الملكية بـ 's / s'",color:"#7c3aed",pdf:"لإثبات ملكية شيء لشخص أو أكثر: الاسم المفرد نضيف له 's (Ali's book)، والجمع المنتهي بـ s نضيف له الفاصلة فقط ' بعد الـ s (the boys' room)، والجمع الشاذ الذي لا ينتهي بـ s نضيف له 's (the children's toys).",ex:"Ali's book | the boys' room | the children's toys"},
+{id:4,name:"Articles (a / an / the / Ø)",ar:"أدوات النكرة والمعرفة",color:"#b45309",pdf:"نستخدم a قبل المفرد المعدود المبدوء بصوت ساكن، و an قبل المفرد المعدود المبدوء بصوت متحرك (a, e, i, o, u)، و the للتعريف مع الشيء المحدد أو الفريد من نوعه، و Ø (بدون أداة) قبل أسماء الأشخاص والمدن والدول والجمع العام.",ex:"a book | an apple | the sun | Riyadh / Italy (Ø)"},
+{id:5,name:"Demonstrative Pronouns",ar:"أسماء الإشارة",color:"#be123c",pdf:"تُستخدم للإشارة حسب العدد والمسافة: This (مفرد + قريب)، That (مفرد + بعيد)، These (جمع + قريب)، Those (جمع + بعيد).",ex:"This is a pen. | That is a tree. | These are my books. | Those are birds."},
+{id:6,name:"Singular & Plural Nouns",ar:"المفرد والجمع",color:"#0369a1",pdf:"نجمع الاسم بإضافة s للأسماء العادية، أو es بعد (s, ss, sh, ch, x)، أو حذف y وإضافة ies إذا سبقها حرف ساكن، أو تحويل f/fe إلى ves، مع حفظ الجموع الشاذة (man→men, woman→women, child→children, foot→feet, tooth→teeth, mouse→mice, person→people).",ex:"book→books | box→boxes | baby→babies | knife→knives | child→children"},
+{id:7,name:"Question Words",ar:"أدوات الاستفهام",color:"#4338ca",pdf:"What (ما/ماذا للأشياء والاسم واليوم)، When (متى للوقت)، Where (أين للمكان)، How (كيف للحال)، How old (كم العمر للسن)، How many (كم العدد للأشياء المعدودة ويتبعها اسم جمع).",ex:"What is your name? | When is the class? | Where are you from? | How many brothers?"},
+{id:8,name:"Prepositions of Time (in/on/at)",ar:"حروف الجر للوقت",color:"#047857",pdf:"in مع الشهور والفصول والسنوات وأجزاء اليوم (May, summer, the morning)، و on مع أيام الأسبوع والتواريخ المحددة (Monday, April 14th)، و at مع الساعات المحددة وكلمتي night و noon.",ex:"in May | on Monday | at 7:00 / at night"},
+{id:9,name:"Verb to Have & some / any",ar:"فعل الملكية",color:"#a16207",pdf:"في الإثبات: I/You/We/They + have، و He/She/It + has. وفي النفي: don't have / doesn't have (تعود has لأصلها have). وفي السؤال: Do / Does + الفاعل + have. ونستخدم some في الإثبات و any في النفي والسؤال.",ex:"I have a bike. | She has a cat. | He doesn't have any brothers."},
+{id:10,name:"There is / There are",ar:"يوجد للمفرد والجمع",color:"#0e7490",pdf:"There is (يوجد للمفرد) ونفيها There isn't وسؤالها Is there؟، و There are (يوجد للجمع) ونفيها There aren't وسؤالها Are there؟.",ex:"There is a bed. | There are two chairs. | Is there a desk?"},
+{id:11,name:"Conjunctions (and / but / or)",ar:"أدوات الربط",color:"#6d28d9",pdf:"and (و) لربط فكرتين أو شيئين متشابهين، و but (لكن) لربط فكرتين متناقضتين أو مختلفتين، و or (أو) للتخيير بين شيئين.",ex:"I like apples and bananas. | He is tall, but his brother is short. | Tea or coffee?"},
+{id:12,name:"Comparative Adjectives",ar:"صفات المقارنة",color:"#c2410c",pdf:"تُستخدم للمقارنة بين شيئين أو شخصين فقط وتتبعها than: الصفة القصيرة (الصفة + er + than)، الصفة الطويلة (more + الصفة + than)، والصفات الشاذة (good→better / bad→worse).",ex:"Ali is taller than Omar. | This car is more expensive than that car."},
+{id:13,name:"Superlative Adjectives",ar:"صفات التفضيل",color:"#15803d",pdf:"تُستخدم للمقارنة بين واحد ومجموعة وتُسبق دائماً بـ the: الصفة القصيرة (the + الصفة + est)، الصفة الطويلة (the most + الصفة)، والصفات الشاذة (good→the best / bad→the worst).",ex:"Ali is the tallest boy. | It is the most interesting book. | He is the best."},
+{id:14,name:"Prepositions of Location & Directions",ar:"حروف الجر للمكان والاتجاهات",color:"#1e40af",pdf:"حروف المكان: in (في/داخل)، on (على/الطابق/الزاوية)، under (تحت)، next to (بجانب)، between (بين شيئين)، across from (مقابل)، behind (خلف). والاتجاهات: Go straight، Turn right، Turn left.",ex:"The bank is next to the post office. | Go straight and turn left."},
+{id:15,name:"Present Progressive",ar:"المضارع المستمر",color:"#9d174d",pdf:"يعبّر عن حدث يقع الآن لحظة الكلام (now, right now, at the moment, Look!, Listen!): الفاعل + am/is/are + الفعل مضافاً له ing. وفي النفي نضع not بعد am/is/are، وفي السؤال نبدأ بـ Am/Is/Are.",ex:"She is reading a book now. | They aren't playing. | Are you studying?"},
+{id:16,name:"Imperatives",ar:"صيغة الأمر والنهي",color:"#334155",pdf:"الأمر المثبت يبدأ بالفعل في المصدر بدون أي إضافات (Open the door)، والنهي يبدأ بـ Don't + الفعل في المصدر (Don't talk in class).",ex:"Open the door. | Sit down, please. | Don't talk in class!"},
+{id:17,name:"Can / Can't",ar:"الاستطاعة والطلب",color:"#0f766e",pdf:"يُستخدم can للقدرة أو الاستطاعة والطلب المؤدب، و can't لعدم الاستطاعة، ويأتي بعدهما دائماً فعل في المصدر (بدون إضافة) مع جميع الضمائر.",ex:"I can swim. | She can't drive a car. | Can you help me?"},
+{id:18,name:"Would like",ar:"التعبير عن الرغبة والطلب المؤدب",color:"#b91c1c",pdf:"تُستخدم would like (أو 'd like) للطلب بأسلوب مهذب: مع الاسم (would like + اسم)، ومع الفعل (would like + to + المصدر)، وفي السؤال للعرض (Would you like...?).",ex:"I would like a sandwich. | I'd like to drink water. | Would you like some juice?"}
+];
+
+const QDATA={
+1:[
+["I ______ a student.",["am","are","is"],0,"I"],["I ______ very happy.",["is","am","are"],1,"I"],
+["Omar ______ a student.",["is","am","are"],0,"Omar"],["This is my friend. She ______ a teacher.",["am","are","is"],2,"She"],
+["Huda ______ a smart student.",["am","is","are"],1,"Huda"],["Sara ______ a nurse.",["am","are","is","she"],2,"Sara"],
+["Mr. Smith ______ a teacher.",["am","is","his","are"],1,"Smith"],["You ______ a doctor.",["are","is","am"],0,"You"],
+["They ______ from the United States.",["am","are","is"],1,"They"],["Asma and Nura are ______.",["friend","friends","is friend"],1,"Asma"],
+["I ______ from Saudi Arabia.",["am not","isn't","aren't"],0,"I"],["He ______ a student. He is a teacher.",["aren't","isn't","am not"],1,"He"],
+["They ______ my friends. I don't know them.",["isn't","am not","aren't"],2,"They"],["______ you from Oman? Yes, I am.",["Is","Are","Am"],1,"you"],
+["______ Sultan Ahmed a teacher?",["Is","Are","Were","Can"],0,"Sultan"],["Where ______ they from?",["am","is","are"],2,"they"],
+["______ she from Saudi Arabia? - Yes, she is.",["Are","Is","Am"],1,"she"],["______ they at school right now?",["Is","Am","Are"],2,"they"],
+["Is he from Brazil? Yes, ______.",["he is","he isn't","is he"],0,"he"],["Are they Egyptian? - No, ______.",["they are","they isn't","they aren't"],2,"they"]
+],
+2:[
+["I'm a student. ______ name is Alan.",["Her","My","His"],1,"I'm"],["I am Nora. This is ______ little sister.",["my","her","his"],0,"I"],
+["I'm a student. ______ name is Aisha.",["His","My","Your","She"],1,"I'm"],["I want to change ______ job.",["his","my","her","your"],1,"I"],
+["What's ______ name? - My name is Ali.",["you","you're","your"],2,"name"],["Hello. My name is Sabah. What is ______ name?",["your","our","you"],0,"name"],
+["You are a student. Where is ______ book?",["your","my","his"],0,"You"],["______ name is Ali.",["Are","His","Is","You"],1,"Ali"],
+["This is my brother. ______ name is Ali.",["Her","His","My"],1,"brother"],["Tom cleaned ______ teeth and went to bed.",["your","his","her","my"],1,"Tom"],
+["He is my friend. ______ father is a doctor.",["Her","His","Their"],1,"He"],["She is a teacher. ______ name is Miss Mona.",["His","Her","They"],1,"She"],
+["This is my sister. ______ name is Sarah.",["Her","His","My"],0,"sister"],["This is my mother. ______ name is Kate.",["Her","My","His"],0,"mother"],
+["This is my sister. ______ name is Nada.",["His","Her","Our"],1,"sister"],["We are brothers. ______ names are Yahya and Adel.",["My","Her","Our"],2,"We"],
+["We live in Riyadh. ______ house is big.",["Our","Their","His"],0,"We"],["They are excited about ______ graduation day.",["she","we","their"],2,"They"],
+["Omar and Khaled are students. ______ school is near here.",["Their","His","Her"],0,"Omar"],["I have a cat. ______ name is Snow.",["Its","His","Their"],0,"cat"]
+],
+3:[
+["These are ______ books. (belong to Lina)",["Linas","Lina's","Lina"],1,"Lina"],["This is ______ book. (belongs to Amal)",["Amal","Amal's","Amals'"],1,"Amal"],
+["That is ______ car. (belongs to Ali)",["Ali's","Alis","Ali"],0,"Ali"],["______ house is very big. (belongs to Omar)",["Omar","Omars","Omar's"],2,"Omar"],
+["Where is ______ bag? (belongs to Sara)",["Sara's","Saras","Sara"],0,"Sara"],["This is my ______ desk. (one teacher)",["teacher","teacher's","teachers"],1,"teacher"],
+["My ______ name is Khaled. (one brother)",["brother's","brothers","brother"],0,"brother"],["My ______ name is Fatima. (one sister)",["sister","sisters","sister's"],2,"sister"],
+["This is the ______ toy. (one baby)",["baby's","babys","baby"],0,"baby"],["The ______ office is on the first floor. (one doctor)",["doctors","doctor's","doctor"],1,"doctor"],
+["The boys have an uncle. That is the ______ uncle.",["boys","boy's","boys'"],2,"boys"],["The girls have a room. That is the ______ room.",["girl's","girls'","girls"],1,"girls"],
+["The students have books. These are the ______ books.",["students'","student's","students"],0,"students"],["My parents have a car. That is my ______ car.",["parent's","parents","parents'"],2,"parents"],
+["The teachers have a lounge. It is the ______ lounge.",["teachers'","teacher's","teachers"],0,"teachers"],["My friends have bikes. Those are my ______ bikes.",["friend's","friends'","friends"],1,"friends"],
+["The father of the children = the ______ father.",["children's","childrens'","children"],0,"children"],["The shoes of the men = the ______ shoes.",["mens'","men's","men"],1,"men"],
+["The bags of the women = the ______ bags.",["women's","womens'","woman"],0,"women"],["The names of the people = the ______ names.",["peoples'","people","people's"],2,"people"]
+],
+4:[
+["This is ______ washing machine.",["a","an","that","those"],0,"washing"],["She is ______ smart student.",["an","a","Ø"],1,"smart"],
+["There is ______ bed in my room.",["a","an","Ø"],0,"bed"],["My brother has ______ new bike.",["an","a","Ø"],1,"new"],
+["He is ______ doctor.",["a","an","Ø"],0,"doctor"],["That is ______ big mosque.",["an","a","Ø"],1,"big"],
+["I eat ______ apple every day.",["a","the","an"],2,"apple"],["I see ______ angry tiger.",["a","an","these"],1,"angry"],
+["That is ______ orange.",["a","an","Ø"],1,"orange"],["You have ______ exam tomorrow.",["a","an","Ø"],1,"exam"],
+["Do you live in ______ apartment?",["a","an","Ø"],1,"apartment"],["There is ______ armchair in the living room.",["a","an","Ø"],1,"armchair"],
+["______ sun rises in the east and sets in the west.",["A","An","The","Ø"],2,"sun"],["I read ______ Holy Quran every day.",["a","an","the"],2,"Quran"],
+["______ Nile is in Egypt.",["A","The","An"],1,"Nile"],["______ moon is bright tonight.",["The","A","An"],0,"moon"],
+["Look at the bird in ______ sky!",["a","an","the"],2,"sky"],["They visit ______ Jeddah every summer.",["a","Ø (no article)","the"],1,"Jeddah"],
+["Rome is in ______ Italy.",["a","the","Ø (no article)"],2,"Italy"],["My favorite subject is ______ English.",["Ø (no article)","an","the"],0,"English"]
+],
+5:[
+["______ is my pencil. (near)",["This","These","Those"],0,"near"],["______ is a washing machine. (near)",["These","This","Those"],1,"near"],
+["______ is my sister. (near)",["Those","These","This"],2,"near"],["______ is a book. (near)",["This","These","Those"],0,"near"],
+["______ is my friend here.",["These","This","Those"],1,"here"],["______ is an orange. (far)",["That","These","This"],0,"far"],
+["Look at ______ bird in the sky! (far)",["those","these","this","that"],3,"far"],["______ is an apple over there. (far)",["These","Those","That"],2,"far"],
+["______ is a key over there. (far)",["That","Those","These"],0,"far"],["______ is a pencil. (pointing far)",["This","That","Those"],1,"far"],
+["______ are books. (near)",["This","That","These"],2,"near"],["______ are my keys. (near)",["This","Them","These","That"],2,"near"],
+["These ______ my pencils.",["am","is","are"],2,"These"],["______ are cars here. (near)",["These","This","That"],0,"near"],
+["______ are keys in my hand. (near)",["Those","These","This"],1,"near"],["______ are stars in the sky. (far)",["This","That","Those"],2,"far"],
+["______ are airplanes up there. (far)",["These","Those","This"],1,"far"],["What are ______? (far)",["that","this","those"],2,"far"],
+["______ are birds in the sky. (far)",["Those","That","This"],0,"far"],["______ are my books on that far table.",["That","Those","This"],1,"far"]
+],
+6:[
+["The plural of book is ______.",["books","bookes","book"],0,"book"],["The plural of key is ______.",["keies","keys","keyes"],1,"key"],
+["The plural of box is ______.",["boxs","boxes","boxies"],1,"box"],["The plural of bus is ______.",["buss","busies","buses"],2,"bus"],
+["The plural of dish is ______.",["dishes","dishs","dishies"],0,"dish"],["The plural of watch is ______.",["watchs","watches","watchies"],1,"watch"],
+["The plural of baby is ______.",["babys","babies","babyes"],1,"baby"],["The plural of city is ______.",["citys","cities","cityes"],1,"city"],
+["The plural of family is ______.",["familys","familyes","families"],2,"family"],["The plural of knife is ______.",["knifes","knives","knifs"],1,"knife"],
+["The plural of half is ______.",["halves","halfs","halfes"],0,"half"],["The plural of leaf is ______.",["leafs","leafes","leaves"],2,"leaf"],
+["The plural of man is ______.",["mans","men","mens"],1,"man"],["The plural of woman is ______.",["women","womans","womens"],0,"woman"],
+["They have three ______.",["child","childs","children"],2,"three"],["The plural of foot is ______.",["foots","feet","feets"],1,"foot"],
+["The plural of tooth is ______.",["teeth","tooths","teeths"],0,"tooth"],["The plural of mouse is ______.",["mouses","mice","mices"],1,"mouse"],
+["The plural of person is ______.",["persons","peoples","people"],2,"person"],["Hameed and Omar are ______.",["man","men","mans"],1,"Hameed"]
+],
+7:[
+["______ day is today?",["What","Where","Why"],0,"day"],["______ is the date tomorrow?",["When","What","Where","Which"],1,"date"],
+["______ is your name?",["How old","When","What"],2,"name"],["______ is your first name?",["What","Where","How"],0,"name"],
+["______ school do you go to? 109 Intermediate School.",["Where","What","How old","When"],1,"school"],["______ month is it?",["Who","How","What"],2,"month"],
+["______ is their wedding? It's in September.",["What","When","How old","How"],1,"September"],["______ does Bill get up in the morning? At six o'clock.",["What","How old","When","Where"],2,"six"],
+["______ is your vacation? Our vacation is in May.",["What","When","How old"],1,"May"],["______ is your birth date? - It's on May 10th.",["Where","When","Who"],1,"May"],
+["______ are you from?",["When","What","Where"],2,"from"],["______ does Ali live? He lives in Jeddah.",["When","Where","What"],1,"Jeddah"],
+["______ are you from? - I'm from Saudi Arabia.",["How","Where","When"],1,"from"],["______ are you? - I'm fine, thanks.",["When","What","How"],2,"fine"],
+["______ old are you? - I'm fifteen.",["Where","How","When","Which"],1,"old"],["______ old are you?",["Who","How","What"],1,"old"],
+["______ old is your brother? - He is twelve.",["What","How","Where"],1,"old"],["How many ______ do you have?",["brothers","brother","a brother"],0,"many"],
+["______ cousins do you have?",["How many","Who","Where"],0,"cousins"],["How many ______ are there in your house?",["room","rooms","a room"],1,"many"]
+],
+8:[
+["The exam is ______ Monday.",["in","on","at"],1,"Monday"],["My birthday is ______ January 1st, 2013.",["in","on","at"],1,"January"],
+["Their final test is ______ April 14th.",["in","on","at"],1,"April"],["We play football ______ Friday.",["on","in","at"],0,"Friday"],
+["Saudi National Day is ______ September 23rd.",["in","on","at"],1,"September"],["Mr. Ali is here ______ business.",["in","on","from","at"],1,"business"],
+["Pat is ______ vacation.",["in","from","on"],2,"vacation"],["Our vacation is ______ May.",["on","in","at","under"],1,"May"],
+["The Saudi National Day is ______ September.",["in","on","at"],0,"September"],["I love to ski ______ winter.",["on","in","at"],1,"winter"],
+["Their wedding is ______ July.",["in","on","at"],0,"July"],["It is very hot ______ summer.",["at","on","in"],2,"summer"],
+["Bill gets up early ______ the morning.",["in","on","at"],0,"morning"],["We do our homework ______ the evening.",["on","in","at"],1,"evening"],
+["Bill gets up ______ six o'clock.",["in","on","at"],2,"six"],["School starts ______ 7:00 a.m.",["at","on","in"],0,"7:00"],
+["The football match is ______ 5:30 p.m.",["in","at","on"],1,"5:30"],["We eat dinner ______ eight o'clock.",["at","on","in"],0,"eight"],
+["My father sleeps early ______ night.",["in","on","at"],2,"night"],["The train arrives ______ noon.",["at","in","on"],0,"noon"]
+],
+9:[
+["I ______ two sisters.",["have","has","am"],0,"I"],["You ______ an exam tomorrow.",["has","have","is"],1,"You"],
+["They ______ a football match next week.",["has","have","does"],1,"They"],["My brother ______ a new bike.",["has","have","does"],0,"brother"],
+["She ______ a sister.",["have","has","do","does"],1,"She"],["Hanan ______ a big house.",["have","has","am"],1,"Hanan"],
+["Khaled ______ two brothers.",["have","has","do"],1,"Khaled"],["My aunt ______ a son.",["have","has","are"],1,"aunt"],
+["We have ______ cousins.",["any","some","a"],1,"have"],["I don't have ______ sisters.",["a","any","some"],1,"don't"],
+["He does not ______ any brothers.",["have","has","having"],0,"does"],["Sara doesn't ______ a sister.",["has","have","do"],1,"doesn't"],
+["She ______ have a brother.",["don't","doesn't","isn't"],1,"She"],["I ______ have 3 brothers.",["doesn't","am not","don't"],2,"I"],
+["Ali ______ have any children.",["doesn't","don't","isn't"],0,"Ali"],["______ you have any nephews?",["Do","Does","Is"],0,"you"],
+["______ they have an exam?",["Does","Do","Are"],1,"they"],["______ she have any sisters?",["Do","Is","Does"],2,"she"],
+["______ he have a brother?",["Do","Does","Has"],1,"he"],["Do you have a sister? No, ______.",["I don't","I doesn't","I am not"],0,"Do"]
+],
+10:[
+["There ______ a bed in my room.",["are","has","is"],2,"bed"],["There ______ a car in the garage.",["is","are","am"],0,"car"],
+["______ a mirror in the bathroom.",["There's","There are","There aren't"],0,"mirror"],["______ a table in the kitchen.",["There is","There are","Is there","There"],0,"table"],
+["There ______ a TV in the living room.",["are","is","am"],1,"TV"],["There ______ four chairs in the kitchen.",["am","is","are"],2,"chairs"],
+["There ______ two lamps on the desk.",["is","am","are"],2,"lamps"],["______ four people at the table.",["There is","There are","There isn't","Is there"],1,"people"],
+["______ some flowers on the table. They look nice.",["There aren't","Is there","There are","There is"],2,"flowers"],["There ______ any flowers in the dining room.",["is not","are not","am not"],1,"flowers"],
+["There ______ a camera in my bag.",["isn't","aren't","am not"],0,"camera"],["There ______ any trees in the garden.",["isn't","aren't","is"],1,"trees"],
+["______ there a table in the kitchen?",["Are","Is","Am"],1,"table"],["______ a refrigerator in the kitchen?",["Is there","There is","Are there"],0,"refrigerator"],
+["______ a table in the kitchen? Mia: No, there isn't.",["There aren't","Is there","There are","Are there"],1,"table"],["______ there curtains in the kitchen?",["Is","Are","Am"],1,"curtains"],
+["______ a desk in the bedroom?",["Are there","Is there","There is"],1,"desk"],["Is there a microwave in the kitchen? Yes, ______.",["there is","there are","there isn't"],0,"Is"],
+["Is there a car in the garden? - No, ______.",["there is","there isn't","there aren't"],1,"No"],["Are there flowers in the garden? - Yes, ______.",["there is","there aren't","there are"],2,"Are"]
+],
+11:[
+["We read ______ write in class.",["or","but","and"],2,"write"],["There is a table ______ a rug in the kitchen.",["or","and","but"],1,"rug"],
+["There's a bed ______ a closet in the bedroom.",["and","but","or"],0,"closet"],["Please speak slowly ______ clearly.",["and","but","or","because"],0,"clearly"],
+["There is a sofa, an armchair, ______ a table in the living room.",["but","and","or"],1,"table"],["Ali ______ Ahmad are best friends.",["or","but","and"],2,"Ahmad"],
+["I can speak English, ______ I cannot speak French.",["or","but","and"],1,"cannot"],["I like my room, ______ I don't like the kitchen.",["at","from","but"],2,"don't"],
+["There's a stove in the kitchen, ______ there isn't a dishwasher.",["and","but","or"],1,"isn't"],["I want to go to the party, ______ I am tired.",["and","but","or","in"],1,"tired"],
+["He is thin, ______ he is very strong.",["and","because","but","or"],2,"strong"],["There are flowers in the garden, ______ there aren't any trees.",["but","and","or"],0,"aren't"],
+["She has a sister, ______ she doesn't have a brother.",["and","or","but"],2,"doesn't"],["Do you live in a house ______ an apartment?",["on","or","from"],1,"apartment"],
+["Would you like coffee ______ tea?",["but","and","or"],2,"tea"],["Do you write with a pencil ______ a pen?",["or","and","but"],0,"pen"],
+["You can read a book ______ watch TV.",["and","but","or"],2,"watch"],["You can sit on the sofa ______ the armchair.",["and","but","or"],2,"armchair"],
+["You can write the word ______ draw a picture.",["or","and","but"],0,"draw"],["Is he from Oman ______ Bahrain?",["but","or","and"],1,"Bahrain"]
+],
+12:[
+["China is ______ than Canada.",["small","smaller","smallest"],1,"than"],["Ali is ______ than Ahmad.",["tall","big","tallest","taller"],3,"than"],
+["The hotel is ______ than the office buildings.",["tall","the tall","taller"],2,"than"],["The Amazon is ______ than the Nile River.",["long","longer","longest","the longest"],1,"than"],
+["Planes are ______ than cars.",["fast","faster","fastest"],1,"than"],["The supermarket is much ______ than the convenience store.",["far","bigger","big","beautiful"],1,"than"],
+["Today is ______ than yesterday.",["hot","hotter","hottest"],1,"than"],["English is ______ than Math.",["easy","easier","easiest"],1,"than"],
+["My house is ______ than your house.",["nice","nicer","nicest"],1,"than"],["Winter is ______ than autumn.",["cold","colder","coldest"],1,"than"],
+["My grandfather is ______ than my father.",["old","older","oldest"],1,"than"],["This cat is ______ than that dog.",["cute","cuter","cutest"],1,"than"],
+["The bookstore is ______ than the library.",["popular","more popular","most popular"],1,"than"],["The park is ______ in the spring than in the winter.",["beautiful","more beautiful","most beautiful"],1,"than"],
+["Museums are ______ than malls.",["interesting","more interesting","most interesting"],1,"than"],["Cars are ______ than bicycles.",["expensive","more expensive","most expensive"],1,"than"],
+["Healthy food is ______ than fast food.",["good","better","best"],1,"than"],["I think that the pizza at Roma's is ______ than Gino's.",["good","better","best"],1,"than"],
+["Fast food is ______ than healthy food.",["bad","worse","worst"],1,"than"],["The weather today is ______ than yesterday.",["bad","worse","worst"],1,"than"]
+],
+13:[
+["Ahmad is the ______ student in the class.",["tall","taller","tallest"],2,"the"],["Summer is the ______ time of the year.",["hot","hotter","hottest"],2,"the"],
+["Yesterday was ______ day of the year!",["the hot","the hottest","hot"],1,"year"],["The subway is ______ transport in the city.",["the fast","faster","fastest","the fastest"],3,"city"],
+["My room is ______ room in the house.",["quiet","quieter","the quietest"],2,"house"],["Riyadh is one of the ______ cities in the world.",["large","larger","largest"],2,"the"],
+["This is the ______ building in our city.",["old","older","oldest"],2,"the"],["January is the ______ month of the year.",["cold","colder","coldest"],2,"the"],
+["That was the ______ test in English.",["easy","easier","easiest"],2,"the"],["This is the ______ car in the garage.",["big","bigger","biggest"],2,"the"],
+["This is the ______ house on our street.",["nice","nicer","nicest"],2,"the"],["That is the ______ room in the apartment.",["small","smaller","smallest"],2,"the"],
+["The National Museum is the ______ place for tourists.",["more popular","most popular","popular"],1,"the"],["This is the ______ painting in the museum.",["more beautiful","most beautiful","beautiful"],1,"the"],
+["Science is the ______ subject for me.",["most interesting","more interesting","interesting"],0,"the"],["That watch is the ______ one in the store.",["expensive","more expensive","most expensive"],2,"the"],
+["This restaurant has the ______ pizza.",["best","good","better"],0,"the"],["Gino's Restaurant has the ______ pizza in town.",["good","better","best"],2,"the"],
+["That restaurant has the ______ food in town.",["bad","worse","worst"],2,"the"],["Don't eat there. That restaurant has the ______ food in town.",["worse","worst","bad"],1,"the"]
+],
+14:[
+["Rome is ______ Italy.",["on","from","in"],2,"Italy"],["Ali lives ______ Jeddah.",["in","from","on"],0,"Jeddah"],
+["I am ______ Brazil.",["from","on","at"],0,"Brazil"],["We live ______ the third floor.",["at","on","from"],1,"floor"],
+["We live ______ the twelfth floor.",["in","on","for"],1,"floor"],["The bus stop is ______ the corner.",["on","in","under"],0,"corner"],
+["The bank is ______ the pharmacy and the post office.",["between","next","on"],0,"and"],["The hotel is ______ the bank and the restaurant.",["between","under","in"],0,"and"],
+["The pharmacy is ______ the mall. (on the other side)",["across from","between","under"],0,"other"],["The pharmacy is next ______ the bookstore.",["to","from","on"],0,"next"],
+["The mosque is across ______ the park.",["to","from","in"],1,"across"],["The rug is ______ the table. (on the floor below)",["on","behind","under"],2,"below"],
+["The pot is ______ the stove. (top surface)",["on","under","behind","in"],0,"top"],["The books are ______ the desk. (top surface)",["under","in","on"],2,"top"],
+["The mouse is ______ the box. (inside)",["on","in","under"],1,"inside"],["The cat is ______ the box. (inside)",["in","far from","on"],0,"inside"],
+["______ left at the corner.",["Turn","Go","Cross"],0,"left"],["______ straight on Main Street.",["Turn","Go","Take"],1,"straight"],
+["______ right at the traffic lights.",["Go","Turn","Cross"],1,"right"],["______ down the street for two blocks.",["Turn","Go","Take"],1,"street"]
+],
+15:[
+["Jack and his friends are ______ now.",["talk","talking","talks"],1,"now"],["I am ______ now.",["studying","study","studies","read"],0,"now"],
+["He ______ in his office now.",["works","to work","is working","work"],2,"now"],["He ______ in the library now.",["is reading","to read","reads","read"],0,"now"],
+["I am ______ now.",["study","studied","studying"],2,"now"],["Look! Ken is ______ TV at the moment.",["watch","watching","watches"],1,"Look"],
+["Listen! Matt is ______ on his cell phone right now.",["talking","talk","talks"],0,"Listen"],["Ryan is ______ the Internet now.",["surf","surfing","surfs"],1,"now"],
+["They ______ eating sandwiches at the moment.",["is","am","are"],2,"They"],["I am ______ TV now.",["watch","watching","watches"],1,"now"],
+["She ______ cooking dinner right now.",["are","is","am"],1,"She"],["She ______ cooking dinner now.",["isn't","aren't","doesn't"],0,"She"],
+["They ______ playing football at the moment.",["isn't","aren't","don't"],1,"They"],["I ______ sleeping right now.",["am not","isn't","aren't"],0,"I"],
+["Are you ______ football tonight?",["play","playing","plays"],1,"Are"],["What is Ahmad ______ right now?",["doing","do","does"],0,"now"],
+["______ they surfing the Internet now?",["Is","Do","Are"],2,"they"],["______ she listening to her cell phone now?",["Are","Is","Does"],1,"she"],
+["Where ______ you living now?",["do","is","are"],2,"you"],["Are they studying? - Yes, ______.",["they are","they do","they is"],0,"Are"]
+],
+16:[
+["Please ______ your book.",["open","opens","opening"],0,"Please"],["______ your books and look at page 12.",["Open","Opening","Opens"],0,"books"],
+["Please ______ down on your chair.",["sits","sit","sitting"],1,"Please"],["______ to the teacher carefully.",["Listening","Listens","Listen"],2,"teacher"],
+["Please ______ your name on the paper.",["write","writes","writing"],0,"Please"],["______ the window, please. It's cold.",["Closing","Close","Closes"],1,"please"],
+["______ up, please! The teacher is coming.",["Stand","Stands","Standing"],0,"please"],["______ quiet in the library!",["Are","Is","Be"],2,"library"],
+["Please ______ slowly and clearly.",["speaks","speak","speaking"],1,"Please"],["______ your homework every day.",["Do","Does","Doing"],0,"homework"],
+["______ talk in class!",["Don't","Doesn't","Isn't"],0,"talk"],["Don't ______ in the hallway!",["running","run","runs"],1,"Don't"],
+["______ eat in the classroom.",["Doesn't","Not","Don't"],2,"eat"],["Don't ______ late for school.",["be","are","is"],0,"Don't"],
+["Please don't ______ on the desk.",["writes","writing","write"],2,"don't"],["______ forget your notebook tomorrow.",["Don't","Doesn't","Aren't"],0,"forget"],
+["Don't ______ your phone during the test.",["using","use","uses"],1,"Don't"],["______ touch that hot pot!",["Doesn't","Don't","No"],1,"touch"],
+["Don't ______ too much fast food.",["eat","eats","eating"],0,"Don't"],["Don't ______ the door open.",["leaves","leaving","leave"],2,"Don't"]
+],
+17:[
+["I can ______ English well.",["speak","speaks","speaking"],0,"can"],["You can ______ a book or watch TV.",["reads","read","reading"],1,"can"],
+["He can ______ football very well.",["plays","playing","play"],2,"can"],["She can ______ a bike.",["ride","rides","riding"],0,"can"],
+["They can ______ fast.",["swims","swim","swimming"],1,"can"],["You can ______ on the sofa or the armchair.",["sit","sits","sitting"],0,"can"],
+["I can speak English, but I ______ speak French.",["can","can't","am not"],1,"but"],["He can't ______ a car. He is only ten.",["drive","drives","driving"],0,"can't"],
+["Birds can fly, but cats ______.",["can","can't","aren't"],1,"but"],["She cannot ______ Italian.",["speaks","speaking","speak"],2,"cannot"],
+["We can't ______ to the park today because it's raining.",["go","goes","going"],0,"can't"],["Can you ______ the window?",["open","opens","opening"],0,"Can"],
+["Can you ______ me with my homework?",["helps","help","helping"],1,"Can"],["Can I ______ your pen, please?",["borrow","borrows","borrowing"],0,"Can"],
+["______ you swim? - Yes, I can.",["Are","Can","Is"],1,"can"],["Can he ______ the piano?",["play","plays","playing"],0,"Can"],
+["Can you speak Arabic? - Yes, ______.",["I can","I am","I do"],0,"Can"],["Can she cook? - No, ______.",["she can","she can't","she isn't"],1,"No"],
+["Can they come to the party? - Yes, ______.",["they are","they can","they can't"],1,"Can"],["Can I ______ a glass of water, please?",["have","has","having"],0,"Can"]
+],
+18:[
+["I would ______ a salad.",["like","to like","like to","liking"],0,"would"],["I'd ______ a cup of tea, please.",["likes","like","liking"],1,"I'd"],
+["She would ______ some orange juice.",["like","likes","like to"],0,"would"],["We would ______ two sandwiches, please.",["liking","like","to like"],1,"would"],
+["He would ______ a burger and fries.",["like","likes","liking"],0,"would"],["I ______ like a glass of water, please.",["am","would","do"],1,"like"],
+["I would like ______ visit Makkah.",["to","for","in"],0,"visit"],["She would like to ______ a doctor.",["being","be","is"],1,"to"],
+["They would like to ______ football after school.",["play","plays","playing"],0,"to"],["Ali would like to ______ a new bike.",["buys","buying","buy"],2,"to"],
+["I'd like to ______ some pizza.",["order","orders","ordering"],0,"to"],["We would like to ______ English well.",["speaking","speak","speaks"],1,"to"],
+["______ you like coffee or tea?",["Would","Are","Is"],0,"like"],["Would you ______ some cake?",["likes","like","liking"],1,"Would"],
+["What would you ______ to eat?",["like","likes","liking"],0,"would"],["What would you like ______ drink?",["for","to","on"],1,"drink"],
+["Would you like to ______ to the park?",["go","goes","going"],0,"to"],["Would you like some water? Yes, ______.",["please","I am","I do"],0,"Yes"],
+["Would you like a sandwich? - No, ______.",["thank you","I am not","I don't"],0,"No"],["Where would you like to ______ on vacation?",["going","go","goes"],1,"to"]
+]
+};
+
+function arWord(tok){
+    if(/^_+$/.test(tok))return "فراغ";
+    const clean=tok.replace(/[^a-zA-Z0-9'.()\s-]/g,"").toLowerCase().trim();
+    if(DICT[clean])return DICT[clean];
+    const bare=clean.replace(/[^a-z'-]/g,"");
+    return DICT[bare]||"لفظ";
+}
+function exTok(word){
+    return `<span class="ex-word" onclick="event.stopPropagation();speakExplainToken(this,'${word.replace(/'/g,"\\'")}')"><span class="ex-ar">${arWord(word)}</span>${word}</span>`;
+}
+
+function explainRule(ruleId,ans,clue){
+    const a=ans.toLowerCase(),c=clue.toLowerCase(),A=exTok(ans),C=exTok(clue);
+    switch(ruleId){
+        case 1:
+            if(a.includes("am"))return `الضمير ${C} (أنا) يأخذ دائماً ${A} في فعل الكينونة.`;
+            if(a==="friends")return `${C} ونورة اثنان (جمع)، لذلك نختار الاسم الجمع ${A}.`;
+            if(a.includes("is"))return `${C} مفرد (He/She/It)، والمفرد يأخذ ${A}.`;
+            return `${C} جمع أو مخاطب (You/We/They)، لذلك نختار ${A}.`;
+        case 2:
+            if(a==="my")return `ضمير المتكلم ${C} تقابله صفة الملكية ${A} قبل الاسم.`;
+            if(a==="your")return `للمخاطب قبل الاسم ${C} نستخدم صفة الملكية ${A}.`;
+            if(a==="his")return `للمفرد المذكر ${C} نستخدم صفة الملكية ${A} قبل الاسم.`;
+            if(a==="her")return `للمفرد المؤنث ${C} نستخدم صفة الملكية ${A} قبل الاسم.`;
+            if(a==="our")return `للضمير ${C} (نحن) نستخدم صفة الملكية ${A}.`;
+            if(a==="their")return `للجمع ${C} (هم) نستخدم صفة الملكية ${A}.`;
+            return `للمفرد غير العاقل ${C} نستخدم صفة الملكية ${A}.`;
+        case 3:
+            if(ans.endsWith("s'"))return `${C} اسم جمع منتهٍ بـ s، فنضيف الفاصلة العليا فقط (') بعد الـ s لتصبح ${A}.`;
+            if(["children","men","women","people"].includes(c))return `${C} جمع شاذ لا ينتهي بـ s، لذلك نضيف له 's لتصبح ${A}.`;
+            return `${C} اسم مفرد، ولإثبات الملكية للمفرد نضيف 's في نهاية الاسم لتصبح ${A}.`;
+        case 4:
+            if(a==="an")return `نستخدم ${A} قبل الاسم المفرد المعدود ${C} لأنه يبدأ بصوت متحرك (a, e, i, o, u).`;
+            if(a==="a")return `نستخدم ${A} قبل الاسم المفرد المعدود ${C} لأنه يبدأ بصوت ساكن.`;
+            if(a==="the")return `نستخدم ${A} للتعريف مع الشيء المحدد أو الفريد من نوعه مثل ${C}.`;
+            return `نستخدم ${A} (بدون أداة) قبل أسماء المدن والدول واللغات مثل ${C}.`;
+        case 5:
+            if(a==="this")return `نستخدم ${A} للمفرد القريب، والإشارة في الجملة ${C}.`;
+            if(a==="that")return `نستخدم ${A} للمفرد البعيد، والإشارة في الجملة ${C}.`;
+            if(a==="these")return `نستخدم ${A} للجمع القريب، والإشارة في الجملة ${C}.`;
+            if(a==="are")return `اسم الإشارة للجمع ${C} يأخذ فعل الكينونة ${A}.`;
+            return `نستخدم ${A} للجمع البعيد، والإشارة في الجملة ${C}.`;
+        case 6:
+            if(["books","keys"].includes(a))return `${C} اسم عادي يُجمع بإضافة s فقط ليصبح ${A}.`;
+            if(["boxes","buses","dishes","watches"].includes(a))return `${C} ينتهي بـ (s, sh, ch, x) لذلك نضيف es ليصبح ${A}.`;
+            if(["babies","cities","families"].includes(a))return `${C} ينتهي بـ y يسبقها حرف ساكن، فنحذف y ونضيف ies لتصبح ${A}.`;
+            if(["knives","halves","leaves"].includes(a))return `${C} ينتهي بـ f أو fe، فنحوّلها إلى ves لتصبح ${A}.`;
+            return `${A} جمع شاذ (Irregular) يتغير شكله ويُحفظ كما هو مع ${C}.`;
+        case 7:
+            if(a==="what")return `نستخدم ${A} للسؤال عن الأشياء والاسم واليوم والتاريخ مع ${C}.`;
+            if(a==="when")return `نستخدم ${A} للسؤال عن الوقت لوجود ${C} في الإجابة.`;
+            if(a==="where")return `نستخدم ${A} للسؤال عن المكان مع ${C}.`;
+            if(a==="how")return `نستخدم ${A} للسؤال عن الحال أو العمر مع ${C}.`;
+            if(a==="how many"||a==="brothers"||a==="rooms")return `نستخدم How many للسؤال عن العدد ويتبعها دائماً اسم جمع معدود مثل ${A}.`;
+            return `اخترنا ${A} لتكوين السؤال المناسب مع ${C}.`;
+        case 8:
+            if(a==="on")return `نستخدم ${A} مع أيام الأسبوع والتواريخ المحددة والعبارات الثابتة مثل ${C}.`;
+            if(a==="in")return `نستخدم ${A} مع الشهور والفصول والسنوات وأجزاء اليوم مثل ${C}.`;
+            return `نستخدم ${A} مع الساعات المحددة وكلمتي night و noon مثل ${C}.`;
+        case 9:
+            if(a==="has")return `في الإثبات مع المفرد ${C} نستخدم ${A}.`;
+            if(a==="have")return `نستخدم ${A} مع (I/You/We/They) أو بعد النفي والسؤال (${C}) حيث تعود has لأصلها.`;
+            if(a==="some")return `نستخدم ${A} في الجملة المثبتة مع ${C}.`;
+            if(a==="any")return `نستخدم ${A} في الجملة المنفية أو السؤال مع ${C}.`;
+            if(a==="does"||a==="doesn't")return `مع المفرد ${C} في النفي أو السؤال نستخدم ${A}.`;
+            return `مع الجمع أو المتكلم ${C} في النفي أو السؤال نستخدم ${A}.`;
+        case 10:
+            if(a.includes("is"))return `الاسم ${C} مفرد، لذلك نستخدم صيغة المفرد ${A}.`;
+            return `الاسم ${C} جمع، لذلك نستخدم صيغة الجمع ${A}.`;
+        case 11:
+            if(a==="and")return `نستخدم ${A} لربط فكرتين أو شيئين متشابهين مع ${C}.`;
+            if(a==="but")return `نستخدم ${A} للربط بين فكرتين متناقضتين أو بوجود نفي مثل ${C}.`;
+            return `نستخدم ${A} للتخيير بين شيئين مثل ${C}.`;
+        case 12:
+            if(a==="better"||a==="worse")return `${A} صفة مقارنة شاذة تأتي قبل ${C}.`;
+            if(a.startsWith("more"))return `الصفة طويلة (مقطعين أو أكثر)، فنضع more قبلها مع ${C} لتصبح ${A}.`;
+            return `الصفة قصيرة (مقطع واحد)، فنضيف لها er مع ${C} لتصبح ${A}.`;
+        case 13:
+            if(a==="best"||a==="worst")return `${A} صفة تفضيل شاذة وتُسبق دائماً بـ ${C}.`;
+            if(a.startsWith("most"))return `الصفة طويلة، فنضع most قبلها بعد ${C} لتصبح ${A}.`;
+            return `الصفة قصيرة، فنضيف لها est بعد ${C} لتصبح ${A}.`;
+        case 14:
+            if(a==="in")return `نستخدم ${A} بمعنى في/داخل مع المدن والدول والصناديق مثل ${C}.`;
+            if(a==="on")return `نستخدم ${A} بمعنى على مع السطح والطوابق والزاوية مثل ${C}.`;
+            if(a==="between")return `نستخدم ${A} لوجود مكانين بينهما ${C}.`;
+            if(a==="turn"||a==="go")return `في عبارات الاتجاهات نستخدم ${A} مع ${C}.`;
+            return `نستخدم حرف المكان ${A} المناسب للموقع مع ${C}.`;
+        case 15:
+            if(a==="is"||a==="isn't")return `الفاعل ${C} مفرد في المضارع المستمر فيأخذ ${A}.`;
+            if(a==="are"||a==="aren't"||a==="they are")return `الفاعل ${C} جمع في المضارع المستمر فيأخذ ${A}.`;
+            if(a==="am not")return `الفاعل ${C} يأخذ ${A} في نفي المضارع المستمر.`;
+            return `وجود ${C} يدل على حدث يقع الآن، فنضيف ing للفعل ليصبح ${A}.`;
+        case 16:
+            if(a==="don't")return `لصيغة النهي (الأمر المنفي) نبدأ بـ ${A} قبل الفعل ${C}.`;
+            return `في صيغة الأمر المثبت أو بعد ${C} نستخدم الفعل في المصدر بدون أي إضافات وهو ${A}.`;
+        case 17:
+            if(a==="can't"||a==="she can't")return `نستخدم ${A} للتعبير عن عدم الاستطاعة أو النفي مع ${C}.`;
+            if(a==="can"||a==="i can"||a==="they can")return `نستخدم ${A} في السؤال أو الإجابة المثبتة مع ${C}.`;
+            return `بعد ${C} يأتي دائماً الفعل في المصدر بدون أي إضافة وهو ${A}.`;
+        default:
+            if(a==="to")return `مع الفعل ${C} نستخدم (would like + to + المصدر) لذلك نختار ${A}.`;
+            if(a==="would")return `للطلب أو العرض المؤدب قبل ${C} نستخدم ${A}.`;
+            if(a==="please"||a==="thank you")return `في الرد المهذب على العرض مع ${C} نقول ${A}.`;
+            return `بعد ${C} نستخدم الفعل في المصدر ${A}.`;
+    }
+}
+
+let currentRule=1,playState="idle",playIdx=0,playTimer=null;
+const seqState={};
+
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text,onDone=null){
+    try{
+        if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean){if(onDone)onDone();return}
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.85;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        u.onend=()=>{if(onDone)onDone()};u.onerror=()=>{if(onDone)onDone()};
+        window.speechSynthesis.speak(u);
+    }catch(e){if(onDone)onDone()}
+}
+function renderWord(tok,isClue){
+    const clean=tok.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+    return `<span class="w-unit ${isClue?"clue-word":""}" onclick="event.stopPropagation();tapWord(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${arWord(tok)}</span><span class="w-en">${tok}</span></span>`;
+}
+window.tapWord=(el,w)=>{
+    document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));
+    el.classList.add("hi");speak(w,()=>el.classList.remove("hi"));
+};
+window.speakExplainToken=(el,w)=>{
+    document.querySelectorAll(".ex-word.spoken-red").forEach(x=>x.classList.remove("spoken-red"));
+    el.classList.add("spoken-red");speak(w,()=>el.classList.remove("spoken-red"));
+};
+function buildRuleTabs(){
+    document.getElementById("rule-tabs").innerHTML=RULES_META.map(r=>
+        `<button class="r-tab ${r.id===currentRule?"active":""}" style="background:${r.color}" onclick="selectRule(${r.id},this)"><span>${r.id}. ${r.ar}</span><span class="r-en">${r.name}</span></button>`
+    ).join("");
+}
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function syncPlayUI(){
+    const all=document.getElementById("play-all-btn");
+    if(all){
+        all.classList.remove("playing","paused");
+        if(playState==="playing"){all.classList.add("playing");all.textContent="إيقاف الكل"}
+        else if(playState==="paused"){all.classList.add("paused");all.textContent="استئناف الكل"}
+        else all.textContent="تشغيل جميع الأسئلة";
+    }
+    document.querySelectorAll(".btn-spk").forEach(b=>{
+        const st=seqState[b.dataset.sk]?.status||"idle";
+        b.classList.remove("playing","paused");
+        if(st==="playing"){b.classList.add("playing");b.textContent="إيقاف"}
+        else if(st==="paused"){b.classList.add("paused");b.textContent="استئناف"}
+        else b.textContent="تشغيل";
+    });
+}
+function stopSpeech(pauseKey=null,keepAll=false){
+    if(playTimer){clearTimeout(playTimer);playTimer=null}
+    try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+    document.querySelectorAll(".w-unit.hi,.opt.reading-opt").forEach(x=>x.classList.remove("hi","reading-opt"));
+    Object.keys(seqState).forEach(k=>{if(seqState[k].status==="playing")seqState[k].status=(k===pauseKey)?"paused":"idle"});
+    if(!keepAll){playState="idle";playIdx=0}
+    syncPlayUI();
+}
+function runCardSeq(card,key,onDone){
+    const st=seqState[key]||{status:"playing",stage:"q",qIdx:0,oIdx:0};seqState[key]=st;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const qWords=Array.from(card.querySelectorAll(".q-en .w-unit"));
+    const opts=Array.from(card.querySelectorAll(".opt"));
+    const ans=card.dataset.ans||"";
+    function stepQ(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.qIdx>=qWords.length){st.stage="o";st.oIdx=0;stepO();return}
+        const el=qWords[st.qIdx],txt=el.querySelector(".w-en")?.textContent||"";
+        if(/^_+$/.test(txt)){st.qIdx++;stepQ();return}
+        document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));el.classList.add("hi");
+        speak(txt,()=>{el.classList.remove("hi");st.qIdx++;stepQ()});
+    }
+    function stepO(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.oIdx>=opts.length){
+            document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));
+            const finish=()=>{st.status="idle";st.stage="q";st.qIdx=0;st.oIdx=0;syncPlayUI();if(onDone)onDone()};
+            if(isExam){finish();return}
+            card.classList.add("revealed");card.querySelector('.opt[data-ok="true"]')?.classList.add("ok");
+            speak(`The correct answer is ${ans}`,finish);return;
+        }
+        const box=opts[st.oIdx],txt=Array.from(box.querySelectorAll(".w-en")).map(e=>e.textContent).join(" ");
+        document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));box.classList.add("reading-opt");
+        speak(txt,()=>{box.classList.remove("reading-opt");st.oIdx++;stepO()});
+    }
+    if(st.stage==="o")stepO();else stepQ();
+}
+window.toggleCard=function(key,btn){
+    const card=btn.closest(".q-card");if(!card)return;
+    const st=seqState[key]||{status:"idle",stage:"q",qIdx:0,oIdx:0};
+    if(st.status==="playing"){stopSpeech(key,false);return}
+    stopSpeech(null,false);st.status="playing";seqState[key]=st;syncPlayUI();
+    runCardSeq(card,key,null);
+};
+window.togglePlayAll=function(){
+    if(playState==="playing"){playState="paused";stopSpeech(null,true);syncPlayUI();return}
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));if(!cards.length)return;
+    let idx=(playState==="paused"&&playIdx<cards.length)?playIdx:0;
+    stopSpeech(null,true);playState="playing";playIdx=idx;syncPlayUI();
+    function next(){
+        if(playState!=="playing"||idx>=cards.length){playState="idle";playIdx=0;syncPlayUI();return}
+        playIdx=idx;const card=cards[idx];card.scrollIntoView({behavior:"smooth",block:"center"});
+        const key=card.querySelector(".btn-spk").dataset.sk;
+        seqState[key]={status:"playing",stage:"q",qIdx:0,oIdx:0};syncPlayUI();
+        runCardSeq(card,key,()=>{idx++;playIdx=idx;playTimer=setTimeout(()=>{if(playState==="playing")next()},350)});
+    }
+    next();
+};
+function render(){
+    const meta=RULES_META.find(r=>r.id===currentRule)||RULES_META[0];
+    const banner=document.getElementById("rule-banner");
+    banner.style.background=meta.color;
+    banner.innerHTML=`<div class="rb-ar">القاعدة ${meta.id}: ${meta.ar}</div><div class="rb-en">${meta.name}</div>`;
+    document.getElementById("pdf-guide").innerHTML=`<div class="pg-title">شرح القاعدة:</div><div>${meta.pdf}</div><div class="pg-ex">${meta.ex}</div>`;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    let items=(QDATA[currentRule]||[]).map(x=>({q:x[0],o:x[1],c:x[2],clue:x[3]}));
+    if(isExam)items=[...items].sort(()=>Math.random()-.5);
+    const letters=["A","B","C","D"],host=document.getElementById("host");host.innerHTML="";
+    items.forEach((it,idx)=>{
+        const sk=`r${currentRule}-${idx}`,ans=it.o[it.c],clueLower=(it.clue||"").toLowerCase();
+        let clueUsed=false;
+        const qHtml=it.q.split(/\s+/).filter(Boolean).map(t=>{
+            const clean=t.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+            const mark=(!clueUsed&&clueLower&&clean===clueLower);
+            if(mark)clueUsed=true;
+            return renderWord(t,mark);
+        }).join(" ");
+        const optsHtml=it.o.map((v,i)=>`<div class="opt" data-ok="${i===it.c}" onclick="pickOpt(this)"><div class="opt-l">${letters[i]}</div><div class="opt-v">${v.split(/\s+/).filter(Boolean).map(t=>renderWord(t,false)).join(" ")}</div></div>`).join("");
+        const card=document.createElement("div");card.className="q-card";card.dataset.ans=ans;
+        card.innerHTML=`<div class="q-head"><button class="btn-spk" data-sk="${sk}" onclick="toggleCard('${sk}',this)">تشغيل</button><div class="q-en"><span class="q-num">${idx+1}.</span>${qHtml}</div></div><div class="opts">${optsHtml}</div><button class="explain-btn" onclick="toggleExp(this)">إظهار الشرح</button><div class="explain-box">${explainRule(currentRule,ans,it.clue)}</div>`;
+        host.appendChild(card);
+    });
+    syncPlayUI();
+}
+window.pickOpt=function(opt){
+    const card=opt.closest(".q-card"),isExam=document.getElementById("panel").classList.contains("exam");
+    if(isExam){card.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));opt.classList.add("sel");return}
+    if(card.classList.contains("answered"))return;
+    card.classList.add("answered","revealed");
+    card.querySelectorAll(".opt").forEach(o=>{if(o.dataset.ok==="true")o.classList.add("ok")});
+    if(opt.dataset.ok!=="true")opt.classList.add("bad");
+};
+window.toggleExp=btn=>{
+    const card=btn.closest(".q-card");card.classList.toggle("revealed");
+    btn.textContent=card.classList.contains("revealed")?"إخفاء الشرح":"إظهار الشرح";
+};
+window.toggleAnswers=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    const show=p.dataset.show!=="true";p.dataset.show=show?"true":"false";p.classList.toggle("show-graded",show);
+    document.querySelectorAll("#host .q-card").forEach(c=>{
+        c.classList.toggle("answered",show);c.classList.toggle("revealed",show);c.classList.toggle("graded-show",show);
+        c.querySelectorAll(".opt").forEach(o=>{o.classList.remove("ok","bad","sel");if(show&&o.dataset.ok==="true")o.classList.add("ok")});
+    });
+};
+window.calcScore=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");p.classList.add("show-graded");
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));let sc=0;
+    cards.forEach(c=>{
+        c.querySelectorAll(".opt").forEach(o=>o.classList.remove("ok","bad"));
+        const ch=c.querySelector(".opt.sel");
+        if(ch&&ch.dataset.ok==="true"){sc++;ch.classList.add("ok")}
+        else{if(ch)ch.classList.add("bad");c.querySelector('.opt[data-ok="true"]')?.classList.add("ok")}
+        c.classList.add("revealed","graded-show");
+    });
+    setScores(`النتيجة: ${sc} / ${cards.length}`);
+};
+window.selectRule=function(id,btn){
+    stopSpeech(null,false);currentRule=id;
+    document.querySelectorAll(".r-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+    setScores("");render();
+};
+window.setMode=function(m,btn){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");
+    render();
+};
+buildRuleTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>

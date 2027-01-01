@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مفردات أول متوسط الشاملة (113 سؤالاً) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1420px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.95em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.group-tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.g-tab{border:2px solid transparent;color:#fff;padding:8px 13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.9em;opacity:.88;display:inline-flex;flex-direction:column;align-items:center;min-width:128px;line-height:1.3}
+.g-tab .g-sub{font-size:.8em;opacity:.95}
+.g-tab.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-play-all{background:#0369a1;min-width:165px}.btn-play-all.playing{background:#b91c1c}.btn-play-all.paused{background:#eab308;color:#0f172a}
+.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.group-banner{border-radius:12px;padding:13px 18px;color:#fff;font-weight:900;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.group-banner .gb-ar{font-size:1.28em}.group-banner .gb-en{font-size:1.02em;direction:ltr;opacity:.96}
+.q-card{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:13px}
+.q-head{display:flex;align-items:center;gap:10px;direction:ltr}
+.btn-spk{background:#0369a1;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;min-width:108px}
+.btn-spk.playing{background:#b91c1c}.btn-spk.paused{background:#eab308;color:#0f172a}
+.q-en{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-size:1.24em;font-weight:900;direction:ltr;text-align:left;color:#0f172a;line-height:2.55}
+.q-num{color:#b91c1c;font-weight:900;margin-right:6px}
+.w-unit{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;margin:0 1px;vertical-align:bottom}
+.w-unit .w-ar{color:#b91c1c!important;font-size:12px;font-weight:900;line-height:1.15;white-space:nowrap;direction:rtl}
+.w-unit .w-en{color:#0f172a;font-size:18px;font-weight:900;line-height:1.15;padding:2px 5px;border-radius:6px}
+.panel.train .w-unit.clue-word .w-en{color:#14532d!important;background:#86efac;border:2px solid #15803d}
+.w-unit.hi .w-en{background:#fde047!important;color:#000!important;box-shadow:0 0 0 2px #ca8a04}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;direction:ltr;margin-top:12px}
+.opt{display:flex;align-items:center;background:#f8fafc;border:3px solid #94a3b8;border-radius:10px;cursor:pointer;min-height:60px}
+.opt-l{background:#cbd5e1;color:#0f172a;font-weight:900;padding:10px 13px;border-right:2px solid #64748b}
+.opt-v{padding:6px 10px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-weight:900;color:#0f172a;width:100%}
+.opt.reading-opt{background:#fef08a!important;border-color:#ca8a04!important}
+.opt.sel{border-color:#1d4ed8;background:#dbeafe}
+.opt.ok{background:#15803d!important;border-color:#052e16!important;color:#fff!important}
+.opt.ok .opt-l{background:#052e16!important;color:#fde047!important}
+.opt.ok .w-en,.opt.ok .w-ar{color:#fff!important}
+.opt.bad{background:#dc2626!important;border-color:#7f1d1d!important;color:#fff!important}
+.opt.bad .w-en{color:#fff!important}
+.explain-btn{margin-top:11px;background:#6d28d9;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:900;cursor:pointer}
+.explain-box{display:none;margin-top:10px;background:#fef9c3;border-right:6px solid #ca8a04;padding:13px 16px;border-radius:10px;font-weight:900;direction:rtl;text-align:right;line-height:2.25;font-size:1.12em}
+.q-card.revealed .explain-box,.q-card.graded-show .explain-box{display:block}
+.ex-word{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;direction:ltr;color:#991b1b;background:#fee2e2;border-bottom:2px solid #dc2626;padding:1px 8px;border-radius:6px;font-weight:900;cursor:pointer;margin:0 3px;line-height:1.2}
+.ex-word .ex-ar{font-size:11px;color:#dc2626;direction:rtl}
+.ex-word.spoken-red{background:#dc2626!important;color:#fff!important;border-bottom-color:#7f1d1d!important}
+.ex-word.spoken-red .ex-ar{color:#fef08a!important}
+.panel.exam:not(.show-graded) .explain-box,.panel.exam:not(.show-graded) .w-ar{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>مفردات أول متوسط الشاملة (113 سؤالاً) — Super Goal 1</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="group-tabs" id="group-tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">تشغيل جميع الأسئلة</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="group-banner" class="group-banner"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const FIXED_AR_DICT=Object.freeze({
+"11":"١١","12":"١٢","23rd":"٢٣","26":"٢٦","206":"٢٠٦","in":"في","words":"بالكلمات","is":"هو","ten":"عشرة","eleven":"أحد عشر","twelve":"اثنا عشر",
+"twenty-six":"ستة وعشرون","sixty-two":"اثنان وستون","twenty":"عشرون","sixth":"السادس","my":"ـي","mother's":"أمي","mother":"أم",
+"aunt":"عمة/خالة","daughter":"ابنة","grandmother":"جدة","parents'":"والديّ","child":"طفل","their":"ـهم","or":"أو","brother":"أخ",
+"cousin":"ابن عم/خال","son":"ابن","uncle's":"عمي","wife":"زوجة","the":"الـ","and":"و","dvd":"دي في دي","are":"تكون","living":"المعيشة",
+"room":"غرفة","tv":"تلفاز","trees":"أشجار","sink":"حوض","toilet":"مرحاض","garden":"حديقة","bathroom":"حمام","refrigerator":"ثلاجة",
+"bedroom":"غرفة النوم","kitchen":"مطبخ","what's":"ما","up":"أعلى","means":"تعني","happening":"يحدث","how":"كيف","you":"أنت",
+"jamal":"جمال","working":"يعمل","offline":"غير متصل","online":"متصل","sinks":"أحواض","toilets":"مراحيض","armchairs":"كراسي بذراعين",
+"tree":"شجرة","laundry":"الغسيل","garage":"مرآب","washer":"غسالة","shower":"دش","car":"سيارة","dryer":"مجفف","armchair":"كرسي",
+"desk":"مكتب","player":"مشغّل","shelf":"رف","flowers":"زهور","motorcycle":"دراجة نارية","mona":"منى","a":"ـ","cracker":"بسكويت",
+"drinking":"تشرب","eating":"تأكل","playing":"تلعب","waiting":"تنتظر","mr.":"الأستاذ","ali":"علي","his":"ـه","not":"وليس","taxi":"تاكسي",
+"surfing":"يتصفح","driving":"يقود","reading":"يقرأ","thomas":"توماس","football":"كرة القدم","game":"مباراة","on":"على","radio":"الراديو",
+"watching":"يشاهد","listening":"يستمع","to":"إلى","looking":"ينظر","at":"في","chatting":"يدردش","taki":"تاكي","newspaper":"جريدة",
+"writing":"يكتب","bob":"بوب","internet":"الإنترنت","sending":"يرسل","we":"نحن","books":"كتب","read":"نقرأ","cut":"نقص","with":"بـ",
+"scissors":"المقص","color":"نلوّن","pen":"قلم حبر","pencil":"قلم رصاص","write":"نكتب","our":"ـنا","notebooks":"دفاتر","play":"نلعب",
+"life":"الحياة","span":"متوسط العمر","turtle":"سلحفاة","baby":"رضيع","number":"عدد","of":"من","years":"السنوات","an":"ـ","animal":"حيوان",
+"can":"يستطيع","live":"يعيش","open":"افتح","your":"ـك","look":"انظر","page":"صفحة","january":"يناير","first":"الأول","second":"الثاني",
+"tenth":"العاشر","month":"شهر","year":"السنة","sculpture":"تمثال","sculptures":"تماثيل","tote":"حقيبة","bag":"حقيبة","bags":"حقائب",
+"piece":"قطعة","art":"فن","that":"التي","made":"مصنوعة","from":"من","stone":"الحجر","wood":"الخشب","human":"الإنسان","rock":"صخرة",
+"rocks":"صخور","skeleton":"الهيكل العظمي","consists":"يتكون","bones":"عظمة","aisha":"عائشة","egypt":"مصر","she":"هي","egyptian":"مصرية",
+"venezuelan":"فنزويلية","syrian":"سورية","saeed":"سعيد","business":"عمل","london":"لندن","he's":"هو","england":"إنجلترا","oman":"عُمان",
+"right":"الآن","now":"الآن","person":"شخص","russia":"روسيا","english":"إنجليزي","russian":"روسي","jordanian":"أردني","paris":"باريس",
+"capital":"عاصمة","mexico":"المكسيك","france":"فرنسا","australia":"أستراليا","aunt's":"عمتي/خالتي","father":"أب","grandfather":"جد",
+"i":"أنا","don't":"لا","have":"أملك","any":"أي","sister":"أخت","i'm":"أنا","only":"وحيد","family":"عائلة","dream":"حلم","aims":"أهداف",
+"vision":"رؤية","topic":"موضوع","themes":"أفكار","opposite":"عكس","married":"متزوج","single":"أعزب","cute":"لطيف","kind":"طيب",
+"dishwasher":"غسالة صحون","lamp":"مصباح","machine":"آلة","for":"لـ","washing":"غسل","dishes":"الأطباق","there":"يوجد","sound":"صوت",
+"system":"نظام","apartment":"شقة","has":"تحتوي","sofa":"أريكة","balcony":"شرفة","beautiful":"جميل","view":"منظر","place":"مكان",
+"eat":"الأكل","restaurant":"مطعم","bank":"بنك","pharmacy":"صيدلية","take":"تأخذ","walk":"مشي","school":"مدرسة","park":"حديقة عامة",
+"supermarket":"سوبرماركت","buy":"شراء","hotel":"فندق","hospital":"مستشفى","bookstore":"مكتبة كتب","went":"ذهبنا","fishing":"للصيد",
+"museum":"متحف","lake":"بحيرة","bridge":"جسر","many":"كثيرة","stores":"متاجر","subway":"مترو","mall":"مول","studying":"يدرس",
+"riding":"يركب","test":"اختبار","omar":"عمر","computer":"حاسوب","helpline":"خط المساعدة","customer":"عميل","delivering":"توصيل",
+"telephone":"هاتف","line":"خط","people":"الناس","ask":"يسألوا","questions":"أسئلة","need":"أحتاج","pair":"زوج","this":"هذه","paper":"ورقة",
+"book":"كتاب","good":"طاب","night":"مساء/ليلة","fatima":"فاطمة","morning":"صباح","bye":"وداعاً","goodbye":"مع السلامة","afternoon":"مساء",
+"week":"أسبوع","day":"يوم","hour":"ساعة","help":"يساعد","hi":"مرحباً","ok":"بخير","thanks":"شكراً","crayons":"أقلام تلوين","swim":"نسبح",
+"nice":"سعيد","meet":"بلقائك","name":"اسم","friend":"صديق","call":"ينادونني","robert":"روبرت","but":"لكن","friends":"أصدقاء","me":"ـني",
+"march":"مارس","february":"فبراير","may":"مايو","november":"نوفمبر","third":"الثالث","june":"يونيو","twelfth":"الثاني عشر","see":"أراك",
+"later":"لاحقاً","faisal":"فيصل","days":"أيام","hello":"مرحباً","evening":"مساء","today":"اليوم","tuesday":"الثلاثاء","tomorrow":"غداً",
+"yesterday":"أمس","wednesday":"الأربعاء","brazil":"البرازيل","brazilian":"برازيلي","american":"أمريكي","stove":"موقد","bed":"سرير",
+"china":"الصين","canadian":"كندي","chinese":"صيني","saudi":"سعودي","father's":"أبي","uncle":"عم/خال","bathtub":"حوض استحمام","mirror":"مرآة",
+"which":"أي","one":"واحد","member":"فرد","niece":"ابنة الأخ","email":"بريد إلكتروني","address":"عنوان","what":"ما","nationality":"جنسية",
+"city":"مدينة","country":"دولة","come":"آتي","big":"كبير","three":"ثلاث","sisters":"أخوات","four":"أربعة","brothers":"إخوة","house":"منزل",
+"exercise":"تمرين","street":"شارع","gym":"نادي رياضي","sister's":"أختي","nephew":"ابن الأخ","cars":"سيارات","beds":"أسرّة","was":"كانت",
+"reflection":"انعكاسها","floor":"طابق","much":"بكثير","than":"من","convenience":"بقالة","store":"متجر","far":"بعيد","bigger":"أكبر",
+"he":"هو","sandwich":"شطيرة","pizza":"بيتزا","cup":"فنجان","tea":"شاي","fruit":"فاكهة","near":"قريب","here":"هنا","hungry":"جائع",
+"airport":"مطار","post":"بريد","office":"مكتب","medicine":"دواء","yes":"نعم","there's":"يوجد","oakwood":"أوكوود","home":"منزل","pot":"قدر",
+"yard":"فناء","vegetables":"خضروات","corner":"زاوية","main":"الرئيسي","st.":"شارع","elm":"إلم","station":"محطة","small":"صغير","tiny":"ضئيل",
+"happy":"سعيد","unusual":"غير عادي","cave":"كهف","usual":"عادي","enormous":"ضخم","very":"جداً","new":"جديد","math":"الرياضيات","classes":"حصص",
+"dress":"فستان","table":"طاولة","calculator":"آلة حاسبة","apple":"تفاحة","august":"أغسطس","eighth":"الثامن","fourth":"الرابع","looked":"بحثت",
+"layan":"ليان","lora":"لورا","bus":"حافلة","port":"ميناء","board":"لوح","poster":"ملصق","two":"طفلين","children":"أطفال","tired":"متعب",
+"busy":"مشغول","national":"وطني","arabia":"العربية","april":"أبريل","september":"سبتمبر","extinct":"منقرضة","found":"وجدنا","crocodiles":"تماسيح",
+"snakes":"ثعابين","dinosaurs":"ديناصورات","fish":"سمك","arabic":"العربية","official":"رسمية","language":"لغة","ate":"أكلنا","lunch":"الغداء",
+"mosque":"مسجد","thank":"شكراً","helping":"مساعدتي","sorry":"آسف","trouble":"الإزعاج","excited":"متحمس","sunday":"الأحد","thursday":"الخميس",
+"listen":"أستمع","hear":"أسمع","news":"الأخبار","key":"مفتاح","so":"لذلك","they":"هم","grandchildren":"أحفاد","aunts":"عمات","nephews":"أبناء الأخ",
+"type":"نوع","laptop":"حاسوب محمول","seven":"سبعة","five":"خمسة","sit":"اجلس","please":"من فضلك","down":"لأسفل","over":"فوق","mom's":"أمي"
+});
+
+const COLORS=["#1d4ed8","#0f766e","#7c3aed","#b45309","#be123c","#0369a1","#4338ca","#047857","#a16207","#0e7490","#6d28d9","#c2410c"];
+
+const ALL_VOCAB=[
+// 48 Original Questions
+{q:"11 in words is ______.",o:["ten","eleven","twelve"],c:1,clue:"11",e:"الرقم [[11]] يُكتب بالكلمات [[eleven]]."},
+{q:"26 in words is ______.",o:["twenty-six","sixty-two","twenty sixth"],c:0,clue:"26",e:"الرقم [[26]] يُكتب بالكلمات [[twenty-six]]."},
+{q:"My mother's mother is my ______.",o:["aunt","daughter","grandmother"],c:2,clue:"mother's",e:"والدة الأم هي الجدة [[grandmother]]."},
+{q:"My parents' child is their daughter or ______.",o:["brother","cousin","son"],c:2,clue:"daughter",e:"طفل الوالدين يكون ابنة [[daughter]] أو ابناً [[son]]."},
+{q:"My uncle's wife is my ______.",o:["mother","aunt","grandmother"],c:1,clue:"uncle's",e:"زوجة العم أو الخال تُسمى [[aunt]]."},
+{q:"The ______ and DVD are in the living room.",o:["TV","trees","sink"],c:0,clue:"living",e:"في غرفة المعيشة [[living]] نضع التلفاز [[TV]]."},
+{q:"The toilet is in the ______.",o:["garden","bathroom","living room"],c:1,clue:"toilet",e:"المرحاض [[toilet]] يوجد في الحمام [[bathroom]]."},
+{q:"The refrigerator is in the ______.",o:["bedroom","kitchen","garden"],c:1,clue:"refrigerator",e:"الثلاجة [[refrigerator]] مكانها في المطبخ [[kitchen]]."},
+{q:"What's up? Means ______.",o:["What's happening?","How are you?"],c:0,clue:"up",e:"عبارة What's [[up]] تعني ماذا يحدث [[What's happening?]]."},
+{q:"Jamal is working ______.",o:["offline","online"],c:1,clue:"working",e:"العمل عبر الإنترنت يُعبر عنه بـ [[online]]."},
+{q:"The ______ are in the living room.",o:["trees","sinks","toilets","armchairs"],c:3,clue:"living",e:"غرفة المعيشة [[living]] تحتوي على كراسي مريحة [[armchairs]]."},
+{q:"The tree is in the ______.",o:["bathroom","garden","laundry room","garage"],c:1,clue:"tree",e:"الشجرة [[tree]] تُزرع في الحديقة [[garden]]."},
+{q:"The washer and ______ are in the laundry room.",o:["shower","car","dryer","armchair"],c:2,clue:"washer",e:"في غرفة الغسيل توجد الغسالة [[washer]] والمجفف [[dryer]]."},
+{q:"The ______ are in the garden.",o:["desk","DVD player","shelf","flowers"],c:3,clue:"garden",e:"في الحديقة [[garden]] تنمو الزهور [[flowers]]."},
+{q:"The car and motorcycle are in the ______.",o:["bedroom","garage","garden","kitchen"],c:1,clue:"car",e:"السيارة [[car]] والدراجة النارية توقفان في المرآب [[garage]]."},
+{q:"Mona is ______ a cracker.",o:["drinking","eating","playing","waiting"],c:1,clue:"cracker",e:"البسكويت المالح [[cracker]] طعام، فنختار [[eating]]."},
+{q:"Mr. Ali is ______ his car, not a taxi.",o:["surfing","waiting","driving","reading"],c:2,clue:"car",e:"مع السيارة [[car]] نستخدم فعل القيادة [[driving]]."},
+{q:"Thomas is ______ the football game on his radio.",o:["watching","listening to","looking at","chatting to"],c:1,clue:"radio",e:"الراديو [[radio]] نسمعه، لذلك نختار [[listening to]]."},
+{q:"Taki is ______ a newspaper.",o:["surfing","chatting","reading","writing"],c:2,clue:"newspaper",e:"الجريدة [[newspaper]] تُقرأ، فنختار [[reading]]."},
+{q:"Bob is ______ the Internet.",o:["writing","sending","watching","surfing"],c:3,clue:"Internet",e:"تصفح الإنترنت [[Internet]] يأخذ الفعل [[surfing]]."},
+{q:"We ______ books.",o:["read","cut"],c:0,clue:"books",e:"الكتب [[books]] نقرأها [[read]]."},
+{q:"We ______ with scissors.",o:["cut","color"],c:0,clue:"scissors",e:"المقص [[scissors]] نستخدمه للقص [[cut]]."},
+{q:"We ______ with a pen or pencil.",o:["write","read"],c:0,clue:"pen",e:"القلم [[pen]] نستخدمه للكتابة [[write]]."},
+{q:"We ______ in our notebooks.",o:["play","write"],c:1,clue:"notebooks",e:"الدفاتر [[notebooks]] نكتب [[write]] فيها."},
+{q:"______ is the number of years an animal can live.",o:["Life span","Turtle","Baby"],c:0,clue:"years",e:"عدد السنوات [[years]] التي يعيشها الحيوان هو [[Life span]]."},
+{q:"Open your books. Look at ______ twelve.",o:["page","pencil","read"],c:0,clue:"books",e:"عند فتح الكتب [[books]] ننظر إلى الصفحة [[page]]."},
+{q:"January is the ______ month of the year.",o:["first","second","tenth"],c:0,clue:"January",e:"يناير [[January]] هو الشهر الأول [[first]]."},
+{q:"______ is a piece of art that is made from stone or wood.",o:["Sculpture","Tote bag"],c:0,clue:"art",e:"العمل الفني [[art]] من الحجر أو الخشب هو [[Sculpture]]."},
+{q:"The human ______ consists of 206 bones.",o:["rock","skeleton"],c:1,clue:"bones",e:"ما يتكون من 206 عظام [[bones]] هو [[skeleton]]."},
+{q:"Aisha is from Egypt. She is ______.",o:["Egyptian","Venezuelan","Syrian"],c:0,clue:"Egypt",e:"من مصر [[Egypt]] جنسيته مصري [[Egyptian]]."},
+{q:"Saeed is on business in London. He's in ______ right now.",o:["England","Oman"],c:0,clue:"London",e:"لندن [[London]] عاصمة إنجلترا [[England]]."},
+{q:"A person from Russia is ______.",o:["English","Russian","Jordanian"],c:1,clue:"Russia",e:"من روسيا [[Russia]] جنسيته روسي [[Russian]]."},
+{q:"Paris is the capital of ______.",o:["Mexico","France","Australia"],c:1,clue:"Paris",e:"باريس [[Paris]] عاصمة فرنسا [[France]]."},
+{q:"Your aunt's daughter is your ______.",o:["father","grandfather","cousin"],c:2,clue:"aunt's",e:"ابنة العمة أو الخالة [[aunt's]] هي [[cousin]]."},
+{q:"I don't have any brother or sister. I'm an only ______.",o:["cousin","child","family"],c:1,clue:"only",e:"من ليس لديه إخوة يُسمى طفلاً وحيداً [[child]]."},
+{q:"Dream or aims means ______.",o:["vision","topic","themes"],c:0,clue:"Dream",e:"الحلم [[Dream]] أو الأهداف تعني الرؤية [[vision]]."},
+{q:"The opposite of married is ______.",o:["single","cute","kind"],c:0,clue:"married",e:"عكس متزوج [[married]] هو أعزب [[single]]."},
+{q:"A ______ is a machine for washing dishes.",o:["dishwasher","sink","lamp"],c:0,clue:"dishes",e:"الآلة التي تغسل الأطباق [[dishes]] هي [[dishwasher]]."},
+{q:"There is a ______ in the garage.",o:["motorcycle","sound system","trees"],c:0,clue:"garage",e:"المرآب [[garage]] مكان وقوف [[motorcycle]]."},
+{q:"The apartment has a ______ with a beautiful view.",o:["sofa","refrigerator","balcony"],c:2,clue:"view",e:"المنظر الجميل [[view]] نراه من الشرفة [[balcony]]."},
+{q:"A place to eat is a ______.",o:["restaurant","bank","pharmacy"],c:0,clue:"eat",e:"مكان الأكل [[eat]] هو المطعم [[restaurant]]."},
+{q:"A place to take a walk is a ______.",o:["school","park","supermarket"],c:1,clue:"walk",e:"مكان المشي [[walk]] هو الحديقة العامة [[park]]."},
+{q:"A place to buy books is a ______.",o:["hotel","hospital","bookstore"],c:2,clue:"books",e:"مكان شراء الكتب [[books]] هو [[bookstore]]."},
+{q:"We went fishing at the ______.",o:["museum","lake","bridge"],c:1,clue:"fishing",e:"صيد السمك [[fishing]] يكون في البحيرة [[lake]]."},
+{q:"A place with many stores is a ______.",o:["subway","apartment","mall"],c:2,clue:"stores",e:"المكان الذي يضم متاجر [[stores]] هو [[mall]]."},
+{q:"My brother is ______ for a test.",o:["studying","riding","reading"],c:0,clue:"test",e:"للاختبار [[test]] نستخدم فعل المذاكرة [[studying]]."},
+{q:"Omar is ______ the Internet on his computer.",o:["eating","surfing","listening"],c:1,clue:"Internet",e:"تصفح الإنترنت [[Internet]] يأخذ الفعل [[surfing]]."},
+{q:"______ is a telephone line for people to ask questions.",o:["Helpline","Customer","Delivering"],c:0,clue:"telephone",e:"خط الهاتف [[telephone]] للأسئلة هو [[Helpline]]."},
+// 65 Non-Duplicate Questions from New PDF
+{q:"We ______ with scissors.",o:["cut","color","read"],c:0,clue:"scissors",e:"نستخدم المقص [[scissors]] للقص [[cut]]."},
+{q:"I need a pair of ______ to cut this paper.",o:["book","scissors","pencil","pen"],c:1,clue:"cut",e:"لقص الورق [[cut]] نحتاج زوجاً من المقص [[scissors]]."},
+{q:"Good night, Fatima. ______, Mona.",o:["Good morning","Good bye","Good night","Good afternoon"],c:2,clue:"night",e:"الرد على تحية المساء قبل النوم [[night]] هو [[Good night]]."},
+{q:"January is the first ______ of the year.",o:["month","week","day","hour"],c:0,clue:"January",e:"يناير [[January]] هو أول شهر [[month]] في السنة."},
+{q:"______ your books. Look at page 12.",o:["help","write","open","cut"],c:2,clue:"books",e:"قبل النظر للصفحة نفتح [[open]] الكتب [[books]]."},
+{q:"Hi, how are you? ______",o:["I'm ok.","goodbye","thanks"],c:0,clue:"how",e:"الرد على السؤال عن الحال [[how]] هو [[I'm ok.]]."},
+{q:"We ______ with crayons.",o:["write","read","color"],c:2,clue:"crayons",e:"أقلام التلوين [[crayons]] نستخدمها للتلوين [[color]]."},
+{q:"We ______ books.",o:["read","cut","swim"],c:0,clue:"books",e:"الكتب [[books]] نستخدم معها فعل القراءة [[read]]."},
+{q:"Nice to ______ you, Mona.",o:["meet","name","friend","call"],c:0,clue:"Nice",e:"عبارة الترحيب عند التعارف هي [[Nice]] to [[meet]] you."},
+{q:"I'm Robert. But my friends ______ me Bob.",o:["are","call","I'm","name"],c:1,clue:"friends",e:"الأصدقاء [[friends]] ينادونني [[call]] باسم بوب."},
+{q:"______ is the third month of the year.",o:["March","February","May","November"],c:0,clue:"third",e:"الشهر الثالث [[third]] في السنة هو مارس [[March]]."},
+{q:"June is the ______ month of the year.",o:["second","first","twelfth","sixth"],c:3,clue:"June",e:"يونيو [[June]] هو الشهر السادس [[sixth]]."},
+{q:"See you ______, Faisal.",o:["bye","later","night","goodbye"],c:1,clue:"See",e:"عبارة الوداع الشائعة هي [[See]] you [[later]]."},
+{q:"Good ______, Mr. Ali.",o:["days","meet","hello","evening"],c:3,clue:"Good",e:"التحية المسائية الصحيحة هي [[Good]] [[evening]]."},
+{q:"Today is Tuesday. ______ is Wednesday.",o:["Tomorrow","Today","Yesterday","Month"],c:0,clue:"Tuesday",e:"إذا كان اليوم الثلاثاء [[Tuesday]] فغداً [[Tomorrow]] الأربعاء."},
+{q:"A person from Brazil is ______.",o:["Brazilian","American","English"],c:0,clue:"Brazil",e:"الشخص القادم من البرازيل [[Brazil]] هو [[Brazilian]]."},
+{q:"Your aunt's daughter is your ______.",o:["mother","cousin","uncle"],c:1,clue:"aunt's",e:"ابنة العمة أو الخالة [[aunt's]] هي [[cousin]]."},
+{q:"The ______ is in the bedroom.",o:["shower","stove","bed"],c:2,clue:"bedroom",e:"غرفة النوم [[bedroom]] يوجد بها السرير [[bed]]."},
+{q:"A person from China is ______.",o:["Canadian","Chinese","Saudi"],c:1,clue:"China",e:"الشخص من الصين [[China]] جنسيته [[Chinese]]."},
+{q:"Your father's brother is your ______.",o:["uncle","son","grandfather"],c:0,clue:"father's",e:"أخو الأب [[father's]] هو العم [[uncle]]."},
+{q:"The ______ is in the garage.",o:["bathtub","mirror","motorcycle"],c:2,clue:"garage",e:"المرآب [[garage]] نوقف فيه [[motorcycle]]."},
+{q:"Which one is not a family member?",o:["niece","email address","uncle"],c:1,clue:"family",e:"العنوان البريدي [[email address]] ليس من أفراد العائلة [[family]]."},
+{q:"My aunt's daughter is my ______.",o:["sister","cousin","mother"],c:1,clue:"aunt's",e:"ابنة العمة [[aunt's]] هي [[cousin]]."},
+{q:"______ is a piece of art that is made from stone or wood.",o:["Sculptures","Tote bags","rocks"],c:0,clue:"art",e:"العمل الفني [[art]] من الحجر أو الخشب هو [[Sculptures]]."},
+{q:"What is your ______? I am Chinese.",o:["address","nationality","city","country"],c:1,clue:"Chinese",e:"الإجابة صيني [[Chinese]] تدل على السؤال عن الجنسية [[nationality]]."},
+{q:"I come from a big ______. I have three sisters and four brothers.",o:["family","car","house","garden"],c:0,clue:"sisters",e:"وجود إخوة وأخوات [[sisters]] يعني عائلة كبيرة [[family]]."},
+{q:"______: A place to take exercise.",o:["School","Street","Supermarket","Gym"],c:3,clue:"exercise",e:"مكان ممارسة التمارين [[exercise]] هو النادي الرياضي [[Gym]]."},
+{q:"My sister's son is my ______.",o:["aunt","cousin","nephew"],c:2,clue:"sister's",e:"ابن الأخت [[sister's]] يُسمى [[nephew]]."},
+{q:"A person from Egypt is ______.",o:["English","Egyptian","Brazilian"],c:1,clue:"Egypt",e:"الشخص من مصر [[Egypt]] جنسيته [[Egyptian]]."},
+{q:"Your mother's father is your ______.",o:["uncle","brother","grandfather"],c:2,clue:"mother's",e:"والد الأم [[mother's]] هو الجد [[grandfather]]."},
+{q:"The ______ is in the bathroom.",o:["shower","stove","refrigerator"],c:0,clue:"bathroom",e:"الدش [[shower]] يوجد في الحمام [[bathroom]]."},
+{q:"The cars are in the ______.",o:["garden","garage","living room"],c:1,clue:"cars",e:"السيارات [[cars]] تُركن في المرآب [[garage]]."},
+{q:"The refrigerator is in the ______.",o:["bedroom","kitchen","bathroom"],c:1,clue:"refrigerator",e:"الثلاجة [[refrigerator]] توجد في المطبخ [[kitchen]]."},
+{q:"In the garden there are ______.",o:["trees","cars","beds"],c:0,clue:"garden",e:"في الحديقة [[garden]] توجد الأشجار [[trees]]."},
+{q:"She was looking at her reflection in the ______.",o:["motorcycle","mirror","trees"],c:1,clue:"reflection",e:"نرى انعكاس صورتنا [[reflection]] في المرآة [[mirror]]."},
+{q:"The apartment has a ______ with a beautiful view.",o:["balcony","bathroom","stove","floor"],c:0,clue:"view",e:"نستمتع بالمنظر [[view]] من الشرفة [[balcony]]."},
+{q:"The supermarket is much ______ than the convenience store.",o:["far","bigger","big","beautiful"],c:1,clue:"than",e:"بوجود [[than]] نختار صفة المقارنة [[bigger]]."},
+{q:"He is drinking a ______.",o:["sandwich","pizza","cup of tea","fruit"],c:2,clue:"drinking",e:"فعل الشرب [[drinking]] يناسبه فنجان شاي [[cup of tea]]."},
+{q:"Is there a ______ near here? I'm hungry.",o:["airport","gym","restaurant","post office"],c:2,clue:"hungry",e:"عندما نكون جائعين [[hungry]] نبحث عن مطعم [[restaurant]]."},
+{q:"We can buy medicine from a ______.",o:["bank","pharmacy","post office","park"],c:1,clue:"medicine",e:"نشتري الدواء [[medicine]] من الصيدلية [[pharmacy]]."},
+{q:"Is there a place with many stores near here? Yes. There's a ______ in Oakwood.",o:["mall","bank","gym","home"],c:0,clue:"stores",e:"المكان الذي يضم متاجر كثيرة [[stores]] هو [[mall]]."},
+{q:"The pot is on the ______.",o:["stove","bathroom","yard","kitchen"],c:0,clue:"pot",e:"القدر [[pot]] يوضع فوق الموقد [[stove]]."},
+{q:"I buy vegetables from the ______ on the corner of Main St. and Elm St.",o:["supermarket","bank","subway station","park"],c:0,clue:"vegetables",e:"نشتري الخضروات [[vegetables]] من [[supermarket]]."},
+{q:"A place to eat: ______",o:["restaurant","bank","airport"],c:0,clue:"eat",e:"المكان المخصص للأكل [[eat]] هو [[restaurant]]."},
+{q:"The opposite of small: ______",o:["big","tiny","happy"],c:0,clue:"small",e:"عكس صغير [[small]] هو كبير [[big]]."},
+{q:"The opposite of unusual: ______",o:["cave","usual","bookstore"],c:1,clue:"unusual",e:"عكس غير عادي [[unusual]] هو عادي [[usual]]."},
+{q:"\"Enormous\" means: ______",o:["very small","very big","new","single"],c:1,clue:"Enormous",e:"كلمة ضخم [[Enormous]] تعني كبير جداً [[very big]]."},
+{q:"I buy a ______ for math classes.",o:["dress","table","calculator","apple"],c:2,clue:"math",e:"لحصص الرياضيات [[math]] نشتري آلة حاسبة [[calculator]]."},
+{q:"August is the ______ month of the year.",o:["first","eighth","second","fourth"],c:1,clue:"August",e:"أغسطس [[August]] هو الشهر الثامن [[eighth]]."},
+{q:"I looked for Layan and Lora at the bus ______.",o:["station","port","board","poster"],c:0,clue:"bus",e:"مكان انتظار الحافلات [[bus]] هو المحطة [[station]]."},
+{q:"My sister is ______ and she has two children.",o:["single","married","tired","busy"],c:1,clue:"children",e:"وجود طفلين [[children]] يعني أنها متزوجة [[married]]."},
+{q:"______ 23rd is the national day of Saudi Arabia.",o:["March","January","April","September"],c:3,clue:"23rd",e:"اليوم الوطني السعودي يوم [[23rd]] من شهر [[September]]."},
+{q:"______ are extinct and we found their bones.",o:["Crocodiles","Snakes","Dinosaurs","Fish"],c:2,clue:"extinct",e:"الحيوانات المنقرضة [[extinct]] هي الديناصورات [[Dinosaurs]]."},
+{q:"Arabic is my official ______.",o:["language","nationality","address","email"],c:0,clue:"Arabic",e:"العربية [[Arabic]] هي لغتي [[language]] الرسمية."},
+{q:"An ______ is your mother's or father's sister.",o:["mother","uncle","aunt","grandmother"],c:2,clue:"sister",e:"أخت الأم أو الأب [[sister]] هي العمة أو الخالة [[aunt]]."},
+{q:"We ate lunch at a ______.",o:["restaurant","bank","mosque","laundry"],c:0,clue:"lunch",e:"نتناول الغداء [[lunch]] في المطعم [[restaurant]]."},
+{q:"Thank you for helping me, and ______ for the trouble.",o:["happy","sorry","excited","tired"],c:1,clue:"trouble",e:"نعتذر عن الإزعاج [[trouble]] بكلمة آسف [[sorry]]."},
+{q:"______ is the first day of the week.",o:["Tuesday","Sunday","Wednesday","Thursday"],c:1,clue:"first",e:"أول يوم [[first]] في الأسبوع هو الأحد [[Sunday]]."},
+{q:"I listen to the ______ to hear the news.",o:["radio","lamp","mirror","key"],c:0,clue:"listen",e:"نستمع [[listen]] للأخبار عبر المذياع [[radio]]."},
+{q:"My ______ is Saudi.",o:["address","email","language","nationality"],c:3,clue:"Saudi",e:"سعودي [[Saudi]] تعبّر عن الجنسية [[nationality]]."},
+{q:"My son has two children, so they are my ______.",o:["uncles","grandchildren","aunts","nephews"],c:1,clue:"son",e:"أبناء الابن [[son]] هم الأحفاد [[grandchildren]]."},
+{q:"A ______ is a type of computer.",o:["stove","washer","TV","laptop"],c:3,clue:"computer",e:"نوع من أنواع الحاسوب [[computer]] هو [[laptop]]."},
+{q:"There are ______ days in the week.",o:["three","four","seven","five"],c:2,clue:"week",e:"الأسبوع [[week]] يتكون من سبعة [[seven]] أيام."},
+{q:"Sit ______, please.",o:["up","down","over","on"],c:1,clue:"Sit",e:"عبارة اجلس هي [[Sit]] [[down]]."},
+{q:"My mom's sister is my ______.",o:["nice","aunt","cousin","son"],c:1,clue:"mom's",e:"أخت الأم [[mom's]] هي الخالة [[aunt]]."}
+];
+
+const GROUPS=[];
+for(let i=0;i<ALL_VOCAB.length;i+=10)GROUPS.push(ALL_VOCAB.slice(i,i+10));
+
+let currentGroup=0,playState="idle",playIdx=0,playTimer=null;
+const seqState={};
+
+function arWord(tok){
+    if(/^_+$/.test(tok))return "فراغ";
+    const clean=tok.replace(/[^a-zA-Z0-9'.-]/g,"").toLowerCase().trim();
+    if(FIXED_AR_DICT[clean])return FIXED_AR_DICT[clean];
+    const bare=clean.replace(/[^a-z0-9'-]/g,"");
+    if(FIXED_AR_DICT[bare])return FIXED_AR_DICT[bare];
+    if(bare.endsWith("s")&&FIXED_AR_DICT[bare.slice(0,-1)])return FIXED_AR_DICT[bare.slice(0,-1)];
+    return "لفظ";
+}
+function exTok(word){
+    const ar=word.split(/\s+/).map(arWord).join(" ");
+    return `<span class="ex-word" onclick="event.stopPropagation();speakExplainToken(this,'${word.replace(/'/g,"\\'")}')"><span class="ex-ar">${ar}</span>${word}</span>`;
+}
+function formatExplain(raw){return(raw||"").replace(/\[\[([^\]]+)\]\]/g,(_,w)=>exTok(w))}
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text,onDone=null){
+    try{
+        if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean){if(onDone)onDone();return}
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.85;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        u.onend=()=>{if(onDone)onDone()};u.onerror=()=>{if(onDone)onDone()};
+        window.speechSynthesis.speak(u);
+    }catch(e){if(onDone)onDone()}
+}
+function renderWord(tok,isClue){
+    const clean=tok.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+    return `<span class="w-unit ${isClue?"clue-word":""}" onclick="event.stopPropagation();tapWord(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${arWord(tok)}</span><span class="w-en">${tok}</span></span>`;
+}
+window.tapWord=(el,w)=>{
+    document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));
+    el.classList.add("hi");speak(w,()=>el.classList.remove("hi"));
+};
+window.speakExplainToken=(el,w)=>{
+    document.querySelectorAll(".ex-word.spoken-red").forEach(x=>x.classList.remove("spoken-red"));
+    el.classList.add("spoken-red");speak(w,()=>el.classList.remove("spoken-red"));
+};
+function buildGroupTabs(){
+    document.getElementById("group-tabs").innerHTML=GROUPS.map((g,i)=>{
+        const s=i*10+1,e=s+g.length-1;
+        return `<button class="g-tab ${i===currentGroup?"active":""}" style="background:${COLORS[i%COLORS.length]}" onclick="selectGroup(${i},this)"><span>المجموعة ${i+1}</span><span class="g-sub">(${s}–${e})</span></button>`;
+    }).join("");
+}
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function syncPlayUI(){
+    const all=document.getElementById("play-all-btn");
+    if(all){
+        all.classList.remove("playing","paused");
+        if(playState==="playing"){all.classList.add("playing");all.textContent="إيقاف الكل"}
+        else if(playState==="paused"){all.classList.add("paused");all.textContent="استئناف الكل"}
+        else all.textContent="تشغيل جميع الأسئلة";
+    }
+    document.querySelectorAll(".btn-spk").forEach(b=>{
+        const st=seqState[b.dataset.sk]?.status||"idle";
+        b.classList.remove("playing","paused");
+        if(st==="playing"){b.classList.add("playing");b.textContent="إيقاف"}
+        else if(st==="paused"){b.classList.add("paused");b.textContent="استئناف"}
+        else b.textContent="تشغيل";
+    });
+}
+function stopSpeech(pauseKey=null,keepAll=false){
+    if(playTimer){clearTimeout(playTimer);playTimer=null}
+    try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+    document.querySelectorAll(".w-unit.hi,.opt.reading-opt").forEach(x=>x.classList.remove("hi","reading-opt"));
+    Object.keys(seqState).forEach(k=>{if(seqState[k].status==="playing")seqState[k].status=(k===pauseKey)?"paused":"idle"});
+    if(!keepAll){playState="idle";playIdx=0}
+    syncPlayUI();
+}
+function runCardSeq(card,key,onDone){
+    const st=seqState[key]||{status:"playing",stage:"q",qIdx:0,oIdx:0,owIdx:0};seqState[key]=st;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const qWords=Array.from(card.querySelectorAll(".q-en .w-unit"));
+    const opts=Array.from(card.querySelectorAll(".opt"));
+    const ans=card.dataset.ans||"";
+    function stepQ(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.qIdx>=qWords.length){st.stage="o";st.oIdx=0;st.owIdx=0;stepO();return}
+        const el=qWords[st.qIdx],txt=el.querySelector(".w-en")?.textContent||"";
+        if(/^_+$/.test(txt)){st.qIdx++;stepQ();return}
+        document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));el.classList.add("hi");
+        speak(txt,()=>{el.classList.remove("hi");st.qIdx++;stepQ()});
+    }
+    function stepO(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.oIdx>=opts.length){
+            document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));
+            const finish=()=>{st.status="idle";st.stage="q";st.qIdx=0;st.oIdx=0;st.owIdx=0;syncPlayUI();if(onDone)onDone()};
+            if(isExam){finish();return}
+            card.classList.add("revealed");card.querySelector('.opt[data-ok="true"]')?.classList.add("ok");
+            speak(`The correct answer is ${ans}`,finish);return;
+        }
+        const box=opts[st.oIdx],oWords=Array.from(box.querySelectorAll(".w-unit"));
+        document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));box.classList.add("reading-opt");
+        if(st.owIdx>=oWords.length){box.classList.remove("reading-opt");st.oIdx++;st.owIdx=0;stepO();return}
+        const wEl=oWords[st.owIdx],wTxt=wEl.querySelector(".w-en")?.textContent||"";
+        document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));wEl.classList.add("hi");
+        speak(wTxt,()=>{wEl.classList.remove("hi");st.owIdx++;stepO()});
+    }
+    if(st.stage==="o")stepO();else stepQ();
+}
+window.toggleCard=function(key,btn){
+    const card=btn.closest(".q-card");if(!card)return;
+    const st=seqState[key]||{status:"idle",stage:"q",qIdx:0,oIdx:0,owIdx:0};
+    if(st.status==="playing"){stopSpeech(key,false);return}
+    if(st.status==="idle"){st.stage="q";st.qIdx=0;st.oIdx=0;st.owIdx=0}
+    stopSpeech(null,false);st.status="playing";seqState[key]=st;syncPlayUI();
+    runCardSeq(card,key,null);
+};
+window.togglePlayAll=function(){
+    if(playState==="playing"){playState="paused";stopSpeech(null,true);syncPlayUI();return}
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));if(!cards.length)return;
+    let idx=(playState==="paused"&&playIdx<cards.length)?playIdx:0;
+    stopSpeech(null,true);playState="playing";playIdx=idx;syncPlayUI();
+    function next(){
+        if(playState!=="playing"||idx>=cards.length){playState="idle";playIdx=0;syncPlayUI();return}
+        playIdx=idx;const card=cards[idx];card.scrollIntoView({behavior:"smooth",block:"center"});
+        const key=card.querySelector(".btn-spk").dataset.sk;
+        seqState[key]={status:"playing",stage:"q",qIdx:0,oIdx:0,owIdx:0};syncPlayUI();
+        runCardSeq(card,key,()=>{idx++;playIdx=idx;playTimer=setTimeout(()=>{if(playState==="playing")next()},350)});
+    }
+    next();
+};
+function render(){
+    const startNum=currentGroup*10+1,grp=GROUPS[currentGroup]||[],endNum=startNum+grp.length-1;
+    const banner=document.getElementById("group-banner");
+    banner.style.background=COLORS[currentGroup%COLORS.length];
+    banner.innerHTML=`<div class="gb-ar">المجموعة ${currentGroup+1} (${startNum}–${endNum})</div><div class="gb-en">Vocabulary Group ${currentGroup+1}</div>`;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    let items=[...grp];
+    if(isExam)items=items.sort(()=>Math.random()-.5);
+    const letters=["A","B","C","D"],host=document.getElementById("host");host.innerHTML="";
+    items.forEach((it,idx)=>{
+        const sk=`g${currentGroup}-${idx}`,ans=it.o[it.c],clueLower=(it.clue||"").toLowerCase();
+        const displayNum=startNum+idx;
+        let clueUsed=false;
+        const qHtml=it.q.split(/\s+/).filter(Boolean).map(t=>{
+            const clean=t.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+            const mark=(!clueUsed&&clueLower&&clean===clueLower);
+            if(mark)clueUsed=true;
+            return renderWord(t,mark);
+        }).join(" ");
+        const optsHtml=it.o.map((v,i)=>`<div class="opt" data-ok="${i===it.c}" onclick="pickOpt(this)"><div class="opt-l">${letters[i]}</div><div class="opt-v">${v.split(/\s+/).filter(Boolean).map(t=>renderWord(t,false)).join(" ")}</div></div>`).join("");
+        const card=document.createElement("div");card.className="q-card";card.dataset.ans=ans;
+        card.innerHTML=`<div class="q-head"><button class="btn-spk" data-sk="${sk}" onclick="toggleCard('${sk}',this)">تشغيل</button><div class="q-en"><span class="q-num">${displayNum}.</span>${qHtml}</div></div><div class="opts">${optsHtml}</div><button class="explain-btn" onclick="toggleExp(this)">إظهار الشرح</button><div class="explain-box">${formatExplain(it.e)}</div>`;
+        host.appendChild(card);
+    });
+    syncPlayUI();
+}
+window.pickOpt=function(opt){
+    const card=opt.closest(".q-card"),isExam=document.getElementById("panel").classList.contains("exam");
+    if(isExam){card.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));opt.classList.add("sel");return}
+    if(card.classList.contains("answered"))return;
+    card.classList.add("answered","revealed");
+    card.querySelectorAll(".opt").forEach(o=>{if(o.dataset.ok==="true")o.classList.add("ok")});
+    if(opt.dataset.ok!=="true")opt.classList.add("bad");
+};
+window.toggleExp=btn=>{
+    const card=btn.closest(".q-card");card.classList.toggle("revealed");
+    btn.textContent=card.classList.contains("revealed")?"إخفاء الشرح":"إظهار الشرح";
+};
+window.toggleAnswers=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    const show=p.dataset.show!=="true";p.dataset.show=show?"true":"false";p.classList.toggle("show-graded",show);
+    document.querySelectorAll("#host .q-card").forEach(c=>{
+        c.classList.toggle("answered",show);c.classList.toggle("revealed",show);c.classList.toggle("graded-show",show);
+        c.querySelectorAll(".opt").forEach(o=>{o.classList.remove("ok","bad","sel");if(show&&o.dataset.ok==="true")o.classList.add("ok")});
+    });
+};
+window.calcScore=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");p.classList.add("show-graded");
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));let sc=0;
+    cards.forEach(c=>{
+        c.querySelectorAll(".opt").forEach(o=>o.classList.remove("ok","bad"));
+        const ch=c.querySelector(".opt.sel");
+        if(ch&&ch.dataset.ok==="true"){sc++;ch.classList.add("ok")}
+        else{if(ch)ch.classList.add("bad");c.querySelector('.opt[data-ok="true"]')?.classList.add("ok")}
+        c.classList.add("revealed","graded-show");
+    });
+    setScores(`النتيجة: ${sc} / ${cards.length}`);
+};
+window.selectGroup=function(i,btn){
+    stopSpeech(null,false);currentGroup=i;
+    document.querySelectorAll(".g-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+    setScores("");render();
+};
+window.setMode=function(m,btn){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");
+    render();
+};
+buildGroupTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>100 سؤال صح وخطأ شاملة (أول متوسط) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1420px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.95em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.t-btn{border:2px solid transparent;color:#fff;padding:10px 18px;border-radius:12px;font-weight:900;cursor:pointer;font-size:1em;opacity:.88;display:inline-flex;flex-direction:column;align-items:center;min-width:210px;line-height:1.35}
+.t-btn .t-sub{font-size:.82em;opacity:.95;direction:ltr}
+.t-btn.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-play-all{background:#0369a1;min-width:165px}.btn-play-all.playing{background:#b91c1c}.btn-play-all.paused{background:#eab308;color:#0f172a}
+.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.panel.exam .btn-show{display:none}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.banner{border-radius:12px;padding:13px 18px;color:#fff;font-weight:900;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.banner .b-ar{font-size:1.28em}.banner .b-en{font-size:1.02em;direction:ltr;opacity:.96}
+.q-card{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:13px}
+.q-head{display:flex;align-items:center;gap:10px;direction:ltr}
+.btn-spk{background:#0369a1;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;min-width:108px}
+.btn-spk.playing{background:#b91c1c}.btn-spk.paused{background:#eab308;color:#0f172a}
+.q-en{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-size:1.24em;font-weight:900;direction:ltr;text-align:left;color:#0f172a;line-height:2.55}
+.q-num{color:#b91c1c;font-weight:900;margin-right:6px}
+.q-ar{margin-top:8px;background:#fef2f2;border-right:5px solid #b91c1c;color:#991b1b;font-weight:900;padding:8px 14px;border-radius:8px;direction:rtl;text-align:right;font-size:1.1em}
+.w-unit{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;margin:0 1px;vertical-align:bottom}
+.w-unit .w-ar{color:#b91c1c!important;font-size:12px;font-weight:900;line-height:1.15;white-space:nowrap;direction:rtl}
+.w-unit .w-en{color:#0f172a;font-size:18px;font-weight:900;line-height:1.15;padding:2px 5px;border-radius:6px}
+.panel.train .w-unit.clue-word .w-en{color:#14532d!important;background:#86efac;border:2px solid #15803d}
+.panel.train .w-unit.err-mark .w-en,
+.panel.show-graded .w-unit.err-mark .w-en,
+.q-card.answered .w-unit.err-mark .w-en{background:#fde047!important;color:#991b1b!important;border:3px solid #ca8a04;box-shadow:0 0 0 2px #facc15}
+.w-unit.hi .w-en{background:#f59e0b!important;color:#000!important;box-shadow:0 0 0 2px #b45309}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr;margin-top:12px}
+.opt{display:flex;align-items:center;background:#f8fafc;border:3px solid #94a3b8;border-radius:10px;cursor:pointer;min-height:58px}
+.opt-l{background:#cbd5e1;color:#0f172a;font-weight:900;padding:10px 14px;border-right:2px solid #64748b}
+.opt-v{padding:6px 12px;display:flex;align-items:flex-end;gap:4px;font-weight:900;color:#0f172a;width:100%}
+.opt.reading-opt{background:#fef08a!important;border-color:#ca8a04!important}
+.opt.sel{border-color:#1d4ed8;background:#dbeafe}
+.opt.ok{background:#15803d!important;border-color:#052e16!important;color:#fff!important}
+.opt.ok .opt-l{background:#052e16!important;color:#fde047!important}
+.opt.ok .w-en,.opt.ok .w-ar{color:#fff!important}
+.opt.bad{background:#dc2626!important;border-color:#7f1d1d!important;color:#fff!important}
+.opt.bad .w-en{color:#fff!important}
+.explain-btn{margin-top:11px;background:#6d28d9;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:900;cursor:pointer}
+.explain-box{display:none;margin-top:10px;background:#fef9c3;border-right:6px solid #ca8a04;padding:13px 16px;border-radius:10px;font-weight:900;direction:rtl;text-align:right;line-height:2.25;font-size:1.12em}
+.q-card.revealed .explain-box,.q-card.graded-show .explain-box{display:block}
+.ex-word{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;direction:ltr;color:#991b1b;background:#fee2e2;border-bottom:2px solid #dc2626;padding:1px 8px;border-radius:6px;font-weight:900;cursor:pointer;margin:0 3px;line-height:1.2}
+.ex-word .ex-ar{font-size:11px;color:#dc2626;direction:rtl}
+.ex-word.spoken-red{background:#dc2626!important;color:#fff!important;border-bottom-color:#7f1d1d!important}
+.ex-word.spoken-red .ex-ar{color:#fef08a!important}
+.panel.exam:not(.show-graded) .q-ar,.panel.exam:not(.show-graded) .explain-box,.panel.exam:not(.show-graded) .w-ar{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>100 سؤال صح وخطأ شاملة — الصف الأول المتوسط (Super Goal 1)</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">تشغيل جميع الأسئلة</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="banner" class="banner"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const FIXED_AR_DICT=Object.freeze({
+"true":"صح","false":"خطأ","there":"يوجد","are":"تكون","seven":"سبعة","days":"أيام","in":"في","a":"ـ","week":"أسبوع","january":"يناير","is":"هو","the":"الـ",
+"first":"الأول","month":"شهر","of":"من","year":"السنة","friday":"الجمعة","comes":"يأتي","after":"بعد","sunday":"الأحد","riyadh":"الرياض","capital":"عاصمة",
+"saudi":"السعودية","arabia":"العربية","cairo":"القاهرة","egypt":"مصر","paris":"باريس","spain":"إسبانيا","london":"لندن","england":"إنجلترا","muscat":"مسقط",
+"oman":"عُمان","person":"شخص","from":"من","brazil":"البرازيل","brazilian":"برازيلي","china":"الصين","japanese":"ياباني","arabic":"العربية","official":"رسمية",
+"language":"لغة","mother's":"الأم","mother":"أم","grandmother":"جدة","father's":"الأب","brother":"أخ","uncle":"عم","aunt's":"العمة/الخالة","daughter":"ابنة",
+"cousin":"ابنة العم/الخال","sister's":"الأخت","son":"ابن","nephew":"ابن الأخت","we":"نحن","sleep":"ننام","bedroom":"غرفة النوم","cook":"نطبخ","food":"الطعام",
+"bathroom":"الحمام","park":"نوقف","cars":"السيارات","garage":"المرآب","wash":"نغسل","clothes":"الملابس","laundry":"الغسيل","room":"غرفة","buy":"نشتري",
+"medicine":"الدواء","pharmacy":"الصيدلية","books":"الكتب","bookstore":"مكتبة الكتب","eat":"نأكل","meals":"الوجبات","restaurant":"المطعم","exercise":"نتمرن",
+"gym":"النادي الرياضي","mall":"المول","has":"يضم","many":"كثيرة","stores":"متاجر","saying":"قول","good":"طاب","morning":"الصباح","greeting":"تحية",
+"see":"أراك","you":"أنت","later":"لاحقاً","goodbye":"وداعاً","welcome":"على الرحب","polite":"مهذب","reply":"رد","to":"على","thank":"شكراً","sun":"الشمس",
+"rises":"تشرق","east":"الشرق","august":"أغسطس","eighth":"الثامن","september":"سبتمبر","23rd":"٢٣","national":"الوطني","day":"يوم","ten":"عشرة","months":"أشهر",
+"nile":"النيل","river":"نهر","turkey":"تركيا","moscow":"موسكو","russia":"روسيا","ottawa":"أوتاوا","canada":"كندا","take":"نأخذ","walk":"نزهة","park":"الحديقة",
+"i":"أنا","am":"أكون","student":"طالب","she":"هي","teacher":"معلم","they":"هم","friends":"أصدقاء","he":"هو","not":"ليس","isn't":"ليس","my":"ـي","name":"اسم",
+"ali":"علي","her":"ـها","his":"ـه","our":"ـنا","their":"ـهم","house":"منزل","big":"كبير","an":"ـ","apple":"تفاحة","book":"كتاب","jeddah":"جدة","this":"هذا",
+"for":"لـ","singular":"مفرد","near":"قريب","objects":"أشياء","these":"هؤلاء","plural":"جمع","far":"بعيد","those":"أولئك","box":"صندوق","boxes":"صناديق",
+"child":"طفل","childs":"(خطأ)","children":"أطفال","man":"رجل","men":"رجال","baby":"رضيع","babies":"رضّع","when":"متى","asks":"تسأل","about":"عن",
+"time":"الوقت","where":"أين","place":"المكان","how":"كم","many":"العدد","old":"العمر","on":"مع","monday":"الاثنين","may":"مايو","at":"عند","7:00":"٧:٠٠",
+"have":"يملك","two":"اثنان","sisters":"أخوات","some":"بعض","used":"تُستخدم","negative":"النفي","sentences":"الجمل","any":"أي","questions":"الأسئلة",
+"and":"و","shows":"تُظهر","contrast":"التناقض","but":"لكن","or":"أو","choice":"الاختيار","taller":"أطول","than":"من","more":"أكثر","expensive":"غالي",
+"tallest":"الأطول","best":"الأفضل","now":"الآن","reading":"يقرأ","don't":"لا","talk":"تتحدث","class":"الفصل","can":"يستطيع","speak":"يتحدث","speaks":"يتحدث",
+"would":"يود","like":"يرغب","salad":"سلطة","drink":"يشرب","enormous":"ضخم","means":"تعني","very":"جداً","small":"صغير","modern":"حديث","new":"جديد",
+"opposite":"عكس","married":"متزوج","single":"أعزب","hot":"حار","cold":"بارد","upstairs":"الطابق العلوي","downstairs":"الطابق السفلي","left":"يسار",
+"right":"يمين","closed":"مغلق","open":"مفتوح","safe":"آمن","dangerous":"خطير","cut":"نقص","with":"بـ","scissors":"المقص","write":"نكتب","pen":"قلم",
+"color":"نلوّن","crayons":"أقلام التلوين","calculator":"آلة حاسبة","math":"الرياضيات","sculpture":"تمثال","art":"فن","stone":"الحجر","wood":"الخشب",
+"skeleton":"الهيكل العظمي","bones":"عظام","dinosaurs":"الديناصورات","extinct":"منقرضة","animals":"حيوانات","dishwasher":"غسالة صحون","dishes":"الأطباق",
+"refrigerator":"الثلاجة","kitchen":"المطبخ","toilet":"المرحاض","sofa":"الأريكة","living":"المعيشة","bed":"السرير","mirror":"المرآة","shows":"تُظهر",
+"reflection":"الانعكاس","balcony":"الشرفة","view":"منظر","laptop":"حاسوب محمول","type":"نوع","computer":"حاسوب","radio":"الراديو","listen":"نستمع",
+"news":"الأخبار","surf":"نتصفح","internet":"الإنترنت","helpline":"خط المساعدة","telephone":"هاتف","line":"خط","life":"الحياة","span":"متوسط العمر",
+"years":"سنوات","animal":"حيوان","live":"يعيش","guess":"خمن","what":"ماذا","surprise":"مفاجأة","up":"الجديد","happening":"يحدث","got":"أملك","really":"حقاً",
+"television":"التلفاز","stove":"الموقد","pot":"القدر","garden":"الحديقة","trees":"أشجار","flowers":"زهور","excuse":"معذرة","me":"لي","attention":"انتباه"
+});
+
+const SECTIONS=[
+{
+    id:"gen",tab:"1. أسئلة عامة (34)",sub:"General Questions",ar:"القسم الأول: أسئلة عامة عن موضوعات المنهج (34 سؤالاً)",en:"Part 1: General Curriculum Questions (True / False)",color:"#1d4ed8",start:1,
+    items:[
+        {q:"There are seven days in a week.",ar:"يوجد سبعة أيام في الأسبوع.",c:0,clue:"seven",e:"الأسبوع يتكون فعلاً من [[seven]] أيام، لذلك العبارة صحيحة."},
+        {q:"There are ten months in a year.",ar:"يوجد عشرة أشهر في السنة.",c:1,err:"ten",e:"الخطأ في [[ten]]؛ السنة تتكون من 12 شهراً وليس عشرة."},
+        {q:"January is the first month of the year.",ar:"يناير هو الشهر الأول في السنة.",c:0,clue:"January",e:"[[January]] هو بالفعل الشهر الأول [[first]] في السنة الميلادية."},
+        {q:"August is the eighth month of the year.",ar:"أغسطس هو الشهر الثامن في السنة.",c:0,clue:"August",e:"[[August]] هو الشهر الثامن [[eighth]] في السنة."},
+        {q:"Friday comes after Sunday.",ar:"يوم الجمعة يأتي بعد الأحد مباشرة.",c:1,err:"Friday",e:"الخطأ في [[Friday]]؛ اليوم الذي يأتي بعد الأحد هو الاثنين."},
+        {q:"September 23rd is the National Day of Saudi Arabia.",ar:"23 سبتمبر هو اليوم الوطني للمملكة العربية السعودية.",c:0,clue:"September",e:"اليوم الوطني السعودي يوافق 23 [[September]] من كل عام."},
+        {q:"Riyadh is the capital of Saudi Arabia.",ar:"الرياض هي عاصمة المملكة العربية السعودية.",c:0,clue:"Riyadh",e:"[[Riyadh]] هي عاصمة المملكة العربية السعودية."},
+        {q:"Cairo is the capital of Egypt.",ar:"القاهرة هي عاصمة مصر.",c:0,clue:"Cairo",e:"[[Cairo]] هي عاصمة [[Egypt]]."},
+        {q:"Paris is the capital of Spain.",ar:"باريس هي عاصمة إسبانيا.",c:1,err:"Spain",e:"الخطأ في [[Spain]]؛ باريس هي عاصمة فرنسا."},
+        {q:"London is in England.",ar:"لندن تقع في إنجلترا.",c:0,clue:"London",e:"[[London]] هي عاصمة [[England]] وتقع فيها."},
+        {q:"Muscat is the capital of Oman.",ar:"مسقط هي عاصمة عُمان.",c:0,clue:"Muscat",e:"[[Muscat]] هي عاصمة سلطنة [[Oman]]."},
+        {q:"Moscow is the capital of Russia.",ar:"موسكو هي عاصمة روسيا.",c:0,clue:"Moscow",e:"[[Moscow]] هي عاصمة [[Russia]]."},
+        {q:"Ottawa is the capital of Canada.",ar:"أوتاوا هي عاصمة كندا.",c:0,clue:"Ottawa",e:"[[Ottawa]] هي عاصمة [[Canada]]."},
+        {q:"The Nile River is in Turkey.",ar:"نهر النيل يقع في تركيا.",c:1,err:"Turkey",e:"الخطأ في [[Turkey]]؛ نهر النيل يقع في مصر والسودان."},
+        {q:"A person from Brazil is Brazilian.",ar:"الشخص القادم من البرازيل جنسيته برازيلي.",c:0,clue:"Brazil",e:"الجنسية من [[Brazil]] هي [[Brazilian]]."},
+        {q:"A person from China is Japanese.",ar:"الشخص القادم من الصين جنسيته ياباني.",c:1,err:"Japanese",e:"الخطأ في [[Japanese]]؛ الشخص من الصين جنسيته صيني (Chinese)."},
+        {q:"Arabic is the official language of Saudi Arabia.",ar:"العربية هي اللغة الرسمية للمملكة العربية السعودية.",c:0,clue:"Arabic",e:"[[Arabic]] هي اللغة الرسمية في المملكة."},
+        {q:"Your mother's mother is your grandmother.",ar:"والدة أمك هي جدتك.",c:0,clue:"mother's",e:"والدة الأم هي الجدة [[grandmother]]."},
+        {q:"Your father's brother is your uncle.",ar:"أخو أبيك هو عمك.",c:0,clue:"father's",e:"أخو الأب هو العم [[uncle]]."},
+        {q:"Your aunt's daughter is your cousin.",ar:"ابنة عمتك أو خالتك هي ابنة عمك/خالتك.",c:0,clue:"aunt's",e:"ابنة العمة أو الخالة تُسمى [[cousin]]."},
+        {q:"Your sister's son is your nephew.",ar:"ابن أختك هو ابن الأخت.",c:0,clue:"sister's",e:"ابن الأخت أو الأخ يُسمى [[nephew]]."},
+        {q:"We sleep in the bedroom.",ar:"ننام في غرفة النوم.",c:0,clue:"bedroom",e:"غرفة النوم [[bedroom]] مخصصة للنوم [[sleep]]."},
+        {q:"We cook food in the bathroom.",ar:"نطبخ الطعام في الحمام.",c:1,err:"bathroom",e:"الخطأ في [[bathroom]]؛ نطبخ الطعام في المطبخ (kitchen)."},
+        {q:"We park cars in the garage.",ar:"نوقف السيارات في المرآب.",c:0,clue:"garage",e:"المرآب [[garage]] مكان وقوف السيارات [[cars]]."},
+        {q:"We wash clothes in the laundry room.",ar:"نغسل الملابس في غرفة الغسيل.",c:0,clue:"laundry",e:"غرفة الغسيل [[laundry]] مخصصة لغسل الملابس."},
+        {q:"We buy medicine from a pharmacy.",ar:"نشتري الدواء من الصيدلية.",c:0,clue:"pharmacy",e:"نشتري الدواء [[medicine]] من [[pharmacy]]."},
+        {q:"We buy books from a bookstore.",ar:"نشتري الكتب من مكتبة الكتب.",c:0,clue:"bookstore",e:"مكتبة بيع الكتب [[bookstore]] مخصصة لشراء الكتب."},
+        {q:"We eat meals in a restaurant.",ar:"نتناول الوجبات في المطعم.",c:0,clue:"restaurant",e:"المطعم [[restaurant]] مكان تناول الوجبات."},
+        {q:"We exercise in a gym.",ar:"نتمرن في النادي الرياضي.",c:0,clue:"gym",e:"النادي الرياضي [[gym]] مكان ممارسة التمارين."},
+        {q:"A mall has many stores.",ar:"المول التجاري يضم متاجر كثيرة.",c:0,clue:"mall",e:"[[mall]] مكان كبير يضم متاجر [[stores]] متنوعة."},
+        {q:"We take a walk in a park.",ar:"نتمشى في الحديقة العامة.",c:0,clue:"park",e:"الحديقة العامة [[park]] مكان مناسب للمشي والتنزه."},
+        {q:"Saying 'Good morning' is a greeting.",ar:"قول صباح الخير يُعد تحية.",c:0,clue:"greeting",e:"عبارة Good morning من عبارات التحية [[greeting]]."},
+        {q:"Saying 'See you later' is a way to say goodbye.",ar:"قول أراك لاحقاً طريقة للوداع.",c:0,clue:"goodbye",e:"عبارة See you later تُستخدم عند الوداع [[goodbye]]."},
+        {q:"The sun rises in the east.",ar:"تشرق الشمس من الشرق.",c:0,clue:"east",e:"الشمس تشرق دائماً من جهة الشرق [[east]]."}
+    ]
+},
+{
+    id:"gram",tab:"2. القواعد (33)",sub:"Grammar True/False",ar:"القسم الثاني: أسئلة القواعد — صح وخطأ (33 سؤالاً)",en:"Part 2: Grammar True / False (33 Questions)",color:"#0f766e",start:35,
+    items:[
+        {q:"I am a student.",ar:"أنا طالب.",c:0,clue:"am",e:"الضمير [[I]] يأخذ دائماً [[am]]، فالجملة صحيحة."},
+        {q:"She are a teacher.",ar:"هي معلمة.",c:1,err:"are",e:"الخطأ في [[are]]؛ الفاعل المفرد She يأخذ is."},
+        {q:"They is friends.",ar:"هم أصدقاء.",c:1,err:"is",e:"الخطأ في [[is]]؛ الفاعل الجمع They يأخذ are."},
+        {q:"He isn't a student.",ar:"هو ليس طالباً.",c:0,clue:"isn't",e:"نفي المفرد مع He هو [[isn't]]، فالجملة صحيحة."},
+        {q:"I am Ali. My name is Ali.",ar:"أنا علي. اسمي علي.",c:0,clue:"My",e:"صفة الملكية للمتكلم I هي [[My]] قبل الاسم."},
+        {q:"She is Sara. His name is Sara.",ar:"هي سارة. اسمها سارة.",c:1,err:"His",e:"الخطأ في [[His]]؛ للمؤنث نستخدم Her."},
+        {q:"We live in Riyadh. Our house is big.",ar:"نعيش في الرياض. منزلنا كبير.",c:0,clue:"Our",e:"صفة الملكية للضمير We هي [[Our]]."},
+        {q:"An apple.",ar:"تفاحة.",c:0,clue:"apple",e:"كلمة [[apple]] تبدأ بحرف متحرك، لذلك تسبقها [[an]]."},
+        {q:"An book.",ar:"كتاب.",c:1,err:"An",e:"الخطأ في [[An]]؛ كلمة book تبدأ بصوت ساكن فتأخذ a."},
+        {q:"The sun rises in the east.",ar:"الشمس تشرق من الشرق.",c:0,clue:"sun",e:"الشمس [[sun]] شيء فريد من نوعه فتسبقها [[the]]."},
+        {q:"The Jeddah is a city.",ar:"جدة مدينة.",c:1,err:"The",e:"الخطأ في [[The]]؛ أسماء المدن مثل Jeddah لا يسبقها أداة."},
+        {q:"This is a pen. (near)",ar:"هذا قلم. (قريب)",c:0,clue:"This",e:"[[This]] اسم إشارة للمفرد القريب."},
+        {q:"These are stars. (far)",ar:"هذه نجوم. (بعيد)",c:1,err:"These",e:"الخطأ في [[These]]؛ للجمع البعيد نستخدم Those."},
+        {q:"Those are birds. (far)",ar:"تلك طيور. (بعيد)",c:0,clue:"Those",e:"[[Those]] اسم إشارة للجمع البعيد."},
+        {q:"The plural of box is boxes.",ar:"جمع صندوق هو boxes.",c:0,clue:"boxes",e:"الكلمات المنتهية بـ x نضيف لها es فتصبح [[boxes]]."},
+        {q:"The plural of child is childs.",ar:"جمع طفل هو childs.",c:1,err:"childs",e:"الخطأ في [[childs]]؛ جمع child شاذ وهو children."},
+        {q:"The plural of man is men.",ar:"جمع رجل هو men.",c:0,clue:"men",e:"[[men]] هو الجمع الشاذ الصحيح لكلمة [[man]]."},
+        {q:"The plural of baby is babies.",ar:"جمع رضيع هو babies.",c:0,clue:"babies",e:"نحذف y المسبوقة بساكن ونضيف ies فتصبح [[babies]]."},
+        {q:"When asks about time.",ar:"أداة الاستفهام When تسأل عن الوقت.",c:0,clue:"When",e:"[[When]] معناها متى وتُستخدم للسؤال عن الوقت."},
+        {q:"Where asks about a place.",ar:"أداة الاستفهام Where تسأل عن المكان.",c:0,clue:"Where",e:"[[Where]] معناها أين وتُستخدم للسؤال عن المكان."},
+        {q:"How old asks about age.",ar:"أداة الاستفهام How old تسأل عن العمر.",c:0,clue:"old",e:"How [[old]] تُستخدم للسؤال عن السن والعمر."},
+        {q:"The exam is on Monday.",ar:"الاختبار يوم الاثنين.",c:0,clue:"Monday",e:"أيام الأسبوع مثل [[Monday]] يسبقها حرف الجر [[on]]."},
+        {q:"Our vacation is on May.",ar:"إجازتنا في مايو.",c:1,err:"on",e:"الخطأ في [[on]]؛ الشهور مثل May يسبقها in."},
+        {q:"School starts at 7:00.",ar:"تبدأ المدرسة الساعة 7:00.",c:0,clue:"7:00",e:"الساعات المحددة مثل [[7:00]] يسبقها حرف الجر [[at]]."},
+        {q:"She have two sisters.",ar:"هي تملك أختين.",c:1,err:"have",e:"الخطأ في [[have]]؛ المفرد She يأخذ has."},
+        {q:"I don't have any brothers.",ar:"ليس لدي إخوة.",c:0,clue:"any",e:"[[any]] تُستخدم في الجمل المنفية والأسئلة."},
+        {q:"There is four chairs.",ar:"يوجد أربعة كراسي.",c:1,err:"is",e:"الخطأ في [[is]]؛ الاسم الجمع four chairs يأخذ are."},
+        {q:"I like apples, but I don't like tea.",ar:"أحب التفاح لكنني لا أحب الشاي.",c:0,clue:"but",e:"[[but]] (لكن) تربط بين فكرتين متناقضتين."},
+        {q:"Coffee or tea?",ar:"قهوة أم شاي؟",c:0,clue:"or",e:"[[or]] (أو) تُستخدم للتخيير بين شيئين."},
+        {q:"Ali is taller than Omar.",ar:"علي أطول من عمر.",c:0,clue:"taller",e:"مع المقارنة بـ than نضيف er للصفة القصيرة فتصبح [[taller]]."},
+        {q:"He is reading now.",ar:"هو يقرأ الآن.",c:0,clue:"now",e:"مع [[now]] نستخدم المضارع المستمر (is + V-ing)."},
+        {q:"Don't talk in class.",ar:"لا تتحدث في الفصل.",c:0,clue:"Don't",e:"صيغة النهي تبدأ بـ [[Don't]] متبوعة بالفعل في المصدر."},
+        {q:"He can speaks English.",ar:"هو يستطيع يتحدث الإنجليزية.",c:1,err:"speaks",e:"الخطأ في [[speaks]]؛ بعد can يأتي الفعل في المصدر speak."}
+    ]
+},
+{
+    id:"voc",tab:"3. المفردات (33)",sub:"Vocabulary True/False",ar:"القسم الثالث: أسئلة المفردات — صح وخطأ (33 سؤالاً)",en:"Part 3: Vocabulary True / False (33 Questions)",color:"#7c3aed",start:68,
+    items:[
+        {q:"Enormous means very big.",ar:"كلمة enormous تعني كبير جداً.",c:0,clue:"Enormous",e:"[[Enormous]] (ضخم) معناها كبير جداً."},
+        {q:"Modern means very old.",ar:"كلمة modern تعني قديم جداً.",c:1,err:"Modern",e:"الخطأ في [[Modern]]؛ معناها حديث أو جديد وليس قديماً."},
+        {q:"The opposite of married is single.",ar:"عكس متزوج هو أعزب.",c:0,clue:"married",e:"عكس [[married]] هو [[single]]."},
+        {q:"The opposite of hot is cold.",ar:"عكس حار هو بارد.",c:0,clue:"hot",e:"عكس [[hot]] هو [[cold]]."},
+        {q:"The opposite of upstairs is downstairs.",ar:"عكس الطابق العلوي هو الطابق السفلي.",c:0,clue:"upstairs",e:"عكس [[upstairs]] هو [[downstairs]]."},
+        {q:"The opposite of left is right.",ar:"عكس يسار هو يمين.",c:0,clue:"left",e:"عكس [[left]] هو [[right]]."},
+        {q:"The opposite of closed is open.",ar:"عكس مغلق هو مفتوح.",c:0,clue:"closed",e:"عكس [[closed]] هو [[open]]."},
+        {q:"The opposite of safe is dangerous.",ar:"عكس آمن هو خطير.",c:0,clue:"safe",e:"عكس [[safe]] هو [[dangerous]]."},
+        {q:"We cut paper with scissors.",ar:"نقص الورق بالمقص.",c:0,clue:"scissors",e:"المقص [[scissors]] يُستخدم للقص [[cut]]."},
+        {q:"We write with a pen.",ar:"نكتب بالقلم.",c:0,clue:"pen",e:"القلم [[pen]] يُستخدم للكتابة [[write]]."},
+        {q:"We color pictures with crayons.",ar:"نلوّن الصور بأقلام التلوين.",c:0,clue:"crayons",e:"أقلام التلوين [[crayons]] تُستخدم للتلوين [[color]]."},
+        {q:"We use a calculator in math classes.",ar:"نستخدم الآلة الحاسبة في حصص الرياضيات.",c:0,clue:"calculator",e:"الآلة الحاسبة [[calculator]] تُستخدم في الرياضيات."},
+        {q:"A sculpture is a piece of art made from stone or wood.",ar:"النحت عمل فني مصنوع من الحجر أو الخشب.",c:0,clue:"sculpture",e:"[[sculpture]] هو التمثال المنحوت من الحجر أو الخشب."},
+        {q:"The human skeleton consists of bones.",ar:"الهيكل العظمي للإنسان يتكون من عظام.",c:0,clue:"skeleton",e:"الهيكل العظمي [[skeleton]] يتكون من العظام."},
+        {q:"Dinosaurs are extinct animals.",ar:"الديناصورات حيوانات منقرضة.",c:0,clue:"Dinosaurs",e:"[[Dinosaurs]] حيوانات منقرضة."},
+        {q:"A dishwasher is a machine for washing clothes.",ar:"غسالة الصحون آلة لغسل الملابس.",c:1,err:"clothes",e:"الخطأ في [[clothes]]؛ غسالة الصحون لغسل الأطباق."},
+        {q:"The refrigerator is in the kitchen.",ar:"الثلاجة توجد في المطبخ.",c:0,clue:"refrigerator",e:"الثلاجة [[refrigerator]] مكانها في المطبخ."},
+        {q:"The toilet is in the living room.",ar:"المرحاض يوجد في غرفة المعيشة.",c:1,err:"living",e:"الخطأ في [[living]]؛ المرحاض يوجد في الحمام."},
+        {q:"The sofa is in the living room.",ar:"الأريكة توجد في غرفة المعيشة.",c:0,clue:"sofa",e:"الأريكة [[sofa]] توجد في غرفة المعيشة."},
+        {q:"The bed is in the bedroom.",ar:"السرير يوجد في غرفة النوم.",c:0,clue:"bed",e:"السرير [[bed]] يوجد في غرفة النوم."},
+        {q:"A mirror shows your reflection.",ar:"المرآة تُظهر انعكاس صورتك.",c:0,clue:"mirror",e:"المرآة [[mirror]] تعكس صورتك."},
+        {q:"You can see a view from a balcony.",ar:"يمكنك رؤية منظر من الشرفة.",c:0,clue:"balcony",e:"الشرفة [[balcony]] تطل على المنظر."},
+        {q:"A laptop is a type of computer.",ar:"الحاسوب المحمول نوع من الحاسوب.",c:0,clue:"laptop",e:"[[laptop]] هو نوع من أنواع الحاسوب."},
+        {q:"We listen to the news on the radio.",ar:"نستمع للأخبار عبر الراديو.",c:0,clue:"radio",e:"المذياع [[radio]] نستخدمه للاستماع للأخبار."},
+        {q:"We surf the Internet on a computer.",ar:"نتصفح الإنترنت على الحاسوب.",c:0,clue:"surf",e:"فعل تصفح الإنترنت هو [[surf]]."},
+        {q:"A helpline is a telephone line for questions.",ar:"خط المساعدة هو خط هاتف للاستفسارات.",c:0,clue:"helpline",e:"[[helpline]] خط هاتف مخصص للإجابة عن الأسئلة."},
+        {q:"Life span is the number of years an animal can live.",ar:"متوسط العمر هو عدد السنوات التي يعيشها الحيوان.",c:0,clue:"span",e:"Life [[span]] يعني متوسط عمر الكائن الحي."},
+        {q:"Guess what? is used to tell a surprise.",ar:"عبارة خمن ماذا تُستخدم لإخبار شخص بمفاجأة.",c:0,clue:"surprise",e:"عبارة Guess what? تُقال قبل إخبار شخص بمفاجأة."},
+        {q:"What's up? means What's happening?",ar:"عبارة What's up تعني ماذا يحدث.",c:0,clue:"happening",e:"What's up? تعني ما الجديد أو ماذا يحدث."},
+        {q:"I've got means I have.",ar:"عبارة I've got تعني لدي أو أملك.",c:0,clue:"got",e:"I've [[got]] تساوي تماماً I have."},
+        {q:"Excuse me is used to get someone's attention.",ar:"عبارة معذرة تُستخدم للفت انتباه شخص.",c:0,clue:"attention",e:"[[Excuse]] me تُقال للفت الانتباه بأدب."},
+        {q:"The pot is on the stove.",ar:"القدر يوضع على الموقد.",c:0,clue:"stove",e:"القدر [[pot]] يوضع فوق الموقد."},
+        {q:"There are trees and flowers in the garden.",ar:"توجد أشجار وزهور في الحديقة.",c:0,clue:"garden",e:"الحديقة [[garden]] تحتوي على الأشجار والزهور."}
+    ]
+}
+];
+
+let curSec=0,playAllState="idle",playAllIdx=0,playTimer=null;
+const seqState={};
+
+function arWord(tok){
+    const clean=(tok||"").replace(/[^a-zA-Z0-9'.:-]/g,"").toLowerCase();
+    if(FIXED_AR_DICT[clean])return FIXED_AR_DICT[clean];
+    const bare=clean.replace(/[^a-z0-9'-]/g,"");
+    if(FIXED_AR_DICT[bare])return FIXED_AR_DICT[bare];
+    if(bare.endsWith("s")&&FIXED_AR_DICT[bare.slice(0,-1)])return FIXED_AR_DICT[bare.slice(0,-1)];
+    return "لفظ";
+}
+function exTok(word){
+    const ar=word.split(/\s+/).map(arWord).join(" ");
+    return `<span class="ex-word" onclick="event.stopPropagation();speakExplainToken(this,'${word.replace(/'/g,"\\'")}')"><span class="ex-ar">${ar}</span>${word}</span>`;
+}
+function formatExplain(raw){return(raw||"").replace(/\[\[([^\]]+)\]\]/g,(_,w)=>exTok(w))}
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text,onDone=null){
+    try{
+        if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean){if(onDone)onDone();return}
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.85;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        u.onend=()=>{if(onDone)onDone()};u.onerror=()=>{if(onDone)onDone()};
+        window.speechSynthesis.speak(u);
+    }catch(e){if(onDone)onDone()}
+}
+function renderWord(tok,isClue,isErr){
+    const clean=tok.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+    const cls=`${isClue?"clue-word":""} ${isErr?"err-mark":""}`.trim();
+    return `<span class="w-unit ${cls}" onclick="event.stopPropagation();tapWord(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${arWord(tok)}</span><span class="w-en">${tok}</span></span>`;
+}
+window.tapWord=(el,w)=>{
+    document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));
+    el.classList.add("hi");speak(w,()=>el.classList.remove("hi"));
+};
+window.speakExplainToken=(el,w)=>{
+    document.querySelectorAll(".ex-word.spoken-red").forEach(x=>x.classList.remove("spoken-red"));
+    el.classList.add("spoken-red");speak(w,()=>el.classList.remove("spoken-red"));
+};
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function syncButtons(){
+    const all=document.getElementById("play-all-btn");
+    if(all){
+        all.classList.remove("playing","paused");
+        if(playAllState==="playing"){all.classList.add("playing");all.textContent="إيقاف الكل"}
+        else if(playAllState==="paused"){all.classList.add("paused");all.textContent="استئناف الكل"}
+        else all.textContent="تشغيل جميع الأسئلة";
+    }
+    document.querySelectorAll(".btn-spk").forEach(b=>{
+        const st=seqState[b.dataset.sk]?.status||"idle";
+        b.classList.remove("playing","paused");
+        if(st==="playing"){b.classList.add("playing");b.textContent="إيقاف"}
+        else if(st==="paused"){b.classList.add("paused");b.textContent="استئناف"}
+        else b.textContent="تشغيل";
+    });
+}
+function stopSpeech(pauseKey=null,keepAll=false){
+    if(playTimer){clearTimeout(playTimer);playTimer=null}
+    try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+    document.querySelectorAll(".w-unit.hi,.opt.reading-opt").forEach(x=>x.classList.remove("hi","reading-opt"));
+    Object.keys(seqState).forEach(k=>{if(seqState[k].status==="playing")seqState[k].status=(k===pauseKey)?"paused":"idle"});
+    if(!keepAll){playAllState="idle";playAllIdx=0}
+    syncButtons();
+}
+function runSeq(card,key,onDone){
+    const st=seqState[key]||{status:"playing",stage:"q",qi:0,oi:0};seqState[key]=st;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const qWords=Array.from(card.querySelectorAll(".q-en .w-unit"));
+    const opts=Array.from(card.querySelectorAll(".opt"));
+    const ans=card.dataset.ans||"";
+    function stepQ(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.qi>=qWords.length){st.stage="o";st.oi=0;stepO();return}
+        const el=qWords[st.qi],txt=el.querySelector(".w-en")?.textContent||"";
+        document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));el.classList.add("hi");
+        speak(txt,()=>{el.classList.remove("hi");st.qi++;stepQ()});
+    }
+    function stepO(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.oi>=opts.length){
+            document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));
+            const fin=()=>{st.status="idle";st.stage="q";st.qi=0;st.oi=0;syncButtons();if(onDone)onDone()};
+            if(isExam){fin();return}
+            card.classList.add("answered","revealed");card.querySelector('.opt[data-ok="true"]')?.classList.add("ok");
+            speak(`The correct answer is ${ans}`,fin);return;
+        }
+        const box=opts[st.oi],txt=box.querySelector(".w-en")?.textContent||"";
+        document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));box.classList.add("reading-opt");
+        speak(txt,()=>{box.classList.remove("reading-opt");st.oi++;stepO()});
+    }
+    if(st.stage==="o")stepO();else stepQ();
+}
+window.toggleCard=function(key,btn){
+    const card=btn.closest(".q-card");if(!card)return;
+    const st=seqState[key]||{status:"idle",stage:"q",qi:0,oi:0};
+    if(st.status==="playing"){stopSpeech(key,false);return}
+    stopSpeech(null,false);st.status="playing";seqState[key]=st;syncButtons();runSeq(card,key,null);
+};
+window.togglePlayAll=function(){
+    if(playAllState==="playing"){playAllState="paused";stopSpeech(null,true);return}
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));if(!cards.length)return;
+    let idx=(playAllState==="paused"&&playAllIdx<cards.length)?playAllIdx:0;
+    stopSpeech(null,true);playAllState="playing";playAllIdx=idx;syncButtons();
+    function next(){
+        if(playAllState!=="playing"||idx>=cards.length){playAllState="idle";playAllIdx=0;syncButtons();return}
+        playAllIdx=idx;const card=cards[idx];card.scrollIntoView({behavior:"smooth",block:"center"});
+        const key=card.querySelector(".btn-spk").dataset.sk;
+        seqState[key]={status:"playing",stage:"q",qi:0,oi:0};syncButtons();
+        runSeq(card,key,()=>{idx++;playAllIdx=idx;playTimer=setTimeout(()=>{if(playAllState==="playing")next()},350)});
+    }
+    next();
+};
+function buildTabs(){
+    document.getElementById("tabs").innerHTML=SECTIONS.map((s,i)=>
+        `<button class="t-btn ${i===curSec?"active":""}" style="background:${s.color}" onclick="selectSec(${i},this)"><span>${s.tab}</span><span class="t-sub">${s.sub}</span></button>`
+    ).join("");
+}
+function render(){
+    const sec=SECTIONS[curSec];
+    const banner=document.getElementById("banner");
+    banner.style.background=sec.color;
+    banner.innerHTML=`<div class="b-ar">${sec.ar}</div><div class="b-en">${sec.en}</div>`;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    let items=[...sec.items];
+    if(isExam)items=items.sort(()=>Math.random()-.5);
+    const host=document.getElementById("host");host.innerHTML="";
+    const opts=["True","False"];
+    items.forEach((it,idx)=>{
+        const sk=`s${curSec}-${idx}`,clueLower=(it.clue||"").toLowerCase(),errLower=(it.err||"").toLowerCase();
+        let clueUsed=false,errUsed=false;
+        const qHtml=it.q.split(/\s+/).filter(Boolean).map(t=>{
+            const clean=t.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+            const isE=(!errUsed&&errLower&&clean===errLower);
+            if(isE)errUsed=true;
+            const isC=(!clueUsed&&clueLower&&clean===clueLower);
+            if(isC)clueUsed=true;
+            return renderWord(t,isC,isE);
+        }).join(" ");
+        const card=document.createElement("div");card.className="q-card";card.dataset.ans=opts[it.c];
+        card.innerHTML=`
+            <div class="q-head"><button class="btn-spk" data-sk="${sk}" onclick="toggleCard('${sk}',this)">تشغيل</button><div class="q-en"><span class="q-num">${sec.start+idx}.</span>${qHtml}</div></div>
+            <div class="q-ar">${it.ar}</div>
+            <div class="opts">${opts.map((v,oi)=>`<div class="opt" data-ok="${oi===it.c}" onclick="pickOpt(this)"><div class="opt-l">${oi===0?"A":"B"}</div><div class="opt-v">${renderWord(v,false,false)}</div></div>`).join("")}</div>
+            <button class="explain-btn" onclick="toggleExp(this)">إظهار الشرح</button>
+            <div class="explain-box">${formatExplain(it.e)}</div>`;
+        host.appendChild(card);
+    });
+    syncButtons();
+}
+window.pickOpt=function(opt){
+    const card=opt.closest(".q-card"),isExam=document.getElementById("panel").classList.contains("exam");
+    if(isExam){card.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));opt.classList.add("sel");return}
+    if(card.classList.contains("answered"))return;
+    card.classList.add("answered","revealed");
+    card.querySelectorAll(".opt").forEach(o=>{if(o.dataset.ok==="true")o.classList.add("ok")});
+    if(opt.dataset.ok!=="true")opt.classList.add("bad");
+};
+window.toggleExp=btn=>{
+    const card=btn.closest(".q-card");card.classList.toggle("revealed");
+    btn.textContent=card.classList.contains("revealed")?"إخفاء الشرح":"إظهار الشرح";
+};
+window.toggleAnswers=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    const show=p.dataset.show!=="true";p.dataset.show=show?"true":"false";p.classList.toggle("show-graded",show);
+    document.querySelectorAll("#host .q-card").forEach(c=>{
+        c.classList.toggle("answered",show);c.classList.toggle("revealed",show);c.classList.toggle("graded-show",show);
+        c.querySelectorAll(".opt").forEach(o=>{o.classList.remove("ok","bad","sel");if(show&&o.dataset.ok==="true")o.classList.add("ok")});
+    });
+};
+window.calcScore=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");p.classList.add("show-graded");
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));let sc=0;
+    cards.forEach(c=>{
+        c.querySelectorAll(".opt").forEach(o=>o.classList.remove("ok","bad"));
+        const ch=c.querySelector(".opt.sel");
+        if(ch&&ch.dataset.ok==="true"){sc++;ch.classList.add("ok")}
+        else{if(ch)ch.classList.add("bad");c.querySelector('.opt[data-ok="true"]')?.classList.add("ok")}
+        c.classList.add("answered","revealed","graded-show");
+    });
+    setScores(`النتيجة: ${sc} / ${cards.length}`);
+};
+window.selectSec=function(i,btn){
+    stopSpeech(null,false);curSec=i;
+    const p=document.getElementById("panel");p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".t-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+};
+window.setMode=function(m,btn){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");render();
+};
+buildTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>توصيل Real Talk وأسئلة التوصيل الشاملة (أول متوسط) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1420px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.9em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.t-btn{border:2px solid transparent;color:#fff;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.86em;opacity:.88;min-width:124px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3}
+.t-btn .t-sub{font-size:.78em;opacity:.95;direction:ltr}
+.t-btn.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.96em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-reorder{background:#0f766e}.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.panel.exam .btn-show{display:none}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.banner{border-radius:12px;padding:13px 18px;color:#fff;font-weight:900;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.banner .b-ar{font-size:1.25em}.banner .b-en{font-size:1em;direction:ltr;opacity:.95}
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;direction:ltr}
+@media(max-width:780px){.match-wrap{grid-template-columns:1fr}}
+.match-col{display:flex;flex-direction:column;gap:11px}
+.match-head{background:#1e3a8a;color:#facc15;font-weight:900;text-align:center;padding:10px;border-radius:10px;font-size:1.08em}
+.m-box{background:#f8fafc;border:3px solid #94a3b8;border-radius:12px;padding:13px 15px;cursor:pointer;transition:background-color .18s,border-color .18s}
+.m-box .en{font-weight:900;color:#0f172a;text-align:left;font-size:1.15em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-box .ar{font-weight:900;color:#b91c1c;text-align:right;direction:rtl;font-size:1.02em;margin-top:6px}
+.m-unit{display:inline-block;background:#e2e8f0;color:#334155;font-size:.72em;padding:2px 7px;border-radius:6px;margin-left:6px;font-weight:900}
+.m-tag{background:#1e3a8a;color:#facc15;padding:2px 9px;border-radius:999px;font-size:.82em;font-weight:900;flex-shrink:0}
+.m-box.sel{background:#fef08a!important;border-color:#ca8a04!important}
+.m-box.flash-red{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d!important}
+.m-box.matched-green{background:#bbf7d0!important;border-color:#15803d!important;color:#052e16!important}
+.m-box.exam-picked{background:#dbeafe!important;border-color:#1d4ed8!important}
+.m-box.exam-wrong{background:#fecaca!important;border-color:#dc2626!important}
+.panel.exam:not(.show-graded) .m-box .ar{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>توصيل Real Talk وأسئلة التوصيل الشاملة — أول متوسط (الترم الأول)</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-reorder" onclick="reorderCurrent()">إعادة الترتيب</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="banner" class="banner"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const U12=[
+    {u:"U1",en:"My friends call me...",ar:"أصدقائي ينادونني...",mEn:"a way to introduce your nickname",mAr:"طريقة لتقديم اسمك المختصر"},
+    {u:"U1",en:"Nice to meet you.",ar:"سعيد بلقائك",mEn:"a polite greeting when meeting someone",mAr:"تحية مهذبة عند مقابلة شخص لأول مرة"},
+    {u:"U1",en:"Take care.",ar:"اعتنِ بنفسك",mEn:"a friendly way to say goodbye",mAr:"طريقة ودودة لقول وداعاً"},
+    {u:"U2",en:"Guess what?",ar:"خمن ماذا؟",mEn:"when we tell someone something that will surprise them",mAr:"عندما نخبر شخصاً بشيء سيفاجئه"},
+    {u:"U2",en:"You're welcome.",ar:"على الرحب والسعة",mEn:"a polite reply to 'Thank you'",mAr:"رد مهذب على كلمة شكراً"}
+];
+const U34=[
+    {u:"U3",en:"Check this out!",ar:"انظر إلى هذا!",mEn:"used to get someone to look at something",mAr:"تُستخدم للفت نظر شخص لشيء ما"},
+    {u:"U3",en:"Awesome!",ar:"رائع جداً!",mEn:"very great or wonderful",mAr:"رائع أو مذهل جداً"},
+    {u:"U4",en:"Excuse me.",ar:"معذرة / لو سمحت",mEn:"an expression to get someone's attention",mAr:"تعبير للفت انتباه شخص ما"},
+    {u:"U4",en:"How about you?",ar:"وماذا عنك؟",mEn:"a way to ask someone the same question",mAr:"طريقة لتوجيه نفس السؤال لشخص آخر"}
+];
+const U56=[
+    {u:"U5",en:"I've got",ar:"لدي / أملك",mEn:"I have",mAr:"لدي / أملك"},
+    {u:"U5",en:"Not really.",ar:"ليس حقاً",mEn:"No, not very much",mAr:"لا، ليس كثيراً"},
+    {u:"U6",en:"That's too bad.",ar:"هذا مؤسف",mEn:"used to say you are sorry to hear something",mAr:"تُستخدم للتعبير عن الأسف لسماع خبر ما"},
+    {u:"U6",en:"Sounds great!",ar:"يبدو رائعاً!",mEn:"used to agree with a good idea",mAr:"تُستخدم للموافقة على فكرة جيدة"}
+];
+const U78=[
+    {u:"U7",en:"You can't miss it.",ar:"لا يمكن أن تخطئه",mEn:"it is very easy to find",mAr:"من السهل جداً إيجاده"},
+    {u:"U7",en:"No problem.",ar:"لا مشكلة",mEn:"used to say something is easy to do",mAr:"تُستخدم للقول إن الأمر سهل وبسيط"},
+    {u:"U8",en:"What's up?",ar:"ما الجديد؟",mEn:"What's happening?",mAr:"ماذا يحدث؟"},
+    {u:"U8",en:"checking out",ar:"يتفقد / يبحث عن",mEn:"looking for information",mAr:"البحث عن معلومات"}
+];
+
+const TABLES=[
+    {id:"u12",tab:"Real Talk 1–2",sub:"Units 1–2",ar:"Real Talk: الوحدة الأولى والثانية",en:"Real Talk — Units 1 & 2",color:"#1d4ed8",pairs:U12,extra:{en:"I'm from Saudi Arabia.",ar:"أنا من السعودية (مشتت إضافي)"}},
+    {id:"u34",tab:"Real Talk 3–4",sub:"Units 3–4",ar:"Real Talk: الوحدة الثالثة والرابعة",en:"Real Talk — Units 3 & 4",color:"#0f766e",pairs:U34,extra:{en:"not very much",ar:"ليس كثيراً (مشتت إضافي)"}},
+    {id:"u56",tab:"Real Talk 5–6",sub:"Units 5–6",ar:"Real Talk: الوحدة الخامسة والسادسة",en:"Real Talk — Units 5 & 6",color:"#7c3aed",pairs:U56,extra:{en:"Thank you very much",ar:"شكراً جزيلاً (مشتت إضافي)"}},
+    {id:"u78",tab:"Real Talk 7–8",sub:"Units 7–8",ar:"Real Talk: الوحدة السابعة والثامنة",en:"Real Talk — Units 7 & 8",color:"#b45309",pairs:U78,extra:{en:"teenagers",ar:"مراهقون (مشتت إضافي)"}},
+    {id:"g1",tab:"مجموعة U1–4",sub:"Real Talk 1–4",ar:"المجموعة الشاملة الأولى (Real Talk الوحدات 1 إلى 4)",en:"Combined Real Talk — Units 1 to 4",color:"#be123c",pairs:[...U12,...U34],extra:{en:"looking for information",ar:"البحث عن معلومات (مشتت إضافي)"}},
+    {id:"g2",tab:"مجموعة U5–8",sub:"Real Talk 5–8",ar:"المجموعة الشاملة الثانية (Real Talk الوحدات 5 إلى 8)",en:"Combined Real Talk — Units 5 to 8",color:"#0369a1",pairs:[...U56,...U78],extra:{en:"a polite reply to 'Thank you'",ar:"رد مهذب على شكراً (مشتت إضافي)"}},
+    {id:"t1",tab:"جدول 1",sub:"Opposites 1",ar:"جدول 1: المتضادات (الوحدة 1 و 8)",en:"Table 1: Opposites (Units 1 & 8)",color:"#4338ca",pairs:[
+        {en:"single",ar:"أعزب",mEn:"married",mAr:"متزوج"},
+        {en:"man",ar:"رجل",mEn:"woman",mAr:"امرأة"},
+        {en:"big",ar:"كبير",mEn:"small",mAr:"صغير"},
+        {en:"advantage",ar:"ميزة",mEn:"disadvantage",mAr:"عيب"},
+        {en:"safe",ar:"آمن",mEn:"dangerous",mAr:"خطير"}
+    ],extra:{en:"classmate",ar:"زميل فصل (مشتت إضافي)"}},
+    {id:"t2",tab:"جدول 2",sub:"Opposites 2",ar:"جدول 2: المتضادات (الوحدة 6)",en:"Table 2: Opposites (Unit 6)",color:"#047857",pairs:[
+        {en:"upstairs",ar:"الطابق العلوي",mEn:"downstairs",mAr:"الطابق السفلي"},
+        {en:"big",ar:"كبير",mEn:"small",mAr:"صغير"},
+        {en:"in front of",ar:"أمام",mEn:"behind",mAr:"خلف"},
+        {en:"hot",ar:"حار",mEn:"cold",mAr:"بارد"}
+    ],extra:{en:"unusual",ar:"غير عادي (مشتت إضافي)"}},
+    {id:"t3",tab:"جدول 3",sub:"Opposites 3",ar:"جدول 3: المتضادات (الوحدة 7)",en:"Table 3: Opposites (Unit 7)",color:"#a16207",pairs:[
+        {en:"left",ar:"يسار",mEn:"right",mAr:"يمين"},
+        {en:"closed",ar:"مغلق",mEn:"open",mAr:"مفتوح"},
+        {en:"different",ar:"مختلف",mEn:"same",mAr:"نفس الشيء"},
+        {en:"up",ar:"أعلى",mEn:"down",mAr:"أسفل"}
+    ],extra:{en:"famous",ar:"مشهور (مشتت إضافي)"}},
+    {id:"t4",tab:"جدول 4",sub:"Unit 1 Q&A",ar:"جدول 4: التحيات والتعارف (الوحدة 1)",en:"Table 4: Greetings & Introductions (Unit 1)",color:"#0e7490",pairs:[
+        {en:"Nice to meet you.",ar:"سعيد بلقائك",mEn:"Nice to meet you, too.",mAr:"وأنا سعيد بلقائك أيضاً"},
+        {en:"See you later.",ar:"أراك لاحقاً",mEn:"Bye, take care.",mAr:"وداعاً، اعتنِ بنفسك"},
+        {en:"How are you?",ar:"كيف حالك؟",mEn:"Fine, thanks.",mAr:"بخير، شكراً"},
+        {en:"Where are you from?",ar:"من أين أنت؟",mEn:"I'm from Abha.",mAr:"أنا من أبها"},
+        {en:"Are you a new student?",ar:"هل أنت طالب جديد؟",mEn:"Yes, it's my third day here.",mAr:"نعم، هذا يومي الثالث هنا"}
+    ],extra:{en:"My name is Ali.",ar:"اسمي علي (مشتت إضافي)"}},
+    {id:"t5",tab:"جدول 5",sub:"Unit 2 Q&A",ar:"جدول 5: الأسئلة والتواريخ (الوحدة 2)",en:"Table 5: Questions & Dates (Unit 2)",color:"#6d28d9",pairs:[
+        {en:"What is his name?",ar:"ما اسمه؟",mEn:"His name is Ahmed.",mAr:"اسمه أحمد"},
+        {en:"What are your names?",ar:"ما أسماؤكم؟",mEn:"Our names are Sarah and Mona.",mAr:"أسماؤنا سارة ومنى"},
+        {en:"Forty-sixth",ar:"السادس والأربعون",mEn:"46th",mAr:"٤٦"},
+        {en:"1/1",ar:"١ يناير",mEn:"January 1st",mAr:"الأول من يناير"},
+        {en:"How old is he?",ar:"كم عمره؟",mEn:"He is six years old.",mAr:"عمره ست سنوات"}
+    ],extra:{en:"It's on Monday.",ar:"إنه يوم الاثنين (مشتت إضافي)"}},
+    {id:"t6",tab:"جدول 6",sub:"Unit 4 Q&A",ar:"جدول 6: حول العالم (الوحدة 4)",en:"Table 6: Around the World (Unit 4)",color:"#c2410c",pairs:[
+        {en:"Where are you from?",ar:"من أين أنت؟",mEn:"I'm from Jordan.",mAr:"أنا من الأردن"},
+        {en:"What's your first language?",ar:"ما لغتك الأولى؟",mEn:"My first language is Arabic.",mAr:"لغتي الأولى العربية"},
+        {en:"What's your address?",ar:"ما عنوانك؟",mEn:"My address is 25674 Pine Street.",mAr:"عنواني شارع باين 25674"},
+        {en:"What's your nationality?",ar:"ما جنسيتك؟",mEn:"I'm Omani.",mAr:"أنا عماني"},
+        {en:"Can you open the window, please?",ar:"هل يمكنك فتح النافذة؟",mEn:"Sure!",mAr:"بالتأكيد!"}
+    ],extra:{en:"No, I'm not.",ar:"لا، لست كذلك (مشتت إضافي)"}},
+    {id:"t7",tab:"جدول 7",sub:"Meanings",ar:"جدول 7: معاني الكلمات (الوحدة 3 و 5)",en:"Table 7: Word Meanings (Units 3 & 5)",color:"#15803d",pairs:[
+        {en:"enormous",ar:"ضخم",mEn:"very big",mAr:"كبير جداً"},
+        {en:"modern",ar:"حديث",mEn:"new",mAr:"جديد"},
+        {en:"dream",ar:"حلم",mEn:"vision",mAr:"رؤية"},
+        {en:"gives",ar:"يعطي",mEn:"provides",mAr:"يوفر / يقدم"},
+        {en:"help",ar:"يساعد",mEn:"support",mAr:"يدعم"},
+        {en:"defend",ar:"يدافع",mEn:"protect",mAr:"يحمي"},
+        {en:"topics",ar:"مواضيع",mEn:"themes",mAr:"أفكار رئيسية"}
+    ],extra:{en:"interesting",ar:"ممتع (مشتت إضافي)"}},
+    {id:"t8",tab:"جدول 8",sub:"House Rooms",ar:"جدول 8: غرف المنزل (الوحدة 6)",en:"Table 8: Rooms of the House (Unit 6)",color:"#1e40af",pairs:[
+        {en:"bedroom",ar:"غرفة النوم",mEn:"We sleep here.",mAr:"ننام هنا"},
+        {en:"laundry room",ar:"غرفة الغسيل",mEn:"We wash our clothes here.",mAr:"نغسل ملابسنا هنا"},
+        {en:"kitchen",ar:"المطبخ",mEn:"We cook our food here.",mAr:"نطبخ طعامنا هنا"},
+        {en:"garage",ar:"المرآب",mEn:"We park our cars here.",mAr:"نوقف سياراتنا هنا"},
+        {en:"garden / yard",ar:"الحديقة / الفناء",mEn:"We play or sit here.",mAr:"نلعب أو نجلس هنا"}
+    ],extra:{en:"We buy books here.",ar:"نشتري الكتب هنا (مشتت إضافي)"}},
+    {id:"t9",tab:"جدول 9",sub:"Places",ar:"جدول 9: أماكن الحي (الوحدة 7)",en:"Table 9: Neighborhood Places (Unit 7)",color:"#9d174d",pairs:[
+        {en:"Restaurant",ar:"مطعم",mEn:"a place to eat",mAr:"مكان للأكل"},
+        {en:"Mall",ar:"مول تجاري",mEn:"a place with many stores",mAr:"مكان يضم متاجر كثيرة"},
+        {en:"Gym",ar:"نادي رياضي",mEn:"a place to exercise",mAr:"مكان لممارسة الرياضة"},
+        {en:"Park",ar:"حديقة عامة",mEn:"a place to take a walk",mAr:"مكان للمشي والتنزه"}
+    ],extra:{en:"a place to buy medicine",ar:"مكان لشراء الدواء (مشتت إضافي)"}},
+    {id:"t10",tab:"جدول 10",sub:"U7 & Tools",ar:"جدول 10: أسئلة الوحدة 7 والأدوات المدرسية",en:"Table 10: Unit 7 Q&A & School Supplies",color:"#334155",pairs:[
+        {en:"Is the airport far from the city?",ar:"هل المطار بعيد عن المدينة؟",mEn:"No, it isn't. It's near the city.",mAr:"لا، إنه قريب من المدينة"},
+        {en:"Where do you live?",ar:"أين تسكن؟",mEn:"My apartment's on the second floor.",mAr:"شقتي في الطابق الثاني"},
+        {en:"Is the bank open on Friday?",ar:"هل البنك مفتوح يوم الجمعة؟",mEn:"No, it isn't. It's closed.",mAr:"لا، إنه مغلق"},
+        {en:"crayon",ar:"قلم تلوين",mEn:"color",mAr:"تلوين"},
+        {en:"pencil",ar:"قلم رصاص",mEn:"write",mAr:"كتابة"},
+        {en:"eraser",ar:"ممحاة",mEn:"erase",mAr:"مسح"},
+        {en:"scissors",ar:"مقص",mEn:"cut",mAr:"قص"}
+    ],extra:{en:"clean",ar:"تنظيف (مشتت إضافي)"}},
+    {id:"t11",tab:"جدول 11",sub:"Exam Defs 1",ar:"جدول 11: التعريفات والمفردات (نماذج الاختبار 1)",en:"Table 11: Exam Vocabulary Definitions (1)",color:"#0f766e",pairs:[
+        {en:"enormous",ar:"ضخم",mEn:"the opposite of small and tiny",mAr:"عكس صغير وضئيل"},
+        {en:"student",ar:"طالب",mEn:"a person who studies something",mAr:"شخص يدرس شيئاً ما"},
+        {en:"viewers",ar:"مشاهدون",mEn:"people who watch something",mAr:"أشخاص يشاهدون شيئاً ما"},
+        {en:"nephew",ar:"ابن الأخ أو الأخت",mEn:"your brother's or sister's son",mAr:"ابن أخيك أو أختك"},
+        {en:"sofa",ar:"أريكة",mEn:"a long comfortable seat",mAr:"مقعد طويل ومريح"},
+        {en:"month",ar:"شهر",mEn:"one of the 12 parts of the year",mAr:"أحد أجزاء السنة الاثني عشر"}
+    ],extra:{en:"someone whose job is to teach",ar:"شخص مهنته التدريس (مشتت إضافي)"}},
+    {id:"t12",tab:"جدول 12",sub:"Exam Defs 2",ar:"جدول 12: التعريفات والمفردات (نماذج الاختبار 2)",en:"Table 12: Exam Vocabulary Definitions (2)",color:"#b91c1c",pairs:[
+        {en:"mother",ar:"أم",mEn:"a female parent",mAr:"الوالدة"},
+        {en:"believe",ar:"يصدق",mEn:"to think something is true",mAr:"أن تعتقد أن شيئاً ما صحيح"},
+        {en:"famous",ar:"مشهور",mEn:"the opposite of unknown",mAr:"عكس مجهول"},
+        {en:"niece",ar:"ابنة الأخ أو الأخت",mEn:"your brother's or sister's daughter",mAr:"ابنة أخيك أو أختك"},
+        {en:"comedy",ar:"كوميديا",mEn:"a film or play that is funny",mAr:"فيلم أو مسرحية مضحكة"},
+        {en:"favorite",ar:"مفضل",mEn:"the one you like the most",mAr:"الشيء الذي تحبه أكثر"}
+    ],extra:{en:"how old someone is",ar:"كم عمر شخص ما (مشتت إضافي)"}}
+];
+
+let curIdx=0,selLeftKey=null,locked=false,revealed=false;
+const rightOrders={},solvedTrain={},examPicks={};
+const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text){
+    try{
+        if(!("speechSynthesis" in window))return;
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean)return;
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.8;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        window.speechSynthesis.speak(u);
+    }catch(e){}
+}
+function ensureOrder(idx,force=false){
+    const t=TABLES[idx];
+    if(!force&&rightOrders[t.id])return;
+    const arr=t.pairs.map((p,i)=>({k:`${t.id}-${i}`,en:p.mEn,ar:p.mAr}));
+    arr.push({k:`${t.id}-extra`,en:t.extra.en,ar:t.extra.ar});
+    rightOrders[t.id]=arr.sort(()=>Math.random()-.5);
+}
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function buildTabs(){
+    document.getElementById("tabs").innerHTML=TABLES.map((t,i)=>
+        `<button class="t-btn ${i===curIdx?"active":""}" style="background:${t.color}" onclick="selectTable(${i},this)"><span>${t.tab}</span><span class="t-sub">${t.sub}</span></button>`
+    ).join("");
+}
+function render(){
+    const t=TABLES[curIdx];
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const isGraded=document.getElementById("panel").classList.contains("show-graded");
+    ensureOrder(curIdx,false);
+    selLeftKey=null;locked=false;
+    const banner=document.getElementById("banner");
+    banner.style.background=t.color;
+    banner.innerHTML=`<div class="b-ar">${t.ar}</div><div class="b-en">${t.en}</div>`;
+    const rList=(!isExam&&revealed)?t.pairs.map((p,i)=>({k:`${t.id}-${i}`,en:p.mEn,ar:p.mAr})).concat([{k:`${t.id}-extra`,en:t.extra.en,ar:t.extra.ar}]):rightOrders[t.id];
+    const rLetterByKey={};
+    rList.forEach((r,ri)=>{rLetterByKey[r.k]=ALPHA[ri]});
+
+    const leftHtml=t.pairs.map((p,i)=>{
+        const key=`${t.id}-${i}`;
+        let cls="",tag="";
+        if(isExam){
+            const pickedR=examPicks[key];
+            if(pickedR){
+                tag=`<span class="m-tag">${rLetterByKey[pickedR]||""}</span>`;
+                if(isGraded)cls=(pickedR===key)?" matched-green":" exam-wrong";
+                else cls=" exam-picked";
+            }else if(isGraded){cls=" exam-wrong"}
+        }else if(revealed||solvedTrain[key]){
+            cls=" matched-green";
+            tag=`<span class="m-tag">${rLetterByKey[key]||""}</span>`;
+        }
+        const uBadge=p.u?` <span class="m-unit">${p.u}</span>`:"";
+        return `<div class="m-box L${cls}" data-k="${key}" data-phrase="${p.en.replace(/"/g,"&quot;")}" onclick="onLeft(this)"><div class="en"><span><strong>${i+1}.</strong> ${p.en}${uBadge}</span>${tag}</div><div class="ar">${p.ar}</div></div>`;
+    }).join("");
+
+    const rightHtml=rList.map((r,ri)=>{
+        let cls="";
+        if(!isExam&&(revealed||solvedTrain[r.k]))cls=" matched-green";
+        else if(isExam&&isGraded&&!r.k.endsWith("-extra"))cls=" matched-green";
+        return `<div class="m-box R${cls}" data-k="${r.k}" data-phrase="${r.en.replace(/"/g,"&quot;")}" onclick="onRight(this)"><div class="en"><span><strong>${ALPHA[ri]}.</strong> ${r.en}</span></div><div class="ar">${r.ar}</div></div>`;
+    }).join("");
+
+    document.getElementById("host").innerHTML=`<div class="match-wrap"><div class="match-col"><div class="match-head">العمود الأول (1–${t.pairs.length})</div>${leftHtml}</div><div class="match-col"><div class="match-head">العمود الثاني (A–${ALPHA[rList.length-1]})</div>${rightHtml}</div></div>`;
+}
+window.onLeft=function(el){
+    if(locked)return;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    document.querySelectorAll(".L").forEach(b=>b.classList.remove("sel"));
+    el.classList.add("sel");selLeftKey=el.dataset.k;
+    if(!isExam)speak(el.dataset.phrase||"");
+};
+window.onRight=function(el){
+    if(locked)return;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    if(!selLeftKey){if(!isExam)speak(el.dataset.phrase||"");return}
+    const L=document.querySelector(`.L[data-k="${selLeftKey}"]`);if(!L)return;
+    const chosenL=selLeftKey,chosenR=el.dataset.k;
+    selLeftKey=null;L.classList.remove("sel");
+    if(isExam){
+        examPicks[chosenL]=chosenR;
+        document.getElementById("panel").classList.remove("show-graded");
+        setScores("");render();return;
+    }
+    speak(el.dataset.phrase||"");
+    if(chosenL===chosenR){solvedTrain[chosenL]=true;render();return}
+    locked=true;L.classList.add("flash-red");el.classList.add("flash-red");
+    setTimeout(()=>{L.classList.remove("flash-red");el.classList.remove("flash-red");locked=false},800);
+};
+window.reorderCurrent=function(){
+    const t=TABLES[curIdx];
+    ensureOrder(curIdx,true);
+    Object.keys(solvedTrain).forEach(k=>{if(k.startsWith(t.id+"-"))delete solvedTrain[k]});
+    Object.keys(examPicks).forEach(k=>{if(k.startsWith(t.id+"-"))delete examPicks[k]});
+    revealed=false;document.getElementById("panel").classList.remove("show-graded");setScores("");render();
+};
+window.toggleAnswers=function(){
+    const t=TABLES[curIdx];revealed=!revealed;
+    if(revealed)t.pairs.forEach((_,i)=>{solvedTrain[`${t.id}-${i}`]=true});
+    else Object.keys(solvedTrain).forEach(k=>{if(k.startsWith(t.id+"-"))delete solvedTrain[k]});
+    render();
+};
+window.calcScore=function(){
+    const t=TABLES[curIdx];let sc=0;
+    t.pairs.forEach((_,i)=>{const key=`${t.id}-${i}`;if(examPicks[key]===key)sc++});
+    document.getElementById("panel").classList.add("show-graded");
+    setScores(`النتيجة: ${sc} / ${t.pairs.length}`);render();
+};
+window.selectTable=function(idx,btn){
+    curIdx=idx;revealed=false;document.getElementById("panel").classList.remove("show-graded");setScores("");
+    document.querySelectorAll(".t-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+};
+window.setMode=function(m,btn){
+    const p=document.getElementById("panel");
+    p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");revealed=false;
+    if(m==="exam")ensureOrder(curIdx,true);
+    setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");render();
+};
+buildTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>قطع الفهم الشاملة (20 قطعة — 100 سؤال صح وخطأ) - إعداد الأستاذ: حمادة الديب</title>
+<style>
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;margin:0;padding:16px;color:#0f172a}
+.page{max-width:1440px;margin:0 auto;background:#fff;border-radius:18px;padding:22px;border:5px solid #facc15;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero{text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:18px;border-radius:14px;margin-bottom:16px;border-bottom:5px solid #facc15}
+.hero h1{margin:0 0 8px;color:#facc15;font-size:1.9em;font-weight:900}
+.hero .badge{display:inline-block;background:#facc15;color:#0f172a;padding:5px 18px;border-radius:999px;font-weight:900;font-size:1.05em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.t-btn{border:2px solid transparent;color:#fff;padding:7px 11px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.84em;opacity:.88;min-width:112px}
+.t-btn.active{opacity:1;outline:3px solid #facc15;transform:translateY(-2px)}
+.bar{background:#f1f5f9;border:2px solid #94a3b8;border-radius:12px;padding:11px;margin-bottom:14px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;align-items:center}
+.bottom-bar{margin-top:18px;margin-bottom:0;display:none}
+.panel.exam .bottom-bar{display:flex}
+.btn{border:none;color:#fff;padding:10px 15px;border-radius:10px;font-weight:900;cursor:pointer;font-size:.95em}
+.btn-train{background:#1d4ed8}.btn-exam{background:#475569}
+.btn-play-all{background:#0369a1;min-width:160px}.btn-play-all.playing{background:#b91c1c}.btn-play-all.paused{background:#eab308;color:#0f172a}
+.btn-show{background:#15803d}.btn-score{background:#c2410c;display:none}
+.panel.exam .btn-score{display:inline-block}
+.panel.exam .btn-show{display:none}
+.active-out{outline:4px solid #facc15;outline-offset:2px}
+.score-box{display:none;background:#fef9c3;border:3px solid #ca8a04;color:#0f172a;padding:12px;border-radius:12px;font-weight:900;text-align:center;margin:12px 0;font-size:1.25em}
+.comp-split{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start;direction:ltr}
+@media(max-width:940px){.comp-split{grid-template-columns:1fr}}
+.comp-left{position:sticky;top:12px;display:flex;flex-direction:column;border:4px solid #1e3a8a;border-radius:16px;overflow:hidden;background:#eff6ff}
+.comp-title{background:#1e3a8a;color:#facc15;padding:11px 16px;font-weight:900;font-size:1.15em;display:flex;justify-content:space-between;align-items:center;direction:rtl}
+.comp-en{padding:16px 18px;background:#eff6ff;direction:ltr;text-align:left;line-height:2.65;border-bottom:3px solid #94a3b8;display:flex;flex-wrap:wrap;gap:4px}
+.comp-ar{padding:15px 18px;background:#fef2f2;direction:rtl;text-align:right;color:#991b1b;font-weight:900;font-size:1.1em;line-height:2}
+.comp-right{display:flex;flex-direction:column;gap:12px}
+.p-sent{display:inline-flex;flex-wrap:wrap;align-items:flex-end;gap:3px;padding:2px 6px;border-radius:8px;transition:background-color .2s,box-shadow .2s}
+.p-sent.ev-hit{background:#fde047!important;border-bottom:3px solid #dc2626;box-shadow:0 0 0 2px #eab308}
+.p-sent.ev-active{outline:3px solid #15803d;outline-offset:2px}
+.q-pin{display:inline-block;background:#dc2626;color:#fff;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;margin-right:5px;direction:rtl}
+.q-card{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:14px}
+.q-head{display:flex;align-items:center;gap:9px;direction:ltr}
+.btn-spk{background:#0369a1;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-weight:900;cursor:pointer;min-width:96px}
+.btn-spk.playing{background:#b91c1c}.btn-spk.paused{background:#eab308;color:#0f172a}
+.q-en{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font-size:1.14em;font-weight:900;direction:ltr;text-align:left;line-height:2.45}
+.q-num{color:#b91c1c;font-weight:900;margin-right:5px}
+.q-ar{margin-top:7px;background:#fef2f2;border-right:5px solid #b91c1c;color:#991b1b;font-weight:900;padding:7px 12px;border-radius:8px;direction:rtl;text-align:right;font-size:1.05em}
+.w-unit{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;margin:0 1px;vertical-align:bottom}
+.w-unit .w-ar{color:#b91c1c!important;font-size:11.5px;font-weight:900;line-height:1.1;white-space:nowrap;direction:rtl}
+.w-unit .w-en{color:#0f172a;font-size:17px;font-weight:900;line-height:1.15;padding:2px 4px;border-radius:6px}
+.w-unit.hi .w-en{background:#fde047!important;color:#000!important}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr;margin-top:11px}
+.opt{display:flex;align-items:center;background:#f8fafc;border:3px solid #94a3b8;border-radius:10px;cursor:pointer;min-height:54px}
+.opt-l{background:#cbd5e1;color:#0f172a;font-weight:900;padding:10px 13px;border-right:2px solid #64748b}
+.opt-v{padding:6px 10px;display:flex;align-items:flex-end;gap:4px;font-weight:900;color:#0f172a;width:100%}
+.opt.reading-opt{background:#fef08a!important;border-color:#ca8a04!important}
+.opt.sel{border-color:#1d4ed8;background:#dbeafe}
+.opt.ok{background:#15803d!important;border-color:#052e16!important;color:#fff!important}
+.opt.ok .opt-l{background:#052e16!important;color:#fde047!important}
+.opt.ok .w-en,.opt.ok .w-ar{color:#fff!important}
+.opt.bad{background:#dc2626!important;border-color:#7f1d1d!important;color:#fff!important}
+.opt.bad .w-en{color:#fff!important}
+.panel.exam:not(.show-graded) .q-ar,.panel.exam:not(.show-graded) .comp-ar,.panel.exam:not(.show-graded) .w-ar,.panel.exam:not(.show-graded) .q-pin{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>قطع الفهم الشاملة (20 قطعة — 100 سؤال صح وخطأ) — أول متوسط</h1>
+        <div class="badge">إعداد الأستاذ: حمادة الديب</div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel" class="panel train">
+        <div class="bar">
+            <button class="btn btn-train active-out" onclick="setMode('train',this)">وضع التدريب</button>
+            <button class="btn btn-exam" onclick="setMode('exam',this)">وضع الاختبار</button>
+            <button class="btn btn-play-all" id="play-all-btn" onclick="togglePlayAll()">تشغيل جميع الأسئلة</button>
+            <button class="btn btn-show" onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+        <div id="score-top" class="score-box"></div>
+        <div id="host"></div>
+        <div id="score-bottom" class="score-box"></div>
+        <div class="bar bottom-bar">
+            <button class="btn btn-score" onclick="calcScore()">إظهار الدرجة</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+const AR_DIGITS=["١","٢","٣","٤","٥"];
+const COLORS=["#1d4ed8","#0f766e","#7c3aed","#b45309","#be123c","#0369a1","#4338ca","#047857","#a16207","#0e7490"];
+const DICT=Object.freeze({
+"true":"صح","false":"خطأ","ahmad":"أحمد","and":"و","his":"ـه","friend":"صديق","ali":"علي","love":"يحبان","spending":"قضاء","time":"الوقت","together":"معاً",
+"on":"في","tuesday":"الثلاثاء","they":"هم","went":"ذهبا","to":"إلى","the":"الـ","zoo":"حديقة الحيوان","thursday":"الخميس","played":"لعبا","football":"كرة القدم",
+"in":"في","park":"الحديقة","saturday":"السبت","visited":"زارا","library":"المكتبة","read":"قرآ","stories":"قصصاً","had":"استمتعا","a":"ـ","lot":"كثير","of":"من",
+"fun":"مرح","every":"كل","day":"يوم","were":"كانا","are":"يكونا","friends":"أصدقاء","brothers":"إخوة","gets":"يستيقظ","up":"ـ","at":"في","five":"الخامسة",
+"o'clock":"تماماً","morning":"صباح","he":"هو","performs":"يؤدي","prayer":"صلاة","for":"لـ","breakfast":"الفطور","likes":"يحب","eat":"يأكل","eggs":"بيض",
+"bread":"خبز","drinks":"يشرب","milk":"حليب","coffee":"قهوة","always":"دائماً","goes":"يذهب","school":"المدرسة","by":"بواسطة","bus":"الحافلة","reaches":"يصل",
+"seven":"السابعة","later":"لاحقاً","has":"يتناول","lunch":"الغداء","half":"نصف","past":"بعد","two":"الثانية","with":"مع","family":"عائلته","afternoon":"بعد الظهر",
+"starts":"يبدأ","doing":"حل","homework":"واجبه","four":"الرابعة","bed":"النوم","ten":"العاشرة","today":"اليوم","we":"نحن","visit":"زيارة","museum":"المتحف",
+"saw":"رأينا","amazing":"مذهلة","sculptures":"تماثيل","an":"ـ","old":"قديم","poster":"ملصق","dinosaur":"ديناصور","there":"كان يوجد","also":"أيضاً","cool":"رائعة",
+"fossils":"أحافير","big":"كبير","skeleton":"هيكل عظمي","human":"إنسان","body":"جسم","many":"كثير","things":"أشياء","like":"مثل","toys":"ألعاب","cameras":"كاميرات",
+"i":"أنا","found":"وجدت","some":"بعض","colorful":"ملونة","key":"مفاتيح","chains":"سلاسل","tote":"قماشية","bags":"حقائب","gift":"هدايا","shop":"متجر",
+"guide":"المرشد","told":"أخبرنا","us":"نا","don't":"لا","touch":"تلمس","looked":"نظرنا","radio":"راديو","camera":"كاميرا","washing":"غسيل","machine":"آلة",
+"it":"كان","was":"كان","great":"رائع","my":"ـي","name":"اسم","is":"هو","abdullah":"عبد الله","born":"وُلدت","jeddah":"جدة","am":"أكون","from":"من",
+"saudi":"السعودية","arabia":"العربية","22":"٢٢","years":"سنة","old":"عمر","student":"طالب","business":"إدارة","administration":"أعمال","college":"كلية",
+"have":"لدي","got":"ـ","one":"واحد","brother":"أخ","sister":"أخت","free":"فراغ","watch":"أشاهد","tv":"التلفاز","play":"ألعب","computer":"حاسوب","games":"ألعاب",
+"basketball":"كرة السلة","weekend":"نهاية الأسبوع","good":"جيد","but":"لكن","hate":"أكره","shopping":"التسوق","clothes":"ملابس","doctor":"طبيب","mariam":"مريم",
+"13":"١٣","birth":"ميلاد","date":"تاريخ","ninth":"التاسع","month":"شهر","year":"السنة","september":"سبتمبر","4th":"٤","best":"أفضل","names":"أسماء","carla":"كارلا",
+"jane":"جين","14":"١٤","june":"يونيو","3rd":"٣","march":"مارس","31st":"٣١","students":"طلاب","mrs.":"السيدة","jenkin's":"جنكن","english":"الإنجليزية",
+"class":"حصة","our":"ـنا","mondays":"الاثنين","tuesdays":"الثلاثاء","wednesdays":"الأربعاء","teenagers":"مراهقات","not":"ليس","11th":"الحادي عشر","max":"ماكس",
+"little":"صغير","cat":"قط","brown":"بني","very":"جداً","cute":"لطيف","around":"حول","house":"المنزل","loves":"يحب","me":"معي","smart":"ذكي","favorite":"مفضل",
+"place":"مكان","sleep":"ينام","under":"تحت","desk":"مكتبي","sometimes":"أحياناً","sleeps":"ينام","kitchen":"المطبخ","hot":"ساخن","dogs":"نقانق","funny":"مضحك",
+"him":"ـه","home":"منزلنا","modern":"حديثة","apartment":"شقة","city":"المدينة","seventh":"السابع","floor":"طابق","comfortable":"مريحة","bedrooms":"غرف نوم",
+"bathroom":"حمام","living":"معيشة","room":"غرفة","dining":"طعام","table":"طاولة","chairs":"كراسي","large":"كبيرة","windows":"نوافذ","balcony":"شرفة",
+"pretty":"جميلة","flowers":"زهور","qassim's":"قاسم","parents'":"والديه","adel":"عادل","sahar":"سحر","her":"ـها","amina":"أمينة","father's":"والده","parents":"والدا",
+"ahmed":"أحمد","farah":"فرح","children":"طفلان","majida":"ماجدة","aunt":"عمة","married":"متزوجة","omar":"عمر","egypt":"مصر","live":"أعيش","cairo":"القاهرة",
+"sara":"سارة","small":"صغيرة","sofa":"أريكة","after":"بعد","riyadh":"الرياض","amal":"أمل","uncle":"عم","visits":"يزورنا","fridays":"الجمعة","sit":"نجلس",
+"evening":"المساء","last":"الماضي","summer":"الصيف","noura":"نورة","traveled":"سافرت","new":"جديدة","learn":"تتعلم","about":"عن","history":"التاريخ",
+"rules":"قواعد","anything":"أي شيء","speak":"تحدث","quietly":"بهدوء","coins":"عملات","model":"نموذج","enjoyed":"استمتعت","learned":"تعلمت","something":"شيئاً",
+"where":"حيث","lives":"تعيش","white":"أبيض","three":"ثلاثة","bathrooms":"حمامات","television":"التلفاز","when":"عندما","people":"الناس","come":"يأتون",
+"over":"للزيارة","playroom":"غرفة لعب","basement":"القبو","swing":"أرجوحة","backyard":"الفناء الخلفي","omani":"عمانية","muscat":"مسقط","grandparents":"أجدادي",
+"fahad":"فهد","too":"أيضاً","nine":"تسع","garden":"حديقة","behind":"خلف","grandmother":"جدتي","talk":"نتحدث","carlos":"كارلوس","torres":"توريس",
+"chilean":"تشيلي","united":"المتحدة","states":"الولايات","los":"لوس","angeles":"أنجلوس","california":"كاليفورنيا","eighteen":"١٨","email":"بريد إلكتروني",
+"address":"عنوان","phone":"هاتف","number":"رقم","4":"٤","rooms":"غرف","bedroom":"غرفة النوم","gathers":"تجتمع","mom":"أمه","cooks":"تطبخ","food":"طعام",
+"laundry":"غسيل","wash":"يغسلون","outside":"بالخارج","yard":"فناء","next":"بجانب","garage":"مرآب","car":"سيارة","jana":"جنى","london":"لندن","jessica":"جيسيكا",
+"roberts":"روبرتس","seventeen":"١٧","reader":"قارئة","so":"لذلك","math":"الرياضيات","subject":"مادة","weekends":"عطلة نهاية الأسبوع","flipper":"فليبر",
+"dolphin":"دولفين","5":"٥","young":"صغير","age":"عمر","18-year-old":"١٨ سنة","person":"شخص","baby":"رضيع","human":"بشري","teen":"مراهق","marla":"مارلا",
+"even":"حتى","turtle":"سلحفاة","95":"٩٥","cleo":"كليو","15-year-old":"١٥ سنة","adolescent":"مراهقة","sami":"سامي","works":"يعمل","king":"الملك","faisal":"فيصل",
+"hospital":"مستشفى","beautiful":"جميلة","wife":"زوجة","wonderful":"رائعين","opposite":"مقابل","mosque":"مسجد","bike":"دراجة","hi":"مرحباً","nice":"سعيد",
+"meet":"بلقائك","you":"أنت","first":"الأول","here":"هنا","welcome":"أهلاً","abha":"أبها","thank":"شكراً","wonderful":"رائع","greenhouse":"جرين هاوس",
+"busy":"مزدحم","john":"جون","james":"جيمس","using":"يستخدمان","laptops":"حواسيب","surfing":"يتصفح","internet":"الإنترنت","chatting":"يدردش","online":"أونلاين",
+"eating":"يأكل","sandwich":"شطيرة","reading":"يقرأ","comic":"مصورة","book":"كتاب","max":"ماكس","waiting":"ينتظران","café":"المقهى","talking":"يتحدثان",
+"drinking":"يشربان","soda":"صودا","health":"صحي","club":"نادي","father":"أب","sell":"يبيعون","drinks":"مشروبات"
+});
+
+const PASSAGES=[
+{
+    title:"1. أحمد وعلي",enTitle:"Ahmad and Ali",
+    sents:["Ahmad and his friend Ali love spending time together.","On Tuesday, they went to the zoo.","On Thursday, they played football in the park.","On Saturday, they visited the library and read stories.","They had a lot of fun every day they were together."],
+    ar:"يحب أحمد وصديقه علي قضاء الوقت معاً. في يوم الثلاثاء ذهبا إلى حديقة الحيوان، وفي يوم الخميس لعبا كرة القدم في الحديقة، وفي يوم السبت زارا المكتبة وقرآ القصص. لقد استمتعا كثيراً كل يوم كانا فيه معاً.",
+    qs:[
+        {q:"Ahmad and Ali are friends.",ar:"أحمد وعلي صديقان.",c:0,ev:0},
+        {q:"On Tuesday, they went to the library.",ar:"في الثلاثاء ذهبا إلى المكتبة.",c:1,ev:1},
+        {q:"On Thursday, they played football in the park.",ar:"في الخميس لعبا كرة القدم في الحديقة.",c:0,ev:2},
+        {q:"On Saturday, they visited the library and read stories.",ar:"في السبت زارا المكتبة وقرآ قصصاً.",c:0,ev:3},
+        {q:"They did not have fun together.",ar:"لم يستمتعا معاً.",c:1,ev:4}
+    ]
+},
+{
+    title:"2. يوم علي",enTitle:"Ali's Daily Routine",
+    sents:["Ali gets up at five o'clock every morning.","He performs morning prayer.","For breakfast, he likes to eat eggs and bread.","He drinks milk.","Ali always goes to school by bus and reaches school at seven o'clock.","He starts doing his homework at four o'clock and goes to bed at ten o'clock."],
+    ar:"يستيقظ علي الساعة الخامسة صباحاً كل يوم ويؤدي صلاة الفجر. يحب أن يأكل البيض والخبز على الفطور ويشرب الحليب. يذهب علي دائماً للمدرسة بالحافلة ويصل الساعة السابعة، ويبدأ واجبه الساعة الرابعة وينام الساعة العاشرة.",
+    qs:[
+        {q:"Ali gets up at five o'clock every morning.",ar:"يستيقظ علي الساعة الخامسة كل صباح.",c:0,ev:0},
+        {q:"Ali drinks coffee in the morning.",ar:"يشرب علي القهوة في الصباح.",c:1,ev:3},
+        {q:"For breakfast, he likes to eat eggs and bread.",ar:"يحب أكل البيض والخبز على الفطور.",c:0,ev:2},
+        {q:"He always goes to school by bus.",ar:"يذهب دائماً إلى المدرسة بالحافلة.",c:0,ev:4},
+        {q:"He goes to bed at nine o'clock.",ar:"يذهب إلى النوم الساعة التاسعة.",c:1,ev:5}
+    ]
+},
+{
+    title:"3. زيارة المتحف",enTitle:"Visit to the Museum",
+    sents:["Today, we went on a fun visit to the museum!","We saw amazing sculptures and an old poster of a dinosaur.","There were also cool fossils and a big skeleton of a human body.","I found some colorful key chains and tote bags in the gift shop.","The guide told us, Don't touch!","It was a great day of fun!"],
+    ar:"اليوم ذهبنا في زيارة ممتعة إلى المتحف! رأينا تماثيل مذهلة وملصقاً قديماً لديناصور، وأحافير رائعة وهيكلاً عظمياً كبيراً لجسم الإنسان. وجدت سلاسل مفاتيح وحقائب ملونة في متجر الهدايا، وقال لنا المرشد: لا تلمسوا! كان يوماً رائعاً.",
+    qs:[
+        {q:"They went on a visit to the zoo.",ar:"ذهبوا في زيارة إلى حديقة الحيوان.",c:1,ev:0},
+        {q:"There was an old poster of a dinosaur.",ar:"كان هناك ملصق قديم لديناصور.",c:0,ev:1},
+        {q:"They saw a big skeleton of a human body.",ar:"رأوا هيكلاً عظمياً كبيراً لجسم الإنسان.",c:0,ev:2},
+        {q:"They found colorful items in the gift shop.",ar:"وجدوا أشياء ملونة في متجر الهدايا.",c:0,ev:3},
+        {q:"The guide told them to touch everything.",ar:"أخبرهم المرشد أن يلمسوا كل شيء.",c:1,ev:4}
+    ]
+},
+{
+    title:"4. عبد الله من جدة",enTitle:"Abdullah from Jeddah",
+    sents:["My name is Abdullah, and I was born in Jeddah.","I am from Saudi Arabia and I am 22 years old.","I am a student at the Business Administration College.","I have got one brother and one sister.","In my free time, I watch TV and play computer games.","I hate shopping for clothes."],
+    ar:"اسمي عبد الله، وُلدت في جدة وأنا من السعودية وعمري 22 عاماً. أنا طالب في كلية إدارة الأعمال، ولدي أخ واحد وأخت واحدة. في وقت فراغي أشاهد التلفاز وألعب ألعاب الحاسوب، وأكره التسوق للملابس.",
+    qs:[
+        {q:"Abdullah was born in Jeddah.",ar:"وُلد عبد الله في جدة.",c:0,ev:0},
+        {q:"Abdullah is a doctor.",ar:"عبد الله يعمل طبيباً.",c:1,ev:2},
+        {q:"He has got two sisters.",ar:"لديه أختان.",c:1,ev:3},
+        {q:"In his free time, he watches TV.",ar:"في وقت فراغه يشاهد التلفاز.",c:0,ev:4},
+        {q:"He hates shopping for clothes.",ar:"يكره التسوق للملابس.",c:0,ev:5}
+    ]
+},
+{
+    title:"5. مريم وصديقاتها",enTitle:"Mariam and Her Friends",
+    sents:["My name is Mariam and I am 13 years old.","My birth date is in the ninth month of the year, on September 4th.","My best friends are Carla and Jane, and they are 14 years old.","Jane's birth date is on March 31st.","We are students in Mrs. Jenkin's English class."],
+    ar:"اسمي مريم وعمري 13 سنة. تاريخ ميلادي في الشهر التاسع من السنة في 4 سبتمبر. أفضل صديقاتي كارلا وجين وعمرهما 14 سنة. تاريخ ميلاد جين في 31 مارس. نحن طالبات في حصة الإنجليزية مع السيدة جنكن.",
+    qs:[
+        {q:"Mariam, Carla, and Jane are teenagers.",ar:"مريم وكارلا وجين مراهقات.",c:0,ev:0},
+        {q:"Mariam's birth date is in the ninth month of the year.",ar:"تاريخ ميلاد مريم في الشهر التاسع.",c:0,ev:1},
+        {q:"Carla and Jane are not students.",ar:"كارلا وجين ليستا طالبتين.",c:1,ev:4},
+        {q:"Jane's birth date is in the 11th month of the year.",ar:"تاريخ ميلاد جين في الشهر الحادي عشر.",c:1,ev:3},
+        {q:"Carla and Jane are Mariam's best friends.",ar:"كارلا وجين أفضل صديقات مريم.",c:0,ev:2}
+    ]
+},
+{
+    title:"6. القط ماكس",enTitle:"Max the Cat",
+    sents:["Max is my little cat.","He is one year old and he is brown.","He is very cute and very smart.","His favorite place to sleep is under my desk, but sometimes he sleeps in the kitchen.","He loves to eat hot dogs a lot."],
+    ar:"ماكس هو قطي الصغير، عمره سنة واحدة ولونه بني. إنه لطيف وذكي جداً. مكانه المفضل للنوم هو تحت مكتبي، لكنه ينام أحياناً في المطبخ، ويحب أكل النقانق كثيراً.",
+    qs:[
+        {q:"This text is about the writer's cat.",ar:"هذا النص يتحدث عن قط الكاتب.",c:0,ev:0},
+        {q:"Max is brown.",ar:"لون ماكس بني.",c:0,ev:1},
+        {q:"Max likes to sleep under the bed.",ar:"يحب ماكس النوم تحت السرير.",c:1,ev:3},
+        {q:"Max's favorite food is hot dogs.",ar:"طعام ماكس المفضل هو النقانق.",c:0,ev:4},
+        {q:"Max is not smart.",ar:"ماكس ليس ذكياً.",c:1,ev:2}
+    ]
+},
+{
+    title:"7. الشقة الحديثة",enTitle:"Modern Apartment",
+    sents:["Our home is a modern apartment in the city.","It is on the seventh floor.","It has two bedrooms, a bathroom, a kitchen, and a living room.","My favorite room is the living room.","There are some pretty flowers on the balcony."],
+    ar:"منزلنا شقة حديثة في المدينة وتقع في الطابق السابع. تحتوي على غرفتي نوم وحمام ومطبخ وغرفة معيشة. غرفتي المفضلة هي غرفة المعيشة، وتوجد زهور جميلة على الشرفة.",
+    qs:[
+        {q:"The apartment is in the city.",ar:"تقع الشقة في المدينة.",c:0,ev:0},
+        {q:"It is on the first floor.",ar:"تقع في الطابق الأول.",c:1,ev:1},
+        {q:"The apartment has two bedrooms.",ar:"تحتوي الشقة على غرفتي نوم.",c:0,ev:2},
+        {q:"The writer's favorite room is the living room.",ar:"غرفة المعيشة هي المفضلة للكاتب.",c:0,ev:3},
+        {q:"There are cars on the balcony.",ar:"توجد سيارات على الشرفة.",c:1,ev:4}
+    ]
+},
+{
+    title:"8. عائلة قاسم",enTitle:"Qassim's Family",
+    sents:["This is Qassim's family.","His parents' names are Adel and Sahar.","He has one sister and her name is Amina.","His father's parents are Ahmed and Farah.","Aunt Majida is not married."],
+    ar:"هذه عائلة قاسم. اسما والديه عادل وسحر، ولديه أخت واحدة اسمها أمينة. والدا أبيه هما أحمد وفرح، والعمة ماجدة غير متزوجة.",
+    qs:[
+        {q:"Qassim's father is Adel.",ar:"والد قاسم هو عادل.",c:0,ev:1},
+        {q:"Qassim has two sisters.",ar:"لدى قاسم أختان.",c:1,ev:2},
+        {q:"His sister's name is Amina.",ar:"اسم أخته أمينة.",c:0,ev:2},
+        {q:"Ahmed and Farah are his father's parents.",ar:"أحمد وفرح هما والدا أبيه.",c:0,ev:3},
+        {q:"Aunt Majida is married.",ar:"العمة ماجدة متزوجة.",c:1,ev:4}
+    ]
+},
+{
+    title:"9. عمر من مصر",enTitle:"Omar from Egypt",
+    sents:["My name is Omar and I am from Egypt.","I live in Cairo with my parents and my sister, Sara.","We live in a small apartment with two bedrooms.","There is a sofa in the living room.","Sara and I watch TV there after school."],
+    ar:"اسمي عمر وأنا من مصر. أعيش في القاهرة مع والديّ وأختي سارة في شقة صغيرة بها غرفتا نوم. توجد أريكة في غرفة المعيشة، وأشاهد أنا وسارة التلفاز هناك بعد المدرسة.",
+    qs:[
+        {q:"Omar is from Egypt.",ar:"عمر من مصر.",c:0,ev:0},
+        {q:"Omar lives in Madrid.",ar:"يعيش عمر في مدريد.",c:1,ev:1},
+        {q:"Sara is Omar's sister.",ar:"سارة هي أخت عمر.",c:0,ev:1},
+        {q:"There are two bedrooms in the apartment.",ar:"توجد غرفتا نوم في الشقة.",c:0,ev:2},
+        {q:"There is a bathtub in the living room.",ar:"يوجد حوض استحمام في غرفة المعيشة.",c:1,ev:3}
+    ]
+},
+{
+    title:"10. علي في الرياض",enTitle:"Ali in Riyadh",
+    sents:["My name is Ali and I live in Riyadh with my family.","I have one sister, Amal, and two brothers.","My uncle visits us on Fridays.","Our apartment has a small balcony.","There are two chairs on the balcony and we sit there in the evening."],
+    ar:"اسمي علي وأعيش في الرياض مع عائلتي. لدي أخت واحدة اسمها أمل وأخوان. يزورنا عمي أيام الجمعة. شقتنا بها شرفة صغيرة فيها كرسيان ونجلس هناك في المساء.",
+    qs:[
+        {q:"Ali lives in Riyadh.",ar:"يعيش علي في الرياض.",c:0,ev:0},
+        {q:"Ali's sister's name is Amal.",ar:"اسم أخت علي أمل.",c:0,ev:1},
+        {q:"Ali has three brothers.",ar:"لدى علي ثلاثة إخوة.",c:1,ev:1},
+        {q:"Ali's uncle visits them on Fridays.",ar:"يزورهم عمهم أيام الجمعة.",c:0,ev:2},
+        {q:"There is a bed on the balcony.",ar:"يوجد سرير على الشرفة.",c:1,ev:4}
+    ]
+},
+{
+    title:"11. نورة في المتحف",enTitle:"Noura at the Museum",
+    sents:["Last summer, Noura traveled with her family to a new city.","They visited a museum to learn about history.","The guide told them the rules: don't touch anything and speak quietly.","Noura saw old coins and a big dinosaur model.","She enjoyed the visit and learned something new."],
+    ar:"في الصيف الماضي سافرت نورة مع عائلتها إلى مدينة جديدة وزاروا متحفاً للتعلم عن التاريخ. أخبرهم المرشد بالقواعد: لا تلمسوا شيئاً وتحدثوا بهدوء. رأت نورة عملات قديمة ونموذج ديناصور كبير واستمتعت بالزيارة.",
+    qs:[
+        {q:"Noura traveled with her family.",ar:"سافرت نورة مع عائلتها.",c:0,ev:0},
+        {q:"They visited a park to learn about history.",ar:"زاروا حديقة للتعلم عن التاريخ.",c:1,ev:1},
+        {q:"One museum rule was to speak quietly.",ar:"إحدى قواعد المتحف التحدث بهدوء.",c:0,ev:2},
+        {q:"Noura saw a big dinosaur model.",ar:"رأت نورة نموذج ديناصور كبير.",c:0,ev:3},
+        {q:"Noura did not enjoy the visit.",ar:"لم تستمتع نورة بالزيارة.",c:1,ev:4}
+    ]
+},
+{
+    title:"12. بيتنا الأبيض",enTitle:"My White House",
+    sents:["My house is where my family lives.","It is white and it is big.","There are four bedrooms, a kitchen, and three bathrooms.","Our family room is where we watch television together.","We have a swing in the backyard."],
+    ar:"بيتي هو المكان الذي تعيش فيه عائلتي، وهو أبيض وكبير. فيه أربع غرف نوم ومطبخ وثلاثة حمامات. نشاهد التلفاز معاً في غرفة العائلة، ولدينا أرجوحة في الفناء الخلفي.",
+    qs:[
+        {q:"The house is white.",ar:"لون المنزل أبيض.",c:0,ev:1},
+        {q:"The house is small.",ar:"المنزل صغير.",c:1,ev:1},
+        {q:"There are four bedrooms in the house.",ar:"توجد أربع غرف نوم في المنزل.",c:0,ev:2},
+        {q:"There are two bathrooms in the house.",ar:"يوجد حمامان فقط في المنزل.",c:1,ev:2},
+        {q:"They have a swing in the backyard.",ar:"لديهم أرجوحة في الفناء الخلفي.",c:0,ev:4}
+    ]
+},
+{
+    title:"13. نورة من عُمان",enTitle:"Noura from Oman",
+    sents:["My name is Noura and I am Omani.","I live in Muscat with my parents and my grandparents.","My brother Fahad lives with us, too.","There is a garden behind our house.","I like to sit there with my grandmother and talk about school."],
+    ar:"اسمي نورة وأنا عمانية. أعيش في مسقط مع والديّ وأجدادي وأخي فهد. توجد حديقة خلف بيتنا وأحب الجلوس فيها مع جدتي للحديث عن المدرسة.",
+    qs:[
+        {q:"Noura is Canadian.",ar:"نورة كندية.",c:1,ev:0},
+        {q:"Noura lives in Muscat.",ar:"تعيش نورة في مسقط.",c:0,ev:1},
+        {q:"Noura lives with her grandparents.",ar:"تعيش نورة مع أجدادها.",c:0,ev:1},
+        {q:"Fahad is Noura's brother.",ar:"فهد هو أخو نورة.",c:0,ev:2},
+        {q:"The garden is in front of the house.",ar:"الحديقة أمام المنزل.",c:1,ev:3}
+    ]
+},
+{
+    title:"14. كارلوس توريس",enTitle:"Carlos Torres",
+    sents:["My name is Carlos Torres.","I am Chilean, but I live in the United States.","I live in Los Angeles, California.","I am eighteen years old.","My phone number is 310-555-9901."],
+    ar:"اسمي كارلوس توريس. أنا تشيلي لكنني أعيش في الولايات المتحدة في لوس أنجلوس بولاية كاليفورنيا. عمري 18 عاماً ورقم هاتفي 310-555-9901.",
+    qs:[
+        {q:"His first name is Carlos.",ar:"اسمه الأول كارلوس.",c:0,ev:0},
+        {q:"His nationality is Saudi.",ar:"جنسيته سعودي.",c:1,ev:1},
+        {q:"He lives in Los Angeles.",ar:"يعيش في لوس أنجلوس.",c:0,ev:2},
+        {q:"He is eighteen years old.",ar:"عمره ثمانية عشر عاماً.",c:0,ev:3},
+        {q:"He lives in Cairo.",ar:"يعيش في القاهرة.",c:1,ev:2}
+    ]
+},
+{
+    title:"15. بيت أحمد الكبير",enTitle:"Ahmed's Big House",
+    sents:["Ahmed lives in a big house with 4 rooms.","His favorite room is his bedroom.","In the living room his family gathers to watch TV and talk.","In the kitchen, his mom cooks food.","Next to the house, there is a garage for their car."],
+    ar:"يعيش أحمد في بيت كبير فيه 4 غرف. غرفته المفضلة هي غرفة نومه. تجتمع العائلة في غرفة المعيشة لمشاهدة التلفاز، وتطبخ أمه الطعام في المطبخ، وبجانب البيت يوجد مرآب لسيارتهم.",
+    qs:[
+        {q:"Ahmed's house has 4 rooms.",ar:"يحتوي بيت أحمد على 4 غرف.",c:0,ev:0},
+        {q:"Ahmed's favorite room is the bedroom.",ar:"غرفة أحمد المفضلة هي غرفة النوم.",c:0,ev:1},
+        {q:"They watch TV in the kitchen.",ar:"يشاهدون التلفاز في المطبخ.",c:1,ev:2},
+        {q:"Ahmed's mom cooks food in the kitchen.",ar:"تطبخ أم أحمد الطعام في المطبخ.",c:0,ev:3},
+        {q:"There is a garage for their car.",ar:"يوجد مرآب لسيارتهم.",c:0,ev:4}
+    ]
+},
+{
+    title:"16. جنى وجيسيكا",enTitle:"Jana and Jessica",
+    sents:["My name is Jana and my friend lives in London.","Her name is Jessica Roberts and she is seventeen years old.","She likes to read and she is a good reader.","She is smart so she is good at math.","We eat lunch on Monday, Tuesday, and Wednesday."],
+    ar:"اسمي جنى وصديقتي تعيش في لندن، اسمها جيسيكا روبرتس وعمرها 17 عاماً. تحب القراءة وهي قارئة جيدة، وهي ذكية ومتفوقة في الرياضيات. نتناول الغداء معاً أيام الاثنين والثلاثاء والأربعاء.",
+    qs:[
+        {q:"Jessica lives in London.",ar:"تعيش جيسيكا في لندن.",c:0,ev:0},
+        {q:"Jessica is seventeen years old.",ar:"عمر جيسيكا 17 عاماً.",c:0,ev:1},
+        {q:"Jessica's hobby is swimming.",ar:"هواية جيسيكا هي السباحة.",c:1,ev:2},
+        {q:"Jessica is good at math.",ar:"جيسيكا متفوقة في الرياضيات.",c:0,ev:3},
+        {q:"They eat lunch together on weekends.",ar:"يتناولان الغداء معاً في عطلة نهاية الأسبوع.",c:1,ev:4}
+    ]
+},
+{
+    title:"17. فليبر ومارلا وكليو",enTitle:"Flipper, Marla & Cleo",
+    sents:["Flipper is a dolphin, and he is 5 years old.","Flipper is a baby in human years, but he is a teen in dolphin years.","Marla is old even for a turtle.","She is 95 years old.","Cleo the cat is one year old, and she is a 15-year-old adolescent in human years."],
+    ar:"فليبر دولفين عمره 5 سنوات، وهو رضيع بسنوات البشر لكنه مراهق بسنوات الدلافين. مارلا سلحفاة كبيرة السن عمرها 95 سنة. القطة كليو عمرها سنة واحدة وتُعد مراهقة بعمر 15 سنة بسنوات البشر.",
+    qs:[
+        {q:"Flipper is a dolphin.",ar:"فليبر هو دولفين.",c:0,ev:0},
+        {q:"Flipper is a teen in dolphin years.",ar:"فليبر مراهق بسنوات الدلافين.",c:0,ev:1},
+        {q:"Marla is young for a turtle.",ar:"مارلا صغيرة السن بالنسبة للسلحفاة.",c:1,ev:2},
+        {q:"Marla is 95 years old.",ar:"عمر مارلا 95 سنة.",c:0,ev:3},
+        {q:"Cleo the cat is three years old.",ar:"القطة كليو عمرها ثلاث سنوات.",c:1,ev:4}
+    ]
+},
+{
+    title:"18. الطبيب سامي",enTitle:"Sami the Doctor",
+    sents:["Sami is a great doctor and he lives in Riyadh.","He works in King Faisal Hospital.","He has a beautiful wife and 5 wonderful children.","His house is big, white, and opposite a big mosque.","He goes to the hospital by car."],
+    ar:"سامي طبيب رائع يعيش في الرياض ويعمل في مستشفى الملك فيصل. لديه زوجة جميلة و5 أطفال رائعين. بيته كبير وأبيض ومقابل مسجد كبير، ويذهب إلى المستشفى بالسيارة.",
+    qs:[
+        {q:"Sami lives in Riyadh.",ar:"يعيش سامي في الرياض.",c:0,ev:0},
+        {q:"Sami works in a hospital.",ar:"يعمل سامي في مستشفى.",c:0,ev:1},
+        {q:"Sami has seven children.",ar:"لدى سامي سبعة أطفال.",c:1,ev:2},
+        {q:"His house is opposite a big mosque.",ar:"بيته مقابل مسجد كبير.",c:0,ev:3},
+        {q:"Sami goes to the hospital by bike.",ar:"يذهب سامي إلى المستشفى بالدراجة.",c:1,ev:4}
+    ]
+},
+{
+    title:"19. حوار علي وأحمد",enTitle:"Ali and Ahmed",
+    sents:["Ali: Hi. My name's Ali. What's your name?","Ahmed: Nice to meet you, Ali. My name's Ahmed.","Ahmed: Yes, today is my first day here as a new student.","Ahmed: I'm from Abha.","Ali: Welcome to Riyadh! Ahmed: Thank you. It's a wonderful place."],
+    ar:"علي: مرحباً اسمي علي، ما اسمك؟ أحمد: سعيد بلقائك يا علي، اسمي أحمد. نعم اليوم أول يوم لي هنا كطالب جديد، وأنا من أبها. علي: أهلاً بك في الرياض! أحمد: شكراً لك، إنها مكان رائع.",
+    qs:[
+        {q:"Ahmed is a new student.",ar:"أحمد طالب جديد.",c:0,ev:2},
+        {q:"This is Ahmed's fifth day here.",ar:"هذا هو اليوم الخامس لأحمد هنا.",c:1,ev:2},
+        {q:"Ahmed is from Abha.",ar:"أحمد من أبها.",c:0,ev:3},
+        {q:"They are in Jeddah.",ar:"هما في مدينة جدة.",c:1,ev:4},
+        {q:"Riyadh is a wonderful place.",ar:"الرياض مكان رائع.",c:0,ev:4}
+    ]
+},
+{
+    title:"20. مقهى جرين هاوس",enTitle:"The Greenhouse Café",
+    sents:["It's Saturday afternoon and The Greenhouse is busy with teenagers.","John is surfing the Internet and James is chatting online.","Ali is eating a sandwich and reading a comic book.","Faisal and Max are waiting for their friends and drinking soda.","It's a great place to go on a Saturday afternoon!"],
+    ar:"إنها عصر السبت ومقهى جرين هاوس مزدحم بالمراهقين. جون يتصفح الإنترنت وجيمس يدردش أونلاين، وعلي يأكل شطيرة ويقرأ كتاباً مصوراً، وفيصل وماكس ينتظران أصدقاءهما ويشربان الصودا. إنه مكان رائع عصر السبت!",
+    qs:[
+        {q:"The Greenhouse is a health club.",ar:"جرين هاوس هو نادٍ صحي.",c:1,ev:0},
+        {q:"John is surfing the Internet.",ar:"جون يتصفح الإنترنت.",c:0,ev:1},
+        {q:"Ali is eating a sandwich.",ar:"علي يأكل شطيرة.",c:0,ev:2},
+        {q:"Faisal is talking to his father.",ar:"فيصل يتحدث إلى والده.",c:1,ev:3},
+        {q:"They sell food and drinks at The Greenhouse.",ar:"يبيعون الطعام والمشروبات في المقهى.",c:0,ev:3}
+    ]
+}
+];
+
+let curIdx=0,playAllState="idle",playAllIdx=0,playTimer=null;
+const seqState={},revealedEv=new Set();
+
+function arWord(tok){
+    const clean=(tok||"").replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+    if(DICT[clean])return DICT[clean];
+    if(clean.endsWith("s")&&DICT[clean.slice(0,-1)])return DICT[clean.slice(0,-1)];
+    return "لفظ";
+}
+function pickMaleVoice(){
+    try{
+        if(!("speechSynthesis" in window))return null;
+        const voices=window.speechSynthesis.getVoices()||[];
+        const en=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("en"));
+        const hints=["male","david","daniel","mark","guy","arthur","george","ryan","aaron"];
+        return en.find(v=>hints.some(h=>(v.name||"").toLowerCase().includes(h)))||en[0]||null;
+    }catch(e){return null}
+}
+function speak(text,onDone=null){
+    try{
+        if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+        window.speechSynthesis.cancel();
+        const clean=(text||"").replace(/[^a-zA-Z0-9\s'-]/g," ").replace(/\s+/g," ").trim();
+        if(!clean){if(onDone)onDone();return}
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="en-US";u.rate=.85;
+        const mv=pickMaleVoice();if(mv)u.voice=mv;
+        u.onend=()=>{if(onDone)onDone()};u.onerror=()=>{if(onDone)onDone()};
+        window.speechSynthesis.speak(u);
+    }catch(e){if(onDone)onDone()}
+}
+function renderWord(tok){
+    const clean=tok.replace(/[^a-zA-Z0-9'-]/g,"").toLowerCase();
+    return `<span class="w-unit" onclick="event.stopPropagation();tapWord(this,'${clean.replace(/'/g,"\\'")}')"><span class="w-ar">${arWord(tok)}</span><span class="w-en">${tok}</span></span>`;
+}
+window.tapWord=(el,w)=>{
+    document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));
+    el.classList.add("hi");speak(w,()=>el.classList.remove("hi"));
+};
+function setScores(txt){
+    ["score-top","score-bottom"].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;
+        if(txt){el.style.display="block";el.textContent=txt}else{el.style.display="none";el.textContent=""}
+    });
+}
+function paintEvidence(activeQ=null,scroll=false){
+    const p=PASSAGES[curIdx];
+    document.querySelectorAll("#p-left .p-sent").forEach(s=>{
+        s.classList.remove("ev-hit","ev-active");
+        s.querySelectorAll(".q-pin").forEach(x=>x.remove());
+    });
+    let target=null;
+    revealedEv.forEach(qi=>{
+        const si=p.qs[qi]?.ev;
+        const el=document.querySelector(`#p-left .p-sent[data-s="${si}"]`);
+        if(!el)return;
+        el.classList.add("ev-hit");
+        if(qi===activeQ){el.classList.add("ev-active");target=el}
+        const pin=document.createElement("span");pin.className="q-pin";pin.textContent=AR_DIGITS[qi]||String(qi+1);
+        el.insertBefore(pin,el.firstChild);
+    });
+    if(scroll&&target)target.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function syncButtons(){
+    const all=document.getElementById("play-all-btn");
+    if(all){
+        all.classList.remove("playing","paused");
+        if(playAllState==="playing"){all.classList.add("playing");all.textContent="إيقاف الكل"}
+        else if(playAllState==="paused"){all.classList.add("paused");all.textContent="استئناف الكل"}
+        else all.textContent="تشغيل جميع الأسئلة";
+    }
+    document.querySelectorAll(".btn-spk").forEach(b=>{
+        const st=seqState[b.dataset.sk]?.status||"idle";
+        b.classList.remove("playing","paused");
+        if(st==="playing"){b.classList.add("playing");b.textContent="إيقاف"}
+        else if(st==="paused"){b.classList.add("paused");b.textContent="استئناف"}
+        else b.textContent="تشغيل";
+    });
+}
+function stopSpeech(pauseKey=null,keepAll=false){
+    if(playTimer){clearTimeout(playTimer);playTimer=null}
+    try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+    document.querySelectorAll(".w-unit.hi,.opt.reading-opt").forEach(x=>x.classList.remove("hi","reading-opt"));
+    Object.keys(seqState).forEach(k=>{if(seqState[k].status==="playing")seqState[k].status=(k===pauseKey)?"paused":"idle"});
+    if(!keepAll){playAllState="idle";playAllIdx=0}
+    syncButtons();
+}
+function runSeq(card,key,onDone){
+    const st=seqState[key]||{status:"playing",stage:"q",qi:0,oi:0};seqState[key]=st;
+    const isExam=document.getElementById("panel").classList.contains("exam");
+    const qWords=Array.from(card.querySelectorAll(".q-en .w-unit"));
+    const opts=Array.from(card.querySelectorAll(".opt"));
+    const ans=card.dataset.ans||"";
+    function stepQ(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.qi>=qWords.length){st.stage="o";st.oi=0;stepO();return}
+        const el=qWords[st.qi],txt=el.querySelector(".w-en")?.textContent||"";
+        document.querySelectorAll(".w-unit.hi").forEach(x=>x.classList.remove("hi"));el.classList.add("hi");
+        speak(txt,()=>{el.classList.remove("hi");st.qi++;stepQ()});
+    }
+    function stepO(){
+        if(seqState[key]?.status!=="playing")return;
+        if(st.oi>=opts.length){
+            document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));
+            const fin=()=>{st.status="idle";st.stage="q";st.qi=0;st.oi=0;syncButtons();if(onDone)onDone()};
+            if(isExam){fin();return}
+            card.classList.add("answered");card.querySelector('.opt[data-ok="true"]')?.classList.add("ok");
+            const qi=parseInt(card.dataset.qi,10);revealedEv.add(qi);paintEvidence(qi,false);
+            speak(`The correct answer is ${ans}`,fin);return;
+        }
+        const box=opts[st.oi],txt=box.querySelector(".w-en")?.textContent||"";
+        document.querySelectorAll(".opt.reading-opt").forEach(x=>x.classList.remove("reading-opt"));box.classList.add("reading-opt");
+        speak(txt,()=>{box.classList.remove("reading-opt");st.oi++;stepO()});
+    }
+    if(st.stage==="o")stepO();else stepQ();
+}
+window.toggleCard=function(key,btn){
+    const card=btn.closest(".q-card");if(!card)return;
+    const st=seqState[key]||{status:"idle",stage:"q",qi:0,oi:0};
+    if(st.status==="playing"){stopSpeech(key,false);return}
+    stopSpeech(null,false);st.status="playing";seqState[key]=st;syncButtons();runSeq(card,key,null);
+};
+window.togglePlayAll=function(){
+    if(playAllState==="playing"){playAllState="paused";stopSpeech(null,true);return}
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));if(!cards.length)return;
+    let idx=(playAllState==="paused"&&playAllIdx<cards.length)?playAllIdx:0;
+    stopSpeech(null,true);playAllState="playing";playAllIdx=idx;syncButtons();
+    function next(){
+        if(playAllState!=="playing"||idx>=cards.length){playAllState="idle";playAllIdx=0;syncButtons();return}
+        playAllIdx=idx;const card=cards[idx];card.scrollIntoView({behavior:"smooth",block:"center"});
+        const key=card.querySelector(".btn-spk").dataset.sk;
+        seqState[key]={status:"playing",stage:"q",qi:0,oi:0};syncButtons();
+        runSeq(card,key,()=>{idx++;playAllIdx=idx;playTimer=setTimeout(()=>{if(playAllState==="playing")next()},350)});
+    }
+    next();
+};
+function buildTabs(){
+    document.getElementById("tabs").innerHTML=PASSAGES.map((p,i)=>
+        `<button class="t-btn ${i===curIdx?"active":""}" style="background:${COLORS[i%COLORS.length]}" onclick="selectPassage(${i},this)">${p.title}</button>`
+    ).join("");
+}
+function render(){
+    const p=PASSAGES[curIdx];
+    const sentsHtml=p.sents.map((s,si)=>`<span class="p-sent" data-s="${si}">${s.split(/\s+/).filter(Boolean).map(renderWord).join(" ")}</span>`).join(" ");
+    const qsHtml=p.qs.map((it,qi)=>{
+        const sk=`p${curIdx}-${qi}`,opts=["True","False"];
+        return `<div class="q-card" data-qi="${qi}" data-ans="${opts[it.c]}">
+            <div class="q-head"><button class="btn-spk" data-sk="${sk}" onclick="toggleCard('${sk}',this)">تشغيل</button><div class="q-en"><span class="q-num">${qi+1}.</span>${it.q.split(/\s+/).filter(Boolean).map(renderWord).join(" ")}</div></div>
+            <div class="q-ar">${it.ar}</div>
+            <div class="opts">${opts.map((v,oi)=>`<div class="opt" data-ok="${oi===it.c}" onclick="pickOpt(this)"><div class="opt-l">${oi===0?"A":"B"}</div><div class="opt-v">${renderWord(v)}</div></div>`).join("")}</div>
+        </div>`;
+    }).join("");
+    document.getElementById("host").innerHTML=`<div class="comp-split">
+        <div class="comp-left" id="p-left">
+            <div class="comp-title"><span>${p.title}</span><span style="direction:ltr">${p.enTitle}</span></div>
+            <div class="comp-en">${sentsHtml}</div>
+            <div class="comp-ar">${p.ar}</div>
+        </div>
+        <div class="comp-right">${qsHtml}</div>
+    </div>`;
+    paintEvidence(null,false);syncButtons();
+}
+window.pickOpt=function(opt){
+    const card=opt.closest(".q-card"),isExam=document.getElementById("panel").classList.contains("exam");
+    if(isExam){card.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));opt.classList.add("sel");return}
+    if(card.classList.contains("answered"))return;
+    card.classList.add("answered");
+    card.querySelectorAll(".opt").forEach(o=>{if(o.dataset.ok==="true")o.classList.add("ok")});
+    if(opt.dataset.ok!=="true")opt.classList.add("bad");
+    const qi=parseInt(card.dataset.qi,10);
+    revealedEv.add(qi);paintEvidence(qi,true);
+};
+window.toggleAnswers=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");
+    const show=p.dataset.show!=="true";p.dataset.show=show?"true":"false";
+    revealedEv.clear();
+    document.querySelectorAll("#host .q-card").forEach((c,qi)=>{
+        c.classList.toggle("answered",show);
+        c.querySelectorAll(".opt").forEach(o=>{o.classList.remove("ok","bad","sel");if(show&&o.dataset.ok==="true")o.classList.add("ok")});
+        if(show)revealedEv.add(qi);
+    });
+    paintEvidence(show?0:null,show);
+};
+window.calcScore=function(){
+    stopSpeech(null,false);const p=document.getElementById("panel");p.classList.add("show-graded");
+    const cards=Array.from(document.querySelectorAll("#host .q-card"));let sc=0;
+    revealedEv.clear();
+    cards.forEach((c,qi)=>{
+        c.querySelectorAll(".opt").forEach(o=>o.classList.remove("ok","bad"));
+        const ch=c.querySelector(".opt.sel");
+        if(ch&&ch.dataset.ok==="true"){sc++;ch.classList.add("ok")}
+        else{if(ch)ch.classList.add("bad");c.querySelector('.opt[data-ok="true"]')?.classList.add("ok")}
+        revealedEv.add(qi);
+    });
+    paintEvidence(0,false);
+    setScores(`النتيجة: ${sc} / ${cards.length}`);
+};
+window.selectPassage=function(i,btn){
+    stopSpeech(null,false);revealedEv.clear();curIdx=i;
+    const p=document.getElementById("panel");p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".t-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+};
+window.setMode=function(m,btn){
+    stopSpeech(null,false);revealedEv.clear();
+    const p=document.getElementById("panel");p.classList.toggle("exam",m==="exam");p.classList.toggle("train",m!=="exam");
+    p.classList.remove("show-graded");p.dataset.show="false";setScores("");
+    document.querySelectorAll(".btn-train,.btn-exam").forEach(b=>b.classList.remove("active-out"));btn.classList.add("active-out");render();
+};
+buildTabs();
+if("speechSynthesis" in window&&typeof window.speechSynthesis.onvoiceschanged!=="undefined"){window.speechSynthesis.onvoiceschanged=()=>pickMaleVoice()}
+render();
+})();
+</script>
+</body>
+</html>
